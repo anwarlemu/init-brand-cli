@@ -1,0 +1,8 @@
+export type LogoVariant = 'mark' | 'horizontal'
+export const LOGO_VARIANTS: LogoVariant[] = ['mark', 'horizontal']
+export const LOGO_SIZE: Record<LogoVariant, { width: number; height: number }> = { mark: { width: 32, height: 32 }, horizontal: { width: 359.341, height: 200 } }
+export const LOGO_PATHS = {
+	ground: "M0 0h32v32H0z",
+	bars: ["M8 7H12V25H8Z","M11 7H22V11H11Z","M21 7H22L25 10V25H21Z"],
+	letters: "M59.341 200V46.154H175.824L195.605 65.934V200H164.835V76.923H90.11V200H59.341ZM0 46.154H30.769V200H0V46.154ZM0 0H30.769V30.769H0V0ZM224.18 46.154H254.949V200H224.18V46.154ZM224.18 0H254.949V30.769H224.18V0ZM295.6 6.593H326.37V46.154H359.341V76.923H326.37V200H295.6V76.923H273.63V46.154H295.6V6.593Z",
+}

@@ -1,0 +1,11 @@
+.ds-collapse { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--ds-duration-exit) var(--ds-easing-out); }
+.ds-collapse[data-open="true"] { grid-template-rows: 1fr; transition-duration: var(--ds-duration-glide); }
+.ds-collapse > div { min-height: 0; overflow: hidden; }
+.ds-collapse-body { opacity: 0; transform: translateY(-4px); transition: opacity var(--ds-duration-exit) var(--ds-easing-standard), transform var(--ds-duration-exit) var(--ds-easing-out); }
+.ds-collapse[data-open="true"] .ds-collapse-body { opacity: 1; transform: none; transition-duration: var(--ds-duration-glide); }
+.ds-accordion-chev { transition: rotate var(--ds-duration-glide) var(--ds-easing-in-out); }
+[aria-expanded="true"] > .ds-accordion-chev { rotate: 180deg; }
+@media (prefers-reduced-motion: reduce) {
+  .ds-collapse, .ds-collapse[data-open="true"], .ds-accordion-chev { transition: none; }
+  .ds-collapse-body, .ds-collapse[data-open="true"] .ds-collapse-body { transform: none; transition: opacity var(--ds-duration-micro) var(--ds-easing-standard); }
+}

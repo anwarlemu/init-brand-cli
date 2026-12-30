@@ -1,0 +1,28 @@
+<div class="flex min-h-72 items-center justify-center">
+  <init-button id="format-open" variant="secondary"><i data-icon="sliders-horizontal" data-size="16" aria-hidden="true"></i><span id="format-current">All teams</span></init-button>
+  <init-drawer id="format-drawer" heading="Team" description="Show one team, or all of them.">
+    <ul class="flex flex-col gap-1">
+      <li><button type="button" aria-pressed="true" data-autofocus data-team="All teams" class="flex h-11 w-full cursor-pointer items-center gap-3 px-3 text-left type-body text-fg outline-none transition-[background-color] duration-160 ease-standard hover:bg-action-ghost-hover focus-visible:bg-action-ghost-hover"><span class="min-w-0 flex-1">All teams</span><span data-check class="contents"><i data-icon="check" data-size="16" aria-hidden="true"></i></span></button></li>
+      <li><button type="button" aria-pressed="false" data-team="Access" class="flex h-11 w-full cursor-pointer items-center gap-3 px-3 text-left type-body text-fg outline-none transition-[background-color] duration-160 ease-standard hover:bg-action-ghost-hover focus-visible:bg-action-ghost-hover"><span class="min-w-0 flex-1">Access</span><span data-check hidden class="contents"><i data-icon="check" data-size="16" aria-hidden="true"></i></span></button></li>
+      <li><button type="button" aria-pressed="false" data-team="Devices" class="flex h-11 w-full cursor-pointer items-center gap-3 px-3 text-left type-body text-fg outline-none transition-[background-color] duration-160 ease-standard hover:bg-action-ghost-hover focus-visible:bg-action-ghost-hover"><span class="min-w-0 flex-1">Devices</span><span data-check hidden class="contents"><i data-icon="check" data-size="16" aria-hidden="true"></i></span></button></li>
+      <li><button type="button" aria-pressed="false" data-team="Licenses" class="flex h-11 w-full cursor-pointer items-center gap-3 px-3 text-left type-body text-fg outline-none transition-[background-color] duration-160 ease-standard hover:bg-action-ghost-hover focus-visible:bg-action-ghost-hover"><span class="min-w-0 flex-1">Licenses</span><span data-check hidden class="contents"><i data-icon="check" data-size="16" aria-hidden="true"></i></span></button></li>
+      <li><button type="button" aria-pressed="false" data-team="Servers" class="flex h-11 w-full cursor-pointer items-center gap-3 px-3 text-left type-body text-fg outline-none transition-[background-color] duration-160 ease-standard hover:bg-action-ghost-hover focus-visible:bg-action-ghost-hover"><span class="min-w-0 flex-1">Servers</span><span data-check hidden class="contents"><i data-icon="check" data-size="16" aria-hidden="true"></i></span></button></li>
+    </ul>
+  </init-drawer>
+</div>
+<script type="module">
+  const drawer = document.getElementById('format-drawer')
+  document.getElementById('format-open').addEventListener('click', () => { drawer.open = true })
+  for (const b of drawer.querySelectorAll('[data-team]')) {
+    b.addEventListener('click', () => {
+      for (const o of drawer.querySelectorAll('[data-team]')) {
+        const on = o === b
+        o.setAttribute('aria-pressed', String(on))
+        o.toggleAttribute('data-autofocus', on)
+        o.querySelector('[data-check]').hidden = !on
+      }
+      document.getElementById('format-current').textContent = b.dataset.team
+      drawer.close()
+    })
+  }
+</script>

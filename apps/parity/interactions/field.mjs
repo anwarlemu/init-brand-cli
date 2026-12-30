@@ -1,0 +1,4 @@
+export default [
+	{ example: 'Fields', click: 'role=textbox[name="Company"]', type: 'New hire setup', wait: 300, shot: true, label: 'typing, with the White hairline of focus' },
+	{ example: 'Fields', key: 'Tab', wait: 200, label: 'Tab moves to the field with the error' },
+]

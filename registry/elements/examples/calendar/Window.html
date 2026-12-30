@@ -1,0 +1,4 @@
+<init-calendar id="start-date" label="Start date" week-starts-on="1" value="2026-11-24" min="2026-11-09" max="2026-12-11"></init-calendar>
+<script type="module">
+  document.getElementById('start-date').disabled = (d) => d.getDay() === 0
+</script>

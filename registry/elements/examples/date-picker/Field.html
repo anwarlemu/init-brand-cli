@@ -1,0 +1,11 @@
+<div class="flex h-110 w-full max-w-80 flex-col gap-2">
+  <label for="runbook-start" class="type-label text-fg-muted">Runbook starts</label>
+  <init-date-picker id="runbook-start" aria-label="Runbook starts" aria-description="The day of the first run."></init-date-picker>
+  <p id="runbook-start-hint" class="type-caption text-fg-muted">The day of the first run.</p>
+</div>
+<script type="module">
+  const picker = document.getElementById('runbook-start')
+  picker.addEventListener('change', () => {
+    document.getElementById('runbook-start-hint').textContent = picker.value ? `Kickoff on ${picker.value.toLocaleDateString('en-US', { month: 'long', day: 'numeric' })}.` : 'The day of the first run.'
+  })
+</script>

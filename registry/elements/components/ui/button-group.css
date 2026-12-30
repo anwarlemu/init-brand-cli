@@ -1,0 +1,6 @@
+.ds-btngroup { display: inline-flex; align-items: stretch; }
+.ds-btngroup[data-vertical] { flex-direction: column; }
+::slotted(*) { position: relative; }
+::slotted(:is(:hover, :focus-visible, :focus-within)) { z-index: 1; }
+::slotted([data-group~="before-x"]) { --notch: 0px !important; margin-inline-end: -1px !important; }
+::slotted([data-group~="after-y"]) { --notch: 0px !important; margin-block-start: -1px !important; }

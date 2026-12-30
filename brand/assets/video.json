@@ -1,0 +1,69 @@
+{
+ "$comment": "Loops and stings drawn from the site: the ribbon as it moves behind the home page, the light that a press leaves on the threads, and the way a section's words come in. Loops meet at their ends. Stings are not loops: logo-reveal fades the lettering in under the ribbon; rise brings the tagline in line by line. --still writes one frame alone for reduced motion: the first of a loop, the finished one of a sting.",
+ "fps": 30,
+ "seconds": 6,
+ "sizes": {
+  "square": [
+   1080,
+   1080
+  ],
+  "vertical": [
+   1080,
+   1920
+  ],
+  "landscape": [
+   1920,
+   1080
+  ]
+ },
+ "templates": [
+  {
+   "id": "ribbon-loop",
+   "name": "Ribbon",
+   "from": "The home page background (effect 2)",
+   "description": "The ribbon moving slowly, with the lettering at the foot left.",
+   "ribbon": "loop",
+   "logo": true,
+   "url": true
+  },
+  {
+   "id": "ribbon-ground",
+   "name": "Ribbon alone",
+   "from": "The home page background (effect 2)",
+   "description": "The ribbon moving slowly with nothing over it, as a ground for your own words.",
+   "ribbon": "loop",
+   "logo": false,
+   "url": false
+  },
+  {
+   "id": "light-pulse",
+   "name": "Light on the threads",
+   "from": "The home page's pointer effect (hover 6)",
+   "description": "A light spreads along the threads from one point and fades before the loop starts again.",
+   "ribbon": "light",
+   "logo": true,
+   "url": false
+  },
+  {
+   "id": "logo-reveal",
+   "name": "Lettering reveal",
+   "from": "The home page background and the lettering",
+   "description": "A sting: the lettering fades in under the ribbon, centered.",
+   "ribbon": "loop",
+   "logo": true,
+   "logoAt": "center",
+   "url": false,
+   "sting": "reveal"
+  },
+  {
+   "id": "rise",
+   "name": "Tagline rise",
+   "from": "The home page's opening words",
+   "description": "A sting: the tagline rises in line by line at the foot left, over the lettering and clear of the ribbon.",
+   "ribbon": "loop",
+   "logo": true,
+   "url": false,
+   "sting": "rise"
+  }
+ ]
+}

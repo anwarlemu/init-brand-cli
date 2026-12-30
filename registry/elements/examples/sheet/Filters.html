@@ -1,0 +1,23 @@
+<div class="flex min-h-40 items-center justify-center">
+  <init-button id="filters-open" variant="secondary"><i data-icon="sliders-horizontal" data-size="16" aria-hidden="true"></i>Filters</init-button>
+  <init-sheet id="filters-sheet" heading="Filter runbooks" description="Narrow the list to one team and how long the runs took.">
+    <div class="flex flex-col gap-6">
+      <div class="flex flex-col gap-2">
+        <label for="sheet-client" class="type-label text-fg-soft">Person</label>
+        <init-input id="sheet-client" name="person" value="Acme" aria-label="Person"></init-input>
+      </div>
+      <div class="flex flex-col gap-2">
+        <label for="sheet-days" class="type-label text-fg-soft">Longer than</label>
+        <init-input id="sheet-days" name="days" value="4 weeks" aria-label="Longer than"></init-input>
+        <p class="type-caption text-fg-muted">Counts from the first run.</p>
+      </div>
+    </div>
+    <init-button slot="foot" variant="ghost" data-close>Reset</init-button>
+    <init-button slot="foot" data-close>Show results</init-button>
+  </init-sheet>
+</div>
+<script type="module">
+  const sheet = document.getElementById('filters-sheet')
+  document.getElementById('filters-open').addEventListener('click', () => { sheet.open = true })
+  for (const b of sheet.querySelectorAll('[data-close]')) b.addEventListener('click', () => { sheet.open = false })
+</script>

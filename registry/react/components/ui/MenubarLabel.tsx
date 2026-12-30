@@ -1,0 +1,11 @@
+import type { ReactNode } from 'react'
+
+export interface MenubarLabelProps {
+  children?: ReactNode
+}
+
+export function MenubarLabel({ children }: MenubarLabelProps) {
+  return <p data-ds="menubar-label" className="px-2 pt-2 pb-1 type-label text-fg-muted">{children}</p>
+}
+
+export default MenubarLabel

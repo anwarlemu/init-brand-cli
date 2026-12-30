@@ -1,0 +1,1128 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { Resvg } from '@resvg/resvg-js';
+import { brand, packageRoot, tokens } from '../lib/brand.js';
+import type { Face } from '../image/fonts.js';
+import { capHeight, descent, measure } from '../image/text.js';
+import { allFaces, checkGlyphs, clean, faceFor, fitText, FitError, longestPrefix, tooLong, trackingOf, wrapLines, type Faces4 } from './type.js';
+import { buttonText, keyOf, layoutStack, padOf, textOf, type Placed, type PlacedText, type StackContext } from './stack.js';
+import { lit, litRuns, lightOf, range, touches, type LightModule, type LitMap, type PlacedLight } from './lit.js';
+import type { Anchor, DrawnLayer, LayerEdit, Rect } from '../design/types.js';
+import { cropStraight, encodePng } from './png.js';
+import { drawRibbon, ribbonMeets, skyStops, type Scheme } from './ribbon.js';
+import { drawingFor, drawingSvg, SEALS, threads } from './threads.js';
+
+export type Box = [number, number, number, number];
+export type Pt = [number, number];
+export type FaceRole = 'display' | 'body' | 'medium' | 'label' | 'code';
+
+type Named = {
+	id?: string;
+	corner?: Anchor;
+	bleeds?: boolean;
+	over?: string[];
+	when?: 'pictures' | 'no-pictures';
+	required?: boolean;
+	pinned?: boolean;
+};
+
+export type TextLayer = Named & {
+	type: 'text';
+	slot?: string;
+	text?: string;
+	face: FaceRole;
+	size: number;
+	leading: number;
+	x: number;
+	top: number;
+	w: number;
+	align?: 'left' | 'center' | 'right';
+	color?: string;
+	maxLines?: number;
+	min?: number;
+	tracking?: number;
+	caps?: boolean;
+	opacity?: number;
+	rest?: string;
+	restColor?: string;
+};
+
+type TextItem = Omit<TextLayer, 'type' | 'x' | 'top' | 'w' | 'corner'> & { type: 'text'; gap?: number; w?: number };
+export type StackItem =
+	| TextItem
+	| (Omit<TextItem, 'type'> & { type: 'list'; itemGap: number })
+	| (Named & { type: 'button'; slot?: string; text?: string; h: number; w: number; size: number; fill?: string; color?: string; radius?: number; gap?: number; align?: 'left' | 'center' | 'right' })
+	| (Named & { type: 'card'; id: string; w: number; pad: number; padTop?: number; padBottom?: number; fill: string; radius?: number; gap?: number; align?: 'left' | 'center' | 'right'; items: StackItem[] });
+
+export type StackLayer = Named & {
+	type: 'stack';
+	box: Box;
+	valign?: 'top' | 'center' | 'bottom';
+	align?: 'left' | 'center' | 'right';
+	prefer?: number;
+	grow?: number;
+	items: StackItem[];
+};
+
+export type Layer =
+	| (Named & { type: 'rect'; box: Box; fill: string; radius?: number; stroke?: string; opacity?: number })
+	| (Named & { type: 'sky'; sky: string; scheme: Scheme; box?: Box })
+	| (Named & { type: 'drawing'; art: string | unknown[]; box: Box; ink?: string; paper?: string; turn?: number; pitch?: number; opacity?: number; fade?: 'left' | 'both' })
+	| StampLayer
+	| (Named & { type: 'panel-box'; box: Box; fill: string; stroke?: string; kind?: 'button' | 'card' })
+	| TextLayer
+	| StackLayer
+	| (Named & { type: 'logo'; lockup: string; color: string; box: Box; align?: 'left' | 'center' | 'right'; tone?: 'auto'; opacity?: number })
+	| (Named & { type: 'light'; window?: Box; b?: Box; shift?: number; variant?: string; seed?: number; source?: 'brand' | 'generated'; clipQuad?: [Pt, Pt, Pt, Pt]; fixed?: boolean })
+	| (Named & { type: 'ribbon'; box?: Box; route?: string | { x: number; y: number; w: number }[]; spare?: string; sky?: string; scheme?: Scheme; ground?: string; day?: boolean; scale?: number; clock?: number; seed?: number; grain?: boolean; light?: { x: number; y: number; age: number }; size?: number })
+	| InlineLayer
+	| (Named & { type: 'photo'; box: Box; index: number; radius?: number; clip?: Box })
+	| (Named & { type: 'panel'; quad: [Pt, Pt, Pt, Pt]; index: number })
+	| (Named & { type: 'split'; box: Box; index: number; shift: number; bleed?: number })
+	| (Named & { type: 'button'; box: Box; slot?: string; text?: string; size: number; fill?: string; color?: string; radius?: number; align?: 'left' | 'center' | 'right' })
+	| (Named & { type: 'path'; d: string; fill?: string; stroke?: string; strokeWidth?: number; dash?: string; svgOnly?: boolean });
+
+export type StampLayer = Named & {
+	type: 'stamp';
+	box: Box;
+	short?: boolean;
+	tone?: string;
+	sheet?: string;
+	ink?: string;
+	scheme?: Scheme;
+	art?: string | unknown[];
+	title?: string;
+	text?: string;
+	lean?: number;
+	turn?: number;
+	flat?: boolean;
+};
+
+export type InlineLayer = Named & {
+	type: 'inline';
+	slot: string;
+	face: FaceRole;
+	size: number;
+	leading: number;
+	x: number;
+	top: number;
+	w: number;
+	bottom: number;
+	gap: number;
+	color?: string;
+	lines: ({ words: number | 'rest' } | { photo: number; w: number })[][];
+};
+
+export type Photo = { mime: string; data: Buffer };
+
+export type Scene = {
+	width: number;
+	height: number;
+	ground?: string;
+	layers: Layer[];
+	slots?: Record<string, string>;
+	sampled?: string[];
+	own?: string[];
+	photos?: Photo[];
+	placeholders?: boolean;
+	seed?: number;
+	light?: 'brand' | 'generated';
+	texture?: boolean;
+	clearPadding?: number;
+	frame?: Box;
+	edge?: string;
+	blank?: string;
+	unit?: number;
+	floor?: number;
+	density?: number;
+	edits?: Record<string, LayerEdit>;
+	logoAnchors?: Anchor[];
+};
+
+type Shape = { notch: number; cardNotch: number; line: number };
+export type AssetTheme = { scheme: Scheme; ground: string; fg: string; soft: string; faint: string; line: string; edge: string; card: string; inset: string; field: string; action: string; actionFg: string; accent: string; mark: string; stamp: string; cover: string; coverInk: string };
+type Palette = { themes: Record<string, AssetTheme>; logo: Record<string, string>; shape: Shape };
+let paletteCache: Palette | undefined;
+export function assetPalette(): Palette {
+	paletteCache ??= JSON.parse(readFileSync(join(packageRoot, 'brand', 'assets', 'palette.json'), 'utf8')) as Palette;
+	return paletteCache;
+}
+export const assetThemes = () => assetPalette().themes;
+export const mainTheme = () => Object.keys(assetThemes())[0]!;
+export function assetTheme(name?: string): AssetTheme {
+	return assetThemes()[name ?? mainTheme()] ?? assetThemes()[mainTheme()]!;
+}
+
+export function color(value: string | undefined, fallback = '#FFFFFF'): string {
+	if (!value) return fallback.startsWith('#') ? fallback : color(fallback);
+	if (/^#[0-9a-f]{3,8}$/i.test(value)) return value.toUpperCase();
+	if (value === 'none') return 'none';
+	const scheme = value.startsWith('dark:') ? 'dark' : 'light';
+	const plain = value.replace(/^(dark|light):/, '');
+	const name = plain.startsWith('--') ? plain : `--ds-color-${plain}`;
+	const hex = tokens()[name]?.[scheme]?.trim();
+	if (!hex || !/^#[0-9a-f]{6}$/i.test(hex)) throw new Error(`Unknown color \`${value}\` (no token ${name}).`);
+	return hex.toUpperCase();
+}
+
+export function notched([x, y, w, h]: Box, cut: number, inset = 0): string {
+	const c = Math.min(cut, w / 2, h / 2);
+	const k = inset * 0.4142;
+	return `M${f(x + inset)} ${f(y + inset)}H${f(x + w - c - k)}L${f(x + w - inset)} ${f(y + c + k)}V${f(y + h - inset)}H${f(x + inset)}Z`;
+}
+
+function drawnRect(b: Box, fill: string, unit: number, kind: 'button' | 'card', edge?: string): string {
+	const { notch, cardNotch, line } = assetPalette().shape;
+	const cut = kind === 'card' ? cardNotch * unit : Math.min(notch * unit, b[3] * 0.24);
+	const thin = Math.max(1, line * unit);
+	return `<path d="${notched(b, cut)}" fill="${fill}"/>${edge && fill !== 'none' ? `<path d="${notched(b, cut, thin / 2)}" fill="none" stroke="${edge}" stroke-width="${f(thin)}"/>` : ''}`;
+}
+
+const loaded = new Map<string, unknown>();
+export async function generator<T>(name: 'light' | 'ribbon' | 'threads'): Promise<T> {
+	if (loaded.has(name)) return loaded.get(name) as T;
+	const file = join(packageRoot, 'build', 'generators', `${name}.mjs`);
+	if (!existsSync(file)) throw new Error(`build/generators/${name}.mjs is missing: run the build first.`);
+	const mod = (await import(pathToFileURL(file).href)) as T;
+	loaded.set(name, mod);
+	return mod;
+}
+
+const logoCache = new Map<string, { viewBox: string; body: string; vw: number; vh: number }>();
+export function logoNames(): string[] {
+	const dir = join(packageRoot, 'brand', 'logo', 'svg');
+	return ['horizontal', 'mark'].filter((n) => existsSync(join(dir, `${n}-white.svg`)));
+}
+function logo(lockup: string, tone: string) {
+	tone = assetPalette().logo[tone] ?? tone;
+	const key = `${lockup}-${tone}`;
+	const hit = logoCache.get(key);
+	if (hit) return hit;
+	const file = join(packageRoot, 'brand', 'logo', 'svg', `${key}.svg`);
+	if (!existsSync(file)) throw new Error(`Unknown lockup \`${lockup}\` in ${tone}. Lockups: ${logoNames().join(', ')} (white or ink).`);
+	const raw = readFileSync(file, 'utf8');
+	const viewBox = /viewBox="([^"]+)"/.exec(raw)?.[1] ?? '0 0 100 100';
+	const [, , vw, vh] = viewBox.split(/[\s,]+/).map(Number);
+	const fill = /<svg[^>]*\sfill="([^"]+)"/.exec(raw)?.[1] ?? (tone === 'white' ? '#FFFFFF' : tone === 'black' ? '#000000' : 'currentColor');
+	const body = `<g fill="${fill}">${raw.replace(/<\?xml[\s\S]*?\?>/g, '').replace(/<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').replace(/<title>[\s\S]*?<\/title>/g, '')}</g>`;
+	const entry = { viewBox, body, vw: vw!, vh: vh! };
+	logoCache.set(key, entry);
+	return entry;
+}
+
+export function logoSvg(lockup: string, tone: string, box: Box, align: 'left' | 'center' | 'right' = 'center'): string {
+	const l = logo(lockup, tone);
+	const [x, y, w, h] = box;
+	const scale = Math.min(w / l.vw, h / l.vh);
+	const lw = l.vw * scale;
+	const lh = l.vh * scale;
+	const lx = align === 'left' ? x : align === 'right' ? x + w - lw : x + (w - lw) / 2;
+	return `<svg x="${f(lx)}" y="${f(y + (h - lh) / 2)}" width="${f(lw)}" height="${f(lh)}" viewBox="${l.viewBox}">${l.body}</svg>`;
+}
+
+export function logoRatio(lockup: string): number {
+	const l = logo(lockup, 'white');
+	return l.vw / l.vh;
+}
+
+export { allFaces, faceFor, fitText, FitError, wrapLines } from './type.js';
+
+function textMarkup(t: PlacedText, value?: string): string {
+	const fill = color(value ?? t.color);
+	const ls = t.tracking ? ` letter-spacing="${f(t.tracking * t.size)}"` : '';
+	const op = t.opacity !== undefined ? ` fill-opacity="${t.opacity}"` : '';
+	let seen = 0;
+	const rest = color(t.restColor ?? t.color);
+	const run = (x: number, y: number, w: number, text: string, fillColor: string) => `<text x="${f(x)}" y="${f(y)}" font-family="'${t.face.family}'" font-size="${f(t.size)}" font-weight="${t.face.weight}" fill="${fillColor}"${op}${ls} textLength="${f(w)}" lengthAdjust="spacing" xml:space="preserve">${esc(text)}</text>`;
+	return t.lines.map((l) => {
+		if (t.restFrom === undefined) return run(l.x, l.baseline, l.w, l.text, fill);
+		const words = l.text.split(' ');
+		const cut = Math.max(0, Math.min(words.length, t.restFrom - seen));
+		seen += words.filter(Boolean).length;
+		if (cut >= words.length) return run(l.x, l.baseline, l.w, l.text, fill);
+		if (cut === 0) return run(l.x, l.baseline, l.w, l.text, rest);
+		const lead = words.slice(0, cut).join(' ');
+		const tail = words.slice(cut).join(' ');
+		const k = l.w / Math.max(1, measure(t.face, l.text, t.size, t.tracking));
+		const lw = measure(t.face, lead, t.size, t.tracking) * k;
+		const gap = measure(t.face, ' ', t.size, t.tracking) * k;
+		return run(l.x, l.baseline, lw, lead, fill) + run(l.x + lw + gap, l.baseline, l.w - lw - gap, tail, rest);
+	}).join('');
+}
+
+type PlacedInline = { runs: PlacedText['lines']; face: Face; size: number; pictures: { box: Box; index: number }[]; box: Box };
+
+function placeInline(all: Faces4, layer: InlineLayer, value: string, pin?: number): PlacedInline {
+	const face = faceFor(all, layer.face);
+	checkGlyphs(face, value, layer.slot);
+	const words = clean(value).split(/\s+/).filter(Boolean);
+	const tryAt = (k: number): PlacedInline | undefined => {
+		const size = layer.size * k;
+		const cap = capHeight(face, size);
+		let at = 0;
+		const runs: PlacedText['lines'] = [];
+		const pictures: PlacedInline['pictures'] = [];
+		let right = layer.x;
+		let top = layer.top;
+		let x = layer.x;
+		let first = true;
+		const space = measure(face, ' ', size, 0);
+		const newline = () => {
+			top += layer.leading * k;
+			x = layer.x;
+			first = true;
+		};
+		layer.lines.forEach((line, li) => {
+			if (li) newline();
+			for (const part of line) {
+				if ('photo' in part) {
+					const pw = part.w * k;
+					if (x + (first ? 0 : layer.gap * k) + pw > layer.x + layer.w) newline();
+					if (!first) x += layer.gap * k;
+					pictures.push({ box: [x, top, pw, cap], index: part.photo });
+					x += pw;
+					first = false;
+				} else {
+					const n = part.words === 'rest' ? words.length - at : Math.min(part.words, words.length - at);
+					let run = '';
+					let rx = x + (first ? 0 : layer.gap * k);
+					const flush = () => {
+						if (!run) return;
+						const w = measure(face, run, size, 0);
+						runs.push({ text: run, x: rx, baseline: top + cap, w });
+						x = rx + w;
+						right = Math.max(right, x);
+						first = false;
+						run = '';
+					};
+					for (let i = 0; i < n; i++) {
+						const word = words[at++]!;
+						const next = run ? `${run} ${word}` : word;
+						if (rx + measure(face, next, size, 0) <= layer.x + layer.w) run = next;
+						else {
+							flush();
+							newline();
+							rx = x;
+							run = word;
+						}
+					}
+					flush();
+				}
+				right = Math.max(right, x);
+			}
+		});
+		void space;
+		const bottom = top + cap;
+		if (bottom > layer.bottom + 0.5 || runs.some((r) => r.x + r.w > layer.x + layer.w + 0.5)) return undefined;
+		return { runs, face, size, pictures, box: [layer.x, layer.top, right - layer.x, bottom - layer.top + descent(face, size)] };
+	};
+	let base: PlacedInline | undefined;
+	let bk = 1;
+	for (let k = 1; k >= 0.4; k = Math.round((k - 0.02) * 100) / 100) {
+		base = tryAt(k);
+		bk = k;
+		if (base) break;
+	}
+	if (!base) throw tooLong(layer.slot, value, longestPrefix(value, (t) => Boolean(placeInlineFits(all, layer, t))), `${Math.round(layer.size * 0.4)}px is the smallest readable size here`);
+	if (pin === undefined || pin === 1) return base;
+	const r = tryAt(bk * pin);
+	if (r) return r;
+	let best = 1;
+	for (let k = 1; k <= pin; k = Math.round((k + 0.02) * 100) / 100) if (tryAt(bk * k)) best = k;
+	throw new FitError(`The ${layer.slot} does not fit at ${pin}x: up to ${best}x fits here.`, layer.slot, { layer: layer.slot, max: best });
+}
+function placeInlineFits(all: Faces4, layer: InlineLayer, value: string): boolean {
+	const face = faceFor(all, layer.face);
+	const size = layer.size * 0.4;
+	const lines = wrapLines(face, value, size, layer.w, 0);
+	return lines.length * layer.leading * 0.4 <= layer.bottom - layer.top;
+}
+
+function href(p: Photo) {
+	return `data:${p.mime};base64,${p.data.toString('base64')}`;
+}
+
+let uid = 0;
+const nextId = (p: string) => `${p}${++uid}`;
+
+let blank = 'dark:surface-subtle';
+function photoSvg(box: Box, photo: Photo | undefined, radius = 0, clip?: Box): string {
+	const [x, y, w, h] = box;
+	const c = clip ?? box;
+	const id = nextId('ph');
+	const clipEl = `<clipPath id="${id}"><rect x="${f(c[0])}" y="${f(c[1])}" width="${f(c[2])}" height="${f(c[3])}" rx="${f(radius)}"/></clipPath>`;
+	if (!photo) return `<rect x="${f(c[0])}" y="${f(c[1])}" width="${f(c[2])}" height="${f(c[3])}" rx="${f(radius)}" fill="${color(blank)}"/>`;
+	return `${clipEl}<image href="${href(photo)}" x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/>`;
+}
+
+function panelSvg(quad: [Pt, Pt, Pt, Pt], photo: Photo | undefined, defs: string[]): string {
+	const [tl, tr, br, bl] = quad;
+	const poly = quad.map((p) => `${f(p[0])},${f(p[1])}`).join(' ');
+	if (!photo) return `<polygon points="${poly}" fill="${color(blank)}"/>`;
+	const id = nextId('pn');
+	const x0 = tl[0];
+	const x1 = tr[0];
+	const width = x1 - x0;
+	const aspectH = Math.max(bl[1] - tl[1], br[1] - tr[1]);
+	defs.push(`<image id="${id}" href="${href(photo)}" width="${f(width)}" height="${f(aspectH)}" preserveAspectRatio="xMidYMid slice"/>`);
+	const clip = nextId('pc');
+	const strips = Math.max(4, Math.min(48, Math.round(Math.abs(width) / 6)));
+	const parts: string[] = [`<clipPath id="${clip}"><polygon points="${poly}"/></clipPath><g clip-path="url(#${clip})">`];
+	for (let i = 0; i < strips; i++) {
+		const t0 = i / strips;
+		const t1 = (i + 1) / strips;
+		const tm = (t0 + t1) / 2;
+		const top = tl[1] + (tr[1] - tl[1]) * tm;
+		const bottom = bl[1] + (br[1] - bl[1]) * tm;
+		const sx = x0 + width * t0;
+		const sw = width / strips + 1.5;
+		const sc = (bottom - top) / aspectH;
+		const sid = nextId('ps');
+		parts.push(`<clipPath id="${sid}"><rect x="${f(sx)}" y="${f(top - 2)}" width="${f(sw)}" height="${f(bottom - top + 4)}"/></clipPath><g clip-path="url(#${sid})"><use href="#${id}" transform="translate(${f(x0)} ${f(top)}) scale(1 ${f(sc)})"/></g>`);
+	}
+	parts.push('</g>');
+	return parts.join('');
+}
+
+function splitSvg(box: Box, photo: Photo | undefined, shift: number, bleed = 0): string {
+	const [x, y, w, h] = box;
+	if (!photo) return `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" fill="${color(blank)}"/>`;
+	const id = nextId('sp');
+	const pad = shift * 2 + bleed;
+	const channel = (k: number) => {
+		const m = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0];
+		m[k * 5 + k] = 1;
+		return m.join(' ');
+	};
+	const filter = `<filter id="${id}" x="${f(x - pad)}" y="${f(y - pad)}" width="${f(w + pad * 2)}" height="${f(h + pad * 2)}" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feOffset in="SourceGraphic" dx="${f(-shift)}" result="b0"/><feColorMatrix in="b0" type="matrix" values="${channel(2)}" result="b"/><feColorMatrix in="SourceGraphic" type="matrix" values="${channel(1)}" result="g"/><feOffset in="SourceGraphic" dx="${f(shift)}" result="r0"/><feColorMatrix in="r0" type="matrix" values="${channel(0)}" result="r"/><feComposite in="b" in2="g" operator="arithmetic" k2="1" k3="1" result="bg"/><feComposite in="bg" in2="r" operator="arithmetic" k2="1" k3="1"/></filter>`;
+	const clip = nextId('spc');
+	return `<defs>${filter}<clipPath id="${clip}"><rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}"/></clipPath></defs><g clip-path="url(#${clip})"><image href="${href(photo)}" x="${f(x - bleed)}" y="${f(y - bleed)}" width="${f(w + bleed * 2)}" height="${f(h + bleed * 2)}" preserveAspectRatio="xMidYMid slice" filter="url(#${id})"/></g>`;
+}
+
+const ANCHOR = (a: Anchor): [number, number] => [a.endsWith('left') ? 0 : a.endsWith('right') ? 1 : 0.5, a.startsWith('top') ? 0 : a.startsWith('bottom') ? 1 : 0.5];
+export const CORNERS: Anchor[] = ['top-left', 'top', 'top-right', 'bottom-left', 'bottom', 'bottom-right'];
+
+export function layerId(l: Layer): string {
+	if (l.id) return l.id;
+	if (l.type === 'text' || l.type === 'button' || l.type === 'inline') return l.slot ?? l.type;
+	if (l.type === 'photo' || l.type === 'panel' || l.type === 'split') return 'pictures';
+	if (l.type === 'drawing') return 'art';
+	return l.type;
+}
+
+export function named(layers: Layer[]): Layer[] {
+	let n = 0;
+	return layers.map((l) => {
+		if (l.type !== 'light' || l.id) return l;
+		n++;
+		return { ...l, id: n === 1 ? 'light' : `light-${n}` };
+	});
+}
+
+function boxOf(l: Layer): Box | undefined {
+	if (l.type === 'panel') {
+		const xs = l.quad.map((p) => p[0]);
+		const ys = l.quad.map((p) => p[1]);
+		return [Math.min(...xs), Math.min(...ys), Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)];
+	}
+	if (l.type === 'light') return l.window;
+	if (l.type === 'photo') return l.clip ?? l.box;
+	if ('box' in l) return l.box as Box | undefined;
+	return undefined;
+}
+
+const union = (boxes: Box[]): Box => {
+	const x = Math.min(...boxes.map((b) => b[0]));
+	const y = Math.min(...boxes.map((b) => b[1]));
+	return [x, y, Math.max(...boxes.map((b) => b[0] + b[2])) - x, Math.max(...boxes.map((b) => b[1] + b[3])) - y];
+};
+const hit = (a: Box, b: Box) => a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3];
+const grow = (b: Box, p: number): Box => [b[0] - p, b[1] - p, b[2] + 2 * p, b[3] + 2 * p];
+const rect = (b: Box): Rect => ({ x: round(b[0]), y: round(b[1]), w: round(b[2]), h: round(b[3]) });
+const round = (n: number) => Math.round(n * 10) / 10;
+function clipRect(r: Rect, [x, y, w, h]: Box): Rect | undefined {
+	const x0 = Math.max(r.x, x);
+	const y0 = Math.max(r.y, y);
+	const x1 = Math.min(r.x + r.w, x + w);
+	const y1 = Math.min(r.y + r.h, y + h);
+	return x1 > x0 && y1 > y0 ? { x: x0, y: y0, w: x1 - x0, h: y1 - y0 } : undefined;
+}
+function luma(hex: string): number {
+	const n = parseInt(hex.slice(1, 7), 16);
+	return (0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255;
+}
+
+function moved(b: Box, about: Pt, k: number, dx: number, dy: number): Box {
+	return [about[0] + (b[0] - about[0]) * k + dx, about[1] + (b[1] - about[1]) * k + dy, b[2] * k, b[3] * k];
+}
+
+export function logoBox(l: { lockup: string; box: Box; align?: 'left' | 'center' | 'right' }): Box {
+	const r = logoRatio(l.lockup);
+	const [x, y, w, h] = l.box;
+	const lh = Math.min(h, w / r);
+	const lw = lh * r;
+	return [l.align === 'left' ? x : l.align === 'right' ? x + w - lw : x + (w - lw) / 2, y + (h - lh) / 2, lw, lh];
+}
+
+export function clearOf(lockup: string, h: number): number {
+	const spec = brand().logo;
+	if (!spec) return 0;
+	return spec.clearSpace * (spec.markHeight[lockup] ?? 1) * h;
+}
+
+async function applyEdits(scene: Scene, all: Faces4): Promise<Layer[]> {
+	const edits = scene.edits ?? {};
+	const ids = Object.keys(edits).filter((k) => edits[k] && Object.keys(edits[k]!).length);
+	let layers = named(scene.layers).filter((l) => !(l.type === 'ribbon' && !l.sky && scene.texture === false));
+	if (!ids.length) return layers;
+	const W = scene.width;
+	const H = scene.height;
+	const frame = scene.frame ?? [64, 64, W - 128, H - 128];
+	layers = layers.filter((l) => l.type === 'stack' || !edits[layerId(l)]?.hidden);
+	const slots = scene.slots ?? {};
+	const value = (l: { slot?: string; text?: string }) => clean((l.slot ? slots[l.slot] : undefined) ?? l.text ?? '');
+	const changed = new Set<Layer>();
+
+	const sizeOf = (l: Layer): [number, number] => {
+		if (l.type === 'logo') {
+			const b = logoBox(l);
+			return [b[2], b[3]];
+		}
+		if (l.type === 'button') {
+			const face = all.medium;
+			return [Math.max(l.box[2], measure(face, value(l), l.size, 0) + 2 * padOf(l.box[3])), l.box[3]];
+		}
+		if (l.type === 'text') {
+			const face = faceFor(all, l.face);
+			const caps = (l.caps ?? l.face === 'label') && brand().type.caps;
+			const v = caps ? value(l).toUpperCase() : value(l);
+			return [measure(face, v, l.size, l.tracking ?? trackingOf(l.face, l.size)), capHeight(face, l.size)];
+		}
+		return [0, 0];
+	};
+	const centerY = (l: Layer): number => (l.type === 'text' ? l.top + sizeOf(l)[1] / 2 : boxOf(l)![1] + boxOf(l)![3] / 2);
+	const inCorner = layers.filter((l) => l.corner && (l.type === 'logo' || l.type === 'text' || l.type === 'button') && (l.type === 'logo' || value(l)));
+	const topRow = inCorner.filter((l) => l.corner!.startsWith('top')).map(centerY)[0];
+	const bottomRow = inCorner.filter((l) => l.corner!.startsWith('bottom')).map(centerY)[0];
+	const put = (l: Layer, a: Anchor): Layer => {
+		const [w, h] = sizeOf(l);
+		const [ax, ay] = ANCHOR(a);
+		const x = frame[0] + (frame[2] - w) * ax;
+		const cy = ay === 0 ? topRow ?? frame[1] + h / 2 : ay === 1 ? bottomRow ?? frame[1] + frame[3] - h / 2 : frame[1] + frame[3] / 2;
+		const align = ax === 0 ? 'left' : ax === 1 ? 'right' : 'center';
+		if (l.type === 'logo') return { ...l, corner: a, align, box: [x, cy - h / 2, w, h] };
+		if (l.type === 'button') return { ...l, corner: a, align, box: [x, cy - h / 2, w, h] };
+		if (l.type === 'text') return { ...l, corner: a, align, x, w: w + 1, top: cy - h / 2 };
+		return l;
+	};
+	const replace = (from: Layer, to: Layer) => {
+		layers = layers.map((l) => (l === from ? to : l));
+		changed.add(to);
+	};
+	for (const id of ids) {
+		const a = edits[id]!.anchor;
+		if (!a) continue;
+		const l = layers.find((x) => x.corner && layerId(x) === id);
+		if (!l) continue;
+		const other = layers.find((x) => x !== l && x.corner === a && (x.type === 'logo' || value(x as { slot?: string; text?: string })) && !edits[layerId(x)]?.anchor);
+		const was = l.corner!;
+		replace(l, put(l, a));
+		if (other && was !== a) replace(other, put(other, was));
+	}
+
+	for (const id of ids) {
+		const e = edits[id]!;
+		const k = e.scale ?? 1;
+		const dx = (e.dx ?? 0) * W;
+		const dy = (e.dy ?? 0) * H;
+		const group = layers.filter((l) => l.type !== 'stack' && layerId(l) === id);
+		if (!group.length) continue;
+		if (e.align) for (const l of group) if (l.type === 'text' && l.align !== e.align) replace(l, { ...l, align: e.align });
+		if (k === 1 && !dx && !dy) continue;
+		const group2 = layers.filter((l) => l.type !== 'stack' && layerId(l) === id);
+		const boxes = group2.map(boxOf).filter((b): b is Box => Boolean(b));
+		const u = boxes.length ? union(boxes) : ([0, 0, W, H] as Box);
+		const about: Pt = [u[0] + u[2] / 2, u[1] + u[3] / 2];
+		for (const l of group2) {
+			const [ax, ay] = l.corner ? ANCHOR(l.corner) : [0.5, 0.5];
+			if (l.type === 'logo') {
+				const b = logoBox(l);
+				replace(l, { ...l, box: moved(b, l.corner ? [b[0] + b[2] * ax, b[1] + b[3] * ay] : [b[0] + b[2] / 2, b[1] + b[3] / 2], k, dx, dy) });
+			} else if (l.type === 'text') {
+				const [w, h] = sizeOf(l);
+				const base = Math.max(l.size, scene.floor ?? 0);
+				const size = base * k;
+				replace(l, { ...l, pinned: true, size, min: size, leading: (l.leading * size) / l.size, x: l.x - (l.w * (k - 1)) * (l.align === 'right' ? 1 : l.align === 'center' ? 0.5 : 0) + dx, w: l.w * k, top: l.top - h * (k - 1) * ay + dy });
+				void w;
+			} else if (l.type === 'inline') replace(l, { ...l, x: l.x + dx, top: l.top + dy, bottom: l.bottom + dy });
+			else if (l.type === 'panel') replace(l, { ...l, quad: l.quad.map(([x, y]) => [about[0] + (x - about[0]) * k + dx, about[1] + (y - about[1]) * k + dy]) as typeof l.quad });
+			else if (l.type === 'light') {
+				if (id !== 'pictures' || !l.window) continue;
+				const win = moved(l.window, about, k, dx, dy);
+				replace(l, { ...l, window: win, ...(l.b ? { b: [l.b[0] * k, l.b[1] * k, l.b[2] * k, l.b[3] * k] as Box, shift: (l.shift ?? 34) * k } : {}), ...(l.clipQuad ? { clipQuad: l.clipQuad.map(([x, y]) => [about[0] + (x - about[0]) * k + dx, about[1] + (y - about[1]) * k + dy]) as typeof l.clipQuad } : {}) });
+			} else if (l.type === 'photo') replace(l, { ...l, box: moved(l.box, about, k, dx, dy), ...(l.clip ? { clip: moved(l.clip, about, k, dx, dy) } : {}) });
+			else if (l.type === 'button') {
+				const b = l.box;
+				replace(l, { ...l, size: l.size * k, box: moved(b, l.corner ? [b[0] + b[2] * ax, b[1] + b[3] * ay] : about, k, dx, dy) });
+			} else if ('box' in l && l.box) replace(l, { ...l, box: moved(l.box as Box, about, k, dx, dy), ...('size' in l && l.size ? { size: (l.size as number) * k } : {}) } as Layer);
+		}
+	}
+
+	layers = layers.map((l) => {
+		if (l.type !== 'stack') return l;
+		const names = l.items.map((i) => i.id ?? ('slot' in i ? i.slot : undefined) ?? i.type);
+		const a = names.map((n) => edits[n]?.anchor).find(Boolean);
+		let s: StackLayer = l;
+		if (a) {
+			const [ax, ay] = ANCHOR(a);
+			const w = Math.min(l.box[2], frame[2]);
+			const rows = inCornerBoxes(layers.filter((x) => x.corner), sizeOf, centerY);
+			const top = Math.max(frame[1], ...rows.filter((r) => r.row === 'top').map((r) => r.y + r.h + 40 * (scene.unit ?? 1)));
+			const bottom = Math.min(frame[1] + frame[3], ...rows.filter((r) => r.row === 'bottom').map((r) => r.y - 40 * (scene.unit ?? 1)));
+			s = { ...l, box: [frame[0] + (frame[2] - w) * ax, top, w, bottom - top], prefer: undefined, valign: ay === 0 ? 'top' : ay === 1 ? 'bottom' : 'center', align: ax === 0 ? 'left' : ax === 1 ? 'right' : 'center', items: l.items.map((i) => ({ ...i, align: undefined })) };
+		}
+		for (const c of changed) {
+			if (!layers.includes(c) || (c.type !== 'logo' && c.type !== 'text' && c.type !== 'button')) continue;
+			const [w, h] = sizeOf(c);
+			const cy = centerY(c);
+			const x = c.type === 'logo' ? logoBox(c)[0] : c.type === 'text' ? (c.align === 'right' ? c.x + c.w - w : c.align === 'center' ? c.x + (c.w - w) / 2 : c.x) : c.box[0];
+			const pad = c.type === 'logo' ? clearOf(c.lockup, h) + 8 : 24 * (scene.unit ?? 1);
+			const r = grow([x, cy - h / 2, w, h], pad);
+			if (!hit(r, s.box)) continue;
+			const [bx, by, bw, bh] = s.box;
+			const below = by + bh - (r[1] + r[3]);
+			const above = r[1] - by;
+			s = { ...s, box: below >= above ? [bx, r[1] + r[3], bw, below] : [bx, by, bw, above] };
+		}
+		return s;
+	});
+	return layers;
+}
+
+function inCornerBoxes(list: Layer[], sizeOf: (l: Layer) => [number, number], centerY: (l: Layer) => number) {
+	return list.map((l) => {
+		const [, h] = sizeOf(l);
+		const cy = centerY(l);
+		return { row: l.corner!.startsWith('top') ? 'top' : l.corner!.startsWith('bottom') ? 'bottom' : 'mid', y: cy - h / 2, h };
+	});
+}
+
+type StampText = { part: 'title' | 'text'; slot?: string; asked: string; lines: string[]; size: number; box: Box };
+
+async function stampSvg(l: StampLayer, slots: Record<string, string>, all: Faces4, unit: number, floor: number): Promise<{ svg: string; box: Box; sheet: string; ink: string; texts: StampText[] }> {
+	const mod = await threads();
+	const [x, y, w, h] = l.box;
+	const k = w / 428;
+	const scheme = l.scheme ?? 'dark';
+	const sheet = color(l.sheet ?? `${scheme}:stamp-${l.tone ?? 'blue'}`);
+	const ink = color(l.ink ?? (luma(sheet) > 0.55 ? 'night' : 'white'));
+	const full = clean(slots[l.title ?? ''] ?? '');
+	const cut = l.text ? -1 : full.indexOf(': ');
+	const title = cut > 0 ? full.slice(0, cut) : full;
+	const small = cut > 0 && (l.short || w - 56 * k < 8.5 * Math.max(21 * k, floor * 1.02, 17.5 * unit));
+	const text = small ? '' : cut > 0 ? full.slice(cut + 2) : clean(slots[l.text ?? ''] ?? '');
+	const art = l.art ?? drawingFor(`${title} ${text}`, l.id ? Number(/\d+$/.exec(l.id)?.[0] ?? 1) - 1 : 0);
+	const texts: StampText[] = [];
+	let words = '';
+	const lay = (part: 'title' | 'text', slot: string | undefined, v: string, role: FaceRole, size: number) => {
+		if (!v) return;
+		const face = faceFor(all, role);
+		checkGlyphs(face, v, slot);
+		const px = Math.max(size * k, floor * 1.02, (part === 'title' ? 21 : 17.5) * unit);
+		const leading = px * (part === 'title' ? 1.3 : 1.45);
+		const width = w - (part === 'title' ? 48 : 56) * k;
+		const set = fitText(face, v, { size: px, leading, w: width, maxLines: part === 'title' ? 2 : Math.max(4, Math.min(6, Math.floor((h * 0.46) / leading))), min: Math.max(px * 0.9, floor), slot });
+		const cap = capHeight(face, set.size);
+		const tall = cap + (set.lines.length - 1) * set.leading;
+		const top = part === 'title' ? y + 30 * k : y + h - 32 * k - tall;
+		const widths = set.lines.map((line) => measure(face, line, set.size, 0));
+		words += set.lines.map((line, i) => `<text x="${f(x + 24 * k)}" y="${f(top + cap + i * set.leading)}" font-family="'${face.family}'" font-size="${f(set.size)}" font-weight="${face.weight}" fill="${ink}" textLength="${f(widths[i]!)}" lengthAdjust="spacingAndGlyphs">${esc(line)}</text>`).join('');
+		texts.push({ part, slot, asked: v, lines: set.lines, size: set.size, box: [x + 24 * k, top, Math.max(...widths), tall + descent(face, set.size)] });
+	};
+	lay('title', l.title, title, 'medium', 26);
+	lay('text', l.text ?? l.title, text, 'body', 21);
+	const whole = typeof art === 'string' && ['voice', 'field', 'peak', 'curl'].includes(art);
+	const upper = texts.find((t) => t.part === 'title');
+	const lower = texts.find((t) => t.part === 'text');
+	const from = Math.max(y + 56 * k, upper ? upper.box[1] + upper.box[3] + 6 * k : 0);
+	const to = Math.min(y + h - 68 * k, lower ? lower.box[1] - 14 * k : y + h);
+	const at: Box = whole ? [x + 4 * k, y + 4 * k, w - 8 * k, h - 8 * k] : [x + 4 * k, from, w - 8 * k, Math.max(20, to - from)];
+	const artId = nextId('st');
+	const drawn = await drawingSvg(art, typeof art === 'string' && SEALS.includes(art) ? [x + w * 0.16, y + (h - w * 0.68) / 2, w * 0.68, w * 0.68] : at, { ink, paper: sheet, turn: l.turn, unit: k, id: artId });
+	const drawing = `<clipPath id="${artId}-c"><rect x="${f(x + 7 * k)}" y="${f(y + 7 * k)}" width="${f(w - 14 * k)}" height="${f(h - 14 * k)}"/></clipPath><g clip-path="url(#${artId}-c)">${drawn}</g>`;
+	const lean = l.lean ?? 0;
+	const spread = Math.abs(Math.sin((lean * Math.PI) / 180));
+	const shade = nextId('ss');
+	const svg = `<filter id="${shade}" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="${f(1 * k)}" stdDeviation="${f(0.5 * k)}" flood-color="#000000" flood-opacity="0.16"/><feDropShadow dx="0" dy="${f(6 * k)}" stdDeviation="${f(6 * k)}" flood-color="#000000" flood-opacity="0.16"/></filter><g transform="rotate(${f(lean)} ${f(x + w / 2)} ${f(y + h / 2)})"><path d="${mod.stampPath(w, h, 16 * k, x, y)}" fill="${sheet}"${l.flat ? '' : ` filter="url(#${shade})"`}/>${drawing}${words}</g>`;
+	return { svg, box: grow(l.box, (spread * w) / 2), sheet, ink, texts };
+}
+
+export type DrawResult = { svg: string; raster: string; under: string; margin: number; width: number; height: number; ground: string; lights: { svg: string; win: Box; pad: number }[]; layers: DrawnLayer[] };
+
+type Out = { svg: string; raster?: string; under?: string };
+
+export async function drawScene(scene: Scene, opts: { embedFonts?: boolean } = {}): Promise<DrawResult> {
+	uid = 0;
+	const all = await allFaces();
+	const light = scene.layers.some((l) => l.type === 'light') ? await generator<LightModule>('light') : (undefined as unknown as LightModule);
+	const slots = scene.slots ?? {};
+	const photos = scene.photos ?? [];
+	const seed = Math.trunc(scene.seed ?? 0);
+	const edits = scene.edits ?? {};
+	const W = scene.width;
+	const H = scene.height;
+	const unit = scene.unit ?? 1;
+	const defs: string[] = [];
+	const parts: Out[] = [];
+	const lights: DrawResult['lights'] = [];
+	const ground = scene.ground ? color(scene.ground) : 'none';
+	if (ground !== 'none') parts.push({ svg: `<rect width="${W}" height="${H}" fill="${ground}"/>` });
+	const floor = scene.floor ?? 0;
+	const ctx: StackContext = { all, slots, edits, unit, floor, canvas: [W, H] };
+	const layers = await applyEdits(scene, all);
+	const value = (l: { slot?: string; text?: string }) => clean((l.slot ? slots[l.slot] : undefined) ?? l.text ?? '');
+	blank = scene.blank ?? 'dark:surface-subtle';
+	const pictured = (index: number) => Boolean(photos[index]) || scene.placeholders === true;
+
+	const placed = new Map<Layer, Placed[]>();
+	const inlines = new Map<Layer, PlacedInline>();
+	for (const l of layers) {
+		if (l.type === 'text') {
+			const v = value(l);
+			if (!v) continue;
+			const face = faceFor(all, l.face);
+			const caps = (l.caps ?? l.face === 'label') && brand().type.caps;
+			const tracking = l.tracking ?? trackingOf(l.face, l.size);
+			const size = l.pinned ? l.size : Math.max(l.size, floor);
+			const set = fitText(face, caps ? v.toUpperCase() : v, { ...l, size, leading: l.leading * (size / l.size), min: l.pinned ? size : Math.max(floor, l.min ?? size * 0.75), tracking });
+			placed.set(l, [textOf({ id: layerId(l), slot: l.slot, asked: v, face, size: set.size, leading: set.leading, min: l.min ?? l.size * 0.75, tracking, caps, lines: set.lines, x: l.x, top: l.top, w: l.w, align: l.align ?? 'left', color: l.color, opacity: l.opacity, over: l.over ?? [], required: l.required })]);
+		} else if (l.type === 'stack') placed.set(l, layoutStack(ctx, l, l.box));
+		else if (l.type === 'inline') {
+			const v = value(l);
+			if (v) inlines.set(l, placeInline(all, l, v, edits[layerId(l)]?.scale));
+		} else if (l.type === 'button') {
+			const v = buttonText(value(l));
+			if (!v) continue;
+			checkGlyphs(all.medium, v, l.slot);
+			const bw = Math.max(l.box[2], measure(all.medium, v, l.size, 0) + 2 * padOf(l.box[3]));
+			const room = (scene.frame ?? [0, 0, W, H])[2];
+			if (bw > room) throw tooLong(l.slot, v, longestPrefix(v, (t) => measure(all.medium, t, l.size, 0) + 2 * padOf(l.box[3]) <= room), 'one line inside the button');
+			const bx = l.align === 'right' ? l.box[0] + l.box[2] - bw : l.align === 'center' ? l.box[0] + (l.box[2] - bw) / 2 : l.box[0];
+			placed.set(l, [keyOf(ctx, { id: layerId(l), slot: l.slot, value: v, size: l.size, box: [bx, l.box[1], bw, l.box[3]], fill: l.fill, color: l.color, radius: l.radius, over: l.over ?? [], required: l.required })]);
+		}
+	}
+
+	const pad = scene.clearPadding ?? 12;
+	const clear: { x: number; y: number; w: number; h: number }[] = [];
+	const keep = (b: Box) => clear.push({ x: b[0] - pad, y: b[1] - pad, w: b[2] + pad * 2, h: b[3] + pad * 2 });
+	const words: Box[] = [];
+	const solid: Box[] = [];
+	for (const l of layers) {
+		for (const p of placed.get(l) ?? []) {
+			keep(p.box);
+			if (p.kind !== 'text') solid.push(p.box);
+			else if (!p.over.length) words.push(...p.lines.map((r): Box => [r.x, r.baseline - capHeight(p.face, p.size), r.w, capHeight(p.face, p.size) + descent(p.face, p.size)]));
+			if (p.kind === 'key' && !p.over.length) words.push(p.box);
+		}
+		const t = inlines.get(l);
+		if (t) {
+			keep(t.box);
+			words.push(...t.runs.map((r): Box => [r.x, r.baseline - capHeight(t.face, t.size), r.w, capHeight(t.face, t.size) + descent(t.face, t.size)]));
+		}
+		if (l.type === 'logo') keep(logoBox(l));
+		else if (l.type === 'photo' || l.type === 'split') {
+			if (pictured(l.index)) {
+				keep(l.type === 'photo' && l.clip ? l.clip : l.box);
+				solid.push(l.type === 'photo' && l.clip ? l.clip : l.box);
+			}
+		} else if (l.type === 'rect' && l.fill !== 'none' && (l.radius ?? 0) > 0) keep(l.box);
+		else if (l.type === 'panel' && pictured(l.index)) keep(boxOf(l)!);
+	}
+
+	const gap = Math.max(12, 10 * unit);
+	const keeps: Box[] = words.map((b) => grow(b, gap));
+	for (const l of layers) if (l.type === 'logo' && l.tone !== 'auto') keeps.push(grow(logoBox(l), clearOf(l.lockup, logoBox(l)[3]) + gap));
+	let lightIndex = 0;
+	let margin = 0;
+	const finalLights = new Map<Layer, { p: PlacedLight; map: LitMap; moved: Pt; blocked: boolean; box: Box }>();
+	for (const l of layers) {
+		if (l.type !== 'light') continue;
+		const win: Box = l.window ?? [0, 0, W, H];
+		const source = l.source ?? scene.light ?? 'brand';
+		const base: PlacedLight = { win, b: l.b, shift: l.shift, variant: l.variant, seed: l.b ? seed + (l.seed ?? 0) + lightIndex * 101 : l.seed ?? seed, source };
+		lightIndex++;
+		const inWin = keeps.filter((k) => hit(k, win));
+		let p = base;
+		let shiftBy: Pt = [0, 0];
+		let blocked = false;
+		if (inWin.length && l.b && !l.clipQuad) {
+			const found = await clearLight(light, base, inWin, W, H, l.fixed === true);
+			p = found.p;
+			shiftBy = found.moved;
+			blocked = found.blocked;
+		}
+		const e = edits[layerId(l)] ?? {};
+		let box: Box = l.window ? win : p.b ? [p.b[0], p.b[1], p.b[2] + 2 * (p.shift ?? 34), p.b[3]] : win;
+		if (layerId(l) !== 'pictures' && p.b && (e.dx || e.dy || (e.scale !== undefined && e.scale !== 1))) {
+			const k = e.scale ?? 1;
+			const dx = (e.dx ?? 0) * W;
+			const dy = (e.dy ?? 0) * H;
+			const about: Pt = l.window ? [win[0] + win[2] / 2, win[1] + win[3] / 2] : [W / 2, H / 2];
+			box = moved(box, about, k, dx, dy);
+			const abs = moved([win[0] + p.b[0], win[1] + p.b[1], p.b[2], p.b[3]], about, k, dx, dy);
+			const w: Box = l.window ? moved(win, about, k, dx, dy) : win;
+			if (win[0] <= 0 && win[0] + win[2] >= W) [w[0], w[2]] = [0, W];
+			if (win[1] <= 0 && win[1] + win[3] >= H) [w[1], w[3]] = [0, H];
+			p = { ...p, win: w, b: [abs[0] - w[0], abs[1] - w[1], abs[2], abs[3]], shift: (p.shift ?? 34) * k };
+		}
+		finalLights.set(l, { p, map: await lit(light, p), moved: shiftBy, blocked, box });
+	}
+
+	const groups = new Map<string, { kind: DrawnLayer['kind']; boxes: Box[]; ink: Rect[]; over: Set<string>; bleeds: boolean; text?: DrawnLayer['text']; logo?: DrawnLayer['logo']; can: DrawnLayer['can'] }>();
+	const note = (id: string, kind: DrawnLayer['kind'], box: Box, o: { ink?: Rect[]; over?: string[]; bleeds?: boolean; text?: DrawnLayer['text']; logo?: DrawnLayer['logo']; can?: DrawnLayer['can'] } = {}) => {
+		const g = groups.get(id) ?? { kind, boxes: [], ink: [], over: new Set<string>(), bleeds: false, can: o.can ?? {} };
+		g.boxes.push(box);
+		g.ink.push(...(o.ink ?? [rect(box)]));
+		for (const x of o.over ?? []) g.over.add(x);
+		g.bleeds ||= o.bleeds ?? false;
+		if (o.text) g.text = g.text ? { ...g.text, asked: `${g.text.asked} | ${o.text.asked}`, drawn: `${g.text.drawn} | ${o.text.drawn}`, size: Math.min(g.text.size, o.text.size), ground: [...new Set([...g.text.ground, ...o.text.ground])] } : o.text;
+		if (o.logo) g.logo = o.logo;
+		groups.set(id, g);
+	};
+	const keyLabels = new Set(scene.layers.flatMap((l) => (l.type === 'text' && l.text && l.slot ? [l.slot] : [])));
+	const marks = (slot?: string) => (!slot ? {} : scene.sampled?.includes(slot) ? { sample: true } : scene.own?.includes(slot) || keyLabels.has(slot) ? { own: true } : {});
+	const textNote = (t: PlacedText, anchors?: Anchor[], extra: Partial<DrawnLayer['can']> = {}) => {
+		const lo = Math.max(0.5, Math.ceil((t.min / t.size) * 100) / 100);
+		note(t.id, 'text', t.box, {
+			ink: t.lines.map((l) => rect([l.x, l.baseline - capHeight(t.face, t.size), l.w, capHeight(t.face, t.size) + (t.caps ? 0 : descent(t.face, t.size))])),
+			over: [...t.over, ...underneath(t.box)],
+			text: { asked: t.asked, drawn: t.lines.map((l) => l.text).join(' '), size: round(t.size), color: color(t.color), ground: [], ...marks(t.slot) },
+			can: { move: true, scale: [Math.min(1, lo), t.size / t.min > 1.02 || t.face === all.display ? 1.6 : 1.4], align: true, hide: !t.required, ...(anchors ? { anchors } : {}), ...extra },
+		});
+	};
+	const underneath = (_b: Box): string[] => layers.filter((l) => l.type === 'ribbon' || l.type === 'sky' || (l.type === 'stamp' && !l.title && !l.text)).map((l) => layerId(l));
+	const drawPlaced = (list: Placed[], anchors?: Anchor[]) => {
+		for (const p of list) {
+			if (p.kind === 'text') {
+				textNote(p, anchors);
+				parts.push({ svg: textMarkup(p), under: '' });
+			} else if (p.kind === 'panel') {
+				const [x, y, w, h] = p.box;
+				parts.push({ svg: drawnRect([x, y, w, h], color(p.fill), unit, 'card', scene.edge ? color(scene.edge) : undefined) });
+				note(p.id, 'panel', p.box, { over: ['texture', 'light', 'light-2', ...p.over], can: { move: true, hide: false } });
+			} else {
+				const [x, y, w, h] = p.box;
+				const fill = color(p.fill ?? 'white');
+				parts.push({ svg: drawnRect([x, y, w, h], fill, unit, 'button') });
+				const t = p.label;
+				if (t) parts.push({ svg: textMarkup(t, t.color), under: '' });
+				note(p.id, 'key', p.box, { over: [...p.over, ...underneath(p.box)], ...(t ? { text: { asked: t.asked, drawn: t.lines.map((l) => l.text).join(' '), size: round(t.size), color: color(t.color, '#000000'), ground: [color(p.fill ?? 'white')], ...marks(t.slot) } } : {}), can: { move: true, scale: [0.8, 1.5], align: true, hide: !p.required, ...(anchors ? { anchors } : {}) } });
+			}
+		}
+	};
+	const stamps = layers.filter((l) => l.type === 'stamp').map((l) => layerId(l));
+	const STACK_ANCHORS: Anchor[] = ['top-left', 'top', 'top-right', 'left', 'center', 'right', 'bottom-left', 'bottom', 'bottom-right'];
+	for (const l of layers) {
+		const id = layerId(l);
+		switch (l.type) {
+			case 'sky': {
+				const b = l.box ?? ([0, 0, W, H] as Box);
+				const gid = nextId('sky');
+				defs.push(`<linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1">${skyStops(l.sky, l.scheme).map(([c, at]) => `<stop offset="${f(at)}" stop-color="${c}"/>`).join('')}</linearGradient>`);
+				parts.push({ svg: `<rect x="${f(b[0])}" y="${f(b[1])}" width="${f(b[2])}" height="${f(b[3])}" fill="url(#${gid})"/>` });
+				note(id, 'art', b, { ink: [], bleeds: true, can: { hide: true } });
+				break;
+			}
+			case 'drawing': {
+				const cut = l.paper === 'none';
+				const paper = cut ? '#000000' : color(l.paper ?? scene.ground, '#FFFFFF');
+				let svg = await drawingSvg(l.art, l.box, { ink: cut ? '#FFFFFF' : color(l.ink), paper, turn: l.turn, pitch: l.pitch, unit, id: nextId('dr') });
+				if (cut) {
+					const m = nextId('cm');
+					const at = `x="${f(l.box[0])}" y="${f(l.box[1])}" width="${f(l.box[2])}" height="${f(l.box[3])}"`;
+					svg = `<mask id="${m}" maskUnits="userSpaceOnUse" ${at}>${svg}</mask><rect ${at} fill="${color(l.ink)}" mask="url(#${m})"/>`;
+				}
+				let out = l.opacity !== undefined ? `<g opacity="${f(l.opacity)}">${svg}</g>` : svg;
+				if (l.fade) {
+					const m = nextId('fd');
+					const [bx, by, bw, bh] = l.box;
+					const stops = l.fade === 'left' ? '<stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.45" stop-color="#fff"/>' : '<stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.2" stop-color="#fff"/><stop offset="0.8" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>';
+					out = `<linearGradient id="${m}">${stops}</linearGradient><mask id="${m}-m" maskUnits="userSpaceOnUse" x="${f(bx)}" y="${f(by)}" width="${f(bw)}" height="${f(bh)}"><rect x="${f(bx)}" y="${f(by)}" width="${f(bw)}" height="${f(bh)}" fill="url(#${m})"/></mask><g mask="url(#${m}-m)">${out}</g>`;
+				}
+				parts.push({ svg: out });
+				note(id, 'art', l.box, { bleeds: l.bleeds, over: [...underneath(l.box), 'pictures', ...(l.over ?? [])], can: { move: true, scale: [0.5, 1.6], hide: !l.required } });
+				break;
+			}
+			case 'stamp': {
+				const s = await stampSvg(l, slots, all, unit, floor);
+				parts.push({ svg: s.svg });
+				note(id, 'panel', s.box, { over: [...underneath(l.box), 'pictures', ...stamps, ...(l.over ?? [])], bleeds: l.bleeds, can: { move: true, scale: [0.6, 1.4], hide: !l.required } });
+				for (const t of s.texts) {
+					const own = marks(t.slot);
+					note(`${id}-${t.part}`, 'text', t.box, { over: [id, ...underneath(l.box)], bleeds: l.bleeds, text: { asked: t.asked, drawn: t.lines.join(' '), size: round(t.size), color: s.ink, ground: [s.sheet], ...own }, can: {} });
+				}
+				break;
+			}
+			case 'panel-box': {
+				parts.push({ svg: drawnRect(l.box, color(l.fill), unit, l.kind ?? 'card', l.stroke ? color(l.stroke) : undefined) });
+				note(id, 'panel', l.box, { over: ['texture', ...underneath(l.box), 'pictures', ...(l.over ?? [])], bleeds: l.bleeds, can: { move: true, hide: !l.required } });
+				break;
+			}
+			case 'rect': {
+				const [x, y, w, h] = l.box;
+				const stroke = l.stroke ? ` stroke="${color(l.stroke)}" stroke-width="1"` : '';
+				const op = l.opacity !== undefined ? ` opacity="${l.opacity}"` : '';
+				const inset = l.stroke ? 0.5 : 0;
+				parts.push({ svg: `<rect x="${f(x + inset)}" y="${f(y + inset)}" width="${f(w - inset * 2)}" height="${f(h - inset * 2)}" rx="${f(l.radius ?? 0)}" fill="${color(l.fill)}"${stroke}${op}/>` });
+				note(id, 'panel', l.box, { over: ['texture', 'light', 'light-2', ...(l.over ?? [])], bleeds: l.bleeds, can: { move: true, hide: !l.required } });
+				break;
+			}
+			case 'text':
+			case 'button':
+				drawPlaced(placed.get(l) ?? [], l.corner ? CORNERS : undefined);
+				break;
+			case 'stack':
+				drawPlaced(placed.get(l) ?? [], STACK_ANCHORS);
+				break;
+			case 'inline': {
+				const t = inlines.get(l);
+				if (!t) break;
+				for (const p of t.pictures) if (pictured(p.index)) parts.push({ svg: photoSvg(p.box, photos[p.index], 0) });
+				if (t.pictures.some((p) => pictured(p.index))) note('pictures', 'picture', union(t.pictures.map((p) => p.box)), { ink: t.pictures.map((p) => rect(p.box)), over: ['texture', 'light', 'light-2'], can: {} });
+				const pt: PlacedText = { kind: 'text', id, slot: l.slot, asked: value(l), face: t.face, size: t.size, leading: l.leading * (t.size / l.size), min: l.size * 0.4, tracking: 0, caps: false, lines: t.runs, box: t.box, color: l.color, over: ['pictures'], pinned: false, required: l.required };
+				textNote(pt, undefined, { align: false });
+				parts.push({ svg: textMarkup(pt), under: '' });
+				break;
+			}
+			case 'logo': {
+				const b = logoBox(l);
+				let tone = l.color in assetPalette().logo ? l.color : 'white';
+				if (l.tone === 'auto') {
+					let lo = 1;
+					let hi = 0;
+					for (const fl of finalLights.values()) {
+						if (!hit(b, fl.p.win)) continue;
+						const [a, z] = range(fl.map, rect(b));
+						lo = Math.min(lo, a);
+						hi = Math.max(hi, z);
+					}
+					if (finalLights.size && (lo + 0.05) / 0.05 > 1.05 / (hi + 0.05)) tone = 'ink';
+				}
+				const mark = logoSvg(l.lockup, tone, l.box, l.align);
+				parts.push({ svg: l.opacity !== undefined && l.opacity < 1 ? `<g opacity="${f(l.opacity)}">${mark}</g>` : mark, under: '' });
+				const spec = brand().logo;
+				const min = (spec?.minHeight[l.lockup] ?? 0) * (scene.density ?? 1);
+				const lo = Math.max(0.5, Math.ceil((min / b[3]) * 100) / 100);
+				note(id, 'logo', b, { over: [...underneath(b), ...(l.tone === 'auto' ? ['light', 'light-2'] : []), ...(l.over ?? [])], logo: { clear: round(clearOf(l.lockup, b[3])), min }, can: { move: true, scale: [Math.min(1, lo), l.corner ? 1.8 : 1.4], hide: !l.required, ...(l.corner ? { anchors: scene.logoAnchors ? CORNERS.filter((a) => scene.logoAnchors!.includes(a)).sort((x, y) => (x === l.corner ? -1 : y === l.corner ? 1 : 0)) : [l.corner, ...CORNERS.filter((a) => a !== l.corner)] } : {}) } });
+				break;
+			}
+			case 'light': {
+				const fl = finalLights.get(l)!;
+				const g = lightOf(light, fl.p);
+				const lpad = Math.ceil(g.offset * 2 + g.blur * 4) + 24;
+				margin = Math.max(margin, lpad);
+				const i = lights.length;
+				const lid = `l${i}`;
+				const win = fl.p.win;
+				const svg = light.lightGeometrySvg(g, { ground: false, blend: 'css', id: lid }).replace(/<svg /, '<svg overflow="hidden" ');
+				lights.push({ svg: light.lightGeometrySvg(g, { ground: false, blend: 'filter', id: lid }), win, pad: lpad });
+				const wrap = (inner: string) => {
+					if (!l.clipQuad) return inner;
+					const cid = `lq${i}`;
+					return `<clipPath id="${cid}"><polygon points="${l.clipQuad.map((p) => `${f(p[0])},${f(p[1])}`).join(' ')}"/></clipPath><g clip-path="url(#${cid})">${inner}</g>`;
+				};
+				parts.push({ svg: wrap(`<g transform="translate(${f(win[0])} ${f(win[1])})" style="isolation:isolate">${svg}</g>`), raster: wrap(`\u0000L${i}\u0000`) });
+				if (id === 'pictures') {
+					note(id, 'picture', l.clipQuad ? boxOf({ type: 'panel', quad: l.clipQuad, index: 0 })! : win, { over: ['texture', 'light', 'light-2'], bleeds: l.bleeds });
+					break;
+				}
+				const runs = litRuns(fl.map, [Math.max(0, win[0]), Math.max(0, win[1]), Math.min(W, win[0] + win[2]) - Math.max(0, win[0]), Math.min(H, win[1] + win[3]) - Math.max(0, win[1])], 8 * unit);
+				if (runs.length) note(id, 'art', fl.box, { ink: runs, bleeds: l.bleeds ?? true, over: ['texture', ...(l.over ?? [])], can: fl.p.b ? { move: true, scale: [0.6, 1.8], hide: true } : { hide: true } });
+				break;
+			}
+			case 'ribbon': {
+				const [x, y, w, h] = l.box ?? [0, 0, W, H];
+				const scheme: Scheme = l.scheme ?? (luma(ground === 'none' ? '#000000' : ground) > 0.5 ? 'light' : 'dark');
+				const flat = l.ground ? color(l.ground) : ground === 'none' ? color(`${scheme}:surface`) : ground;
+				const lay = { width: w, height: h, unit: unit * (l.size ?? 1), scale: l.scale };
+				const route = l.spare && (await ribbonMeets({ ...lay, route: l.route }, words.map((b): Box => [b[0] - x - 2 * unit, b[1] - y - 2 * unit, b[2] + 4 * unit, b[3] + 4 * unit]))) ? l.spare : l.route;
+				const r = await drawRibbon({ ...lay, scheme, ground: l.sky ? skyStops(l.sky, scheme) : [[flat, 0], [flat, 1]], route, day: l.day, clock: l.clock ?? 6 + ((seed + (l.seed ?? 0)) * 7) % 60, grain: l.grain, light: l.light });
+				const at = `x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" preserveAspectRatio="none"`;
+				parts.push({ svg: `<image href="${r.wash}" ${at}/><image href="${r.lines}" ${at}/>` });
+				note(id, 'art', [x, y, w, h], { ink: [], bleeds: true, can: { hide: !l.required } });
+				break;
+			}
+			case 'photo':
+			case 'panel':
+			case 'split': {
+				if (!pictured(l.index)) break;
+				const b = boxOf(l)!;
+				parts.push({ svg: l.type === 'photo' ? photoSvg(l.box, photos[l.index], l.radius ?? 0, l.clip) : l.type === 'panel' ? panelSvg(l.quad, photos[l.index], defs) : splitSvg(l.box, photos[l.index], l.shift, l.bleed ?? 0) });
+				note(id, 'picture', b, { over: ['texture', 'light', 'light-2', ...(l.over ?? [])], bleeds: l.bleeds, can: { move: true, scale: [0.6, 1.4], hide: !l.required } });
+				break;
+			}
+			case 'path': {
+				const dash = l.dash ? ` stroke-dasharray="${l.dash}"` : '';
+				const pid = l.id ? ` id="${esc(l.id)}"` : '';
+				parts.push({ svg: `<path${pid} d="${l.d}" fill="${l.fill ? color(l.fill) : 'none'}"${l.stroke ? ` stroke="${color(l.stroke)}" stroke-width="${l.strokeWidth ?? 1}"` : ''}${dash}/>`, ...(l.svgOnly ? { raster: '' } : {}) });
+				break;
+			}
+		}
+	}
+
+	const fontCss = opts.embedFonts === false ? '' : [all.display, all.body, all.medium, all.code]
+		.map((face) => `@font-face{font-family:"${face.family}";font-weight:${face.weight};font-style:normal;src:url("data:font/woff2;base64,${face.woff2.toString('base64')}") format("woff2");}`)
+		.join('');
+	const head = `<defs>${fontCss ? `<style type="text/css"><![CDATA[${fontCss}]]></style>` : ''}${defs.join('')}</defs>`;
+	const svg = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+${head}
+${parts.map((p) => p.svg).join('\n')}
+</svg>
+`;
+	const m = margin;
+	const wrapRaster = (body: string) => `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W + 2 * m}" height="${H + 2 * m}" viewBox="${-m} ${-m} ${W + 2 * m} ${H + 2 * m}">${head}${body}</svg>`;
+	const drawn: DrawnLayer[] = [...groups].map(([id, g]) => ({
+		id,
+		kind: g.kind,
+		box: rect(union(g.boxes)),
+		...(g.ink.length || id === 'texture' ? { ink: g.ink } : {}),
+		...(g.bleeds ? { bleeds: true } : {}),
+		...(g.over.size ? { over: [...g.over] } : {}),
+		...(g.text ? { text: g.text } : {}),
+		...(g.logo ? { logo: g.logo } : {}),
+		can: g.can,
+	}));
+	return { svg, raster: wrapRaster(parts.map((p) => p.raster ?? p.svg).join('\n')), under: wrapRaster(parts.map((p) => p.under ?? p.raster ?? p.svg).join('\n')), margin: m, width: W, height: H, ground, lights, layers: drawn };
+}
+
+async function clearLight(light: LightModule, base: PlacedLight, keeps: Box[], W: number, H: number, fixed: boolean): Promise<{ p: PlacedLight; moved: Pt; blocked: boolean }> {
+	const rects = keeps.map((k) => ({ x: k[0], y: k[1], w: k[2], h: k[3] }));
+	const tries = base.source === 'generated' ? 6 : 1;
+	const sizes = fixed ? [1] : [1, 1.12, 0.92, 1.3, 1.6, 2];
+	const zoomed = (p: PlacedLight, k: number): PlacedLight => (k === 1 ? p : { ...p, b: moved(p.b!, [p.win[2] / 2, p.win[3] / 2], k, 0, 0), shift: (p.shift ?? 34) * k });
+	for (const k of sizes) for (let t = 0; t < tries; t++) {
+		const p = zoomed(t ? { ...base, seed: base.seed + t * 1009 } : base, k);
+		const map = await lit(light, p, 0.3);
+		if (k === 1 && !rects.some((r) => touches(map, r, 0, 0, p.win))) return { p, moved: [0, 0], blocked: false };
+		if (fixed) continue;
+		const [, , w, h] = p.win;
+		const steps: { dx: number; dy: number; d: number }[] = [];
+		for (let i = -14; i <= 14; i++) for (let j = -14; j <= 14; j++) steps.push({ dx: i * 0.02 * w, dy: j * 0.02 * h, d: Math.hypot(i * 0.02 * w, j * 0.02 * h) });
+		steps.sort((a, b) => a.d - b.d || a.dx - b.dx || a.dy - b.dy);
+		const total = shown(map, p.win, 0, 0);
+		const gaps = (b: Box, dx: number, dy: number) => [b[0] + dx, w - (b[0] + b[2] + dx), b[1] + dy, h - (b[1] + b[3] + dy)];
+		const was = gaps(base.b!, 0, 0).map((g) => Math.max(0.5, g));
+		for (const s of steps) {
+			if (gaps(p.b!, s.dx, s.dy).some((g, i) => g > was[i]!)) continue;
+			if (rects.some((r) => touches(map, r, s.dx, s.dy, p.win))) continue;
+			if (shown(map, p.win, s.dx, s.dy) < total * (k === 1 ? 0.35 : 0.12)) continue;
+			return { p: { ...p, b: [p.b![0] + s.dx, p.b![1] + s.dy, p.b![2], p.b![3]] }, moved: [s.dx, s.dy], blocked: false };
+		}
+	}
+	void W;
+	void H;
+	return { p: base, moved: [0, 0], blocked: true };
+}
+
+function shown(map: LitMap, win: Box, dx: number, dy: number): number {
+	let n = 0;
+	for (let y = win[1] + map.cell; y < win[1] + win[3]; y += map.cell * 3) {
+		for (let x = win[0] + map.cell; x < win[0] + win[2]; x += map.cell * 3) {
+			const i = Math.floor((x - dx - map.x0) / map.cell);
+			const j = Math.floor((y - dy - map.y0) / map.cell);
+			if (i >= 0 && j >= 0 && i < map.cols && j < map.rows && map.lit[j * map.cols + i]) n++;
+		}
+	}
+	return n;
+}
+
+let palette: string[] | undefined;
+export function brandColors(): string[] {
+	palette ??= [...new Set(Object.entries(tokens()).filter(([k]) => k.startsWith('--ds-color-')).flatMap(([, t]) => [t.light, t.dark]).map((v) => v?.trim().toUpperCase() ?? '').filter((v) => /^#[0-9A-F]{6}$/.test(v)))];
+	return palette;
+}
+function nearestColor(hex: string): string {
+	const rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+	const a = rgb(hex);
+	let best = '#000000';
+	let d = Infinity;
+	for (const c of brandColors()) {
+		const b = rgb(c);
+		const e = (a[0]! - b[0]!) ** 2 + (a[1]! - b[1]!) ** 2 + (a[2]! - b[2]!) ** 2;
+		if (e < d) [best, d] = [c, e];
+	}
+	return best;
+}
+
+export async function groundsOf(d: DrawResult): Promise<DrawnLayer[]> {
+	const scale = Math.min(1, 900 / Math.max(d.width, d.height));
+	const need = d.layers.some((l) => l.text && !l.text.ground.length);
+	if (!need) return d.layers;
+	const { pixels, width, height } = await rasterizeScene(d, { scale, under: true });
+	const lin = (v: number) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+	return d.layers.map((l) => {
+		if (!l.text || l.text.ground.length) return l;
+		const px: { lum: number; hex: string }[] = [];
+		for (const r of l.ink ?? [l.box]) {
+			const x0 = Math.max(0, Math.floor(r.x * scale));
+			const x1 = Math.min(width - 1, Math.ceil((r.x + r.w) * scale));
+			const y0 = Math.max(0, Math.floor(r.y * scale));
+			const y1 = Math.min(height - 1, Math.ceil((r.y + r.h) * scale));
+			for (let y = y0; y <= y1; y++)
+				for (let x = x0; x <= x1; x++) {
+					const k = (y * width + x) * 4;
+					if (pixels[k + 3]! < 128) continue;
+					const [R, G, B] = [pixels[k]!, pixels[k + 1]!, pixels[k + 2]!];
+					px.push({ lum: 0.2126 * lin(R / 255) + 0.7152 * lin(G / 255) + 0.0722 * lin(B / 255), hex: `#${[R, G, B].map((v) => v.toString(16).padStart(2, '0')).join('').toUpperCase()}` });
+				}
+		}
+		if (!px.length) return l;
+		px.sort((a, b) => a.lum - b.lum);
+		const at = (q: number) => nearestColor(px[Math.min(px.length - 1, Math.floor(q * px.length))]!.hex);
+		return { ...l, text: { ...l.text, ground: [...new Set([at(0.01), at(0.99)])] } };
+	});
+}
+
+export async function rasterizeScene(d: DrawResult, opts: { scale?: number; dpi?: number; under?: boolean } = {}): Promise<{ png: Buffer; pixels: Buffer; width: number; height: number }> {
+	const scale = opts.scale ?? 1;
+	let raster = opts.under ? d.under : d.raster;
+	for (const [i, l] of d.lights.entries()) {
+		const [, , w, h] = l.win;
+		const doc = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${w + 2 * l.pad}" height="${h + 2 * l.pad}" viewBox="${-l.pad} ${-l.pad} ${w + 2 * l.pad} ${h + 2 * l.pad}">${l.svg}</svg>`;
+		const lr = await rasterizeSvg(doc, { scale });
+		const p = Math.round(l.pad * scale);
+		const lw = Math.max(1, Math.round(w * scale));
+		const lh = Math.max(1, Math.round(h * scale));
+		const png = encodePng(cropStraight(lr.pixels, lr.width, p, p, Math.min(lw, lr.width - p), Math.min(lh, lr.height - p)), Math.min(lw, lr.width - p), Math.min(lh, lr.height - p), 4);
+		raster = raster.replace(`\u0000L${i}\u0000`, `<image href="data:image/png;base64,${png.toString('base64')}" x="${f(l.win[0])}" y="${f(l.win[1])}" width="${f(w)}" height="${f(h)}" preserveAspectRatio="none"/>`);
+	}
+	const r = await rasterizeSvg(raster, { scale, background: d.ground });
+	const m = Math.round(d.margin * scale);
+	const w = Math.round(d.width * scale);
+	const h = Math.round(d.height * scale);
+	const pixels = cropStraight(r.pixels, r.width, m, m, Math.min(w, r.width - m), Math.min(h, r.height - m));
+	return { png: encodePng(pixels, w, h, 4, opts.dpi), pixels, width: w, height: h };
+}
+
+export async function rasterizeSvg(svg: string, opts: { scale?: number; background?: string } = {}): Promise<{ png: Buffer; pixels: Buffer; width: number; height: number }> {
+	const all = await allFaces();
+	const resvg = new Resvg(svg, {
+		background: opts.background && opts.background !== 'none' ? opts.background : undefined,
+		fitTo: opts.scale && opts.scale !== 1 ? { mode: 'zoom', value: opts.scale } : { mode: 'original' },
+		textRendering: 2,
+		font: { loadSystemFonts: false, fontFiles: [all.display.ttfPath, all.body.ttfPath, all.medium.ttfPath, all.code.ttfPath], defaultFontFamily: all.body.family },
+	});
+	const r = resvg.render();
+	return { png: Buffer.from(r.asPng()), pixels: Buffer.from(r.pixels), width: r.width, height: r.height };
+}
+
+export function f(n: number): string {
+	const r = Math.round(n * 100) / 100;
+	return Object.is(r, -0) ? '0' : String(r);
+}
+
+export function esc(s: string): string {
+	return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}

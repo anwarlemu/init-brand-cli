@@ -1,0 +1,22 @@
+---
+name: code-block
+title: Code block
+type: registry:ui
+group: site
+description: "Code in tabs with a copy button."
+use_for: "Requests and setup steps on product, docs and resource pages (`tabs` of { id, label, code, language }); `Code` alone inside a response panel or a card; `CopyButton` beside a URL or a key."
+never:
+  - "Colored syntax highlighting: only the muted gray and White"
+  - "Code that wraps: it scrolls across and fades at its edges"
+  - "A filled copy button: it is quiet"
+source: "shadcn's component, drawn in Init's tokens from the Init app and init.inc: square corners with one cut corner, thin blue lines, DM Sans."
+files:
+  - react/components/site/CodeBlock.tsx
+  - react/components/site/Code.tsx
+  - react/components/site/CopyButton.tsx
+  - lib/code.ts
+examples:
+  - "Tabs | Three requests | center"
+  - "Single | One tab | center"
+  - "Copy | A copy button beside a URL | center"
+---

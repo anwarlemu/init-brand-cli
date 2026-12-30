@@ -1,0 +1,2 @@
+:host { display: flex; flex-direction: column; }
+::slotted(:not(:first-child)) { border-top: var(--ds-border-hairline) solid var(--ds-color-edge) !important; }

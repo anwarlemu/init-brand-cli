@@ -1,0 +1,1836 @@
+{
+ "$comment": "Compose recipes: ready layouts of the brand's blocks, drawn with the ribbon, the stamps, the thread drawings, the panels and the button, for the graphics no template covers (display ads, cards, documents, print, email, backgrounds). `recipe <name>` writes a compose design file from one and draws it. The words are yours (--set block.slot=..., or --sample for the sample copy below, Acme only). Every recipe draws clean at its size with its sample copy (test/recipes.test.ts). Written by scripts/assets/gen-recipes.py.",
+ "recipes": {
+  "ad-300x250": {
+   "group": "ad",
+   "description": "Display ad at 300x250: the lettering, a headline and the button.",
+   "size": "ad-300x250",
+   "theme": "dark",
+   "blocks": [
+    {
+     "id": "logo",
+     "type": "logo",
+     "at": {
+      "col": 0,
+      "row": 0,
+      "cols": 4,
+      "rows": 2
+     }
+    },
+    {
+     "id": "headline",
+     "type": "headline",
+     "at": {
+      "col": 0,
+      "row": 3,
+      "cols": 12,
+      "rows": 6
+     }
+    },
+    {
+     "id": "button",
+     "type": "button",
+     "at": {
+      "col": 0,
+      "row": 10,
+      "cols": 8,
+      "rows": 2
+     }
+    }
+   ],
+   "sample": {
+    "headline.text": "Your next IT hire is AI.",
+    "button.text": "Get early access"
+   },
+   "options": {
+    "headline.valign": "bottom",
+    "headline.size": 34,
+    "button.valign": "bottom"
+   }
+  },
+  "ad-336x280": {
+   "group": "ad",
+   "description": "Display ad at 336x280: the lettering, a headline and the button.",
+   "size": "ad-336x280",
+   "theme": "dark",
+   "blocks": [
+    {
+     "id": "logo",
+     "type": "logo",
+     "at": {
+      "col": 0,
+      "row": 0,
+      "cols": 4,
+      "rows": 2
+     }
+    },
+    {
+     "id": "headline",
+     "type": "headline",
+     "at": {
+      "col": 0,
+      "row": 3,
+      "cols": 12,
+      "rows": 6
+     }
+    },
+    {
+     "id": "button",
+     "type": "button",
+     "at": {
+      "col": 0,
+      "row": 10,
+      "cols": 8,
+      "rows": 2
+     }
+    }
+   ],
+   "sample": {
+    "headline.text": "Your next IT hire is AI.",
+    "button.text": "Get early access"
+   },
+   "options": {
+    "headline.valign": "bottom",
+    "headline.size": 34,
+    "button.valign": "bottom"
+   }
+  },
+  "ad-320x50": {
+   "group": "ad",
+   "description": "Mobile banner at 320x50: the mark, a headline and the button in one row.",
+   "size": "ad-320x50",
+   "theme": "dark",
+   "blocks": [
+    {
+     "id": "logo",
+     "type": "logo",
+     "at": {
+      "col": 0,
+      "row": 1,
+      "cols": 2,
+      "rows": 10
+     }
+    },
+    {
+     "id": "headline",
+     "type": "headline",
+     "at": {
+      "col": 3,
+      "row": 0,
+      "cols": 5,
+      "rows": 12
+     }
+    },
+    {
+     "id": "button",
+     "type": "button",
+     "at": {
+      "col": 8,
+      "row": 1,
+      "cols": 4,
+      "rows": 10
+     }
+    }
+   ],
+   "sample": {
+    "headline.text": "Your next IT hire.",
+    "button.text": "Book"
+   },
+   "options": {
+    "logo.lockup": "mark",
+    "headline.valign": "center",
+    "button.valign": "center"
+   }
+  },
+  "ad-728x90": {
+   "group": "ad",
+   "description": "Display ad at 728x90: the lettering, a headline and the button in one row.",
+   "size": "ad-728x90",
+   "theme": "dark",
+   "blocks": [
+    {
+     "id": "logo",
+     "type": "logo",
+     "at": {
+      "col": 0,
+      "row": 4,
+      "cols": 2,
+      "rows": 4
+     }
+    },
+    {
+     "id": "headline",
+     "type": "headline",
+     "at": {
+      "col": 3,
+      "row": 2,
+      "cols": 6,
+      "rows": 8
+     }
+    },
+    {
+     "id": "button",
+     "type": "button",
+     "at": {
+      "col": 9,
+      "row": 2,
+      "cols": 3,
+      "rows": 8
+     }
+    }
+   ],
+   "sample": {
+    "headline.text": "Your next IT hire is AI.",
+    "button.text": "Get early access"
+   },
+   "options": {
+    "headline.size": 24,
+    "headline.valign": "center",
+    "button.align": "right",
+    "button.valign": "center"
+   }
+  },
+  "ad-970x250": {
+   "group": "ad",
+   "description": "Display ad at 970x250: the lettering, a headline and the button in one row.",
+   "size": "ad-970x250",
+   "theme": "dark",
+   "blocks": [
+    {
+     "id": "logo",
+     "type": "logo",
+     "at": {
+      "col": 0,
+      "row": 4,
+      "cols": 2,
+      "rows": 4
+     }
+    },
+    {
+     "id": "headline",
+     "type": "headline",
+     "at": {
+      "col": 3,
+      "row": 2,
+      "cols": 6,
+      "rows": 8
+     }
+    },
+    {
+     "id": "button",
+     "type": "button",
+     "at": {
+      "col": 9,
+      "row": 2,
+      "cols": 3,
+      "rows": 8
+     }
+    }
+   ],
+   "sample": {
+    "headline.text": "Your next IT hire is AI.",
+    "button.text": "Get early access"
+   },
+   "options": {
+    "headline.size": 44,
+    "headline.valign": "center",
+    "button.align": "right",
+    "button.valign": "center"
+   }
+  },
+  "ad-300x600": {
+   "group": "ad",
+   "description": "Display ad at 300x600: the ribbon, the lettering on top, the headline and the button at the foot.",
+   "size": "ad-300x600",
+   "theme": "dark",
+   "blocks": [
+    {
+     "id": "ribbon",
+     "type": "ribbon",
+     "at": {
+      "col": 0,
+      "row": 0,
+      "cols": 12,
+      "rows": 12
+     }
+    },
+    {
+     "id": "logo",
+     "type": "logo",
+     "at": {
+      "col": 0,
+      "row": 0,
+      "cols": 4,
+      "rows": 1
+     }
+    },
+    {
+     "id": "headline",
+     "type": "headline",
+     "at": {
+      "col": 0,
+      "row": 6,
+      "cols": 12,
+      "rows": 4
+     }
+    },
+    {
+     "id": "button",
+     "type": "button",
+     "at": {
+      "col": 0,
+      "row": 11,
+      "cols": 9,
+      "rows": 1
+     }
+    }
+   ],
+   "sample": {
+    "headline.text": "Your next IT hire is AI.",
+    "button.text": "Get early access"
+   },
+   "options": {
+    "headline.size": 38,
+    "headline.valign": "bottom",
+    "button.valign": "bottom"
+   }
+  },
+  "ad-160x600": {
+   "group": "ad",
+   "description": "Display ad at 160x600: the lettering on top, the headline and the button at the foot.",
+   "size": "ad-160x600",
+   "theme": "dark",
+   "blocks": [
+    {
+     "id": "ribbon",
+     "type": "ribbon",
+     "at": {
+      "col": 0,
+      "row": 0,
+      "cols": 12,
+      "rows": 12
+     }
+    },
+    {
+     "id": "logo",
+     "type": "logo",
+     "at": {
+      "col": 0,
+      "row": 0,
+      "cols": 5,
+      "rows": 1
+     }
+    },
+    {
+     "id": "headline",
+     "type": "headline",
+     "at": {
+      "col": 0,
+      "row": 6,
+      "cols": 12,
+      "rows": 4
+     }
+    },
+    {
+     "id": "button",
+     "type": "button",
+     "at": {
+      "col": 0,
+      "row": 11,
+      "cols": 12,
+      "rows": 1
+     }
+    }
+   ],
+   "sample": {
+    "headline.text": "Your next IT hire is AI.",
+    "button.text": "Get early access"
+   },
+   "options": {
+    "headline.size": 24,
+    "headline.valign": "bottom",
+    "button.valign": "bottom"
+   }
+  },
+  "meta-feed": {
+   "group": "ad",
+   "description": "Meta feed ad: the ribbon across the top, the headline, a line and the button.",
+   "size": "square",
+   "theme": "dark",
+   "blocks": [
+    {
+     "id": "ribbon",
+     "type": "ribbon",
+     "at": {
+      "col": 0,
+      "row": 0,
+      "cols": 12,
+      "rows": 12
+     }
+    },
+    {
+     "id": "logo",
+     "type": "logo",
+     "at": {
+      "col": 0,
+      "row": 0,
+      "cols": 3,
+      "rows": 1
+     }
+    },
+    {
+     "id": "headline",
+     "type": "headline",
+     "at": {
+      "col": 0,
+      "row": 5,
+      "cols": 12,
+      "rows": 3
+     }
+    },
+    {
+     "id": "body",
+     "type": "body",
+     "at": {
+      "col": 0,
+      "row": 9,
+      "cols": 9,
+      "rows": 1
+     }
+    },
+    {
+     "id": "button",
+     "type": "button",
+     "at": {
+      "col": 0,
+      "row": 11,
+      "cols": 4,
+      "rows": 1
+     }
+    }
+   ],
+   "sample": {
+    "headline.text": "Your next IT hire is AI.",
+    "body.text": "Init takes on complex IT work.",
+    "button.text": "Get early access"
+   },
+   "options": {
+    "headline.valign": "bottom",
+    "headline.size": 112,
+    "button.valign": "bottom"
+   }
+  },
+  "launch-card": {
+   "group": "card",
+   "description": "A launch or changelog card: a badge, the headline, a line and the button.",
+   "size": "square",
+   "theme": "dark",
+   "blocks": [
+    {
+     "id": "ribbon",
+     "type": "ribbon",
+     "at": {
+      "col": 0,
+      "row": 0,
+      "cols": 12,
+      "rows": 12
+     }
+    },
+    {
+     "id": "logo",
+     "type": "logo",
+     "at": {
+      "col": 0,
+      "row": 0,
+      "cols": 3,
+      "rows": 1
+     }
+    },
+    {
+     "id": "badge",
+     "type": "badge",
+     "at": {
+      "col": 0,
+      "row": 5,
+      "cols": 4,
+      "rows": 1
+     }
+    },
+    {
+     "id": "headline",
+     "type": "headline",
+     "at": {
+      "col": 0,
+      "row": 6,
+      "cols": 12,
+      "rows": 3
+     }
+    },
+    {
+     "id": "body",
+     "type": "body",
+     "at": {
+      "col": 0,
+      "row": 9,
+      "cols": 10,
+      "rows": 1
+     }
+    },
+    {
+     "id": "button",
+     "type": "button",
+     "at": {
+      "col": 0,
+      "row": 11,
+      "cols": 4,
+      "rows": 1
+     }
+    }
+   ],
+   "sample": {
+    "badge.text": "New",
+    "headline.text": "Dry run every change before it goes live.",
+    "body.text": "See who a change would affect first.",
+    "button.text": "Read more"
+   },
+   "options": {
+    "headline.valign": "center",
+    "body.valign": "center",
+    "button.valign": "bottom"
+   }
+  },
+  "event-card": {
+   "group": "card",
+   "description": "An event or webinar: the date as a label, the title, the speaker and the button.",
+   "size": "square",
+   "theme": "dark",
+   "blocks": [
+    {
+     "id": "ribbon",
+     "type": "ribbon",
+     "at": {
+      "col": 0,
+      "row": 0,
+      "cols": 12,
+      "rows": 12
+     }
+    },
+    {
+     "id": "logo",
+     "type": "logo",
+     "at": {
+      "col": 0,
+      "row": 0,
+      "cols": 3,
+      "rows": 1
+     }
+    },
+    {
+     "id": "eyebrow",
+     "type": "eyebrow",
+     "at": {
+      "col": 0,
+      "row": 5,
+      "cols": 8,
+      "rows": 1
+     }
+    },
+    {
+     "id": "headline",
+     "type": "headline",
+     "at": {
+      "col": 0,
+      "row": 6,
+      "cols": 12,
+      "rows": 3
+     }
+    },
+    {
+     "id": "body",
+     "type": "body",
+     "at": {
+      "col": 0,
+      "row": 9,
+      "cols": 10,
+      "rows": 1
+     }
+    },
+    {
+     "id": "button",
+     "type": "button",
+     "at": {
+      "col": 0,
+      "row": 11,
+      "cols": 4,
+      "rows": 1
+     }
+    }
+   ],
+   "sample": {
+    "eyebrow.text": "June 12, 10am PT",
+    "headline.text": "What would you give Init on day one?",
+    "body.text": "With Sam Lee, IT manager, Acme",
+    "button.text": "Save a seat"
+   },
+   "options": {
+    "eyebrow.valign": "bottom",
+    "headline.valign": "center",
+    "body.valign": "center",
+    "button.valign": "bottom"
+   }
+  },
+  "hiring-card": {
+   "group": "card",
+   "description": "A hiring card: the label, the role and the button.",
+   "size": "square",
+   "theme": "dark",
+   "blocks": [
+    {
+     "id": "ribbon",
+     "type": "ribbon",
+     "at": {
+      "col": 0,
+      "row": 0,
+      "cols": 12,
+      "rows": 12
+     }
+    },
+    {
+     "id": "logo",
+     "type": "logo",
+     "at": {
+      "col": 0,
+      "row": 0,
+      "cols": 3,
+      "rows": 1
+     }
+    },
+    {
+     "id": "eyebrow",
+     "type": "eyebrow",
+     "at": {
+      "col": 0,
+      "row": 6,
+      "cols": 8,
+      "rows": 1
+     }
+    },
+    {
+     "id": "headline",
+     "type": "headline",
+     "at": {
+      "col": 0,
+      "row": 7,
+      "cols": 12,
+      "rows": 3
+     }
+    },
+    {
+     "id": "button",
+     "type": "button",
+     "at": {
+      "col": 0,
+      "row": 11,
+      "cols": 4,
+      "rows": 1
+     }
+    }
+   ],
+   "sample": {
+    "eyebrow.text": "Current openings",
+    "headline.text": "Support engineer.",
+    "button.text": "See the role"
+   },
+   "options": {
+    "headline.size": 112,
+    "headline.valign": "center",
+    "button.valign": "bottom"
+   }
+  },
+  "feature-card": {
+   "group": "card",
+   "description": "A feature: an icon, a headline and a line.",
+   "size": "square",
+   "theme": "dark",
+   "blocks": [
+    {
+     "id": "logo",
+     "type": "logo",
+     "at": {
+      "col": 0,
+      "row": 0,
+      "cols": 3,
+      "rows": 1
+     }
+    },
+    {
+     "id": "icon",
+     "type": "icon",
+     "at": {
+      "col": 0,
+      "row": 4,
+      "cols": 1,
+      "rows": 1
+     }
+    },
+    {
+     "id": "headline",
+     "type": "headline",
+     "at": {
+      "col": 0,
+      "row": 6,
+      "cols": 12,
+      "rows": 4
+     }
+    },
+    {
+     "id": "body",
+     "type": "body",
+     "at": {
+      "col": 0,
+      "row": 10,
+      "cols": 9,
+      "rows": 2
+     }
+    }
+   ],
+   "sample": {
+    "headline.text": "Hand Init a runbook, like any new hire.",
+    "body.text": "Describe the job in a sentence. Init drafts it and you publish it."
+   },
+   "options": {
+    "icon.name": "list-checks",
+    "headline.valign": "center",
+    "body.valign": "bottom"
+   }
+  },
+  "stat-card": {
+   "group": "card",
+   "description": "A figure, what it counts and the wave of threads.",
+   "size": "square",
+   "theme": "dark",
+   "blocks": [
+    {
+     "id": "drawing",
+     "type": "drawing",
+     "at": {
+      "col": 5,
+      "row": 1,
+      "cols": 7,
+      "rows": 6
+     }
+    },
+    {
+     "id": "logo",
+     "type": "logo",
+     "at": {
+      "col": 0,
+      "row": 0,
+      "cols": 3,
+      "rows": 1
+     }
+    },
+    {
+     "id": "stat",
+     "type": "stat",
+     "at": {
+      "col": 0,
+      "row": 7,
+      "cols": 12,
+      "rows": 5
+     }
+    }
+   ],
+   "sample": {
+    "stat.value": "39",
+    "stat.label": "certificates renewed before they expired"
+   },
+   "options": {
+    "drawing.art": "voice",
+    "stat.valign": "bottom"
+   }
+  },
+  "quote-card": {
+   "group": "card",
+   "description": "A quote with the name and role, beside the curl of threads.",
+   "size": "square",
+   "theme": "dark",
+   "blocks": [
+    {
+     "id": "drawing",
+     "type": "drawing",
+     "at": {
+      "col": 5,
+      "row": 0,
+      "cols": 7,
+      "rows": 5
+     }
+    },
+    {
+     "id": "logo",
+     "type": "logo",
+     "at": {
+      "col": 0,
+      "row": 0,
+      "cols": 3,
+      "rows": 1
+     }
+    },
+    {
+     "id": "quote",
+     "type": "quote",
+     "at": {
+      "col": 0,
+      "row": 6,
+      "cols": 12,
+      "rows": 6
+     }
+    }
+   ],
+   "sample": {
+    "quote.text": "The queue is empty by Monday noon.",
+    "quote.name": "Sam Lee",
+    "quote.role": "IT manager, Acme"
+   },
+   "options": {
+    "drawing.art": "curl",
+    "quote.valign": "bottom"
+   }
+  },
+  "customer-story": {
+   "group": "card",
+   "description": "A customer story: the quote, a figure and the lettering (Acme, never a real customer).",
+   "size": "landscape",
+   "theme": "dark",
+   "blocks": [
+    {
+     "id": "logo",
+     "type": "logo",
+     "at": {
+      "col": 0,
+      "row": 0,
+      "cols": 3,
+      "rows": 1
+     }
+    },
+    {
+     "id": "quote",
+     "type": "quote",
+     "at": {
+      "col": 0,
+      "row": 4,
+      "cols": 7,
+      "rows": 8
+     }
+    },
+    {
+     "id": "stat",
+     "type": "stat",
+     "at": {
+      "col": 8,
+      "row": 6,
+      "cols": 4,
+      "rows": 6
+     }
+    }
+   ],
+   "sample": {
+    "quote.text": "It found the expired certificate and renewed the other 39.",
+    "quote.name": "Sam Lee",
+    "quote.role": "IT manager, Acme",
+    "stat.value": "39",
+    "stat.label": "tickets that never came in"
+   },
+   "options": {
+    "quote.valign": "bottom",
+    "stat.valign": "bottom"
+   }
+  },
+  "stamp-card": {
+   "group": "card",
+   "description": "One stamp beside a headline and a line.",
+   "size": "landscape",
+   "theme": "dark",
+   "blocks": [
+    {
+     "id": "logo",
+     "type": "logo",
+     "at": {
+      "col": 0,
+      "row": 0,
+      "cols": 3,
+      "rows": 1
+     }
+    },
+    {
+     "id": "stamp",
+     "type": "stamp",
+     "at": {
+      "col": 7,
+      "row": 0,
+      "cols": 5,
+      "rows": 12
+     }
+    },
+    {
+     "id": "headline",
+     "type": "headline",
+     "at": {
+      "col": 0,
+      "row": 5,
+      "cols": 7,
+      "rows": 5
+     }
+    },
+    {
+     "id": "body",
+     "type": "body",
+     "at": {
+      "col": 0,
+      "row": 11,
+      "cols": 6,
+      "rows": 1
+     }
+    }
+   ],
+   "sample": {
+    "stamp.title": "Access",
+    "stamp.text": "Lets people back in, day or night.",
+    "headline.text": "Hand Init the tickets nobody wants.",
+    "body.text": "It asks before it changes anything."
+   },
+   "options": {
+    "stamp.lean": 2.4,
+    "headline.valign": "bottom",
+    "headline.size": 72,
+    "body.valign": "bottom"
+   }
+  },
+  "stamp-trio": {
+   "group": "card",
+   "description": "Three leaning stamps under a headline, on the dusk gradient.",
+   "size": "square",
+   "theme": "dark",
+   "blocks": [
+    {
+     "id": "sky",
+     "type": "sky",
+     "at": {
+      "col": 0,
+      "row": 0,
+      "cols": 12,
+      "rows": 12
+     }
+    },
+    {
+     "id": "logo",
+     "type": "logo",
+     "at": {
+      "col": 0,
+      "row": 0,
+      "cols": 3,
+      "rows": 1
+     }
+    },
+    {
+     "id": "headline",
+     "type": "headline",
+     "at": {
+      "col": 0,
+      "row": 2,
+      "cols": 12,
+      "rows": 3
+     }
+    },
+    {
+     "id": "stamp-1",
+     "type": "stamp",
+     "at": {
+      "col": 0,
+      "row": 6,
+      "cols": 4,
+      "rows": 6
+     }
+    },
+    {
+     "id": "stamp-2",
+     "type": "stamp",
+     "at": {
+      "col": 4,
+      "row": 6,
+      "cols": 4,
+      "rows": 6
+     }
+    },
+    {
+     "id": "stamp-3",
+     "type": "stamp",
+     "at": {
+      "col": 8,
+      "row": 6,
+      "cols": 4,
+      "rows": 6
+     }
+    }
+   ],
+   "sample": {
+    "headline.text": "What you can hand to Init.",
+    "stamp-1.title": "IT security",
+    "stamp-1.text": "Renews certificates before they expire.",
+    "stamp-2.title": "Access",
+    "stamp-2.text": "Lets people back in, day or night.",
+    "stamp-3.title": "Devices",
+    "stamp-3.text": "Sets up laptops before day one."
+   },
+   "options": {
+    "stamp-1.lean": -2,
+    "stamp-2.lean": 1.6,
+    "stamp-2.tone": "cream",
+    "stamp-3.lean": -1,
+    "stamp-3.tone": "ink"
+   }
+  },
+  "comparison": {
+   "group": "card",
+   "description": "A comparison table under a headline.",
+   "size": "landscape",
+   "theme": "dark",
+   "blocks": [
+    {
+     "id": "logo",
+     "type": "logo",
+     "at": {
+      "col": 0,
+      "row": 0,
+      "cols": 3,
+      "rows": 1
+     }
+    },
+    {
+     "id": "headline",
+     "type": "headline",
+     "at": {
+      "col": 0,
+      "row": 2,
+      "cols": 12,
+      "rows": 2
+     }
+    },
+    {
+     "id": "table",
+     "type": "table",
+     "at": {
+      "col": 0,
+      "row": 6,
+      "cols": 12,
+      "rows": 6
+     }
+    }
+   ],
+   "sample": {
+    "headline.text": "What the change would do.",
+    "table.rows": "Team|Today|After the change\nFinance|Signs in|Signs in\nWarehouses|Signs in|Signs in\nField team|Signs in|Locked out"
+   },
+   "options": {
+    "headline.size": 64
+   }
+  },
+  "pricing-card": {
+   "group": "card",
+   "description": "A plan on a card: the name, the price, what it includes and the button.",
+   "size": "square",
+   "theme": "dark",
+   "blocks": [
+    {
+     "id": "ribbon",
+     "type": "ribbon",
+     "at": {
+      "col": 0,
+      "row": 0,
+      "cols": 12,
+      "rows": 12
+     }
+    },
+    {
+     "id": "logo",
+     "type": "logo",
+     "at": {
+      "col": 0,
+      "row": 0,
+      "cols": 3,
+      "rows": 1
+     }
+    },
+    {
+     "id": "card",
+     "type": "card",
+     "at": {
+      "col": 0,
+      "row": 5,
+      "cols": 12,
+      "rows": 7
+     }
+    }
+   ],
+   "sample": {
+    "card.title": "Early access",
+    "card.text": "$0 to start.",
+    "card.items": "One team to begin with|Cancel anytime",
+    "card.cta": "Get early access"
+   },
+   "options": {}
+  },
+  "screenshot-card": {
+   "group": "card",
+   "description": "A screenshot in an app window beside a headline.",
+   "size": "landscape",
+   "theme": "dark",
+   "blocks": [
+    {
+     "id": "logo",
+     "type": "logo",
+     "at": {
+      "col": 0,
+      "row": 0,
+      "cols": 3,
+      "rows": 1
+     }
+    },
+    {
+     "id": "headline",
+     "type": "headline",
+     "at": {
+      "col": 0,
+      "row": 4,
+      "cols": 5,
+      "rows": 8
+     }
+    },
+    {
+     "id": "picture",
+     "type": "picture",
+     "at": {
+      "col": 5,
+      "row": 0,
+      "cols": 7,
+      "rows": 12
+     }
+    }
+   ],
+   "sample": {
+    "headline.text": "Dry run every change before it goes live."
+   },
+   "options": {
+    "picture.treatment": "frame",
+    "headline.valign": "bottom",
+    "headline.size": 60
+   }
+  },
+  "before-after": {
+   "group": "card",
+   "description": "Two pictures side by side with a label over each.",
+   "size": "landscape",
+   "theme": "dark",
+   "blocks": [
+    {
+     "id": "before",
+     "type": "eyebrow",
+     "at": {
+      "col": 0,
+      "row": 0,
+      "cols": 6,
+      "rows": 1
+     }
+    },
+    {
+     "id": "after",
+     "type": "eyebrow",
+     "at": {
+      "col": 6,
+      "row": 0,
+      "cols": 6,
+      "rows": 1
+     }
+    },
+    {
+     "id": "picture-1",
+     "type": "picture",
+     "at": {
+      "col": 0,
+      "row": 1,
+      "cols": 6,
+      "rows": 11
+     }
+    },
+    {
+     "id": "picture-2",
+     "type": "picture",
+     "at": {
+      "col": 6,
+      "row": 1,
+      "cols": 6,
+      "rows": 11
+     }
+    }
+   ],
+   "sample": {
+    "before.text": "Before",
+    "after.text": "After"
+   },
+   "options": {
+    "picture-1.treatment": "plain",
+    "picture-2.treatment": "plain"
+   }
+  },
+  "chart-card": {
+   "group": "card",
+   "description": "A chart from your numbers under a headline.",
+   "size": "square",
+   "theme": "dark",
+   "blocks": [
+    {
+     "id": "logo",
+     "type": "logo",
+     "at": {
+      "col": 0,
+      "row": 0,
+      "cols": 3,
+      "rows": 1
+     }
+    },
+    {
+     "id": "headline",
+     "type": "headline",
+     "at": {
+      "col": 0,
+      "row": 2,
+      "cols": 12,
+      "rows": 2
+     }
+    },
+    {
+     "id": "chart",
+     "type": "chart",
+     "at": {
+      "col": 0,
+      "row": 5,
+      "cols": 12,
+      "rows": 7
+     }
+    }
+   ],
+   "sample": {
+    "headline.text": "Runs this week.",
+    "chart.data": "Mon 12, Tue 18, Wed 30, Thu 26, Fri 34"
+   },
+   "options": {}
+  },
+  "flow-diagram": {
+   "group": "card",
+   "description": "Three steps as cards in a row (a flow or architecture boxes).",
+   "size": "landscape",
+   "theme": "dark",
+   "blocks": [
+    {
+     "id": "logo",
+     "type": "logo",
+     "at": {
+      "col": 0,
+      "row": 0,
+      "cols": 3,
+      "rows": 1
+     }
+    },
+    {
+     "id": "headline",
+     "type": "headline",
+     "at": {
+      "col": 0,
+      "row": 2,
+      "cols": 12,
+      "rows": 2
+     }
+    },
+    {
+     "id": "step-1",
+     "type": "card",
+     "at": {
+      "col": 0,
+      "row": 6,
+      "cols": 4,
+      "rows": 6
+     }
+    },
+    {
+     "id": "step-2",
+     "type": "card",
+     "at": {
+      "col": 4,
+      "row": 6,
+      "cols": 4,
+      "rows": 6
+     }
+    },
+    {
+     "id": "step-3",
+     "type": "card",
+     "at": {
+      "col": 8,
+      "row": 6,
+      "cols": 4,
+      "rows": 6
+     }
+    }
+   ],
+   "sample": {
+    "headline.text": "How a runbook runs.",
+    "step-1.title": "Look up",
+    "step-1.text": "Find the new hire in the directory.",
+    "step-2.title": "Create",
+    "step-2.text": "Set up the account and its groups.",
+    "step-3.title": "Hand over",
+    "step-3.text": "Reserve a laptop and send the checklist."
+   },
+   "options": {
+    "headline.size": 64
+   }
+  },
+  "business-card": {
+   "group": "print",
+   "description": "A business card at print size, bleed and safe margin kept clear.",
+   "size": "business-card",
+   "theme": "dark",
+   "blocks": [
+    {
+     "id": "logo",
+     "type": "logo",
+     "at": {
+      "col": 0,
+      "row": 0,
+      "cols": 4,
+      "rows": 3
+     }
+    },
+    {
+     "id": "name",
+     "type": "headline",
+     "at": {
+      "col": 0,
+      "row": 7,
+      "cols": 12,
+      "rows": 2
+     }
+    },
+    {
+     "id": "details",
+     "type": "body",
+     "at": {
+      "col": 0,
+      "row": 9,
+      "cols": 12,
+      "rows": 3
+     }
+    }
+   ],
+   "sample": {
+    "name.text": "Sam Lee",
+    "details.text": "IT manager, Acme. hello@acme.com"
+   },
+   "options": {
+    "name.valign": "bottom",
+    "name.size": 56,
+    "details.valign": "bottom"
+   }
+  },
+  "letterhead": {
+   "group": "print",
+   "description": "A letterhead on A4: the lettering on top and the letter under it.",
+   "size": "a4",
+   "theme": "light",
+   "blocks": [
+    {
+     "id": "logo",
+     "type": "logo",
+     "at": {
+      "col": 0,
+      "row": 0,
+      "cols": 2,
+      "rows": 1
+     }
+    },
+    {
+     "id": "body",
+     "type": "body",
+     "at": {
+      "col": 0,
+      "row": 2,
+      "cols": 10,
+      "rows": 9
+     }
+    },
+    {
+     "id": "footer",
+     "type": "eyebrow",
+     "at": {
+      "col": 0,
+      "row": 11,
+      "cols": 8,
+      "rows": 1
+     }
+    }
+   ],
+   "sample": {
+    "body.text": "Dear Sam, thank you for meeting with us last week.",
+    "footer.text": "Acme Inc. acme.com"
+   },
+   "options": {
+    "footer.valign": "bottom"
+   }
+  },
+  "one-pager": {
+   "group": "print",
+   "description": "A one-pager on A4: a headline, a line, a figure, a list and a picture.",
+   "size": "a4",
+   "theme": "light",
+   "blocks": [
+    {
+     "id": "logo",
+     "type": "logo",
+     "at": {
+      "col": 0,
+      "row": 0,
+      "cols": 2,
+      "rows": 1
+     }
+    },
+    {
+     "id": "headline",
+     "type": "headline",
+     "at": {
+      "col": 0,
+      "row": 2,
+      "cols": 12,
+      "rows": 2
+     }
+    },
+    {
+     "id": "body",
+     "type": "body",
+     "at": {
+      "col": 0,
+      "row": 4,
+      "cols": 9,
+      "rows": 1
+     }
+    },
+    {
+     "id": "picture",
+     "type": "picture",
+     "at": {
+      "col": 0,
+      "row": 6,
+      "cols": 7,
+      "rows": 6
+     }
+    },
+    {
+     "id": "stat",
+     "type": "stat",
+     "at": {
+      "col": 8,
+      "row": 6,
+      "cols": 4,
+      "rows": 2
+     }
+    },
+    {
+     "id": "list",
+     "type": "list",
+     "at": {
+      "col": 8,
+      "row": 8,
+      "cols": 4,
+      "rows": 4
+     }
+    }
+   ],
+   "sample": {
+    "headline.text": "Your next IT hire is AI.",
+    "body.text": "Init takes on complex IT work and finds problems before they reach your team.",
+    "stat.value": "39",
+    "stat.label": "certificates renewed",
+    "list.items": "Works in Teams and Slack|Asks before it changes anything|Keeps a record of every step"
+   },
+   "options": {
+    "picture.treatment": "frame",
+    "list.valign": "bottom"
+   }
+  },
+  "report-cover": {
+   "group": "print",
+   "description": "A report cover on A4: the ribbon and the title.",
+   "size": "a4",
+   "theme": "dark",
+   "blocks": [
+    {
+     "id": "ribbon",
+     "type": "ribbon",
+     "at": {
+      "col": 0,
+      "row": 0,
+      "cols": 12,
+      "rows": 12
+     }
+    },
+    {
+     "id": "logo",
+     "type": "logo",
+     "at": {
+      "col": 0,
+      "row": 0,
+      "cols": 2,
+      "rows": 1
+     }
+    },
+    {
+     "id": "headline",
+     "type": "headline",
+     "at": {
+      "col": 0,
+      "row": 8,
+      "cols": 12,
+      "rows": 3
+     }
+    },
+    {
+     "id": "eyebrow",
+     "type": "eyebrow",
+     "at": {
+      "col": 0,
+      "row": 11,
+      "cols": 8,
+      "rows": 1
+     }
+    }
+   ],
+   "sample": {
+    "headline.text": "IT operations, 2026.",
+    "eyebrow.text": "Annual report"
+   },
+   "options": {
+    "headline.valign": "bottom",
+    "headline.size": 220,
+    "eyebrow.valign": "bottom"
+   }
+  },
+  "certificate": {
+   "group": "print",
+   "description": "A certificate on A4: a seal of threads, the label, the name and a line.",
+   "size": "a4",
+   "theme": "light",
+   "blocks": [
+    {
+     "id": "logo",
+     "type": "logo",
+     "at": {
+      "col": 0,
+      "row": 0,
+      "cols": 2,
+      "rows": 1
+     }
+    },
+    {
+     "id": "drawing",
+     "type": "drawing",
+     "at": {
+      "col": 6,
+      "row": 0,
+      "cols": 6,
+      "rows": 4
+     }
+    },
+    {
+     "id": "eyebrow",
+     "type": "eyebrow",
+     "at": {
+      "col": 0,
+      "row": 7,
+      "cols": 8,
+      "rows": 1
+     }
+    },
+    {
+     "id": "name",
+     "type": "headline",
+     "at": {
+      "col": 0,
+      "row": 8,
+      "cols": 12,
+      "rows": 2
+     }
+    },
+    {
+     "id": "body",
+     "type": "body",
+     "at": {
+      "col": 0,
+      "row": 10,
+      "cols": 8,
+      "rows": 2
+     }
+    }
+   ],
+   "sample": {
+    "eyebrow.text": "Certificate of completion",
+    "name.text": "Sam Lee",
+    "body.text": "Security training, level one."
+   },
+   "options": {
+    "drawing.art": "net",
+    "eyebrow.valign": "bottom",
+    "name.valign": "center",
+    "name.size": 200,
+    "body.valign": "bottom"
+   }
+  },
+  "event-badge": {
+   "group": "print",
+   "description": "An event badge: the ribbon, the lettering, the name and the role.",
+   "size": "portrait",
+   "theme": "dark",
+   "blocks": [
+    {
+     "id": "ribbon",
+     "type": "ribbon",
+     "at": {
+      "col": 0,
+      "row": 0,
+      "cols": 12,
+      "rows": 12
+     }
+    },
+    {
+     "id": "logo",
+     "type": "logo",
+     "at": {
+      "col": 0,
+      "row": 0,
+      "cols": 3,
+      "rows": 1
+     }
+    },
+    {
+     "id": "name",
+     "type": "headline",
+     "at": {
+      "col": 0,
+      "row": 8,
+      "cols": 12,
+      "rows": 2
+     }
+    },
+    {
+     "id": "role",
+     "type": "body",
+     "at": {
+      "col": 0,
+      "row": 11,
+      "cols": 12,
+      "rows": 1
+     }
+    }
+   ],
+   "sample": {
+    "name.text": "Sam Lee",
+    "role.text": "IT manager, Acme"
+   },
+   "options": {
+    "name.valign": "bottom",
+    "name.size": 150,
+    "role.valign": "bottom"
+   }
+  },
+  "email-header": {
+   "group": "email",
+   "description": "An email header: the lettering, a headline and the ribbon.",
+   "size": "email",
+   "theme": "dark",
+   "blocks": [
+    {
+     "id": "ribbon",
+     "type": "ribbon",
+     "at": {
+      "col": 0,
+      "row": 0,
+      "cols": 12,
+      "rows": 12
+     }
+    },
+    {
+     "id": "logo",
+     "type": "logo",
+     "at": {
+      "col": 0,
+      "row": 0,
+      "cols": 2,
+      "rows": 4
+     }
+    },
+    {
+     "id": "headline",
+     "type": "headline",
+     "at": {
+      "col": 0,
+      "row": 6,
+      "cols": 9,
+      "rows": 6
+     }
+    }
+   ],
+   "sample": {
+    "headline.text": "What Init fixed this month."
+   },
+   "options": {
+    "headline.valign": "bottom",
+    "headline.size": 40
+   }
+  },
+  "email-signature": {
+   "group": "email",
+   "description": "An email signature: the lettering, the name and the details.",
+   "size": "email-signature",
+   "theme": "light",
+   "blocks": [
+    {
+     "id": "logo",
+     "type": "logo",
+     "at": {
+      "col": 0,
+      "row": 2,
+      "cols": 2,
+      "rows": 8
+     }
+    },
+    {
+     "id": "name",
+     "type": "body",
+     "at": {
+      "col": 4,
+      "row": 1,
+      "cols": 8,
+      "rows": 5
+     }
+    },
+    {
+     "id": "details",
+     "type": "body",
+     "at": {
+      "col": 4,
+      "row": 6,
+      "cols": 8,
+      "rows": 5
+     }
+    }
+   ],
+   "sample": {
+    "name.text": "Sam Lee",
+    "details.text": "IT manager, Acme"
+   },
+   "options": {
+    "name.valign": "bottom"
+   }
+  },
+  "meeting-background": {
+   "group": "background",
+   "description": "A video-call background: the ribbon over the top and right, the lettering small, the middle clear for the person.",
+   "size": "meeting",
+   "theme": "dark",
+   "blocks": [
+    {
+     "id": "ribbon",
+     "type": "ribbon",
+     "at": {
+      "col": 0,
+      "row": 0,
+      "cols": 12,
+      "rows": 12
+     }
+    },
+    {
+     "id": "logo",
+     "type": "logo",
+     "at": {
+      "col": 0,
+      "row": 11,
+      "cols": 1,
+      "rows": 1
+     }
+    }
+   ],
+   "sample": {},
+   "options": {}
+  },
+  "desktop-wallpaper": {
+   "group": "background",
+   "description": "A desktop wallpaper: the ribbon, the lettering small at the foot left.",
+   "size": "desktop",
+   "theme": "dark",
+   "blocks": [
+    {
+     "id": "ribbon",
+     "type": "ribbon",
+     "at": {
+      "col": 0,
+      "row": 0,
+      "cols": 12,
+      "rows": 12
+     }
+    },
+    {
+     "id": "logo",
+     "type": "logo",
+     "at": {
+      "col": 0,
+      "row": 11,
+      "cols": 1,
+      "rows": 1
+     }
+    }
+   ],
+   "sample": {},
+   "options": {}
+  },
+  "phone-wallpaper": {
+   "group": "background",
+   "description": "A phone wallpaper: the ribbon under the clock, the lettering small near the foot.",
+   "size": "phone-wallpaper",
+   "theme": "dark",
+   "blocks": [
+    {
+     "id": "ribbon",
+     "type": "ribbon",
+     "at": {
+      "col": 0,
+      "row": 0,
+      "cols": 12,
+      "rows": 12
+     }
+    },
+    {
+     "id": "logo",
+     "type": "logo",
+     "at": {
+      "col": 5,
+      "row": 9,
+      "cols": 2,
+      "rows": 1
+     }
+    }
+   ],
+   "sample": {},
+   "options": {
+    "logo.align": "center"
+   }
+  }
+ }
+}

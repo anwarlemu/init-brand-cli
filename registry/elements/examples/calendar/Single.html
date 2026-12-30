@@ -1,0 +1,10 @@
+<div class="flex flex-col items-center gap-3">
+  <init-calendar id="first-run" label="First run" value="2026-11-20"></init-calendar>
+  <p id="first-run-line" class="type-caption text-fg-muted" aria-live="polite">Goes live Friday, November 20.</p>
+</div>
+<script type="module">
+  const cal = document.getElementById('first-run')
+  cal.addEventListener('change', () => {
+    document.getElementById('first-run-line').textContent = cal.value ? `Goes live ${cal.value.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}.` : 'Pick a day.'
+  })
+</script>

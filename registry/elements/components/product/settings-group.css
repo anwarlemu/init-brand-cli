@@ -1,0 +1,1 @@
+::slotted(:not(:nth-child(1 of :not([slot])))) { --settings-line: var(--ds-border-hairline); }

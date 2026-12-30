@@ -1,0 +1,107 @@
+{
+  "name": "Init",
+  "bin": "init-ds",
+  "source": "github:anwarlemu/init-brand-cli#release",
+  "registryUrl": "https://init-ds.vercel.app",
+  "site": "https://init.inc",
+  "reference": "https://init.inc",
+  "domain": "init.inc",
+  "framework": "react",
+  "elementPrefix": "init",
+  "assetBase": "/init-ds",
+  "tagline": "Your next IT hire is AI.",
+  "fonts": {
+    "$comment": "DM Sans for everything and DM Mono for keys, ids and code, both OFL (licenses/README.md). use web: the variable files the site serves. use render: static cuts for the image and video renderers.",
+    "files": [
+      {
+        "family": "DM Sans",
+        "weight": 400,
+        "file": "DMSans.woff2",
+        "role": "text",
+        "use": "web",
+        "range": "100 1000",
+        "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+        "license": "licenses/README.md"
+      },
+      {
+        "family": "DM Sans",
+        "weight": 400,
+        "file": "DMSans-ext.woff2",
+        "role": "text",
+        "use": "web",
+        "range": "100 1000",
+        "unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF",
+        "license": "licenses/README.md"
+      },
+      {
+        "family": "DM Mono",
+        "weight": 400,
+        "file": "DMMono.woff2",
+        "role": "mono",
+        "use": "web",
+        "license": "licenses/README.md"
+      },
+      {
+        "family": "DM Sans",
+        "weight": 400,
+        "file": "DMSans-400.woff2",
+        "role": "text",
+        "use": "render",
+        "license": "licenses/README.md"
+      },
+      {
+        "family": "DM Sans",
+        "weight": 500,
+        "file": "DMSans-500.woff2",
+        "role": "text-strong",
+        "use": "render",
+        "license": "licenses/README.md"
+      }
+    ],
+    "css": ""
+  },
+  "icons": {
+    "name": "Phosphor",
+    "packages": [
+      "@phosphor-icons/react",
+      "@phosphor-icons/core",
+      "@phosphor-icons/web",
+      "@phosphor-icons/vue",
+      "phosphor-svelte",
+      "phosphor-react-native"
+    ],
+    "stroke": 1.5
+  },
+  "type": {
+    "caps": false,
+    "bold": false,
+    "buttonCaps": false,
+    "$comment": "Headings are DM Sans 400 with tight tracking; labels, buttons and small heads are 500; nothing is heavier. Sentence case everywhere, nothing in capitals."
+  },
+  "logo": {
+    "source": "The site's lettering (viewBox 359.341 by 200) and the platform's mark (viewBox 32, three bars in a square)",
+    "clearSpace": 0.5,
+    "clearSpaceText": "Keep clear space of at least half the logo's height on every side. Never stretch, outline or redraw it.",
+    "markHeight": {
+      "mark": 1,
+      "horizontal": 1
+    },
+    "minHeight": {
+      "mark": 16,
+      "horizontal": 16
+    },
+    "rules": [
+      "The lettering is in the text color, white on night and blue grounds, blue where it is the only color on the page.",
+      "The mark is the n on a blue square, #4F6AAE. Its corners are never rounded or cut.",
+      "Only the mark moves, and only its three bars: scan while loading, typing while Init writes.",
+      "Never set the mark and the lettering side by side."
+    ]
+  },
+  "groups": {
+    "ui": "Components",
+    "product": "Product",
+    "site": "Site",
+    "visuals": "Brand",
+    "pages": "Pages"
+  }
+}

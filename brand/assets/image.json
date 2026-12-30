@@ -1,0 +1,1618 @@
+{
+ "$comment": "Image templates. The layouts are functions in layouts.mjs; a name with a dollar sign there takes its value from the variant of the theme drawn, and the variants repeat the roles in palette.json. Sample copy is the site's own words and Acme.",
+ "templates": [
+  {
+   "id": "post-statement",
+   "group": "post",
+   "name": "Statement",
+   "description": "The ribbon across the top and one statement at the foot left, as the home page opens.",
+   "slots": {
+    "headline": "Your next IT hire is AI.",
+    "body": "Init takes on complex IT work and finds problems before they reach your team.",
+    "label": ""
+   },
+   "required": [
+    "headline"
+   ],
+   "sizes": [
+    "square",
+    "portrait",
+    "story",
+    "og",
+    "landscape",
+    "linkedin",
+    "linkedin-square",
+    "youtube-thumbnail",
+    "pinterest",
+    "facebook-cover",
+    "facebook",
+    "desktop",
+    "phone-wallpaper",
+    "x-banner",
+    "linkedin-banner",
+    "linkedin-page",
+    "youtube",
+    "email"
+   ],
+   "variants": {
+    "dark": {
+     "scheme": "dark",
+     "ground": "dark:surface",
+     "fg": "white",
+     "soft": "dark:fg-muted",
+     "faint": "dark:fg-faint",
+     "line": "dark:edge",
+     "edge": "dark:edge-strong",
+     "card": "dark:surface-raised",
+     "inset": "dark:surface-subtle",
+     "field": "dark:surface-field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue-light",
+     "mark": "white",
+     "stamp": "blue",
+     "cover": "night",
+     "coverInk": "dark:fg-muted"
+    },
+    "light": {
+     "scheme": "light",
+     "ground": "light:surface",
+     "fg": "night",
+     "soft": "light:fg-muted",
+     "faint": "light:fg-faint",
+     "line": "light:edge",
+     "edge": "light:edge-strong",
+     "card": "white",
+     "inset": "tint",
+     "field": "field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue",
+     "mark": "ink",
+     "stamp": "blue",
+     "cover": "white",
+     "coverInk": "blue"
+    }
+   },
+   "logoAnchors": [
+    "top-left",
+    "top-right"
+   ]
+  },
+  {
+   "id": "post-stamps",
+   "group": "post",
+   "name": "Stamps",
+   "description": "Up to five stamps in a leaning row under a headline, on the dusk gradient. Each is \"Title: line\"; its drawing follows the words. Small stamps show the title only.",
+   "slots": {
+    "headline": "What you can hand to Init.",
+    "stamp-1": "IT security: Renews certificates before they expire.",
+    "stamp-2": "Access: Lets people back in, day or night.",
+    "stamp-3": "Devices: Sets up laptops before day one.",
+    "stamp-4": "Licenses: Frees the seats nobody uses.",
+    "stamp-5": "Servers: Moves files off, then shuts down."
+   },
+   "required": [
+    "headline",
+    "stamp-1"
+   ],
+   "sizes": [
+    "square",
+    "portrait",
+    "story",
+    "og",
+    "landscape",
+    "linkedin",
+    "linkedin-square",
+    "youtube-thumbnail",
+    "pinterest",
+    "facebook-cover",
+    "facebook",
+    "desktop",
+    "phone-wallpaper",
+    "x-banner",
+    "linkedin-banner",
+    "linkedin-page",
+    "youtube",
+    "email"
+   ],
+   "variants": {
+    "dark": {
+     "scheme": "dark",
+     "ground": "dark:surface",
+     "fg": "white",
+     "soft": "dark:fg-muted",
+     "faint": "dark:fg-faint",
+     "line": "dark:edge",
+     "edge": "dark:edge-strong",
+     "card": "dark:surface-raised",
+     "inset": "dark:surface-subtle",
+     "field": "dark:surface-field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue-light",
+     "mark": "white",
+     "stamp": "blue",
+     "cover": "night",
+     "coverInk": "dark:fg-muted"
+    },
+    "light": {
+     "scheme": "light",
+     "ground": "light:surface",
+     "fg": "night",
+     "soft": "light:fg-muted",
+     "faint": "light:fg-faint",
+     "line": "light:edge",
+     "edge": "light:edge-strong",
+     "card": "white",
+     "inset": "tint",
+     "field": "field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue",
+     "mark": "ink",
+     "stamp": "blue",
+     "cover": "white",
+     "coverInk": "blue"
+    }
+   },
+   "logoAnchors": [
+    "top-left"
+   ]
+  },
+  {
+   "id": "post-stamp",
+   "group": "post",
+   "name": "One stamp",
+   "description": "One large stamp beside a statement, on the plain ground.",
+   "slots": {
+    "headline": "Hand Init the tickets nobody wants.",
+    "body": "",
+    "stamp-title": "Access",
+    "stamp-text": "Lets people back in, day or night."
+   },
+   "required": [
+    "headline",
+    "stamp-title"
+   ],
+   "sizes": [
+    "square",
+    "portrait",
+    "story",
+    "og",
+    "landscape",
+    "linkedin",
+    "linkedin-square",
+    "youtube-thumbnail",
+    "pinterest",
+    "facebook-cover",
+    "facebook",
+    "desktop",
+    "phone-wallpaper"
+   ],
+   "variants": {
+    "dark": {
+     "scheme": "dark",
+     "ground": "dark:surface",
+     "fg": "white",
+     "soft": "dark:fg-muted",
+     "faint": "dark:fg-faint",
+     "line": "dark:edge",
+     "edge": "dark:edge-strong",
+     "card": "dark:surface-raised",
+     "inset": "dark:surface-subtle",
+     "field": "dark:surface-field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue-light",
+     "mark": "white",
+     "stamp": "blue",
+     "cover": "night",
+     "coverInk": "dark:fg-muted"
+    },
+    "light": {
+     "scheme": "light",
+     "ground": "light:surface",
+     "fg": "night",
+     "soft": "light:fg-muted",
+     "faint": "light:fg-faint",
+     "line": "light:edge",
+     "edge": "light:edge-strong",
+     "card": "white",
+     "inset": "tint",
+     "field": "field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue",
+     "mark": "ink",
+     "stamp": "blue",
+     "cover": "white",
+     "coverInk": "blue"
+    },
+    "blue": {
+     "scheme": "dark",
+     "ground": "blue",
+     "fg": "white",
+     "soft": "tint",
+     "faint": "tint",
+     "line": "blue-mid",
+     "edge": "blue-mid",
+     "card": "blue-press",
+     "inset": "blue-press",
+     "field": "blue-press",
+     "action": "white",
+     "actionFg": "night",
+     "accent": "white",
+     "mark": "white",
+     "stamp": "ink",
+     "cover": "blue-press",
+     "coverInk": "white"
+    }
+   },
+   "logoAnchors": [
+    "top-left"
+   ],
+   "maxAspect": 2.4
+  },
+  {
+   "id": "post-cover",
+   "group": "post",
+   "name": "Stamp cover",
+   "description": "A stamp the size of the picture with the curl of threads, on the closing gradient, as the footer ends.",
+   "slots": {
+    "headline": "Great infrastructure is invisible.",
+    "body": ""
+   },
+   "required": [
+    "headline"
+   ],
+   "sizes": [
+    "square",
+    "portrait",
+    "story",
+    "og",
+    "landscape",
+    "linkedin",
+    "linkedin-square",
+    "youtube-thumbnail",
+    "pinterest",
+    "facebook-cover",
+    "facebook",
+    "desktop",
+    "phone-wallpaper"
+   ],
+   "variants": {
+    "dark": {
+     "scheme": "dark",
+     "ground": "dark:surface",
+     "fg": "white",
+     "soft": "dark:fg-muted",
+     "faint": "dark:fg-faint",
+     "line": "dark:edge",
+     "edge": "dark:edge-strong",
+     "card": "dark:surface-raised",
+     "inset": "dark:surface-subtle",
+     "field": "dark:surface-field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue-light",
+     "mark": "white",
+     "stamp": "blue",
+     "cover": "night",
+     "coverInk": "dark:fg-muted"
+    },
+    "light": {
+     "scheme": "light",
+     "ground": "light:surface",
+     "fg": "night",
+     "soft": "light:fg-muted",
+     "faint": "light:fg-faint",
+     "line": "light:edge",
+     "edge": "light:edge-strong",
+     "card": "white",
+     "inset": "tint",
+     "field": "field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue",
+     "mark": "ink",
+     "stamp": "blue",
+     "cover": "white",
+     "coverInk": "blue"
+    }
+   },
+   "logoAnchors": [
+    "top-left",
+    "top-right"
+   ],
+   "maxAspect": 2.4
+  },
+  {
+   "id": "post-stat",
+   "group": "post",
+   "name": "Figure",
+   "description": "One figure at the largest step with its line, beside the wave of threads.",
+   "slots": {
+    "value": "39",
+    "label": "certificates renewed before they expired"
+   },
+   "required": [
+    "value"
+   ],
+   "sizes": [
+    "square",
+    "portrait",
+    "story",
+    "og",
+    "landscape",
+    "linkedin",
+    "linkedin-square",
+    "youtube-thumbnail",
+    "pinterest",
+    "facebook-cover",
+    "facebook",
+    "desktop",
+    "phone-wallpaper"
+   ],
+   "variants": {
+    "dark": {
+     "scheme": "dark",
+     "ground": "dark:surface",
+     "fg": "white",
+     "soft": "dark:fg-muted",
+     "faint": "dark:fg-faint",
+     "line": "dark:edge",
+     "edge": "dark:edge-strong",
+     "card": "dark:surface-raised",
+     "inset": "dark:surface-subtle",
+     "field": "dark:surface-field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue-light",
+     "mark": "white",
+     "stamp": "blue",
+     "cover": "night",
+     "coverInk": "dark:fg-muted"
+    },
+    "light": {
+     "scheme": "light",
+     "ground": "light:surface",
+     "fg": "night",
+     "soft": "light:fg-muted",
+     "faint": "light:fg-faint",
+     "line": "light:edge",
+     "edge": "light:edge-strong",
+     "card": "white",
+     "inset": "tint",
+     "field": "field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue",
+     "mark": "ink",
+     "stamp": "blue",
+     "cover": "white",
+     "coverInk": "blue"
+    },
+    "blue": {
+     "scheme": "dark",
+     "ground": "blue",
+     "fg": "white",
+     "soft": "tint",
+     "faint": "tint",
+     "line": "blue-mid",
+     "edge": "blue-mid",
+     "card": "blue-press",
+     "inset": "blue-press",
+     "field": "blue-press",
+     "action": "white",
+     "actionFg": "night",
+     "accent": "white",
+     "mark": "white",
+     "stamp": "ink",
+     "cover": "blue-press",
+     "coverInk": "white"
+    }
+   },
+   "logoAnchors": [
+    "top-left"
+   ],
+   "maxAspect": 2.4
+  },
+  {
+   "id": "post-list",
+   "group": "post",
+   "name": "Checklist",
+   "description": "A headline and up to five lines on thin rules, each with a checked box.",
+   "slots": {
+    "headline": "A full ITSM, and a coworker to run it.",
+    "body": "",
+    "item-1": "Asked",
+    "item-2": "Approved",
+    "item-3": "Done",
+    "item-4": "",
+    "item-5": ""
+   },
+   "required": [
+    "headline",
+    "item-1"
+   ],
+   "sizes": [
+    "square",
+    "portrait",
+    "story",
+    "og",
+    "landscape",
+    "linkedin",
+    "linkedin-square",
+    "youtube-thumbnail",
+    "pinterest",
+    "facebook-cover",
+    "facebook",
+    "desktop",
+    "phone-wallpaper"
+   ],
+   "variants": {
+    "dark": {
+     "scheme": "dark",
+     "ground": "dark:surface",
+     "fg": "white",
+     "soft": "dark:fg-muted",
+     "faint": "dark:fg-faint",
+     "line": "dark:edge",
+     "edge": "dark:edge-strong",
+     "card": "dark:surface-raised",
+     "inset": "dark:surface-subtle",
+     "field": "dark:surface-field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue-light",
+     "mark": "white",
+     "stamp": "blue",
+     "cover": "night",
+     "coverInk": "dark:fg-muted"
+    },
+    "light": {
+     "scheme": "light",
+     "ground": "light:surface",
+     "fg": "night",
+     "soft": "light:fg-muted",
+     "faint": "light:fg-faint",
+     "line": "light:edge",
+     "edge": "light:edge-strong",
+     "card": "white",
+     "inset": "tint",
+     "field": "field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue",
+     "mark": "ink",
+     "stamp": "blue",
+     "cover": "white",
+     "coverInk": "blue"
+    },
+    "blue": {
+     "scheme": "dark",
+     "ground": "blue",
+     "fg": "white",
+     "soft": "tint",
+     "faint": "tint",
+     "line": "blue-mid",
+     "edge": "blue-mid",
+     "card": "blue-press",
+     "inset": "blue-press",
+     "field": "blue-press",
+     "action": "white",
+     "actionFg": "night",
+     "accent": "white",
+     "mark": "white",
+     "stamp": "ink",
+     "cover": "blue-press",
+     "coverInk": "white"
+    }
+   },
+   "logoAnchors": [
+    "top-left",
+    "top-right"
+   ],
+   "maxAspect": 2.4
+  },
+  {
+   "id": "post-steps",
+   "group": "post",
+   "name": "Steps",
+   "description": "A headline and up to five numbered steps on thin rules.",
+   "slots": {
+    "headline": "Hand Init a runbook, like any new hire.",
+    "body": "",
+    "step-1": "Look up the new hire",
+    "step-2": "Create the account",
+    "step-3": "Reserve a laptop",
+    "step-4": "",
+    "step-5": ""
+   },
+   "required": [
+    "headline",
+    "step-1"
+   ],
+   "sizes": [
+    "square",
+    "portrait",
+    "story",
+    "og",
+    "landscape",
+    "linkedin",
+    "linkedin-square",
+    "youtube-thumbnail",
+    "pinterest",
+    "facebook-cover",
+    "facebook",
+    "desktop",
+    "phone-wallpaper"
+   ],
+   "variants": {
+    "dark": {
+     "scheme": "dark",
+     "ground": "dark:surface",
+     "fg": "white",
+     "soft": "dark:fg-muted",
+     "faint": "dark:fg-faint",
+     "line": "dark:edge",
+     "edge": "dark:edge-strong",
+     "card": "dark:surface-raised",
+     "inset": "dark:surface-subtle",
+     "field": "dark:surface-field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue-light",
+     "mark": "white",
+     "stamp": "blue",
+     "cover": "night",
+     "coverInk": "dark:fg-muted"
+    },
+    "light": {
+     "scheme": "light",
+     "ground": "light:surface",
+     "fg": "night",
+     "soft": "light:fg-muted",
+     "faint": "light:fg-faint",
+     "line": "light:edge",
+     "edge": "light:edge-strong",
+     "card": "white",
+     "inset": "tint",
+     "field": "field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue",
+     "mark": "ink",
+     "stamp": "blue",
+     "cover": "white",
+     "coverInk": "blue"
+    },
+    "blue": {
+     "scheme": "dark",
+     "ground": "blue",
+     "fg": "white",
+     "soft": "tint",
+     "faint": "tint",
+     "line": "blue-mid",
+     "edge": "blue-mid",
+     "card": "blue-press",
+     "inset": "blue-press",
+     "field": "blue-press",
+     "action": "white",
+     "actionFg": "night",
+     "accent": "white",
+     "mark": "white",
+     "stamp": "ink",
+     "cover": "blue-press",
+     "coverInk": "white"
+    }
+   },
+   "logoAnchors": [
+    "top-left",
+    "top-right"
+   ],
+   "maxAspect": 2.4
+  },
+  {
+   "id": "post-quote",
+   "group": "post",
+   "name": "Quote",
+   "description": "A quote with the name and role, beside the curl of threads.",
+   "slots": {
+    "quote": "The queue is empty by Monday noon.",
+    "name": "Sam Lee",
+    "role": "IT manager, Acme"
+   },
+   "required": [
+    "quote"
+   ],
+   "sizes": [
+    "square",
+    "portrait",
+    "story",
+    "og",
+    "landscape",
+    "linkedin",
+    "linkedin-square",
+    "youtube-thumbnail",
+    "pinterest",
+    "facebook-cover",
+    "facebook",
+    "desktop",
+    "phone-wallpaper"
+   ],
+   "variants": {
+    "dark": {
+     "scheme": "dark",
+     "ground": "dark:surface",
+     "fg": "white",
+     "soft": "dark:fg-muted",
+     "faint": "dark:fg-faint",
+     "line": "dark:edge",
+     "edge": "dark:edge-strong",
+     "card": "dark:surface-raised",
+     "inset": "dark:surface-subtle",
+     "field": "dark:surface-field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue-light",
+     "mark": "white",
+     "stamp": "blue",
+     "cover": "night",
+     "coverInk": "dark:fg-muted"
+    },
+    "light": {
+     "scheme": "light",
+     "ground": "light:surface",
+     "fg": "night",
+     "soft": "light:fg-muted",
+     "faint": "light:fg-faint",
+     "line": "light:edge",
+     "edge": "light:edge-strong",
+     "card": "white",
+     "inset": "tint",
+     "field": "field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue",
+     "mark": "ink",
+     "stamp": "blue",
+     "cover": "white",
+     "coverInk": "blue"
+    },
+    "blue": {
+     "scheme": "dark",
+     "ground": "blue",
+     "fg": "white",
+     "soft": "tint",
+     "faint": "tint",
+     "line": "blue-mid",
+     "edge": "blue-mid",
+     "card": "blue-press",
+     "inset": "blue-press",
+     "field": "blue-press",
+     "action": "white",
+     "actionFg": "night",
+     "accent": "white",
+     "mark": "white",
+     "stamp": "ink",
+     "cover": "blue-press",
+     "coverInk": "white"
+    }
+   },
+   "logoAnchors": [
+    "top-left"
+   ],
+   "maxAspect": 2.4
+  },
+  {
+   "id": "post-window",
+   "group": "post",
+   "name": "App window",
+   "description": "Your picture in an app window under a statement, with the ribbon behind.",
+   "slots": {
+    "headline": "Dry run every change before it goes live.",
+    "body": ""
+   },
+   "required": [
+    "headline"
+   ],
+   "sizes": [
+    "square",
+    "portrait",
+    "story",
+    "og",
+    "landscape",
+    "linkedin",
+    "linkedin-square",
+    "youtube-thumbnail",
+    "pinterest",
+    "facebook-cover",
+    "facebook",
+    "desktop",
+    "phone-wallpaper"
+   ],
+   "variants": {
+    "dark": {
+     "scheme": "dark",
+     "ground": "dark:surface",
+     "fg": "white",
+     "soft": "dark:fg-muted",
+     "faint": "dark:fg-faint",
+     "line": "dark:edge",
+     "edge": "dark:edge-strong",
+     "card": "dark:surface-raised",
+     "inset": "dark:surface-subtle",
+     "field": "dark:surface-field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue-light",
+     "mark": "white",
+     "stamp": "blue",
+     "cover": "night",
+     "coverInk": "dark:fg-muted"
+    },
+    "light": {
+     "scheme": "light",
+     "ground": "light:surface",
+     "fg": "night",
+     "soft": "light:fg-muted",
+     "faint": "light:fg-faint",
+     "line": "light:edge",
+     "edge": "light:edge-strong",
+     "card": "white",
+     "inset": "tint",
+     "field": "field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue",
+     "mark": "ink",
+     "stamp": "blue",
+     "cover": "white",
+     "coverInk": "blue"
+    }
+   },
+   "logoAnchors": [
+    "top-left"
+   ],
+   "photos": 1,
+   "minPhotos": 1,
+   "maxAspect": 2.4
+  },
+  {
+   "id": "ad-statement",
+   "group": "ad",
+   "name": "Statement ad",
+   "description": "The ribbon, a statement, a line and the button.",
+   "slots": {
+    "headline": "Your next IT hire is AI.",
+    "body": "Init takes on complex IT work and finds problems before they reach your team.",
+    "label": "",
+    "cta": "Get early access"
+   },
+   "required": [
+    "headline"
+   ],
+   "sizes": [
+    "portrait",
+    "square",
+    "story",
+    "linkedin-square",
+    "pinterest",
+    "facebook",
+    "phone-wallpaper",
+    "linkedin",
+    "landscape"
+   ],
+   "variants": {
+    "dark": {
+     "scheme": "dark",
+     "ground": "dark:surface",
+     "fg": "white",
+     "soft": "dark:fg-muted",
+     "faint": "dark:fg-faint",
+     "line": "dark:edge",
+     "edge": "dark:edge-strong",
+     "card": "dark:surface-raised",
+     "inset": "dark:surface-subtle",
+     "field": "dark:surface-field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue-light",
+     "mark": "white",
+     "stamp": "blue",
+     "cover": "night",
+     "coverInk": "dark:fg-muted"
+    },
+    "light": {
+     "scheme": "light",
+     "ground": "light:surface",
+     "fg": "night",
+     "soft": "light:fg-muted",
+     "faint": "light:fg-faint",
+     "line": "light:edge",
+     "edge": "light:edge-strong",
+     "card": "white",
+     "inset": "tint",
+     "field": "field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue",
+     "mark": "ink",
+     "stamp": "blue",
+     "cover": "white",
+     "coverInk": "blue"
+    }
+   },
+   "logoAnchors": [
+    "top-left",
+    "top-right"
+   ]
+  },
+  {
+   "id": "ad-stamp",
+   "group": "ad",
+   "name": "Stamp ad",
+   "description": "One large stamp, a statement and the button.",
+   "slots": {
+    "headline": "Hand Init the tickets nobody wants.",
+    "body": "",
+    "stamp-title": "Access",
+    "stamp-text": "Lets people back in, day or night.",
+    "cta": "Book a demo"
+   },
+   "required": [
+    "headline",
+    "stamp-title"
+   ],
+   "sizes": [
+    "portrait",
+    "square",
+    "story",
+    "linkedin-square",
+    "pinterest",
+    "facebook",
+    "phone-wallpaper",
+    "linkedin",
+    "landscape"
+   ],
+   "variants": {
+    "dark": {
+     "scheme": "dark",
+     "ground": "dark:surface",
+     "fg": "white",
+     "soft": "dark:fg-muted",
+     "faint": "dark:fg-faint",
+     "line": "dark:edge",
+     "edge": "dark:edge-strong",
+     "card": "dark:surface-raised",
+     "inset": "dark:surface-subtle",
+     "field": "dark:surface-field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue-light",
+     "mark": "white",
+     "stamp": "blue",
+     "cover": "night",
+     "coverInk": "dark:fg-muted"
+    },
+    "light": {
+     "scheme": "light",
+     "ground": "light:surface",
+     "fg": "night",
+     "soft": "light:fg-muted",
+     "faint": "light:fg-faint",
+     "line": "light:edge",
+     "edge": "light:edge-strong",
+     "card": "white",
+     "inset": "tint",
+     "field": "field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue",
+     "mark": "ink",
+     "stamp": "blue",
+     "cover": "white",
+     "coverInk": "blue"
+    },
+    "blue": {
+     "scheme": "dark",
+     "ground": "blue",
+     "fg": "white",
+     "soft": "tint",
+     "faint": "tint",
+     "line": "blue-mid",
+     "edge": "blue-mid",
+     "card": "blue-press",
+     "inset": "blue-press",
+     "field": "blue-press",
+     "action": "white",
+     "actionFg": "night",
+     "accent": "white",
+     "mark": "white",
+     "stamp": "ink",
+     "cover": "blue-press",
+     "coverInk": "white"
+    }
+   },
+   "logoAnchors": [
+    "top-left"
+   ],
+   "maxAspect": 2.4
+  },
+  {
+   "id": "ad-window",
+   "group": "ad",
+   "name": "App window ad",
+   "description": "Your picture in an app window, a statement and the button.",
+   "slots": {
+    "headline": "Dry run every change before it goes live.",
+    "body": "",
+    "cta": "Book a demo"
+   },
+   "required": [
+    "headline"
+   ],
+   "sizes": [
+    "portrait",
+    "square",
+    "story",
+    "linkedin-square",
+    "pinterest",
+    "facebook",
+    "phone-wallpaper",
+    "linkedin",
+    "landscape"
+   ],
+   "variants": {
+    "dark": {
+     "scheme": "dark",
+     "ground": "dark:surface",
+     "fg": "white",
+     "soft": "dark:fg-muted",
+     "faint": "dark:fg-faint",
+     "line": "dark:edge",
+     "edge": "dark:edge-strong",
+     "card": "dark:surface-raised",
+     "inset": "dark:surface-subtle",
+     "field": "dark:surface-field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue-light",
+     "mark": "white",
+     "stamp": "blue",
+     "cover": "night",
+     "coverInk": "dark:fg-muted"
+    },
+    "light": {
+     "scheme": "light",
+     "ground": "light:surface",
+     "fg": "night",
+     "soft": "light:fg-muted",
+     "faint": "light:fg-faint",
+     "line": "light:edge",
+     "edge": "light:edge-strong",
+     "card": "white",
+     "inset": "tint",
+     "field": "field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue",
+     "mark": "ink",
+     "stamp": "blue",
+     "cover": "white",
+     "coverInk": "blue"
+    }
+   },
+   "logoAnchors": [
+    "top-left"
+   ],
+   "photos": 1,
+   "minPhotos": 1,
+   "maxAspect": 2.4
+  },
+  {
+   "id": "ad-offer",
+   "group": "ad",
+   "name": "Offer ad",
+   "description": "A headline over a card with the plan, the price, a line and the button.",
+   "slots": {
+    "headline": "Your next IT hire is AI.",
+    "plan": "Early access",
+    "price": "$0 to start",
+    "body": "Try it on one team first.",
+    "cta": "Get early access"
+   },
+   "required": [
+    "headline",
+    "price"
+   ],
+   "sizes": [
+    "portrait",
+    "square",
+    "story",
+    "linkedin-square",
+    "pinterest",
+    "facebook",
+    "phone-wallpaper",
+    "linkedin",
+    "landscape"
+   ],
+   "variants": {
+    "dark": {
+     "scheme": "dark",
+     "ground": "dark:surface",
+     "fg": "white",
+     "soft": "dark:fg-muted",
+     "faint": "dark:fg-faint",
+     "line": "dark:edge",
+     "edge": "dark:edge-strong",
+     "card": "dark:surface-raised",
+     "inset": "dark:surface-subtle",
+     "field": "dark:surface-field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue-light",
+     "mark": "white",
+     "stamp": "blue",
+     "cover": "night",
+     "coverInk": "dark:fg-muted"
+    },
+    "light": {
+     "scheme": "light",
+     "ground": "light:surface",
+     "fg": "night",
+     "soft": "light:fg-muted",
+     "faint": "light:fg-faint",
+     "line": "light:edge",
+     "edge": "light:edge-strong",
+     "card": "white",
+     "inset": "tint",
+     "field": "field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue",
+     "mark": "ink",
+     "stamp": "blue",
+     "cover": "white",
+     "coverInk": "blue"
+    }
+   },
+   "logoAnchors": [
+    "top-left",
+    "top-right"
+   ],
+   "maxAspect": 2.4
+  },
+  {
+   "id": "banner-statement",
+   "group": "banner",
+   "name": "Statement banner",
+   "description": "The ribbon and one statement, for profile and page headers.",
+   "slots": {
+    "headline": "Your next IT hire is AI.",
+    "body": ""
+   },
+   "required": [
+    "headline"
+   ],
+   "sizes": [
+    "x-banner",
+    "linkedin-banner",
+    "linkedin-page",
+    "youtube",
+    "email",
+    "square",
+    "portrait",
+    "story",
+    "og",
+    "landscape",
+    "linkedin",
+    "linkedin-square",
+    "youtube-thumbnail",
+    "pinterest",
+    "facebook-cover",
+    "facebook",
+    "desktop",
+    "phone-wallpaper",
+    "ad-728x90",
+    "ad-970x250"
+   ],
+   "variants": {
+    "dark": {
+     "scheme": "dark",
+     "ground": "dark:surface",
+     "fg": "white",
+     "soft": "dark:fg-muted",
+     "faint": "dark:fg-faint",
+     "line": "dark:edge",
+     "edge": "dark:edge-strong",
+     "card": "dark:surface-raised",
+     "inset": "dark:surface-subtle",
+     "field": "dark:surface-field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue-light",
+     "mark": "white",
+     "stamp": "blue",
+     "cover": "night",
+     "coverInk": "dark:fg-muted"
+    },
+    "light": {
+     "scheme": "light",
+     "ground": "light:surface",
+     "fg": "night",
+     "soft": "light:fg-muted",
+     "faint": "light:fg-faint",
+     "line": "light:edge",
+     "edge": "light:edge-strong",
+     "card": "white",
+     "inset": "tint",
+     "field": "field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue",
+     "mark": "ink",
+     "stamp": "blue",
+     "cover": "white",
+     "coverInk": "blue"
+    }
+   },
+   "logoAnchors": [
+    "top-left",
+    "top-right"
+   ]
+  },
+  {
+   "id": "banner-stamps",
+   "group": "banner",
+   "name": "Stamps banner",
+   "description": "A statement on the left, the row of stamps on the right. Small stamps show the title only.",
+   "slots": {
+    "headline": "What you can hand to Init.",
+    "stamp-1": "IT security: Renews certificates before they expire.",
+    "stamp-2": "Access: Lets people back in, day or night.",
+    "stamp-3": "Devices: Sets up laptops before day one.",
+    "stamp-4": "Licenses: Frees the seats nobody uses.",
+    "stamp-5": "Servers: Moves files off, then shuts down."
+   },
+   "required": [
+    "headline",
+    "stamp-1"
+   ],
+   "sizes": [
+    "x-banner",
+    "linkedin-banner",
+    "linkedin-page",
+    "youtube",
+    "email",
+    "square",
+    "portrait",
+    "story",
+    "og",
+    "landscape",
+    "linkedin",
+    "linkedin-square",
+    "youtube-thumbnail",
+    "pinterest",
+    "facebook-cover",
+    "facebook",
+    "desktop",
+    "phone-wallpaper",
+    "ad-970x250"
+   ],
+   "variants": {
+    "dark": {
+     "scheme": "dark",
+     "ground": "dark:surface",
+     "fg": "white",
+     "soft": "dark:fg-muted",
+     "faint": "dark:fg-faint",
+     "line": "dark:edge",
+     "edge": "dark:edge-strong",
+     "card": "dark:surface-raised",
+     "inset": "dark:surface-subtle",
+     "field": "dark:surface-field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue-light",
+     "mark": "white",
+     "stamp": "blue",
+     "cover": "night",
+     "coverInk": "dark:fg-muted"
+    },
+    "light": {
+     "scheme": "light",
+     "ground": "light:surface",
+     "fg": "night",
+     "soft": "light:fg-muted",
+     "faint": "light:fg-faint",
+     "line": "light:edge",
+     "edge": "light:edge-strong",
+     "card": "white",
+     "inset": "tint",
+     "field": "field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue",
+     "mark": "ink",
+     "stamp": "blue",
+     "cover": "white",
+     "coverInk": "blue"
+    }
+   },
+   "logoAnchors": [
+    "top-left"
+   ]
+  },
+  {
+   "id": "avatar",
+   "group": "logo",
+   "name": "Avatar",
+   "description": "The mark on a flat ground, for profile pictures.",
+   "slots": {},
+   "required": [],
+   "sizes": [
+    "avatar"
+   ],
+   "variants": {
+    "blue": {
+     "scheme": "dark",
+     "ground": "blue",
+     "fg": "white",
+     "soft": "tint",
+     "faint": "tint",
+     "line": "blue-mid",
+     "edge": "blue-mid",
+     "card": "blue-press",
+     "inset": "blue-press",
+     "field": "blue-press",
+     "action": "white",
+     "actionFg": "night",
+     "accent": "white",
+     "mark": "white",
+     "stamp": "ink",
+     "cover": "blue-press",
+     "coverInk": "white"
+    },
+    "dark": {
+     "scheme": "dark",
+     "ground": "dark:surface",
+     "fg": "white",
+     "soft": "dark:fg-muted",
+     "faint": "dark:fg-faint",
+     "line": "dark:edge",
+     "edge": "dark:edge-strong",
+     "card": "dark:surface-raised",
+     "inset": "dark:surface-subtle",
+     "field": "dark:surface-field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue-light",
+     "mark": "white",
+     "stamp": "blue",
+     "cover": "night",
+     "coverInk": "dark:fg-muted"
+    },
+    "light": {
+     "scheme": "light",
+     "ground": "light:surface",
+     "fg": "night",
+     "soft": "light:fg-muted",
+     "faint": "light:fg-faint",
+     "line": "light:edge",
+     "edge": "light:edge-strong",
+     "card": "white",
+     "inset": "tint",
+     "field": "field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue",
+     "mark": "ink",
+     "stamp": "blue",
+     "cover": "white",
+     "coverInk": "blue"
+    }
+   }
+  },
+  {
+   "id": "logo-background",
+   "group": "logo",
+   "name": "Logo tile",
+   "description": "The lettering on an approved ground.",
+   "slots": {},
+   "required": [],
+   "sizes": [
+    "tile"
+   ],
+   "variants": {
+    "dark": {
+     "scheme": "dark",
+     "ground": "dark:surface",
+     "fg": "white",
+     "soft": "dark:fg-muted",
+     "faint": "dark:fg-faint",
+     "line": "dark:edge",
+     "edge": "dark:edge-strong",
+     "card": "dark:surface-raised",
+     "inset": "dark:surface-subtle",
+     "field": "dark:surface-field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue-light",
+     "mark": "white",
+     "stamp": "blue",
+     "cover": "night",
+     "coverInk": "dark:fg-muted"
+    },
+    "light": {
+     "scheme": "light",
+     "ground": "light:surface",
+     "fg": "night",
+     "soft": "light:fg-muted",
+     "faint": "light:fg-faint",
+     "line": "light:edge",
+     "edge": "light:edge-strong",
+     "card": "white",
+     "inset": "tint",
+     "field": "field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue",
+     "mark": "ink",
+     "stamp": "blue",
+     "cover": "white",
+     "coverInk": "blue"
+    },
+    "blue": {
+     "scheme": "dark",
+     "ground": "blue",
+     "fg": "white",
+     "soft": "tint",
+     "faint": "tint",
+     "line": "blue-mid",
+     "edge": "blue-mid",
+     "card": "blue-press",
+     "inset": "blue-press",
+     "field": "blue-press",
+     "action": "white",
+     "actionFg": "night",
+     "accent": "white",
+     "mark": "white",
+     "stamp": "ink",
+     "cover": "blue-press",
+     "coverInk": "white"
+    }
+   }
+  },
+  {
+   "id": "logo-primary",
+   "group": "logo",
+   "name": "Primary logo",
+   "description": "The lettering centered on an approved ground.",
+   "slots": {},
+   "required": [],
+   "sizes": [
+    "primary",
+    "og",
+    "linkedin",
+    "youtube-thumbnail",
+    "pinterest",
+    "facebook-cover",
+    "facebook",
+    "ad-300x250",
+    "ad-336x280",
+    "ad-728x90",
+    "ad-300x600",
+    "ad-160x600",
+    "ad-970x250",
+    "desktop",
+    "phone-wallpaper"
+   ],
+   "variants": {
+    "dark": {
+     "scheme": "dark",
+     "ground": "dark:surface",
+     "fg": "white",
+     "soft": "dark:fg-muted",
+     "faint": "dark:fg-faint",
+     "line": "dark:edge",
+     "edge": "dark:edge-strong",
+     "card": "dark:surface-raised",
+     "inset": "dark:surface-subtle",
+     "field": "dark:surface-field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue-light",
+     "mark": "white",
+     "stamp": "blue",
+     "cover": "night",
+     "coverInk": "dark:fg-muted"
+    },
+    "light": {
+     "scheme": "light",
+     "ground": "light:surface",
+     "fg": "night",
+     "soft": "light:fg-muted",
+     "faint": "light:fg-faint",
+     "line": "light:edge",
+     "edge": "light:edge-strong",
+     "card": "white",
+     "inset": "tint",
+     "field": "field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue",
+     "mark": "ink",
+     "stamp": "blue",
+     "cover": "white",
+     "coverInk": "blue"
+    },
+    "blue": {
+     "scheme": "dark",
+     "ground": "blue",
+     "fg": "white",
+     "soft": "tint",
+     "faint": "tint",
+     "line": "blue-mid",
+     "edge": "blue-mid",
+     "card": "blue-press",
+     "inset": "blue-press",
+     "field": "blue-press",
+     "action": "white",
+     "actionFg": "night",
+     "accent": "white",
+     "mark": "white",
+     "stamp": "ink",
+     "cover": "blue-press",
+     "coverInk": "white"
+    }
+   }
+  },
+  {
+   "id": "og",
+   "group": "derived",
+   "name": "Share image",
+   "description": "The share image: the ribbon with the headline, or the lettering alone without one.",
+   "slots": {
+    "headline": "",
+    "body": ""
+   },
+   "required": [],
+   "sizes": [
+    "og",
+    "square",
+    "portrait",
+    "story",
+    "landscape",
+    "linkedin",
+    "linkedin-square",
+    "youtube-thumbnail",
+    "pinterest",
+    "facebook-cover",
+    "facebook",
+    "desktop",
+    "phone-wallpaper",
+    "x-banner",
+    "linkedin-banner",
+    "linkedin-page",
+    "youtube",
+    "email",
+    "ad-970x250"
+   ],
+   "variants": {
+    "dark": {
+     "scheme": "dark",
+     "ground": "dark:surface",
+     "fg": "white",
+     "soft": "dark:fg-muted",
+     "faint": "dark:fg-faint",
+     "line": "dark:edge",
+     "edge": "dark:edge-strong",
+     "card": "dark:surface-raised",
+     "inset": "dark:surface-subtle",
+     "field": "dark:surface-field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue-light",
+     "mark": "white",
+     "stamp": "blue",
+     "cover": "night",
+     "coverInk": "dark:fg-muted"
+    },
+    "light": {
+     "scheme": "light",
+     "ground": "light:surface",
+     "fg": "night",
+     "soft": "light:fg-muted",
+     "faint": "light:fg-faint",
+     "line": "light:edge",
+     "edge": "light:edge-strong",
+     "card": "white",
+     "inset": "tint",
+     "field": "field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue",
+     "mark": "ink",
+     "stamp": "blue",
+     "cover": "white",
+     "coverInk": "blue"
+    }
+   },
+   "logoAnchors": [
+    "top-left",
+    "top-right"
+   ]
+  },
+  {
+   "id": "story",
+   "group": "derived",
+   "name": "Story",
+   "description": "The ribbon, a statement and the button inside the story safe area.",
+   "slots": {
+    "headline": "Your next IT hire is AI.",
+    "body": "Init takes on complex IT work and finds problems before they reach your team.",
+    "label": "",
+    "cta": "Get early access"
+   },
+   "required": [
+    "headline"
+   ],
+   "sizes": [
+    "story",
+    "portrait",
+    "square",
+    "linkedin-square",
+    "pinterest",
+    "facebook",
+    "phone-wallpaper"
+   ],
+   "variants": {
+    "dark": {
+     "scheme": "dark",
+     "ground": "dark:surface",
+     "fg": "white",
+     "soft": "dark:fg-muted",
+     "faint": "dark:fg-faint",
+     "line": "dark:edge",
+     "edge": "dark:edge-strong",
+     "card": "dark:surface-raised",
+     "inset": "dark:surface-subtle",
+     "field": "dark:surface-field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue-light",
+     "mark": "white",
+     "stamp": "blue",
+     "cover": "night",
+     "coverInk": "dark:fg-muted"
+    },
+    "light": {
+     "scheme": "light",
+     "ground": "light:surface",
+     "fg": "night",
+     "soft": "light:fg-muted",
+     "faint": "light:fg-faint",
+     "line": "light:edge",
+     "edge": "light:edge-strong",
+     "card": "white",
+     "inset": "tint",
+     "field": "field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue",
+     "mark": "ink",
+     "stamp": "blue",
+     "cover": "white",
+     "coverInk": "blue"
+    }
+   },
+   "logoAnchors": [
+    "top-left",
+    "top-right"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+:host { @apply relative block overscroll-contain overflow-x-hidden overflow-y-auto; }
+:host([axis="x"]) { @apply overflow-x-auto overflow-y-hidden; }
+:host([axis="both"]) { @apply overflow-auto; }
+:host { scrollbar-width: thin; scrollbar-color: var(--ds-color-neutral-5) transparent; }
+:host(:focus-visible) { outline-offset: calc(var(--ds-border-focus) * -1) !important; }

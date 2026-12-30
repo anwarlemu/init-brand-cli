@@ -1,0 +1,13 @@
+.ds-logo-bar { transform-box: fill-box; transform-origin: 50% 100%; }
+.ds-logo-bar:nth-of-type(3) { transform-origin: 50% 50%; }
+[data-loop='scan'] .ds-logo-bar { animation: ds-logo-scan 1800ms var(--ds-easing-in-out) infinite; }
+[data-loop='scan'] .ds-logo-bar:nth-of-type(3) { animation-delay: 160ms; }
+[data-loop='scan'] .ds-logo-bar:nth-of-type(4) { animation-delay: 320ms; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-loop='typing'] .ds-logo-bar { animation: ds-logo-typing 2400ms var(--ds-easing-in-out) infinite; }
+  [data-loop='typing'] .ds-logo-bar:nth-of-type(3) { animation-name: ds-logo-typing-arch; animation-delay: 80ms; }
+  [data-loop='typing'] .ds-logo-bar:nth-of-type(4) { animation-delay: 160ms; }
+}
+@keyframes ds-logo-scan { 0%, 60%, 100% { opacity: 0.4; } 12%, 32% { opacity: 1; } }
+@keyframes ds-logo-typing { 0%, 100% { transform: none; } 12%, 46%, 88% { transform: scaleY(0.22); } 30% { transform: translateY(-3.5px) scaleY(0.22); } }
+@keyframes ds-logo-typing-arch { 0%, 100% { transform: none; } 12%, 46%, 88% { transform: translateY(14px) scaleX(0.364); } 30% { transform: translateY(10.5px) scaleX(0.364); } }

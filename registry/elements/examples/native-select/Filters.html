@@ -1,0 +1,19 @@
+<div class="grid w-full max-w-120 gap-4 sm:grid-cols-2">
+  <div class="flex flex-col gap-2">
+    <label for="native-select-team" class="type-label text-fg-soft">Team</label>
+    <init-native-select id="native-select-team" name="team" value="owners" aria-label="Team">
+      <option value="all">All teams</option>
+      <option value="owners">Access</option>
+      <option value="devices">Devices</option>
+      <option value="build">Servers</option>
+    </init-native-select>
+  </div>
+  <div class="flex flex-col gap-2">
+    <label for="native-select-range" class="type-label text-fg-soft">Longer than</label>
+    <init-native-select id="native-select-range" name="range" value="30" aria-label="Longer than">
+      <option value="7">Two weeks</option>
+      <option value="30">A month</option>
+      <option value="90">A quarter</option>
+    </init-native-select>
+  </div>
+</div>

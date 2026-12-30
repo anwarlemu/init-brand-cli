@@ -1,0 +1,25 @@
+<div class="min-h-72">
+  <init-menubar label="Runbook">
+    <init-menubar-menu label="Runbook">
+      <init-menubar-item shortcut="⌘N"><i data-icon="folder-plus" data-size="16" class="shrink-0 text-fg-muted" aria-hidden="true"></i>New runbook</init-menubar-item>
+      <init-menubar-item><i data-icon="copy" data-size="16" class="shrink-0 text-fg-muted" aria-hidden="true"></i>Duplicate</init-menubar-item>
+      <init-menubar-item><i data-icon="download-simple" data-size="16" class="shrink-0 text-fg-muted" aria-hidden="true"></i>Export as PDF</init-menubar-item>
+      <init-menubar-separator></init-menubar-separator>
+      <init-menubar-item danger><i data-icon="trash" data-size="16" class="shrink-0" aria-hidden="true"></i>Archive runbook</init-menubar-item>
+    </init-menubar-menu>
+    <init-menubar-menu label="View">
+      <init-menubar-label>Sort runs</init-menubar-label>
+      <init-menubar-item item-role="menuitemradio" data-sort="newest" checked>Newest first</init-menubar-item>
+      <init-menubar-item item-role="menuitemradio" data-sort="longest">Longest running</init-menubar-item>
+      <init-menubar-item item-role="menuitemradio" data-sort="comments">Most steps</init-menubar-item>
+    </init-menubar-menu>
+    <init-menubar-menu label="Share">
+      <init-menubar-item><i data-icon="link" data-size="16" class="shrink-0 text-fg-muted" aria-hidden="true"></i>Copy link</init-menubar-item>
+      <init-menubar-item><i data-icon="user-plus" data-size="16" class="shrink-0 text-fg-muted" aria-hidden="true"></i>Invite a teammate</init-menubar-item>
+    </init-menubar-menu>
+  </init-menubar>
+</div>
+<script type="module">
+  const rows = document.querySelectorAll('init-menubar-item[data-sort]')
+  for (const row of rows) row.addEventListener('select', () => { for (const r of rows) r.checked = r === row })
+</script>

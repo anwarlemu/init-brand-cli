@@ -1,0 +1,42 @@
+<div class="min-h-80 w-full max-w-120">
+  <init-context-menu label="Run" id="run-menu">
+    <ul class="flex flex-col gap-1">
+      <li data-context="sc_8f2k1" tabindex="0" class="flex h-row items-center gap-3 px-3 outline-none transition-[background-color] duration-160 ease-standard hover:bg-surface-raised focus-visible:bg-surface-raised focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-edge-focus">
+        <i data-icon="image" data-size="16" class="shrink-0 text-fg-muted" aria-hidden="true"></i>
+        <span class="min-w-0 flex-1 truncate type-ui">VPN access, New hire setup</span>
+        <span class="type-caption text-fg-muted max-sm:hidden">Run log</span>
+      </li>
+      <li data-context="sc_3m9q7" tabindex="0" class="flex h-row items-center gap-3 px-3 outline-none transition-[background-color] duration-160 ease-standard hover:bg-surface-raised focus-visible:bg-surface-raised focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-edge-focus">
+        <i data-icon="image" data-size="16" class="shrink-0 text-fg-muted" aria-hidden="true"></i>
+        <span class="min-w-0 flex-1 truncate type-ui">Disk space, Laptop checks</span>
+        <span class="type-caption text-fg-muted max-sm:hidden">Check</span>
+      </li>
+      <li data-context="sc_5t0x2" tabindex="0" class="flex h-row items-center gap-3 px-3 outline-none transition-[background-color] duration-160 ease-standard hover:bg-surface-raised focus-visible:bg-surface-raised focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-edge-focus">
+        <i data-icon="image" data-size="16" class="shrink-0 text-fg-muted" aria-hidden="true"></i>
+        <span class="min-w-0 flex-1 truncate type-ui">Unused seats, License cleanup</span>
+        <span class="type-caption text-fg-muted max-sm:hidden">Run log</span>
+      </li>
+    </ul>
+    <init-menu-label slot="menu"><span class="truncate" data-format></span></init-menu-label>
+    <init-menu-item slot="menu" data-note="Opened"><i data-icon="arrow-square-out" data-size="16" class="shrink-0 text-fg-muted" aria-hidden="true"></i>Open</init-menu-item>
+    <init-menu-item slot="menu" data-note="Copied link"><i data-icon="copy" data-size="16" class="shrink-0 text-fg-muted" aria-hidden="true"></i>Copy link</init-menu-item>
+    <init-menu-item slot="menu" data-note="Saved"><i data-icon="bookmark-simple" data-size="16" class="shrink-0 text-fg-muted" aria-hidden="true"></i>Move to another runbook</init-menu-item>
+    <init-menu-separator slot="menu"></init-menu-separator>
+    <init-menu-item slot="menu" danger data-note="Removed"><i data-icon="trash" data-size="16" class="shrink-0" aria-hidden="true"></i>Remove from runbook</init-menu-item>
+  </init-context-menu>
+  <p id="run-last" class="mt-3 type-caption text-fg-muted" aria-live="polite">Right-click a run, or focus it and press Shift+F10.</p>
+</div>
+<script type="module">
+  // The menu names the kind of run it opened for; each row says what it did under the list.
+  const menu = document.getElementById('run-menu')
+  let row
+  menu.addEventListener('open', (event) => {
+    row = menu.querySelector(`[data-context="${event.detail.context}"]`)
+    menu.querySelector('[data-format]').textContent = row?.querySelector('.type-caption')?.textContent ?? ''
+  })
+  for (const item of menu.querySelectorAll('[data-note]')) {
+    item.addEventListener('select', () => {
+      document.getElementById('run-last').textContent = `${item.dataset.note}: ${row?.querySelector('.truncate')?.textContent ?? ''}`
+    })
+  }
+</script>

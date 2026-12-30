@@ -1,0 +1,22 @@
+import { cn } from '@/react/lib/cn'
+
+export interface SeparatorProps {
+  /** Across (horizontal) or down (vertical, it stretches to its row's height). */
+  orientation?: 'horizontal' | 'vertical'
+  /** A real separator for assistive tech, not only a line. */
+  semantic?: boolean
+  className?: string
+}
+
+export function Separator({ orientation = 'horizontal', semantic, className }: SeparatorProps) {
+  return (
+    <div
+      data-ds="separator"
+      role={semantic ? 'separator' : 'none'}
+      aria-orientation={semantic ? orientation : undefined}
+      className={cn('shrink-0 bg-edge', orientation === 'vertical' ? 'w-px self-stretch' : 'h-px w-full', className)}
+    />
+  )
+}
+
+export default Separator

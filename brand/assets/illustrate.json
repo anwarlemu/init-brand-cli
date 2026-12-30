@@ -1,0 +1,62 @@
+{
+ "$comment": "illustrate: the brand's own imagery as files. Styles, each with its source. brand/illustration.md holds the rules.",
+ "styles": {
+  "ribbon": {
+   "name": "Ribbon",
+   "from": "The site's moving background (components/home/ribbon.js, effect 2)",
+   "description": "The ribbon of threads with its grain, on the theme's ground or one of the gradients. --route is the way it runs, --sky the gradient behind it.",
+   "size": [
+    1920,
+    1080
+   ],
+   "image": false
+  },
+  "sky": {
+   "name": "Gradient",
+   "from": "The section grounds of the home page (lead, dusk, dawn, day, evening, close, foot)",
+   "description": "One of the site's gradients alone. --sky names it.",
+   "size": [
+    1920,
+    1080
+   ],
+   "image": false
+  },
+  "drawing": {
+   "name": "Thread drawing",
+   "from": "The objects on the use case stamps, the waves on the sign-up stamps, the curl of the footer and the seals of the trust panel",
+   "description": "One thread drawing: an object, a wave, the curl or a seal (--art), or your own object (--parts, a list of solids as JSON). --turn turns an object.",
+   "size": [
+    1080,
+    1080
+   ],
+   "image": false
+  },
+  "stamp": {
+   "name": "Stamp",
+   "from": "The use case stamps (components/home/Stamps)",
+   "description": "One perforated stamp with a drawing; --words \"Title: line\" sets its copy, --tone its color.",
+   "size": [
+    1080,
+    1350
+   ],
+   "image": false
+  },
+  "stamps": {
+   "name": "Stamp row",
+   "from": "The use case section: five leaning stamps on the dusk gradient",
+   "description": "Up to five leaning stamps in a row on a gradient, one per --words \"Title: line\"; the drawings follow the words or --art.",
+   "size": [
+    1920,
+    1080
+   ],
+   "image": false
+  }
+ },
+ "words": [
+  "IT security: Renews certificates before they expire.",
+  "Access: Lets people back in, day or night.",
+  "Devices: Sets up laptops before day one.",
+  "Licenses: Frees the seats nobody uses.",
+  "Servers: Moves everything off, then shuts it down."
+ ]
+}

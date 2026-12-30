@@ -1,0 +1,2 @@
+:host { @apply block shrink-0 bg-edge h-px w-full; }
+:host([orientation="vertical"]) { @apply h-auto w-px self-stretch; }

@@ -1,0 +1,15 @@
+<div class="flex w-120 max-w-full flex-col gap-3">
+  <init-command id="command-menu" label="Commands" placeholder="Type a command or search" groups='[{"heading":"Go to","items":[{"id":"search","label":"Search runbooks","shortcut":"/"},{"id":"message","label":"New message","keywords":["person","lead"]},{"id":"runbooks","label":"Runbooks"}]},{"heading":"Runbooks","items":[{"id":"onboarding","label":"New hire setup"},{"id":"dashboard","label":"Laptop checks"}]},{"heading":"Settings","items":[{"id":"billing","label":"Billing","keywords":["plan","invoice"],"shortcut":"⌘B"},{"id":"team","label":"Team","disabled":true}]}]'>
+    <span slot="icon-search" class="contents"><i data-icon="magnifying-glass" data-size="16"></i></span>
+    <span slot="icon-enquiry" class="contents"><i data-icon="buildings" data-size="16"></i></span>
+    <span slot="icon-projects" class="contents"><i data-icon="bookmark-simple" data-size="16"></i></span>
+    <span slot="icon-billing" class="contents"><i data-icon="credit-card" data-size="16"></i></span>
+    <span slot="icon-team" class="contents"><i data-icon="users" data-size="16"></i></span>
+  </init-command>
+  <p id="command-menu-ran" class="type-caption text-fg-muted" aria-live="polite">Team needs an admin.</p>
+</div>
+<script type="module">
+  document.getElementById('command-menu').addEventListener('select', (e) => {
+    document.getElementById('command-menu-ran').textContent = `Ran: ${e.detail.label}.`
+  })
+</script>

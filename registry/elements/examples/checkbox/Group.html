@@ -1,0 +1,24 @@
+<fieldset id="format-group" class="flex flex-col">
+  <legend class="mb-2 type-label text-fg-muted">Team</legend>
+  <init-checkbox data-all label="All teams" indeterminate></init-checkbox>
+  <div class="flex flex-col pl-7">
+    <init-checkbox data-format label="Access" checked></init-checkbox>
+    <init-checkbox data-format label="Devices"></init-checkbox>
+    <init-checkbox data-format label="Licenses"></init-checkbox>
+  </div>
+</fieldset>
+<script type="module">
+  const group = document.getElementById('format-group')
+  const all = group.querySelector('[data-all]')
+  const formats = [...group.querySelectorAll('[data-format]')]
+  const sync = () => {
+    const on = formats.filter((f) => f.checked).length
+    all.checked = on === formats.length
+    all.indeterminate = on > 0 && on < formats.length
+  }
+  all.addEventListener('checked-change', (e) => {
+    for (const f of formats) f.checked = e.detail.value
+    sync()
+  })
+  for (const f of formats) f.addEventListener('checked-change', sync)
+</script>

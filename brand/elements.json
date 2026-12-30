@@ -1,0 +1,599 @@
+{
+ "$comment": "How apply restyles an app: the role each color becomes, and for each kind of element the library item it takes its look from (recipes are the library components' own classes). Read by src/convert and src/install; no brand values live in src/.",
+ "roles": {
+  "bg": {
+   "neutral": [
+    [
+     0.995,
+     "surface-raised"
+    ],
+    [
+     0.94,
+     "surface-sunken"
+    ],
+    [
+     0.86,
+     "surface-subtle"
+    ],
+    [
+     0.55,
+     "edge-strong"
+    ],
+    [
+     0.3,
+     "fg-muted"
+    ],
+    [
+     0,
+     "surface-inverse"
+    ]
+   ],
+   "accent": [
+    [
+     0.86,
+     "surface-info"
+    ],
+    [
+     0.7,
+     "surface-subtle"
+    ],
+    [
+     0,
+     "action-primary"
+    ]
+   ],
+   "danger": [
+    [
+     0.86,
+     "surface-danger"
+    ],
+    [
+     0,
+     "action-danger"
+    ]
+   ],
+   "success": [
+    [
+     0.86,
+     "surface-success"
+    ],
+    [
+     0,
+     "fg-success"
+    ]
+   ],
+   "warning": [
+    [
+     0.86,
+     "surface-caution"
+    ],
+    [
+     0,
+     "fg-caution"
+    ]
+   ]
+  },
+  "text": {
+   "neutral": [
+    [
+     0.95,
+     "fg-inverse"
+    ],
+    [
+     0.75,
+     "fg-inverse/70"
+    ],
+    [
+     0.55,
+     "fg-faint"
+    ],
+    [
+     0.4,
+     "fg-muted"
+    ],
+    [
+     0.22,
+     "fg-soft"
+    ],
+    [
+     0,
+     "fg"
+    ]
+   ],
+   "accent": [
+    [
+     0.75,
+     "fg-inverse"
+    ],
+    [
+     0,
+     "fg-accent"
+    ]
+   ],
+   "danger": [
+    [
+     0.75,
+     "fg-inverse"
+    ],
+    [
+     0,
+     "fg-danger"
+    ]
+   ],
+   "success": [
+    [
+     0.75,
+     "fg-inverse"
+    ],
+    [
+     0,
+     "fg-success"
+    ]
+   ],
+   "warning": [
+    [
+     0.75,
+     "fg-inverse"
+    ],
+    [
+     0,
+     "fg-caution"
+    ]
+   ]
+  },
+  "border": {
+   "neutral": [
+    [
+     0.88,
+     "edge"
+    ],
+    [
+     0.6,
+     "edge-strong"
+    ],
+    [
+     0.4,
+     "fg-faint"
+    ],
+    [
+     0,
+     "fg-soft"
+    ]
+   ],
+   "accent": [
+    [
+     0.8,
+     "edge"
+    ],
+    [
+     0,
+     "edge-focus"
+    ]
+   ],
+   "danger": [
+    [
+     0.8,
+     "edge"
+    ],
+    [
+     0,
+     "edge-danger"
+    ]
+   ],
+   "success": [
+    [
+     0.8,
+     "edge"
+    ],
+    [
+     0,
+     "fg-success"
+    ]
+   ],
+   "warning": [
+    [
+     0.8,
+     "edge"
+    ],
+    [
+     0,
+     "edge-caution"
+    ]
+   ]
+  },
+  "hover": {
+   "accent": "action-primary-hover",
+   "danger": "action-danger-hover"
+  }
+ },
+ "text": {
+  "steps": {
+   "small": 12,
+   "caption": 13,
+   "body": 16,
+   "body-lg": 20,
+   "heading-3": 24,
+   "heading-2": 36,
+   "heading-1": 56,
+   "display": 64,
+   "hero": 92
+  },
+  "tailwind": {
+   "xs": 12,
+   "sm": 14,
+   "base": 16,
+   "lg": 18,
+   "xl": 20,
+   "2xl": 24,
+   "3xl": 30,
+   "4xl": 36,
+   "5xl": 48,
+   "6xl": 60,
+   "7xl": 72,
+   "8xl": 96,
+   "9xl": 128
+  },
+  "base": "body",
+  "headings": {
+   "hero": 80,
+   "display": 60,
+   "heading-1": 46,
+   "heading-2": 30,
+   "heading-3": 22,
+   "heading-4": 18
+  }
+ },
+ "fonts": {
+  "text": "--ds-font-text",
+  "heading": "--ds-font-heading",
+  "code": "--ds-font-code"
+ },
+ "variables": {
+  "$comment": "shadcn and shadcn-vue theme variables, pointed at the brand's roles (the dark block takes each role's dark value).",
+  "background": "surface",
+  "foreground": "fg",
+  "card": "surface-raised",
+  "card-foreground": "fg",
+  "popover": "surface-overlay",
+  "popover-foreground": "fg",
+  "primary": "action-primary",
+  "primary-foreground": "action-primary-fg",
+  "secondary": "surface-subtle",
+  "secondary-foreground": "fg",
+  "muted": "surface-subtle",
+  "muted-foreground": "fg-muted",
+  "accent": "surface-subtle",
+  "accent-foreground": "fg",
+  "destructive": "action-danger",
+  "destructive-foreground": "action-danger-fg",
+  "border": "edge",
+  "input": "edge-strong",
+  "ring": "edge-focus",
+  "chart-1": "data-1",
+  "chart-2": "data-2",
+  "chart-3": "data-3",
+  "chart-4": "data-4",
+  "chart-5": "data-5",
+  "sidebar": "surface-sunken",
+  "sidebar-foreground": "fg",
+  "sidebar-primary": "action-primary",
+  "sidebar-primary-foreground": "action-primary-fg",
+  "sidebar-accent": "surface-hover",
+  "sidebar-accent-foreground": "fg",
+  "sidebar-border": "edge",
+  "sidebar-ring": "edge-focus",
+  "radius": "--ds-radius-control"
+ },
+ "aliases": {
+  "btn": "button",
+  "cta": "button",
+  "text-field": "input",
+  "textfield": "input",
+  "field": "input",
+  "panel": "card",
+  "tile": "card",
+  "lockup": "logo",
+  "logomark": "logo",
+  "wordmark": "logo",
+  "brand-logo": "logo"
+ },
+ "kinds": {
+  "button": {
+   "item": "button",
+   "names": "^(base|app|ui|the|primary|secondary|ghost|danger|icon|action|submit|my|v)?-?(button|btn)$",
+   "replace": [
+    "bg",
+    "text-color",
+    "border-color",
+    "border-width",
+    "radius",
+    "shadow",
+    "ring",
+    "outline",
+    "padding",
+    "height",
+    "type",
+    "motion",
+    "state"
+   ],
+   "base": "inline-flex items-center justify-center gap-2 cursor-pointer h-control-md px-6 type-label notch-control border transition-[background-color,color,scale] duration-160 ease-out active:enabled:scale-[0.97] motion-reduce:active:enabled:scale-100 disabled:cursor-not-allowed disabled:rim-transparent disabled:bg-action-disabled disabled:text-action-disabled-fg",
+   "icon": "w-control-md px-0",
+   "variants": {
+    "primary": "rim-transparent bg-action-primary text-action-primary-fg hover:enabled:bg-action-primary-hover active:enabled:bg-action-primary-press",
+    "secondary": "rim-action-secondary-edge bg-action-secondary text-action-secondary-fg hover:enabled:rim-action-secondary-edge-hover hover:enabled:bg-action-secondary-hover",
+    "danger": "rim-action-secondary-edge bg-action-secondary text-fg-danger hover:enabled:rim-edge-danger hover:enabled:bg-surface-danger",
+    "ghost": "rim-transparent bg-transparent text-fg-soft hover:enabled:bg-action-ghost-hover hover:enabled:text-fg"
+   },
+   "keys": {
+    "primary": [
+     "default",
+     "primary",
+     "solid",
+     "dark",
+     "filled",
+     "cta",
+     "main",
+     "white"
+    ],
+    "secondary": [
+     "outline",
+     "outlined",
+     "secondary",
+     "bordered",
+     "neutral",
+     "light",
+     "soft"
+    ],
+    "ghost": [
+     "ghost",
+     "subtle",
+     "text",
+     "plain",
+     "minimal",
+     "tertiary",
+     "quiet",
+     "flat"
+    ],
+    "danger": [
+     "danger",
+     "destructive",
+     "delete",
+     "error",
+     "warn"
+    ]
+   },
+   "default": "secondary",
+   "fallbacks": {
+    "dark": [
+     "primary"
+    ]
+   }
+  },
+  "input": {
+   "item": "input",
+   "names": "^(base|app|ui|the|text|form|my|v)?-?(input|text-?field|text-?input)$",
+   "replace": [
+    "bg",
+    "text-color",
+    "border-color",
+    "border-width",
+    "radius",
+    "shadow",
+    "ring",
+    "outline",
+    "padding",
+    "height",
+    "type",
+    "motion",
+    "placeholder"
+   ],
+   "base": "h-control-md w-full px-3 notch-field border rim-edge-strong bg-surface-field type-ui text-fg outline-none transition-[background-color,box-shadow] duration-160 ease-out placeholder:text-fg-muted hover:bg-surface-hover focus-visible:rim-edge-focus focus-visible:rim-thick focus-visible:shadow-ds-field-focus"
+  },
+  "textarea": {
+   "item": "textarea",
+   "names": "^(base|app|ui|the|form|my|v)?-?(textarea|text-?area)$",
+   "replace": [
+    "bg",
+    "text-color",
+    "border-color",
+    "border-width",
+    "radius",
+    "shadow",
+    "ring",
+    "outline",
+    "padding",
+    "type",
+    "motion",
+    "placeholder"
+   ],
+   "base": "w-full px-3 py-2.5 notch-field border rim-edge-strong bg-surface-field type-ui text-fg outline-none transition-[background-color,box-shadow] duration-160 ease-out placeholder:text-fg-muted hover:bg-surface-hover focus-visible:rim-edge-focus focus-visible:rim-thick focus-visible:shadow-ds-field-focus"
+  },
+  "select": {
+   "item": "native-select",
+   "names": "^(base|app|ui|the|form|native|my|v)?-?(select|dropdown-?select)$",
+   "replace": [
+    "bg",
+    "text-color",
+    "border-color",
+    "border-width",
+    "radius",
+    "shadow",
+    "ring",
+    "outline",
+    "padding",
+    "height",
+    "type",
+    "motion"
+   ],
+   "base": "w-full h-control-md px-3 notch-field border rim-edge-strong bg-surface-field type-ui text-fg outline-none transition-[background-color,box-shadow] duration-160 ease-out hover:bg-surface-hover focus-visible:rim-edge-focus focus-visible:rim-thick focus-visible:shadow-ds-field-focus"
+  },
+  "checkbox": {
+   "item": "checkbox",
+   "names": "^(base|app|ui|the|form|my|v)?-?(checkbox|check-?box|radio)$",
+   "replace": [
+    "bg",
+    "text-color",
+    "border-color",
+    "radius",
+    "shadow",
+    "ring",
+    "accent"
+   ],
+   "base": "cursor-pointer accent-surface-accent"
+  },
+  "card": {
+   "item": "card",
+   "names": "^(base|app|ui|the|my|v|info|stat|feature|pricing|product|plan)?-?(card|panel|tile)$",
+   "replace": [
+    "bg",
+    "border-color",
+    "border-width",
+    "radius",
+    "shadow",
+    "ring"
+   ],
+   "base": "relative plate-container rim-edge-strong paper-surface-raised text-fg"
+  },
+  "dialog": {
+   "item": "dialog",
+   "names": "^(base|app|ui|the|my|v|confirm)?-?(dialog|modal)$",
+   "replace": [
+    "bg",
+    "border-color",
+    "border-width",
+    "radius",
+    "shadow",
+    "ring"
+   ],
+   "base": "relative plate-dialog rim-edge-strong paper-surface-overlay text-fg",
+   "backdrop": "bg-scrim"
+  },
+  "badge": {
+   "item": "badge",
+   "names": "^(base|app|ui|the|status|my|v)?-?(badge|tag|chip|pill)$",
+   "replace": [
+    "bg",
+    "text-color",
+    "border-color",
+    "border-width",
+    "radius",
+    "shadow",
+    "ring",
+    "padding",
+    "height",
+    "type"
+   ],
+   "base": "inline-flex h-5 items-center gap-1.5 px-1.75 type-caption-strong border whitespace-nowrap",
+   "variants": {
+    "default": "border-transparent bg-surface-info text-fg-info",
+    "working": "border-transparent bg-status-working text-status-working-fg",
+    "failed": "border-transparent bg-surface-danger text-fg-danger",
+    "quiet": "border-edge-strong text-fg-soft"
+   },
+   "default": "default"
+  },
+  "table": {
+   "item": "table",
+   "names": "^(base|app|ui|the|data|my|v)?-?(table|data-?table|grid)$",
+   "replace": [
+    "type"
+   ],
+   "base": "border-collapse type-ui",
+   "th": {
+    "replace": [
+     "bg",
+     "text-color",
+     "border-color",
+     "border-width",
+     "padding",
+     "height",
+     "type"
+    ],
+    "base": "h-row border-b border-edge px-3 type-caption text-fg-muted"
+   },
+   "td": {
+    "replace": [
+     "border-color",
+     "border-width",
+     "padding",
+     "height",
+     "type"
+    ],
+    "base": "h-row border-b border-edge px-3 py-1 type-ui"
+   }
+  },
+  "tabs": {
+   "item": "tabs",
+   "names": "^(base|app|ui|the|my|v)?-?(tabs|tab-?bar|segmented(-?control)?)$",
+   "replace": [
+    "bg",
+    "border-color",
+    "border-width",
+    "radius",
+    "shadow",
+    "padding"
+   ],
+   "base": "bg-surface-field p-0.75 border border-edge",
+   "tab": {
+    "replace": [
+     "bg",
+     "text-color",
+     "border-color",
+     "border-width",
+     "radius",
+     "shadow",
+     "padding",
+     "height",
+     "type",
+     "motion"
+    ],
+    "base": "h-control-sm px-3 type-ui-strong text-fg-muted notch-control border rim-transparent transition-[color,background-color] duration-160 ease-standard hover:text-fg aria-selected:rim-edge-strong aria-selected:bg-surface-raised aria-selected:text-fg"
+   }
+  },
+  "link": {
+   "item": "link",
+   "names": "^(base|app|ui|the|text|my|v)?-?(link|anchor)$",
+   "replace": [
+    "text-color",
+    "decoration",
+    "motion"
+   ],
+   "base": "text-fg-accent underline decoration-edge-strong underline-offset-4 transition-[text-decoration-color] duration-160 ease-standard hover:decoration-fg-accent"
+  },
+  "label": {
+   "item": "label",
+   "names": "^(base|app|ui|the|form|field|my|v)?-?label$",
+   "replace": [
+    "text-color",
+    "type"
+   ],
+   "base": "type-label text-fg-soft"
+  },
+  "alert": {
+   "item": "alert",
+   "names": "^(base|app|ui|the|my|v)?-?(alert|banner|callout|notice)$",
+   "replace": [
+    "bg",
+    "border-color",
+    "border-width",
+    "radius",
+    "shadow",
+    "ring"
+   ],
+   "base": "relative plate-container rim-edge-strong",
+   "variants": {
+    "default": "paper-surface-raised text-fg",
+    "danger": "paper-surface-danger text-fg-danger"
+   },
+   "default": "default"
+  },
+  "typography": {
+   "item": "typography",
+   "names": "^(base|app|ui|the|my|v|page|section)?-?(heading|title|headline)$",
+   "replace": [
+    "type"
+   ],
+   "base": ""
+  }
+ }
+}

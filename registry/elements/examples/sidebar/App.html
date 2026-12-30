@@ -1,0 +1,37 @@
+<div class="flex h-120 overflow-hidden border border-edge">
+  <init-sidebar id="app-rail" label="App" collapsible>
+    <init-logo slot="head" height="20"></init-logo>
+    <init-sidebar-label>Team</init-sidebar-label>
+    <init-sidebar-link href="#" active><i data-icon="magnifying-glass" slot="icon" data-size="16" aria-hidden="true"></i>Search</init-sidebar-link>
+    <init-sidebar-link href="#"><i data-icon="compass" slot="icon" data-size="16" aria-hidden="true"></i>Work</init-sidebar-link>
+    <init-sidebar-link href="#" status="12"><i data-icon="ticket" slot="icon" data-size="16" aria-hidden="true"></i>Tickets</init-sidebar-link>
+    <init-sidebar-link href="#" status="8"><i data-icon="users" slot="icon" data-size="16" aria-hidden="true"></i>Team</init-sidebar-link>
+    <init-sidebar-label>Runbooks</init-sidebar-label>
+    <init-sidebar-link href="#" status="24"><i data-icon="folder" slot="icon" data-size="16" aria-hidden="true"></i>New hire setup</init-sidebar-link>
+    <init-sidebar-link href="#" status="9"><i data-icon="folder" slot="icon" data-size="16" aria-hidden="true"></i>Laptop checks</init-sidebar-link>
+    <init-sidebar-link href="#"><i data-icon="bookmark-simple" slot="icon" data-size="16" aria-hidden="true"></i>Saved</init-sidebar-link>
+    <div slot="foot" class="flex flex-col gap-0.5">
+      <init-sidebar-link href="#" data-static><i data-icon="gear-six" slot="icon" data-size="16" aria-hidden="true"></i>Settings</init-sidebar-link>
+      <div class="flex flex-col px-3 pt-2">
+        <span class="type-ui-strong text-fg">Acme</span>
+        <span class="type-caption text-fg-muted">IT team</span>
+      </div>
+    </div>
+  </init-sidebar>
+  <div class="hidden min-w-0 flex-1 flex-col gap-2 p-8 md:flex">
+    <h2 id="app-page" class="type-heading-3 text-fg">Search</h2>
+    <p class="type-ui text-fg-muted">The AI coworker for IT.</p>
+  </div>
+</div>
+<script type="module">
+  const rail = document.getElementById('app-rail')
+  const links = rail.querySelectorAll('init-sidebar-link:not([data-static])')
+  for (const link of rail.querySelectorAll('init-sidebar-link')) {
+    link.addEventListener('click', (event) => {
+      event.preventDefault()
+      if (link.hasAttribute('data-static')) return
+      for (const l of links) l.active = l === link
+      document.getElementById('app-page').textContent = link.textContent.trim()
+    })
+  }
+</script>

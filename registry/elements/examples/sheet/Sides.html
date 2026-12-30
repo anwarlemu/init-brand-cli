@@ -1,0 +1,15 @@
+<div class="flex min-h-40 flex-wrap items-center justify-center gap-2">
+  <init-button variant="secondary" data-side="top">Top</init-button>
+  <init-button variant="secondary" data-side="right">Right</init-button>
+  <init-button variant="secondary" data-side="bottom">Bottom</init-button>
+  <init-button variant="secondary" data-side="left">Left</init-button>
+  <init-sheet side="top" heading="Acme" description="Joined in January: 3 runbooks, 1 in review."><p class="type-ui text-fg-soft">Open the person to see every runbook they own.</p></init-sheet>
+  <init-sheet side="right" heading="Acme" description="Joined in January: 3 runbooks, 1 in review."><p class="type-ui text-fg-soft">Open the person to see every runbook they own.</p></init-sheet>
+  <init-sheet side="bottom" heading="Acme" description="Joined in January: 3 runbooks, 1 in review."><p class="type-ui text-fg-soft">Open the person to see every runbook they own.</p></init-sheet>
+  <init-sheet side="left" heading="Acme" description="Joined in January: 3 runbooks, 1 in review."><p class="type-ui text-fg-soft">Open the person to see every runbook they own.</p></init-sheet>
+</div>
+<script type="module">
+  for (const b of document.querySelectorAll('init-button[data-side]')) {
+    b.addEventListener('click', () => { document.querySelector(`init-sheet[side="${b.dataset.side}"]`).open = true })
+  }
+</script>

@@ -1,0 +1,3333 @@
+{
+ "$comment": "Deck slides at 1920 by 1080: the ribbon, the stamps and the closing stamp as covers, and content slides by the same rules (DM Sans 400 at the display steps, copy in the soft color, thin lines, panels with one cut corner, the blue button). Colors with a dollar sign come from the theme drawn. A deck is a list of slides: `deck --input deck.json` with { \"slides\": [{ \"type\": \"cover\", \"headline\": \"...\" }] }. Written by scripts/assets/gen-deck.mjs.",
+ "templates": [
+  {
+   "id": "cover",
+   "group": "cover",
+   "name": "Cover, ribbon",
+   "source": "The home page opening: the ribbon with the words at the foot left",
+   "description": "The ribbon, the lettering top left, the title and a line at the foot left.",
+   "slots": {
+    "headline": "{tagline}",
+    "body": "Init takes on complex IT work and finds problems before they reach your team."
+   },
+   "required": [
+    "headline"
+   ],
+   "logoAnchors": [
+    "top-left",
+    "top",
+    "top-right",
+    "bottom-left",
+    "bottom",
+    "bottom-right"
+   ],
+   "variants": {
+    "dark": {
+     "scheme": "dark",
+     "ground": "dark:surface",
+     "fg": "white",
+     "soft": "dark:fg-muted",
+     "faint": "dark:fg-faint",
+     "line": "dark:edge",
+     "edge": "dark:edge-strong",
+     "card": "dark:surface-raised",
+     "inset": "dark:surface-subtle",
+     "field": "dark:surface-field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue-light",
+     "mark": "white",
+     "stamp": "blue",
+     "cover": "night",
+     "coverInk": "dark:fg-muted"
+    },
+    "light": {
+     "scheme": "light",
+     "ground": "light:surface",
+     "fg": "night",
+     "soft": "light:fg-muted",
+     "faint": "light:fg-faint",
+     "line": "light:edge",
+     "edge": "light:edge-strong",
+     "card": "white",
+     "inset": "tint",
+     "field": "field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue",
+     "mark": "ink",
+     "stamp": "blue",
+     "cover": "white",
+     "coverInk": "blue"
+    }
+   },
+   "sizes": {
+    "slide": {
+     "width": 1920,
+     "height": 1080,
+     "frame": [
+      96,
+      96,
+      1728,
+      888
+     ],
+     "unit": 1.333,
+     "layers": [
+      {
+       "type": "ribbon",
+       "id": "ribbon",
+       "route": "lead",
+       "spare": "rise",
+       "scheme": "$scheme"
+      },
+      {
+       "type": "logo",
+       "lockup": "horizontal",
+       "color": "$mark",
+       "box": [
+        96,
+        84,
+        107.8,
+        60
+       ],
+       "align": "left",
+       "corner": "top-left"
+      },
+      {
+       "type": "stack",
+       "box": [
+        96,
+        420,
+        1150,
+        564
+       ],
+       "items": [
+        {
+         "type": "text",
+         "slot": "headline",
+         "face": "display",
+         "size": 120,
+         "leading": 132,
+         "gap": 0,
+         "color": "$fg",
+         "maxLines": 3
+        },
+        {
+         "type": "text",
+         "slot": "body",
+         "face": "body",
+         "size": 28,
+         "leading": 42,
+         "gap": 72,
+         "color": "$soft",
+         "w": 820,
+         "maxLines": 3
+        }
+       ],
+       "valign": "bottom"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "cover-stamps",
+   "group": "cover",
+   "name": "Cover, stamps",
+   "source": "The use case section: leaning stamps on the dusk gradient",
+   "description": "A title over a row of five stamps on the dusk gradient.",
+   "slots": {
+    "headline": "What you can hand to Init.",
+    "stamp-1": "IT security: Renews certificates before they expire.",
+    "stamp-2": "Access: Lets people back in, day or night.",
+    "stamp-3": "Devices: Sets up laptops before day one.",
+    "stamp-4": "Licenses: Frees the seats nobody uses.",
+    "stamp-5": "Servers: Moves everything off, then shuts it down."
+   },
+   "required": [
+    "headline",
+    "stamp-1",
+    "stamp-2",
+    "stamp-3",
+    "stamp-4",
+    "stamp-5"
+   ],
+   "logoAnchors": [
+    "top-left",
+    "top",
+    "top-right"
+   ],
+   "variants": {
+    "dark": {
+     "scheme": "dark",
+     "ground": "dark:surface",
+     "fg": "white",
+     "soft": "dark:fg-muted",
+     "faint": "dark:fg-faint",
+     "line": "dark:edge",
+     "edge": "dark:edge-strong",
+     "card": "dark:surface-raised",
+     "inset": "dark:surface-subtle",
+     "field": "dark:surface-field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue-light",
+     "mark": "white",
+     "stamp": "blue",
+     "cover": "night",
+     "coverInk": "dark:fg-muted"
+    },
+    "light": {
+     "scheme": "light",
+     "ground": "light:surface",
+     "fg": "night",
+     "soft": "light:fg-muted",
+     "faint": "light:fg-faint",
+     "line": "light:edge",
+     "edge": "light:edge-strong",
+     "card": "white",
+     "inset": "tint",
+     "field": "field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue",
+     "mark": "ink",
+     "stamp": "blue",
+     "cover": "white",
+     "coverInk": "blue"
+    }
+   },
+   "sizes": {
+    "slide": {
+     "width": 1920,
+     "height": 1080,
+     "frame": [
+      96,
+      96,
+      1728,
+      888
+     ],
+     "unit": 1.333,
+     "layers": [
+      {
+       "type": "sky",
+       "id": "sky",
+       "sky": "dusk",
+       "scheme": "$scheme"
+      },
+      {
+       "type": "logo",
+       "lockup": "horizontal",
+       "color": "$mark",
+       "box": [
+        96,
+        84,
+        107.8,
+        60
+       ],
+       "align": "left",
+       "corner": "top-left"
+      },
+      {
+       "type": "stack",
+       "box": [
+        96,
+        200,
+        1400,
+        220
+       ],
+       "items": [
+        {
+         "type": "text",
+         "slot": "headline",
+         "face": "display",
+         "size": 96,
+         "leading": 108,
+         "gap": 0,
+         "color": "$fg",
+         "maxLines": 2
+        }
+       ]
+      },
+      {
+       "type": "stamp",
+       "id": "stamp-1",
+       "title": "stamp-1",
+       "tone": "blue",
+       "scheme": "$scheme",
+       "lean": -2,
+       "box": [
+        86,
+        520,
+        351.45985401459853,
+        450
+       ],
+       "over": [
+        "stamp-2",
+        "stamp-3",
+        "stamp-4",
+        "stamp-5"
+       ]
+      },
+      {
+       "type": "stamp",
+       "id": "stamp-2",
+       "title": "stamp-2",
+       "tone": "cream",
+       "scheme": "$scheme",
+       "lean": 1.6,
+       "box": [
+        429.35,
+        520,
+        351.45985401459853,
+        450
+       ],
+       "over": [
+        "stamp-1",
+        "stamp-3",
+        "stamp-4",
+        "stamp-5"
+       ]
+      },
+      {
+       "type": "stamp",
+       "id": "stamp-3",
+       "title": "stamp-3",
+       "tone": "ink",
+       "scheme": "$scheme",
+       "lean": -1,
+       "box": [
+        772.7,
+        520,
+        351.45985401459853,
+        450
+       ],
+       "over": [
+        "stamp-1",
+        "stamp-2",
+        "stamp-4",
+        "stamp-5"
+       ]
+      },
+      {
+       "type": "stamp",
+       "id": "stamp-4",
+       "title": "stamp-4",
+       "tone": "beige",
+       "scheme": "$scheme",
+       "lean": 2.4,
+       "box": [
+        1116.0500000000002,
+        520,
+        351.45985401459853,
+        450
+       ],
+       "over": [
+        "stamp-1",
+        "stamp-2",
+        "stamp-3",
+        "stamp-5"
+       ]
+      },
+      {
+       "type": "stamp",
+       "id": "stamp-5",
+       "title": "stamp-5",
+       "tone": "blue",
+       "scheme": "$scheme",
+       "lean": -1.6,
+       "box": [
+        1459.4,
+        520,
+        351.45985401459853,
+        450
+       ],
+       "over": [
+        "stamp-1",
+        "stamp-2",
+        "stamp-3",
+        "stamp-4"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "cover-stamp",
+   "group": "cover",
+   "name": "Cover, large stamp",
+   "source": "The closing stamp in the footer",
+   "description": "A stamp the size of the slide with the curl of threads, the lettering and the title.",
+   "slots": {
+    "headline": "Great infrastructure is invisible.",
+    "body": ""
+   },
+   "required": [
+    "headline"
+   ],
+   "logoAnchors": [
+    "top-left",
+    "top",
+    "top-right",
+    "bottom-left",
+    "bottom",
+    "bottom-right"
+   ],
+   "variants": {
+    "dark": {
+     "scheme": "dark",
+     "ground": "dark:surface",
+     "fg": "white",
+     "soft": "dark:fg-muted",
+     "faint": "dark:fg-faint",
+     "line": "dark:edge",
+     "edge": "dark:edge-strong",
+     "card": "dark:surface-raised",
+     "inset": "dark:surface-subtle",
+     "field": "dark:surface-field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue-light",
+     "mark": "white",
+     "stamp": "blue",
+     "cover": "night",
+     "coverInk": "dark:fg-muted"
+    },
+    "light": {
+     "scheme": "light",
+     "ground": "light:surface",
+     "fg": "night",
+     "soft": "light:fg-muted",
+     "faint": "light:fg-faint",
+     "line": "light:edge",
+     "edge": "light:edge-strong",
+     "card": "white",
+     "inset": "tint",
+     "field": "field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue",
+     "mark": "ink",
+     "stamp": "blue",
+     "cover": "white",
+     "coverInk": "blue"
+    }
+   },
+   "sizes": {
+    "slide": {
+     "width": 1920,
+     "height": 1080,
+     "frame": [
+      96,
+      96,
+      1728,
+      888
+     ],
+     "unit": 1.333,
+     "layers": [
+      {
+       "type": "sky",
+       "id": "sky",
+       "sky": "close",
+       "scheme": "$scheme"
+      },
+      {
+       "type": "stamp",
+       "id": "cover",
+       "art": "curl",
+       "sheet": "$cover",
+       "ink": "$coverInk",
+       "scheme": "$scheme",
+       "box": [
+        64,
+        64,
+        1792,
+        952
+       ],
+       "required": true
+      },
+      {
+       "type": "logo",
+       "lockup": "horizontal",
+       "color": "$mark",
+       "box": [
+        160,
+        152,
+        125.8,
+        70
+       ],
+       "align": "left",
+       "corner": "top-left",
+       "over": [
+        "cover"
+       ]
+      },
+      {
+       "type": "stack",
+       "box": [
+        160,
+        420,
+        1200,
+        500
+       ],
+       "items": [
+        {
+         "type": "text",
+         "slot": "headline",
+         "face": "display",
+         "size": 120,
+         "leading": 132,
+         "gap": 0,
+         "color": "$fg",
+         "maxLines": 3
+        },
+        {
+         "type": "text",
+         "slot": "body",
+         "face": "body",
+         "size": 28,
+         "leading": 42,
+         "gap": 72,
+         "color": "$soft",
+         "maxLines": 2
+        }
+       ],
+       "valign": "bottom",
+       "over": [
+        "cover"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "section",
+   "group": "content",
+   "name": "Section",
+   "source": "The numbered sections of the home page",
+   "description": "A section opener: a short label and the title at the foot left, with the ribbon at the side.",
+   "slots": {
+    "kicker": "Change management",
+    "headline": "Dry run every change before it goes live."
+   },
+   "required": [
+    "headline"
+   ],
+   "logoAnchors": [
+    "top-left",
+    "top",
+    "top-right",
+    "bottom-right"
+   ],
+   "variants": {
+    "dark": {
+     "scheme": "dark",
+     "ground": "dark:surface",
+     "fg": "white",
+     "soft": "dark:fg-muted",
+     "faint": "dark:fg-faint",
+     "line": "dark:edge",
+     "edge": "dark:edge-strong",
+     "card": "dark:surface-raised",
+     "inset": "dark:surface-subtle",
+     "field": "dark:surface-field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue-light",
+     "mark": "white",
+     "stamp": "blue",
+     "cover": "night",
+     "coverInk": "dark:fg-muted"
+    },
+    "light": {
+     "scheme": "light",
+     "ground": "light:surface",
+     "fg": "night",
+     "soft": "light:fg-muted",
+     "faint": "light:fg-faint",
+     "line": "light:edge",
+     "edge": "light:edge-strong",
+     "card": "white",
+     "inset": "tint",
+     "field": "field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue",
+     "mark": "ink",
+     "stamp": "blue",
+     "cover": "white",
+     "coverInk": "blue"
+    }
+   },
+   "sizes": {
+    "slide": {
+     "width": 1920,
+     "height": 1080,
+     "frame": [
+      96,
+      96,
+      1728,
+      888
+     ],
+     "unit": 1.333,
+     "layers": [
+      {
+       "type": "ribbon",
+       "id": "ribbon",
+       "route": "side",
+       "scheme": "$scheme"
+      },
+      {
+       "type": "logo",
+       "lockup": "horizontal",
+       "color": "$mark",
+       "box": [
+        96,
+        84,
+        107.8,
+        60
+       ],
+       "align": "left",
+       "corner": "top-left"
+      },
+      {
+       "type": "stack",
+       "box": [
+        96,
+        300,
+        1240,
+        684
+       ],
+       "items": [
+        {
+         "type": "text",
+         "slot": "kicker",
+         "face": "label",
+         "size": 20,
+         "leading": 28,
+         "gap": 0,
+         "color": "$accent",
+         "maxLines": 1
+        },
+        {
+         "type": "text",
+         "slot": "headline",
+         "face": "display",
+         "size": 96,
+         "leading": 108,
+         "gap": 56,
+         "color": "$fg",
+         "maxLines": 4
+        }
+       ],
+       "valign": "bottom"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "statement",
+   "group": "content",
+   "name": "Statement",
+   "source": "The section heads of the home page",
+   "description": "One statement and a line on a plain ground.",
+   "slots": {
+    "headline": "Fixes it like an engineer, before the next ticket.",
+    "body": "It renews the other 39 before they expire, so your team never gets those tickets.",
+    "label": ""
+   },
+   "required": [
+    "headline"
+   ],
+   "logoAnchors": [
+    "top-left",
+    "top",
+    "top-right",
+    "bottom-left",
+    "bottom",
+    "bottom-right"
+   ],
+   "variants": {
+    "dark": {
+     "scheme": "dark",
+     "ground": "dark:surface",
+     "fg": "white",
+     "soft": "dark:fg-muted",
+     "faint": "dark:fg-faint",
+     "line": "dark:edge",
+     "edge": "dark:edge-strong",
+     "card": "dark:surface-raised",
+     "inset": "dark:surface-subtle",
+     "field": "dark:surface-field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue-light",
+     "mark": "white",
+     "stamp": "blue",
+     "cover": "night",
+     "coverInk": "dark:fg-muted"
+    },
+    "light": {
+     "scheme": "light",
+     "ground": "light:surface",
+     "fg": "night",
+     "soft": "light:fg-muted",
+     "faint": "light:fg-faint",
+     "line": "light:edge",
+     "edge": "light:edge-strong",
+     "card": "white",
+     "inset": "tint",
+     "field": "field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue",
+     "mark": "ink",
+     "stamp": "blue",
+     "cover": "white",
+     "coverInk": "blue"
+    },
+    "blue": {
+     "scheme": "dark",
+     "ground": "blue",
+     "fg": "white",
+     "soft": "tint",
+     "faint": "tint",
+     "line": "blue-mid",
+     "edge": "blue-mid",
+     "card": "blue-press",
+     "inset": "blue-press",
+     "field": "blue-press",
+     "action": "white",
+     "actionFg": "night",
+     "accent": "white",
+     "mark": "white",
+     "stamp": "ink",
+     "cover": "blue-press",
+     "coverInk": "white"
+    }
+   },
+   "sizes": {
+    "slide": {
+     "width": 1920,
+     "height": 1080,
+     "frame": [
+      96,
+      96,
+      1728,
+      888
+     ],
+     "unit": 1.333,
+     "layers": [
+      {
+       "type": "logo",
+       "lockup": "horizontal",
+       "color": "$mark",
+       "box": [
+        96,
+        84,
+        107.8,
+        60
+       ],
+       "align": "left",
+       "corner": "top-left"
+      },
+      {
+       "type": "text",
+       "slot": "label",
+       "face": "label",
+       "size": 20,
+       "leading": 28,
+       "x": 1224,
+       "top": 104,
+       "w": 600,
+       "align": "right",
+       "maxLines": 1,
+       "min": 14,
+       "corner": "top-right",
+       "color": "$soft"
+      },
+      {
+       "type": "stack",
+       "box": [
+        96,
+        240,
+        1500,
+        744
+       ],
+       "items": [
+        {
+         "type": "text",
+         "slot": "headline",
+         "face": "display",
+         "size": 96,
+         "leading": 108,
+         "gap": 0,
+         "color": "$fg",
+         "maxLines": 4
+        },
+        {
+         "type": "text",
+         "slot": "body",
+         "face": "body",
+         "size": 28,
+         "leading": 42,
+         "gap": 72,
+         "color": "$soft",
+         "w": 900,
+         "maxLines": 4
+        }
+       ],
+       "valign": "bottom"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "bullets",
+   "group": "content",
+   "name": "Bullets",
+   "source": "The three states of the ITSM section",
+   "description": "A title on the left and up to six points on the right.",
+   "slots": {
+    "headline": "How Init works.",
+    "items": "Works in Teams and Slack | Uses the apps you already have | Asks before it changes anything | Keeps a record of every step",
+    "label": ""
+   },
+   "required": [
+    "headline",
+    "items"
+   ],
+   "logoAnchors": [
+    "top-left",
+    "top",
+    "top-right",
+    "bottom-left",
+    "bottom-right"
+   ],
+   "variants": {
+    "dark": {
+     "scheme": "dark",
+     "ground": "dark:surface",
+     "fg": "white",
+     "soft": "dark:fg-muted",
+     "faint": "dark:fg-faint",
+     "line": "dark:edge",
+     "edge": "dark:edge-strong",
+     "card": "dark:surface-raised",
+     "inset": "dark:surface-subtle",
+     "field": "dark:surface-field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue-light",
+     "mark": "white",
+     "stamp": "blue",
+     "cover": "night",
+     "coverInk": "dark:fg-muted"
+    },
+    "light": {
+     "scheme": "light",
+     "ground": "light:surface",
+     "fg": "night",
+     "soft": "light:fg-muted",
+     "faint": "light:fg-faint",
+     "line": "light:edge",
+     "edge": "light:edge-strong",
+     "card": "white",
+     "inset": "tint",
+     "field": "field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue",
+     "mark": "ink",
+     "stamp": "blue",
+     "cover": "white",
+     "coverInk": "blue"
+    },
+    "blue": {
+     "scheme": "dark",
+     "ground": "blue",
+     "fg": "white",
+     "soft": "tint",
+     "faint": "tint",
+     "line": "blue-mid",
+     "edge": "blue-mid",
+     "card": "blue-press",
+     "inset": "blue-press",
+     "field": "blue-press",
+     "action": "white",
+     "actionFg": "night",
+     "accent": "white",
+     "mark": "white",
+     "stamp": "ink",
+     "cover": "blue-press",
+     "coverInk": "white"
+    }
+   },
+   "sizes": {
+    "slide": {
+     "width": 1920,
+     "height": 1080,
+     "frame": [
+      96,
+      96,
+      1728,
+      888
+     ],
+     "unit": 1.333,
+     "layers": [
+      {
+       "type": "logo",
+       "lockup": "horizontal",
+       "color": "$mark",
+       "box": [
+        96,
+        84,
+        107.8,
+        60
+       ],
+       "align": "left",
+       "corner": "top-left"
+      },
+      {
+       "type": "text",
+       "slot": "label",
+       "face": "label",
+       "size": 20,
+       "leading": 28,
+       "x": 1224,
+       "top": 104,
+       "w": 600,
+       "align": "right",
+       "maxLines": 1,
+       "min": 14,
+       "corner": "top-right",
+       "color": "$soft"
+      },
+      {
+       "type": "stack",
+       "box": [
+        96,
+        240,
+        700,
+        744
+       ],
+       "items": [
+        {
+         "type": "text",
+         "slot": "headline",
+         "face": "display",
+         "size": 64,
+         "leading": 74,
+         "gap": 0,
+         "color": "$fg",
+         "maxLines": 4
+        }
+       ],
+       "valign": "top"
+      },
+      {
+       "type": "stack",
+       "box": [
+        960,
+        240,
+        864,
+        744
+       ],
+       "items": [
+        {
+         "type": "list",
+         "slot": "items",
+         "face": "body",
+         "size": 40,
+         "leading": 56,
+         "w": 864,
+         "itemGap": 64,
+         "maxLines": 2,
+         "min": 26,
+         "color": "$fg"
+        }
+       ],
+       "valign": "bottom"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "steps",
+   "group": "content",
+   "name": "Steps",
+   "source": "The numbered product sections (1, 2, 3)",
+   "description": "A title and three numbered steps in columns.",
+   "slots": {
+    "headline": "Hand Init a runbook, like any new hire.",
+    "step-1": "Describe the job in a sentence.",
+    "step-2": "Init drafts the runbook with your scripts and logins.",
+    "step-3": "You read it and publish it.",
+    "label": ""
+   },
+   "required": [
+    "headline",
+    "step-1",
+    "step-2",
+    "step-3"
+   ],
+   "logoAnchors": [
+    "top-left",
+    "top",
+    "top-right",
+    "bottom-left",
+    "bottom",
+    "bottom-right"
+   ],
+   "variants": {
+    "dark": {
+     "scheme": "dark",
+     "ground": "dark:surface",
+     "fg": "white",
+     "soft": "dark:fg-muted",
+     "faint": "dark:fg-faint",
+     "line": "dark:edge",
+     "edge": "dark:edge-strong",
+     "card": "dark:surface-raised",
+     "inset": "dark:surface-subtle",
+     "field": "dark:surface-field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue-light",
+     "mark": "white",
+     "stamp": "blue",
+     "cover": "night",
+     "coverInk": "dark:fg-muted"
+    },
+    "light": {
+     "scheme": "light",
+     "ground": "light:surface",
+     "fg": "night",
+     "soft": "light:fg-muted",
+     "faint": "light:fg-faint",
+     "line": "light:edge",
+     "edge": "light:edge-strong",
+     "card": "white",
+     "inset": "tint",
+     "field": "field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue",
+     "mark": "ink",
+     "stamp": "blue",
+     "cover": "white",
+     "coverInk": "blue"
+    },
+    "blue": {
+     "scheme": "dark",
+     "ground": "blue",
+     "fg": "white",
+     "soft": "tint",
+     "faint": "tint",
+     "line": "blue-mid",
+     "edge": "blue-mid",
+     "card": "blue-press",
+     "inset": "blue-press",
+     "field": "blue-press",
+     "action": "white",
+     "actionFg": "night",
+     "accent": "white",
+     "mark": "white",
+     "stamp": "ink",
+     "cover": "blue-press",
+     "coverInk": "white"
+    }
+   },
+   "sizes": {
+    "slide": {
+     "width": 1920,
+     "height": 1080,
+     "frame": [
+      96,
+      96,
+      1728,
+      888
+     ],
+     "unit": 1.333,
+     "layers": [
+      {
+       "type": "logo",
+       "lockup": "horizontal",
+       "color": "$mark",
+       "box": [
+        96,
+        84,
+        107.8,
+        60
+       ],
+       "align": "left",
+       "corner": "top-left"
+      },
+      {
+       "type": "text",
+       "slot": "label",
+       "face": "label",
+       "size": 20,
+       "leading": 28,
+       "x": 1224,
+       "top": 104,
+       "w": 600,
+       "align": "right",
+       "maxLines": 1,
+       "min": 14,
+       "corner": "top-right",
+       "color": "$soft"
+      },
+      {
+       "type": "stack",
+       "box": [
+        96,
+        240,
+        1300,
+        300
+       ],
+       "items": [
+        {
+         "type": "text",
+         "slot": "headline",
+         "face": "display",
+         "size": 64,
+         "leading": 74,
+         "gap": 0,
+         "color": "$fg",
+         "maxLines": 2
+        }
+       ]
+      },
+      {
+       "type": "rect",
+       "id": "rule",
+       "box": [
+        96,
+        620,
+        1728,
+        2
+       ],
+       "fill": "$line"
+      },
+      {
+       "type": "panel-box",
+       "id": "box-1",
+       "kind": "button",
+       "box": [
+        96,
+        670,
+        56,
+        56
+       ],
+       "fill": "$action"
+      },
+      {
+       "type": "text",
+       "id": "n-1",
+       "slot": "n-1",
+       "text": "1",
+       "face": "medium",
+       "size": 26,
+       "leading": 34,
+       "x": 96,
+       "top": 689,
+       "w": 56,
+       "align": "center",
+       "color": "$actionFg",
+       "over": [
+        "box-1"
+       ]
+      },
+      {
+       "type": "stack",
+       "box": [
+        96,
+        766,
+        500,
+        220
+       ],
+       "items": [
+        {
+         "type": "text",
+         "slot": "step-1",
+         "face": "body",
+         "size": 28,
+         "leading": 42,
+         "gap": 0,
+         "color": "$fg",
+         "maxLines": 4
+        }
+       ]
+      },
+      {
+       "type": "panel-box",
+       "id": "box-2",
+       "kind": "button",
+       "box": [
+        688,
+        670,
+        56,
+        56
+       ],
+       "fill": "$action"
+      },
+      {
+       "type": "text",
+       "id": "n-2",
+       "slot": "n-2",
+       "text": "2",
+       "face": "medium",
+       "size": 26,
+       "leading": 34,
+       "x": 688,
+       "top": 689,
+       "w": 56,
+       "align": "center",
+       "color": "$actionFg",
+       "over": [
+        "box-2"
+       ]
+      },
+      {
+       "type": "stack",
+       "box": [
+        688,
+        766,
+        500,
+        220
+       ],
+       "items": [
+        {
+         "type": "text",
+         "slot": "step-2",
+         "face": "body",
+         "size": 28,
+         "leading": 42,
+         "gap": 0,
+         "color": "$fg",
+         "maxLines": 4
+        }
+       ]
+      },
+      {
+       "type": "panel-box",
+       "id": "box-3",
+       "kind": "button",
+       "box": [
+        1280,
+        670,
+        56,
+        56
+       ],
+       "fill": "$action"
+      },
+      {
+       "type": "text",
+       "id": "n-3",
+       "slot": "n-3",
+       "text": "3",
+       "face": "medium",
+       "size": 26,
+       "leading": 34,
+       "x": 1280,
+       "top": 689,
+       "w": 56,
+       "align": "center",
+       "color": "$actionFg",
+       "over": [
+        "box-3"
+       ]
+      },
+      {
+       "type": "stack",
+       "box": [
+        1280,
+        766,
+        500,
+        220
+       ],
+       "items": [
+        {
+         "type": "text",
+         "slot": "step-3",
+         "face": "body",
+         "size": 28,
+         "leading": 42,
+         "gap": 0,
+         "color": "$fg",
+         "maxLines": 4
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "stat",
+   "group": "content",
+   "name": "Figure",
+   "source": "The figures in the home page copy and the voice wave on its stamps",
+   "description": "One figure at the largest step and what it means, with the wave of threads.",
+   "slots": {
+    "value": "39",
+    "body": "certificates renewed before they expired.",
+    "label": ""
+   },
+   "required": [
+    "value"
+   ],
+   "logoAnchors": [
+    "top-left",
+    "top",
+    "top-right",
+    "bottom-left"
+   ],
+   "variants": {
+    "dark": {
+     "scheme": "dark",
+     "ground": "dark:surface",
+     "fg": "white",
+     "soft": "dark:fg-muted",
+     "faint": "dark:fg-faint",
+     "line": "dark:edge",
+     "edge": "dark:edge-strong",
+     "card": "dark:surface-raised",
+     "inset": "dark:surface-subtle",
+     "field": "dark:surface-field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue-light",
+     "mark": "white",
+     "stamp": "blue",
+     "cover": "night",
+     "coverInk": "dark:fg-muted"
+    },
+    "light": {
+     "scheme": "light",
+     "ground": "light:surface",
+     "fg": "night",
+     "soft": "light:fg-muted",
+     "faint": "light:fg-faint",
+     "line": "light:edge",
+     "edge": "light:edge-strong",
+     "card": "white",
+     "inset": "tint",
+     "field": "field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue",
+     "mark": "ink",
+     "stamp": "blue",
+     "cover": "white",
+     "coverInk": "blue"
+    },
+    "blue": {
+     "scheme": "dark",
+     "ground": "blue",
+     "fg": "white",
+     "soft": "tint",
+     "faint": "tint",
+     "line": "blue-mid",
+     "edge": "blue-mid",
+     "card": "blue-press",
+     "inset": "blue-press",
+     "field": "blue-press",
+     "action": "white",
+     "actionFg": "night",
+     "accent": "white",
+     "mark": "white",
+     "stamp": "ink",
+     "cover": "blue-press",
+     "coverInk": "white"
+    }
+   },
+   "sizes": {
+    "slide": {
+     "width": 1920,
+     "height": 1080,
+     "frame": [
+      96,
+      96,
+      1728,
+      888
+     ],
+     "unit": 1.333,
+     "layers": [
+      {
+       "type": "drawing",
+       "id": "wave",
+       "art": "voice",
+       "box": [
+        984,
+        176,
+        936,
+        760
+       ],
+       "ink": "$accent",
+       "paper": "$ground",
+       "fade": "left"
+      },
+      {
+       "type": "logo",
+       "lockup": "horizontal",
+       "color": "$mark",
+       "box": [
+        96,
+        84,
+        107.8,
+        60
+       ],
+       "align": "left",
+       "corner": "top-left"
+      },
+      {
+       "type": "text",
+       "slot": "label",
+       "face": "label",
+       "size": 20,
+       "leading": 28,
+       "x": 1224,
+       "top": 104,
+       "w": 600,
+       "align": "right",
+       "maxLines": 1,
+       "min": 14,
+       "corner": "top-right",
+       "color": "$soft"
+      },
+      {
+       "type": "stack",
+       "box": [
+        96,
+        300,
+        860,
+        684
+       ],
+       "items": [
+        {
+         "type": "text",
+         "slot": "value",
+         "face": "display",
+         "size": 300,
+         "leading": 312,
+         "gap": 0,
+         "color": "$fg",
+         "maxLines": 1
+        },
+        {
+         "type": "text",
+         "slot": "body",
+         "face": "body",
+         "size": 36,
+         "leading": 50,
+         "gap": 96,
+         "color": "$fg",
+         "maxLines": 3,
+         "w": 700
+        }
+       ],
+       "valign": "bottom"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "quote",
+   "group": "content",
+   "name": "Quote",
+   "source": "The curl of threads in the footer",
+   "description": "A quote with the name and role, beside the curl of threads or your portrait.",
+   "photos": 1,
+   "minPhotos": 0,
+   "slots": {
+    "quote": "The queue is empty by Monday noon.",
+    "name": "Sam Lee",
+    "role": "IT manager, Acme"
+   },
+   "required": [
+    "quote"
+   ],
+   "logoAnchors": [
+    "top-left",
+    "top",
+    "bottom-left",
+    "bottom",
+    "bottom-right"
+   ],
+   "variants": {
+    "dark": {
+     "scheme": "dark",
+     "ground": "dark:surface",
+     "fg": "white",
+     "soft": "dark:fg-muted",
+     "faint": "dark:fg-faint",
+     "line": "dark:edge",
+     "edge": "dark:edge-strong",
+     "card": "dark:surface-raised",
+     "inset": "dark:surface-subtle",
+     "field": "dark:surface-field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue-light",
+     "mark": "white",
+     "stamp": "blue",
+     "cover": "night",
+     "coverInk": "dark:fg-muted"
+    },
+    "light": {
+     "scheme": "light",
+     "ground": "light:surface",
+     "fg": "night",
+     "soft": "light:fg-muted",
+     "faint": "light:fg-faint",
+     "line": "light:edge",
+     "edge": "light:edge-strong",
+     "card": "white",
+     "inset": "tint",
+     "field": "field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue",
+     "mark": "ink",
+     "stamp": "blue",
+     "cover": "white",
+     "coverInk": "blue"
+    },
+    "blue": {
+     "scheme": "dark",
+     "ground": "blue",
+     "fg": "white",
+     "soft": "tint",
+     "faint": "tint",
+     "line": "blue-mid",
+     "edge": "blue-mid",
+     "card": "blue-press",
+     "inset": "blue-press",
+     "field": "blue-press",
+     "action": "white",
+     "actionFg": "night",
+     "accent": "white",
+     "mark": "white",
+     "stamp": "ink",
+     "cover": "blue-press",
+     "coverInk": "white"
+    }
+   },
+   "sizes": {
+    "slide": {
+     "width": 1920,
+     "height": 1080,
+     "frame": [
+      96,
+      96,
+      1728,
+      888
+     ],
+     "unit": 1.333,
+     "layers": [
+      {
+       "type": "drawing",
+       "id": "drawing",
+       "art": "curl",
+       "box": [
+        1380,
+        0,
+        540,
+        760
+       ],
+       "ink": "$accent",
+       "paper": "$ground",
+       "when": "no-pictures"
+      },
+      {
+       "type": "photo",
+       "index": 0,
+       "box": [
+        1296,
+        240,
+        528,
+        744
+       ],
+       "id": "picture",
+       "when": "pictures"
+      },
+      {
+       "type": "logo",
+       "lockup": "horizontal",
+       "color": "$mark",
+       "box": [
+        96,
+        84,
+        107.8,
+        60
+       ],
+       "align": "left",
+       "corner": "top-left"
+      },
+      {
+       "type": "stack",
+       "box": [
+        96,
+        260,
+        1080,
+        724
+       ],
+       "items": [
+        {
+         "type": "text",
+         "slot": "quote",
+         "face": "display",
+         "size": 80,
+         "leading": 90,
+         "gap": 0,
+         "color": "$fg",
+         "maxLines": 6
+        },
+        {
+         "type": "text",
+         "slot": "name",
+         "face": "medium",
+         "size": 28,
+         "leading": 42,
+         "gap": 88,
+         "maxLines": 1,
+         "color": "$fg"
+        },
+        {
+         "type": "text",
+         "slot": "role",
+         "face": "body",
+         "size": 28,
+         "leading": 42,
+         "gap": 28,
+         "color": "$soft",
+         "maxLines": 1
+        }
+       ],
+       "valign": "bottom"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "image",
+   "group": "content",
+   "name": "App window",
+   "source": "The app windows beside each section",
+   "description": "Your picture in an app window on the right, a title and a line on the left, with the ribbon behind.",
+   "photos": 1,
+   "minPhotos": 1,
+   "slots": {
+    "headline": "Dry run every change before it goes live.",
+    "body": "Init tries the change on a copy of your company first and shows you who it would affect."
+   },
+   "required": [
+    "headline"
+   ],
+   "logoAnchors": [
+    "top-left",
+    "bottom-left"
+   ],
+   "variants": {
+    "dark": {
+     "scheme": "dark",
+     "ground": "dark:surface",
+     "fg": "white",
+     "soft": "dark:fg-muted",
+     "faint": "dark:fg-faint",
+     "line": "dark:edge",
+     "edge": "dark:edge-strong",
+     "card": "dark:surface-raised",
+     "inset": "dark:surface-subtle",
+     "field": "dark:surface-field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue-light",
+     "mark": "white",
+     "stamp": "blue",
+     "cover": "night",
+     "coverInk": "dark:fg-muted"
+    },
+    "light": {
+     "scheme": "light",
+     "ground": "light:surface",
+     "fg": "night",
+     "soft": "light:fg-muted",
+     "faint": "light:fg-faint",
+     "line": "light:edge",
+     "edge": "light:edge-strong",
+     "card": "white",
+     "inset": "tint",
+     "field": "field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue",
+     "mark": "ink",
+     "stamp": "blue",
+     "cover": "white",
+     "coverInk": "blue"
+    }
+   },
+   "sizes": {
+    "slide": {
+     "width": 1920,
+     "height": 1080,
+     "frame": [
+      96,
+      96,
+      1728,
+      888
+     ],
+     "unit": 1.333,
+     "layers": [
+      {
+       "type": "ribbon",
+       "id": "ribbon",
+       "route": "side",
+       "scheme": "$scheme"
+      },
+      {
+       "type": "logo",
+       "lockup": "horizontal",
+       "color": "$mark",
+       "box": [
+        96,
+        84,
+        107.8,
+        60
+       ],
+       "align": "left",
+       "corner": "top-left"
+      },
+      {
+       "type": "panel-box",
+       "id": "window",
+       "box": [
+        840,
+        160,
+        984,
+        760
+       ],
+       "fill": "$card",
+       "stroke": "$edge",
+       "over": [
+        "ribbon",
+        "sky"
+       ]
+      },
+      {
+       "type": "rect",
+       "id": "bar",
+       "box": [
+        842,
+        216,
+        980,
+        2
+       ],
+       "fill": "$line",
+       "over": [
+        "window",
+        "ribbon",
+        "sky"
+       ]
+      },
+      {
+       "type": "photo",
+       "index": 0,
+       "box": [
+        842,
+        218,
+        980,
+        700
+       ],
+       "id": "picture",
+       "over": [
+        "window",
+        "ribbon",
+        "sky"
+       ]
+      },
+      {
+       "type": "stack",
+       "box": [
+        96,
+        240,
+        660,
+        744
+       ],
+       "items": [
+        {
+         "type": "text",
+         "slot": "headline",
+         "face": "display",
+         "size": 64,
+         "leading": 74,
+         "gap": 0,
+         "color": "$fg",
+         "maxLines": 5
+        },
+        {
+         "type": "text",
+         "slot": "body",
+         "face": "body",
+         "size": 28,
+         "leading": 42,
+         "gap": 60,
+         "color": "$soft",
+         "maxLines": 6
+        }
+       ],
+       "valign": "bottom"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "agenda",
+   "group": "content",
+   "name": "Agenda",
+   "source": "The section heads and thin lines of the site",
+   "description": "A title on the left and the items on the right at the heading step.",
+   "slots": {
+    "headline": "Agenda",
+    "items": "What Init does | How it signs in | What it asks first | Your questions",
+    "label": ""
+   },
+   "required": [
+    "headline",
+    "items"
+   ],
+   "logoAnchors": [
+    "top-left",
+    "top",
+    "top-right",
+    "bottom-left",
+    "bottom-right"
+   ],
+   "variants": {
+    "dark": {
+     "scheme": "dark",
+     "ground": "dark:surface",
+     "fg": "white",
+     "soft": "dark:fg-muted",
+     "faint": "dark:fg-faint",
+     "line": "dark:edge",
+     "edge": "dark:edge-strong",
+     "card": "dark:surface-raised",
+     "inset": "dark:surface-subtle",
+     "field": "dark:surface-field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue-light",
+     "mark": "white",
+     "stamp": "blue",
+     "cover": "night",
+     "coverInk": "dark:fg-muted"
+    },
+    "light": {
+     "scheme": "light",
+     "ground": "light:surface",
+     "fg": "night",
+     "soft": "light:fg-muted",
+     "faint": "light:fg-faint",
+     "line": "light:edge",
+     "edge": "light:edge-strong",
+     "card": "white",
+     "inset": "tint",
+     "field": "field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue",
+     "mark": "ink",
+     "stamp": "blue",
+     "cover": "white",
+     "coverInk": "blue"
+    },
+    "blue": {
+     "scheme": "dark",
+     "ground": "blue",
+     "fg": "white",
+     "soft": "tint",
+     "faint": "tint",
+     "line": "blue-mid",
+     "edge": "blue-mid",
+     "card": "blue-press",
+     "inset": "blue-press",
+     "field": "blue-press",
+     "action": "white",
+     "actionFg": "night",
+     "accent": "white",
+     "mark": "white",
+     "stamp": "ink",
+     "cover": "blue-press",
+     "coverInk": "white"
+    }
+   },
+   "sizes": {
+    "slide": {
+     "width": 1920,
+     "height": 1080,
+     "frame": [
+      96,
+      96,
+      1728,
+      888
+     ],
+     "unit": 1.333,
+     "layers": [
+      {
+       "type": "logo",
+       "lockup": "horizontal",
+       "color": "$mark",
+       "box": [
+        96,
+        84,
+        107.8,
+        60
+       ],
+       "align": "left",
+       "corner": "top-left"
+      },
+      {
+       "type": "text",
+       "slot": "label",
+       "face": "label",
+       "size": 20,
+       "leading": 28,
+       "x": 1224,
+       "top": 104,
+       "w": 600,
+       "align": "right",
+       "maxLines": 1,
+       "min": 14,
+       "corner": "top-right",
+       "color": "$soft"
+      },
+      {
+       "type": "stack",
+       "box": [
+        96,
+        240,
+        700,
+        744
+       ],
+       "items": [
+        {
+         "type": "text",
+         "slot": "headline",
+         "face": "display",
+         "size": 96,
+         "leading": 108,
+         "gap": 0,
+         "color": "$fg",
+         "maxLines": 2
+        }
+       ]
+      },
+      {
+       "type": "stack",
+       "box": [
+        960,
+        240,
+        864,
+        744
+       ],
+       "items": [
+        {
+         "type": "list",
+         "slot": "items",
+         "face": "display",
+         "size": 64,
+         "leading": 74,
+         "w": 864,
+         "itemGap": 72,
+         "maxLines": 2,
+         "min": 30,
+         "color": "$fg"
+        }
+       ],
+       "valign": "bottom"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "timeline",
+   "group": "content",
+   "name": "Timeline",
+   "source": "The ITSM section: states on thin lines",
+   "description": "A title, then up to four steps on a line, each a short label and a sentence.",
+   "slots": {
+    "headline": "The first month.",
+    "when-1": "Week 1",
+    "step-1": "Connect your identity provider and your ticket queue.",
+    "when-2": "Week 2",
+    "step-2": "Init answers access requests in Teams or Slack.",
+    "when-3": "Week 4",
+    "step-3": "Your runbooks run on their own, with approvals.",
+    "when-4": "",
+    "step-4": "",
+    "label": ""
+   },
+   "required": [
+    "headline",
+    "step-1"
+   ],
+   "logoAnchors": [
+    "top-left",
+    "top",
+    "top-right",
+    "bottom-left",
+    "bottom",
+    "bottom-right"
+   ],
+   "variants": {
+    "dark": {
+     "scheme": "dark",
+     "ground": "dark:surface",
+     "fg": "white",
+     "soft": "dark:fg-muted",
+     "faint": "dark:fg-faint",
+     "line": "dark:edge",
+     "edge": "dark:edge-strong",
+     "card": "dark:surface-raised",
+     "inset": "dark:surface-subtle",
+     "field": "dark:surface-field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue-light",
+     "mark": "white",
+     "stamp": "blue",
+     "cover": "night",
+     "coverInk": "dark:fg-muted"
+    },
+    "light": {
+     "scheme": "light",
+     "ground": "light:surface",
+     "fg": "night",
+     "soft": "light:fg-muted",
+     "faint": "light:fg-faint",
+     "line": "light:edge",
+     "edge": "light:edge-strong",
+     "card": "white",
+     "inset": "tint",
+     "field": "field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue",
+     "mark": "ink",
+     "stamp": "blue",
+     "cover": "white",
+     "coverInk": "blue"
+    },
+    "blue": {
+     "scheme": "dark",
+     "ground": "blue",
+     "fg": "white",
+     "soft": "tint",
+     "faint": "tint",
+     "line": "blue-mid",
+     "edge": "blue-mid",
+     "card": "blue-press",
+     "inset": "blue-press",
+     "field": "blue-press",
+     "action": "white",
+     "actionFg": "night",
+     "accent": "white",
+     "mark": "white",
+     "stamp": "ink",
+     "cover": "blue-press",
+     "coverInk": "white"
+    }
+   },
+   "sizes": {
+    "slide": {
+     "width": 1920,
+     "height": 1080,
+     "frame": [
+      96,
+      96,
+      1728,
+      888
+     ],
+     "unit": 1.333,
+     "layers": [
+      {
+       "type": "logo",
+       "lockup": "horizontal",
+       "color": "$mark",
+       "box": [
+        96,
+        84,
+        107.8,
+        60
+       ],
+       "align": "left",
+       "corner": "top-left"
+      },
+      {
+       "type": "text",
+       "slot": "label",
+       "face": "label",
+       "size": 20,
+       "leading": 28,
+       "x": 1224,
+       "top": 104,
+       "w": 600,
+       "align": "right",
+       "maxLines": 1,
+       "min": 14,
+       "corner": "top-right",
+       "color": "$soft"
+      },
+      {
+       "type": "stack",
+       "box": [
+        96,
+        240,
+        1500,
+        260
+       ],
+       "items": [
+        {
+         "type": "text",
+         "slot": "headline",
+         "face": "display",
+         "size": 64,
+         "leading": 74,
+         "gap": 0,
+         "color": "$fg",
+         "maxLines": 2
+        }
+       ]
+      },
+      {
+       "type": "rect",
+       "id": "rule",
+       "box": [
+        96,
+        600,
+        1728,
+        2
+       ],
+       "fill": "$line"
+      },
+      {
+       "type": "stack",
+       "box": [
+        96,
+        640,
+        396,
+        340
+       ],
+       "items": [
+        {
+         "type": "text",
+         "slot": "when-1",
+         "face": "label",
+         "size": 20,
+         "leading": 28,
+         "gap": 0,
+         "color": "$accent",
+         "maxLines": 1
+        },
+        {
+         "type": "text",
+         "slot": "step-1",
+         "face": "body",
+         "size": 28,
+         "leading": 42,
+         "gap": 32,
+         "color": "$fg",
+         "maxLines": 5
+        }
+       ]
+      },
+      {
+       "type": "stack",
+       "box": [
+        540,
+        640,
+        396,
+        340
+       ],
+       "items": [
+        {
+         "type": "text",
+         "slot": "when-2",
+         "face": "label",
+         "size": 20,
+         "leading": 28,
+         "gap": 0,
+         "color": "$accent",
+         "maxLines": 1
+        },
+        {
+         "type": "text",
+         "slot": "step-2",
+         "face": "body",
+         "size": 28,
+         "leading": 42,
+         "gap": 32,
+         "color": "$fg",
+         "maxLines": 5
+        }
+       ]
+      },
+      {
+       "type": "stack",
+       "box": [
+        984,
+        640,
+        396,
+        340
+       ],
+       "items": [
+        {
+         "type": "text",
+         "slot": "when-3",
+         "face": "label",
+         "size": 20,
+         "leading": 28,
+         "gap": 0,
+         "color": "$accent",
+         "maxLines": 1
+        },
+        {
+         "type": "text",
+         "slot": "step-3",
+         "face": "body",
+         "size": 28,
+         "leading": 42,
+         "gap": 32,
+         "color": "$fg",
+         "maxLines": 5
+        }
+       ]
+      },
+      {
+       "type": "stack",
+       "box": [
+        1428,
+        640,
+        396,
+        340
+       ],
+       "items": [
+        {
+         "type": "text",
+         "slot": "when-4",
+         "face": "label",
+         "size": 20,
+         "leading": 28,
+         "gap": 0,
+         "color": "$accent",
+         "maxLines": 1
+        },
+        {
+         "type": "text",
+         "slot": "step-4",
+         "face": "body",
+         "size": 28,
+         "leading": 42,
+         "gap": 32,
+         "color": "$fg",
+         "maxLines": 5
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "team",
+   "group": "content",
+   "name": "Team",
+   "source": "The square, unrounded pictures of the site",
+   "description": "A title and up to four people: a picture each (yours), the name and the role.",
+   "photos": 4,
+   "minPhotos": 1,
+   "slots": {
+    "headline": "The team.",
+    "name-1": "Sam Lee",
+    "role-1": "IT manager",
+    "name-2": "Alex Kim",
+    "role-2": "Security",
+    "name-3": "Jo Park",
+    "role-3": "Support",
+    "name-4": "Max Reed",
+    "role-4": "Systems",
+    "label": ""
+   },
+   "required": [
+    "headline",
+    "name-1"
+   ],
+   "logoAnchors": [
+    "top-left",
+    "top",
+    "top-right",
+    "bottom-left",
+    "bottom",
+    "bottom-right"
+   ],
+   "variants": {
+    "dark": {
+     "scheme": "dark",
+     "ground": "dark:surface",
+     "fg": "white",
+     "soft": "dark:fg-muted",
+     "faint": "dark:fg-faint",
+     "line": "dark:edge",
+     "edge": "dark:edge-strong",
+     "card": "dark:surface-raised",
+     "inset": "dark:surface-subtle",
+     "field": "dark:surface-field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue-light",
+     "mark": "white",
+     "stamp": "blue",
+     "cover": "night",
+     "coverInk": "dark:fg-muted"
+    },
+    "light": {
+     "scheme": "light",
+     "ground": "light:surface",
+     "fg": "night",
+     "soft": "light:fg-muted",
+     "faint": "light:fg-faint",
+     "line": "light:edge",
+     "edge": "light:edge-strong",
+     "card": "white",
+     "inset": "tint",
+     "field": "field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue",
+     "mark": "ink",
+     "stamp": "blue",
+     "cover": "white",
+     "coverInk": "blue"
+    },
+    "blue": {
+     "scheme": "dark",
+     "ground": "blue",
+     "fg": "white",
+     "soft": "tint",
+     "faint": "tint",
+     "line": "blue-mid",
+     "edge": "blue-mid",
+     "card": "blue-press",
+     "inset": "blue-press",
+     "field": "blue-press",
+     "action": "white",
+     "actionFg": "night",
+     "accent": "white",
+     "mark": "white",
+     "stamp": "ink",
+     "cover": "blue-press",
+     "coverInk": "white"
+    }
+   },
+   "sizes": {
+    "slide": {
+     "width": 1920,
+     "height": 1080,
+     "frame": [
+      96,
+      96,
+      1728,
+      888
+     ],
+     "unit": 1.333,
+     "layers": [
+      {
+       "type": "logo",
+       "lockup": "horizontal",
+       "color": "$mark",
+       "box": [
+        96,
+        84,
+        107.8,
+        60
+       ],
+       "align": "left",
+       "corner": "top-left"
+      },
+      {
+       "type": "text",
+       "slot": "label",
+       "face": "label",
+       "size": 20,
+       "leading": 28,
+       "x": 1224,
+       "top": 104,
+       "w": 600,
+       "align": "right",
+       "maxLines": 1,
+       "min": 14,
+       "corner": "top-right",
+       "color": "$soft"
+      },
+      {
+       "type": "stack",
+       "box": [
+        96,
+        216,
+        1500,
+        100
+       ],
+       "items": [
+        {
+         "type": "text",
+         "slot": "headline",
+         "face": "display",
+         "size": 64,
+         "leading": 74,
+         "gap": 0,
+         "color": "$fg",
+         "maxLines": 1
+        }
+       ]
+      },
+      {
+       "type": "photo",
+       "index": 0,
+       "box": [
+        96,
+        360,
+        408,
+        460
+       ],
+       "id": "picture-1"
+      },
+      {
+       "type": "photo",
+       "index": 1,
+       "box": [
+        536,
+        360,
+        408,
+        460
+       ],
+       "id": "picture-2"
+      },
+      {
+       "type": "photo",
+       "index": 2,
+       "box": [
+        976,
+        360,
+        408,
+        460
+       ],
+       "id": "picture-3"
+      },
+      {
+       "type": "photo",
+       "index": 3,
+       "box": [
+        1416,
+        360,
+        408,
+        460
+       ],
+       "id": "picture-4"
+      },
+      {
+       "type": "stack",
+       "box": [
+        96,
+        848,
+        408,
+        130
+       ],
+       "items": [
+        {
+         "type": "text",
+         "slot": "name-1",
+         "face": "medium",
+         "size": 28,
+         "leading": 42,
+         "gap": 0,
+         "maxLines": 1,
+         "color": "$fg"
+        },
+        {
+         "type": "text",
+         "slot": "role-1",
+         "face": "body",
+         "size": 24,
+         "leading": 34,
+         "gap": 26,
+         "color": "$soft",
+         "maxLines": 1
+        }
+       ]
+      },
+      {
+       "type": "stack",
+       "box": [
+        536,
+        848,
+        408,
+        130
+       ],
+       "items": [
+        {
+         "type": "text",
+         "slot": "name-2",
+         "face": "medium",
+         "size": 28,
+         "leading": 42,
+         "gap": 0,
+         "maxLines": 1,
+         "color": "$fg"
+        },
+        {
+         "type": "text",
+         "slot": "role-2",
+         "face": "body",
+         "size": 24,
+         "leading": 34,
+         "gap": 26,
+         "color": "$soft",
+         "maxLines": 1
+        }
+       ]
+      },
+      {
+       "type": "stack",
+       "box": [
+        976,
+        848,
+        408,
+        130
+       ],
+       "items": [
+        {
+         "type": "text",
+         "slot": "name-3",
+         "face": "medium",
+         "size": 28,
+         "leading": 42,
+         "gap": 0,
+         "maxLines": 1,
+         "color": "$fg"
+        },
+        {
+         "type": "text",
+         "slot": "role-3",
+         "face": "body",
+         "size": 24,
+         "leading": 34,
+         "gap": 26,
+         "color": "$soft",
+         "maxLines": 1
+        }
+       ]
+      },
+      {
+       "type": "stack",
+       "box": [
+        1416,
+        848,
+        408,
+        130
+       ],
+       "items": [
+        {
+         "type": "text",
+         "slot": "name-4",
+         "face": "medium",
+         "size": 28,
+         "leading": 42,
+         "gap": 0,
+         "maxLines": 1,
+         "color": "$fg"
+        },
+        {
+         "type": "text",
+         "slot": "role-4",
+         "face": "body",
+         "size": 24,
+         "leading": 34,
+         "gap": 26,
+         "color": "$soft",
+         "maxLines": 1
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "comparison",
+   "group": "content",
+   "name": "Comparison",
+   "source": "The panels of the change management section",
+   "description": "A title and two panels side by side, each a heading and its points.",
+   "slots": {
+    "headline": "Who does what.",
+    "left-title": "Init",
+    "left-items": "Drafts the runbook | Tries it on a copy | Shows who it affects",
+    "right-title": "Your team",
+    "right-items": "Reads the draft | Approves the change | Keeps the record",
+    "label": ""
+   },
+   "required": [
+    "headline"
+   ],
+   "logoAnchors": [
+    "top-left",
+    "top",
+    "top-right",
+    "bottom-left",
+    "bottom",
+    "bottom-right"
+   ],
+   "variants": {
+    "dark": {
+     "scheme": "dark",
+     "ground": "dark:surface",
+     "fg": "white",
+     "soft": "dark:fg-muted",
+     "faint": "dark:fg-faint",
+     "line": "dark:edge",
+     "edge": "dark:edge-strong",
+     "card": "dark:surface-raised",
+     "inset": "dark:surface-subtle",
+     "field": "dark:surface-field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue-light",
+     "mark": "white",
+     "stamp": "blue",
+     "cover": "night",
+     "coverInk": "dark:fg-muted"
+    },
+    "light": {
+     "scheme": "light",
+     "ground": "light:surface",
+     "fg": "night",
+     "soft": "light:fg-muted",
+     "faint": "light:fg-faint",
+     "line": "light:edge",
+     "edge": "light:edge-strong",
+     "card": "white",
+     "inset": "tint",
+     "field": "field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue",
+     "mark": "ink",
+     "stamp": "blue",
+     "cover": "white",
+     "coverInk": "blue"
+    },
+    "blue": {
+     "scheme": "dark",
+     "ground": "blue",
+     "fg": "white",
+     "soft": "tint",
+     "faint": "tint",
+     "line": "blue-mid",
+     "edge": "blue-mid",
+     "card": "blue-press",
+     "inset": "blue-press",
+     "field": "blue-press",
+     "action": "white",
+     "actionFg": "night",
+     "accent": "white",
+     "mark": "white",
+     "stamp": "ink",
+     "cover": "blue-press",
+     "coverInk": "white"
+    }
+   },
+   "sizes": {
+    "slide": {
+     "width": 1920,
+     "height": 1080,
+     "frame": [
+      96,
+      96,
+      1728,
+      888
+     ],
+     "unit": 1.333,
+     "layers": [
+      {
+       "type": "logo",
+       "lockup": "horizontal",
+       "color": "$mark",
+       "box": [
+        96,
+        84,
+        107.8,
+        60
+       ],
+       "align": "left",
+       "corner": "top-left"
+      },
+      {
+       "type": "text",
+       "slot": "label",
+       "face": "label",
+       "size": 20,
+       "leading": 28,
+       "x": 1224,
+       "top": 104,
+       "w": 600,
+       "align": "right",
+       "maxLines": 1,
+       "min": 14,
+       "corner": "top-right",
+       "color": "$soft"
+      },
+      {
+       "type": "stack",
+       "box": [
+        96,
+        216,
+        1500,
+        100
+       ],
+       "items": [
+        {
+         "type": "text",
+         "slot": "headline",
+         "face": "display",
+         "size": 64,
+         "leading": 74,
+         "gap": 0,
+         "color": "$fg",
+         "maxLines": 1
+        }
+       ]
+      },
+      {
+       "type": "stack",
+       "box": [
+        96,
+        400,
+        848,
+        584
+       ],
+       "items": [
+        {
+         "type": "card",
+         "id": "left-card",
+         "w": 848,
+         "pad": 72,
+         "fill": "$card",
+         "items": [
+          {
+           "type": "text",
+           "slot": "left-title",
+           "face": "display",
+           "size": 44,
+           "leading": 54,
+           "gap": 0,
+           "color": "$fg",
+           "maxLines": 1
+          },
+          {
+           "type": "list",
+           "slot": "left-items",
+           "face": "body",
+           "size": 32,
+           "leading": 46,
+           "itemGap": 40,
+           "gap": 84,
+           "maxLines": 2,
+           "min": 22,
+           "color": "$soft"
+          }
+         ]
+        }
+       ],
+       "valign": "bottom"
+      },
+      {
+       "type": "stack",
+       "box": [
+        976,
+        400,
+        848,
+        584
+       ],
+       "items": [
+        {
+         "type": "card",
+         "id": "right-card",
+         "w": 848,
+         "pad": 72,
+         "fill": "$card",
+         "items": [
+          {
+           "type": "text",
+           "slot": "right-title",
+           "face": "display",
+           "size": 44,
+           "leading": 54,
+           "gap": 0,
+           "color": "$fg",
+           "maxLines": 1
+          },
+          {
+           "type": "list",
+           "slot": "right-items",
+           "face": "body",
+           "size": 32,
+           "leading": 46,
+           "itemGap": 40,
+           "gap": 84,
+           "maxLines": 2,
+           "min": 22,
+           "color": "$soft"
+          }
+         ]
+        }
+       ],
+       "valign": "bottom"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "image-grid",
+   "group": "content",
+   "name": "Image grid",
+   "source": "The integration grid: square tiles with small gaps",
+   "description": "A title and up to six pictures in a grid (yours).",
+   "photos": 6,
+   "minPhotos": 1,
+   "slots": {
+    "headline": "From the product.",
+    "label": ""
+   },
+   "required": [
+    "headline"
+   ],
+   "logoAnchors": [
+    "top-left",
+    "top",
+    "top-right"
+   ],
+   "variants": {
+    "dark": {
+     "scheme": "dark",
+     "ground": "dark:surface",
+     "fg": "white",
+     "soft": "dark:fg-muted",
+     "faint": "dark:fg-faint",
+     "line": "dark:edge",
+     "edge": "dark:edge-strong",
+     "card": "dark:surface-raised",
+     "inset": "dark:surface-subtle",
+     "field": "dark:surface-field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue-light",
+     "mark": "white",
+     "stamp": "blue",
+     "cover": "night",
+     "coverInk": "dark:fg-muted"
+    },
+    "light": {
+     "scheme": "light",
+     "ground": "light:surface",
+     "fg": "night",
+     "soft": "light:fg-muted",
+     "faint": "light:fg-faint",
+     "line": "light:edge",
+     "edge": "light:edge-strong",
+     "card": "white",
+     "inset": "tint",
+     "field": "field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue",
+     "mark": "ink",
+     "stamp": "blue",
+     "cover": "white",
+     "coverInk": "blue"
+    },
+    "blue": {
+     "scheme": "dark",
+     "ground": "blue",
+     "fg": "white",
+     "soft": "tint",
+     "faint": "tint",
+     "line": "blue-mid",
+     "edge": "blue-mid",
+     "card": "blue-press",
+     "inset": "blue-press",
+     "field": "blue-press",
+     "action": "white",
+     "actionFg": "night",
+     "accent": "white",
+     "mark": "white",
+     "stamp": "ink",
+     "cover": "blue-press",
+     "coverInk": "white"
+    }
+   },
+   "sizes": {
+    "slide": {
+     "width": 1920,
+     "height": 1080,
+     "frame": [
+      96,
+      96,
+      1728,
+      888
+     ],
+     "unit": 1.333,
+     "layers": [
+      {
+       "type": "logo",
+       "lockup": "horizontal",
+       "color": "$mark",
+       "box": [
+        96,
+        84,
+        107.8,
+        60
+       ],
+       "align": "left",
+       "corner": "top-left"
+      },
+      {
+       "type": "text",
+       "slot": "label",
+       "face": "label",
+       "size": 20,
+       "leading": 28,
+       "x": 1224,
+       "top": 104,
+       "w": 600,
+       "align": "right",
+       "maxLines": 1,
+       "min": 14,
+       "corner": "top-right",
+       "color": "$soft"
+      },
+      {
+       "type": "stack",
+       "box": [
+        96,
+        216,
+        1500,
+        100
+       ],
+       "items": [
+        {
+         "type": "text",
+         "slot": "headline",
+         "face": "display",
+         "size": 64,
+         "leading": 74,
+         "gap": 0,
+         "color": "$fg",
+         "maxLines": 1
+        }
+       ]
+      },
+      {
+       "type": "photo",
+       "index": 0,
+       "box": [
+        96,
+        360,
+        564,
+        300
+       ],
+       "id": "picture-1"
+      },
+      {
+       "type": "photo",
+       "index": 1,
+       "box": [
+        678,
+        360,
+        564,
+        300
+       ],
+       "id": "picture-2"
+      },
+      {
+       "type": "photo",
+       "index": 2,
+       "box": [
+        1260,
+        360,
+        564,
+        300
+       ],
+       "id": "picture-3"
+      },
+      {
+       "type": "photo",
+       "index": 3,
+       "box": [
+        96,
+        678,
+        564,
+        300
+       ],
+       "id": "picture-4"
+      },
+      {
+       "type": "photo",
+       "index": 4,
+       "box": [
+        678,
+        678,
+        564,
+        300
+       ],
+       "id": "picture-5"
+      },
+      {
+       "type": "photo",
+       "index": 5,
+       "box": [
+        1260,
+        678,
+        564,
+        300
+       ],
+       "id": "picture-6"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "qa",
+   "group": "content",
+   "name": "Questions",
+   "source": "The seals of the trust panel",
+   "description": "The questions slide: a large title, a line and the address, with a seal of threads.",
+   "slots": {
+    "headline": "Questions?",
+    "body": "Ask us anything about access, approvals or your data.",
+    "url": "{domain}"
+   },
+   "required": [
+    "headline"
+   ],
+   "logoAnchors": [
+    "top-left",
+    "top",
+    "top-right",
+    "bottom"
+   ],
+   "variants": {
+    "dark": {
+     "scheme": "dark",
+     "ground": "dark:surface",
+     "fg": "white",
+     "soft": "dark:fg-muted",
+     "faint": "dark:fg-faint",
+     "line": "dark:edge",
+     "edge": "dark:edge-strong",
+     "card": "dark:surface-raised",
+     "inset": "dark:surface-subtle",
+     "field": "dark:surface-field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue-light",
+     "mark": "white",
+     "stamp": "blue",
+     "cover": "night",
+     "coverInk": "dark:fg-muted"
+    },
+    "light": {
+     "scheme": "light",
+     "ground": "light:surface",
+     "fg": "night",
+     "soft": "light:fg-muted",
+     "faint": "light:fg-faint",
+     "line": "light:edge",
+     "edge": "light:edge-strong",
+     "card": "white",
+     "inset": "tint",
+     "field": "field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue",
+     "mark": "ink",
+     "stamp": "blue",
+     "cover": "white",
+     "coverInk": "blue"
+    },
+    "blue": {
+     "scheme": "dark",
+     "ground": "blue",
+     "fg": "white",
+     "soft": "tint",
+     "faint": "tint",
+     "line": "blue-mid",
+     "edge": "blue-mid",
+     "card": "blue-press",
+     "inset": "blue-press",
+     "field": "blue-press",
+     "action": "white",
+     "actionFg": "night",
+     "accent": "white",
+     "mark": "white",
+     "stamp": "ink",
+     "cover": "blue-press",
+     "coverInk": "white"
+    }
+   },
+   "sizes": {
+    "slide": {
+     "width": 1920,
+     "height": 1080,
+     "frame": [
+      96,
+      96,
+      1728,
+      888
+     ],
+     "unit": 1.333,
+     "layers": [
+      {
+       "type": "drawing",
+       "id": "drawing",
+       "art": "net",
+       "box": [
+        1080,
+        180,
+        720,
+        720
+       ],
+       "ink": "$accent",
+       "paper": "$ground"
+      },
+      {
+       "type": "logo",
+       "lockup": "horizontal",
+       "color": "$mark",
+       "box": [
+        96,
+        84,
+        107.8,
+        60
+       ],
+       "align": "left",
+       "corner": "top-left"
+      },
+      {
+       "type": "stack",
+       "box": [
+        96,
+        300,
+        900,
+        600
+       ],
+       "items": [
+        {
+         "type": "text",
+         "slot": "headline",
+         "face": "display",
+         "size": 120,
+         "leading": 132,
+         "gap": 0,
+         "color": "$fg",
+         "maxLines": 1
+        },
+        {
+         "type": "text",
+         "slot": "body",
+         "face": "body",
+         "size": 28,
+         "leading": 42,
+         "gap": 72,
+         "color": "$soft",
+         "maxLines": 3,
+         "w": 760
+        }
+       ],
+       "valign": "bottom"
+      },
+      {
+       "type": "text",
+       "slot": "url",
+       "face": "label",
+       "size": 24,
+       "leading": 34,
+       "x": 96,
+       "top": 956,
+       "w": 800,
+       "maxLines": 1,
+       "min": 16,
+       "color": "$soft"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "closing",
+   "group": "content",
+   "name": "Closing",
+   "source": "The sign-up section: the words over the evening gradient",
+   "description": "The last slide: a statement, a line, and the button over the ribbon.",
+   "slots": {
+    "headline": "What would you give Init on day one?",
+    "body": "Bring a project your IT team has been meaning to get to.",
+    "cta": "Get early access"
+   },
+   "required": [
+    "headline"
+   ],
+   "logoAnchors": [
+    "top-left",
+    "top",
+    "top-right",
+    "bottom-left",
+    "bottom",
+    "bottom-right"
+   ],
+   "variants": {
+    "dark": {
+     "scheme": "dark",
+     "ground": "dark:surface",
+     "fg": "white",
+     "soft": "dark:fg-muted",
+     "faint": "dark:fg-faint",
+     "line": "dark:edge",
+     "edge": "dark:edge-strong",
+     "card": "dark:surface-raised",
+     "inset": "dark:surface-subtle",
+     "field": "dark:surface-field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue-light",
+     "mark": "white",
+     "stamp": "blue",
+     "cover": "night",
+     "coverInk": "dark:fg-muted"
+    },
+    "light": {
+     "scheme": "light",
+     "ground": "light:surface",
+     "fg": "night",
+     "soft": "light:fg-muted",
+     "faint": "light:fg-faint",
+     "line": "light:edge",
+     "edge": "light:edge-strong",
+     "card": "white",
+     "inset": "tint",
+     "field": "field",
+     "action": "blue",
+     "actionFg": "white",
+     "accent": "blue",
+     "mark": "ink",
+     "stamp": "blue",
+     "cover": "white",
+     "coverInk": "blue"
+    }
+   },
+   "sizes": {
+    "slide": {
+     "width": 1920,
+     "height": 1080,
+     "frame": [
+      96,
+      96,
+      1728,
+      888
+     ],
+     "unit": 1.333,
+     "layers": [
+      {
+       "type": "ribbon",
+       "id": "ribbon",
+       "route": "lead",
+       "spare": "rise",
+       "scheme": "$scheme"
+      },
+      {
+       "type": "logo",
+       "lockup": "horizontal",
+       "color": "$mark",
+       "box": [
+        96,
+        84,
+        107.8,
+        60
+       ],
+       "align": "left",
+       "corner": "top-left"
+      },
+      {
+       "type": "stack",
+       "box": [
+        96,
+        380,
+        1150,
+        604
+       ],
+       "items": [
+        {
+         "type": "text",
+         "slot": "headline",
+         "face": "display",
+         "size": 96,
+         "leading": 108,
+         "gap": 0,
+         "color": "$fg",
+         "maxLines": 3
+        },
+        {
+         "type": "text",
+         "slot": "body",
+         "face": "body",
+         "size": 28,
+         "leading": 42,
+         "gap": 72,
+         "color": "$soft",
+         "w": 820,
+         "maxLines": 3
+        },
+        {
+         "type": "button",
+         "slot": "cta",
+         "w": 240,
+         "h": 72,
+         "size": 24,
+         "fill": "$action",
+         "color": "$actionFg",
+         "gap": 72
+        }
+       ],
+       "valign": "bottom"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
