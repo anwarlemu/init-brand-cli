@@ -1,4 +1,4 @@
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, posix, relative } from 'node:path';
 import { brand, elementPrefix, packageRoot, registryHost } from '../lib/brand.js';
 import { readProject, stackLabel, unsupported } from '../library/project.js';
@@ -128,10 +128,12 @@ export async function init(root: string, opts: { dryRun?: boolean; whole?: boole
 	}
 
 	for (const sub of ['fonts', 'logo', 'art'].filter((s) => existsSync(join(build, s)))) {
-		const fresh = readdirSync(join(build, sub)).some((f) => !existsSync(join(root, assets, sub, f)));
-		if (!fresh) continue;
+		const from = join(build, sub);
+		const to = join(root, assets, sub);
+		const stale = (readdirSync(from, { recursive: true }) as string[]).filter((f) => statSync(join(from, f)).isFile()).some((f) => !existsSync(join(to, f)) || !readFileSync(join(from, f)).equals(readFileSync(join(to, f))));
+		if (!stale) continue;
 		writes.push(posix.join(assets, sub));
-		if (!opts.dryRun) cpSync(join(build, sub), join(root, assets, sub), { recursive: true });
+		if (!opts.dryRun) cpSync(from, to, { recursive: true });
 	}
 
 	const guide = fill(readFileSync(join(packageRoot, 'brand', 'agent-guide.md'), 'utf8'), project);

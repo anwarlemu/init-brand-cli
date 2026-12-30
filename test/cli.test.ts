@@ -53,6 +53,20 @@ describe('cli', () => {
 		run(dir, 'init');
 		expect(readFileSync(join(dir, 'app/assets/css/main.css'), 'utf8')).toBe(css);
 	});
+	it('init replaces fonts and logos an older version left, nested files included, and then changes nothing', () => {
+		const dir = nuxtApp();
+		run(dir, 'init');
+		const files = ['logo/mark-color.svg', 'fonts/DMSans.woff2', 'fonts/licenses/README.md'].map((f) => join(dir, 'public/init-ds', f));
+		const shipped = files.map((f) => readFileSync(f));
+		for (const [i, f] of files.entries()) {
+			writeFileSync(f, 'an older file');
+			run(dir, 'init', '--dry-run');
+			expect(readFileSync(f, 'utf8')).toBe('an older file');
+			expect(JSON.parse(run(dir, 'init')).writes).toEqual([`public/init-ds/${f.includes('/logo/') ? 'logo' : 'fonts'}`]);
+			expect(readFileSync(f).equals(shipped[i]!)).toBe(true);
+		}
+		expect(JSON.parse(run(dir, 'init')).writes).toEqual([]);
+	});
 	it('add copies a React item with what it requires, imports through the app alias', () => {
 		const dir = reactApp();
 		const out = JSON.parse(run(dir, 'add', 'site-header', '--no-install'));

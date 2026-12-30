@@ -14,6 +14,7 @@ files:
   - react/components/ui/Popover.tsx
   - react/components/ui/PopoverPanel.tsx
   - react/hooks/usePopover.ts
+  - lib/placement.ts
 examples:
   - "Project | Share a runbook | center"
 ---

@@ -5,20 +5,8 @@ import CaretRight from 'virtual:icon/caret-right'
 import DotsThree from 'virtual:icon/dots-three'
 import { DsElement, define, HostLayoutController } from '@/elements/lib/element'
 import { icon } from '@/elements/lib/icon'
+import { pageRange } from '@/lib/page-range'
 import styles from 'virtual:tw'
-
-/** The pages to draw: numbers, and 'gap' where an ellipsis stands for the rest. */
-export function pageRange(page: number, pages: number, siblings = 1): (number | 'gap')[] {
-	const out: (number | 'gap')[] = []
-	const from = Math.max(2, page - siblings)
-	const to = Math.min(pages - 1, page + siblings)
-	out.push(1)
-	if (from > 2) out.push(from === 3 ? 2 : 'gap')
-	for (let p = from; p <= to; p++) out.push(p)
-	if (to < pages - 1) out.push(to === pages - 2 ? pages - 1 : 'gap')
-	if (pages > 1) out.push(pages)
-	return out
-}
 
 const BASE = 'inline-flex h-control-sm min-w-control-sm cursor-pointer items-center justify-center gap-1.5 px-2 type-ui whitespace-nowrap select-none transition-[background-color,color] duration-160 ease-out disabled:cursor-not-allowed disabled:text-fg-faint'
 const IDLE = 'text-fg-muted hover:not-disabled:bg-action-ghost-hover hover:not-disabled:text-fg'

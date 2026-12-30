@@ -28,7 +28,7 @@ export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
   size?: ButtonSize
   /** A square icon button: put its name in aria-label. */
   icon?: boolean
-  /** Renders a link. */
+  /** Renders a link, or a disabled button when `disabled` is set. */
   href?: string
   type?: 'button' | 'submit' | 'reset'
   ref?: Ref<HTMLButtonElement & HTMLAnchorElement>
@@ -40,7 +40,7 @@ export function buttonClasses({ variant = 'primary', size = 'md', icon }: Pick<B
 
 export function Button({ variant = 'primary', size = 'md', icon, href, type = 'button', disabled, className, children, ref, ...rest }: ButtonProps) {
   const classes = cn(buttonClasses({ variant, size, icon }), className)
-  if (href) return <a data-ds="button" ref={ref} href={href} className={classes} {...(rest as unknown as AnchorHTMLAttributes<HTMLAnchorElement>)}>{children}</a>
+  if (href && !disabled) return <a data-ds="button" ref={ref} href={href} className={classes} {...(rest as unknown as AnchorHTMLAttributes<HTMLAnchorElement>)}>{children}</a>
   return <button data-ds="button" ref={ref} type={type} disabled={disabled} className={classes} {...rest}>{children}</button>
 }
 

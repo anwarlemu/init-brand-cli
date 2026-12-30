@@ -64,7 +64,7 @@ export class Button extends DsFormElement {
 	size: ButtonSize = 'md'
 	/** A square icon button (put the name in aria-label). */
 	icon = false
-	/** Renders a link. */
+	/** Renders a link, or a disabled button when `disabled` is set. */
 	href?: string
 	type: 'button' | 'submit' | 'reset' = 'button'
 	disabled = false
@@ -111,7 +111,7 @@ export class Button extends DsFormElement {
 			this.icon ? SQUARE[size] : PADDING[size],
 			VARIANTS[this.variant] ?? VARIANTS.primary,
 		].join(' ')
-		return this.href
+		return this.href && !this.inactive
 			? html`<a data-ds="${this.rootName}" part="control" href=${this.href} class=${classes} aria-label=${ifDefined(this.label)} aria-description=${ifDefined(this.description)} aria-expanded=${ifDefined(this.expanded)} aria-haspopup=${ifDefined(this.haspopup as never)}><slot></slot></a>`
 			: html`<button data-ds="${this.rootName}" part="control" type="button" ?disabled=${this.inactive} class=${classes} aria-label=${ifDefined(this.label)} aria-description=${ifDefined(this.description)} aria-expanded=${ifDefined(this.expanded)} aria-haspopup=${ifDefined(this.haspopup as never)} @click=${this.onClick}><slot></slot></button>`
 	}

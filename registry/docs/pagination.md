@@ -12,6 +12,7 @@ never:
 source: "shadcn's component, drawn in Init's tokens from the Init app and init.inc: square corners with one cut corner, thin blue lines, DM Sans."
 files:
   - react/components/ui/Pagination.tsx
+  - lib/page-range.ts
 examples:
   - "Results | Pages | center"
 ---

@@ -206,9 +206,11 @@ describe.skipIf(!existsSync(CHROME))('registry flavors: elements in a browser', 
 <${prefix}-site-footer id="bad-json" links='[not json'></${prefix}-site-footer>
 <${prefix}-site-footer id="as-text"></${prefix}-site-footer>
 <${prefix}-ribbon id="light-el" still style="display:block;position:relative;width:320px;height:200px"></${prefix}-ribbon>
+<${prefix}-button id="link-off" href="#off" disabled>Pay</${prefix}-button><${prefix}-button id="link-on" href="#on">Pay</${prefix}-button>
+<${prefix}-menu-item id="row-off" href="#off" disabled>Open</${prefix}-menu-item><${prefix}-menu-item id="row-on" href="#on">Open</${prefix}-menu-item>
 <form id="v"><${prefix}-input id="v-input" name="name" required aria-label="name"></${prefix}-input><${prefix}-button type="submit">Send</${prefix}-button></form>
 <script type="module">
-  ${['shared', 'input', 'button', 'toggle-group', 'site-footer', 'ribbon'].map((m) => `import '/elements/${m}.js'`).join('\n  ')}
+  ${['shared', 'input', 'button', 'toggle-group', 'site-footer', 'ribbon', 'menu-item'].map((m) => `import '/elements/${m}.js'`).join('\n  ')}
   window.ready = true
 </script></body></html>`;
 	beforeAll(async () => {
@@ -285,6 +287,25 @@ describe.skipIf(!existsSync(CHROME))('registry flavors: elements in a browser', 
 		}
 	});
 
+	it('draws a disabled link as a disabled button, in both flavors', async () => {
+		const { browser, p } = await open();
+		try {
+			const drawn = await p.evaluate(() => ['link-off', 'link-on', 'row-off', 'row-on'].map((id) => {
+				const el = document.getElementById(id)!.shadowRoot!.querySelector('button, a') as HTMLButtonElement;
+				return [el.localName, el.matches(':disabled')];
+			}));
+			expect(drawn).toEqual([['button', true], ['a', false], ['button', true], ['a', false]]);
+		} finally {
+			await browser.close();
+		}
+		const [react, server, button, item] = await Promise.all([import('react'), import('react-dom/server'), import('../registry/react/components/ui/Button.tsx'), import('../registry/react/components/ui/MenuItem.tsx')]);
+		for (const type of [button.Button, item.MenuItem]) {
+			const markup = (disabled: boolean) => server.renderToStaticMarkup(react.createElement(type as never, { href: '#pay', disabled } as never, 'Pay'));
+			expect(markup(true)).toMatch(/^<button [^>]*disabled/);
+			expect(markup(true)).not.toContain('href');
+			expect(markup(false)).toMatch(/^<a [^>]*href="#pay"/);
+		}
+	});
 	it('picks one option per press and fires change with it', async () => {
 		const { browser, p } = await open();
 		try {
