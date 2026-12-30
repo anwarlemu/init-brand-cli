@@ -1,8 +1,8 @@
 # init-ds
 
-The Init design system: colors, type, logos, the thread ribbon, stamps, 87 components (React and web components), templates
+The Init design system: colors, type, logos, the thread ribbon, stamps, 91 components (React and web components), templates
 for posts, ads, slides and print, and checks that keep projects on brand. Values come from two places: the website
-(github.com/anwarlemu/init-website, color 6 in dark and 6B in light, effect 2, hover 6) and the product
+(github.com/anwarlemu/init-website) and the product
 (init-intelligence/platform-design-sandbox, branch `init-branding`). `brand/site-coverage.md` lists where each part comes
 from.
 
@@ -60,8 +60,9 @@ All commands take `--cwd <dir>` and `--json`; an unknown option or name is an er
 ## The brand, as code
 
 - `brand/tokens.css`: the night, paper and blue palettes, light and dark, the gradients of the page's day, DM Sans and DM Mono
-  with the site's and the product's type steps, the cut corners, the thin lines, the strong ease-out and the motion
-  steps, and the 1080 canvas (`--ds-asset-*`). `[data-surface="product"]` holds the compact product sizes.
+  with the site's and the product's type steps, the website's cut corners, the thin lines, the strong ease-out and the motion
+  steps, and the 1080 canvas (`--ds-asset-*`). `[data-surface="product"]` holds the product's look: compact sizes,
+  round corners and frosted glass, solid when the reader asks for less transparency.
 - `brand/logo/svg/`: the lettering and the mark in color, ink and white, the favicon and the avatars.
 - `registry/lib/ribbon.ts`: the ribbon (threads, grain, and the light that follows the pointer). `registry/lib/threads.ts`
   and `thread-art.ts`: the thread drawings. They drive the components, the image engine, `illustrate` and `video`.

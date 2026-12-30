@@ -6,9 +6,9 @@ export type ItemVariant = 'default' | 'outline' | 'muted'
 export type ItemSize = 'default' | 'sm'
 
 const VARIANTS: Record<ItemVariant, string> = {
-  default: 'bg-transparent',
-  outline: ' border border-edge',
-  muted: 'relative plate-container rim-edge-strong',
+  default: 'rounded-container bg-transparent',
+  outline: 'rounded-container border border-edge',
+  muted: 'relative rounded-container plate-container rim-edge-card',
 }
 const SIZES: Record<ItemSize, string> = { default: 'gap-4 p-4', sm: 'gap-3 px-4 py-3' }
 

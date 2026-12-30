@@ -59,7 +59,7 @@ export class Table extends DsElement {
 	}
 
 	render() {
-		return html`<div data-ds="table" class=${this.framed ? 'relative w-full overflow-hidden border border-edge' : 'relative w-full'}><div class="w-full overflow-x-auto -outline-offset-2 fade-x" role=${ifDefined(this.label ? 'region' : undefined)} aria-label=${ifDefined(this.label)} tabindex=${ifDefined(this.label ? '0' : undefined)}><slot @slotchange=${() => this.mark()}></slot></div></div>`
+		return html`<div data-ds="table" class=${this.framed ? 'relative w-full overflow-hidden rounded-container border border-edge' : 'relative w-full'}><div class="w-full overflow-x-auto -outline-offset-2 fade-x" role=${ifDefined(this.label ? 'region' : undefined)} aria-label=${ifDefined(this.label)} tabindex=${ifDefined(this.label ? '0' : undefined)}><slot @slotchange=${() => this.mark()}></slot></div></div>`
 	}
 }
 

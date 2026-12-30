@@ -9,7 +9,7 @@ const PROJECTS = [
 
 export default function Runbooks() {
   return (
-    <div className="w-full max-w-md bg-surface-raised p-2">
+    <div className="w-full max-w-md rounded-container bg-surface-raised p-2">
       <ItemGroup>
         {PROJECTS.map((b) => (
           <li key={b.name}><Item href="#runbooks" arrow size="sm" title={b.name} description={b.count} /></li>

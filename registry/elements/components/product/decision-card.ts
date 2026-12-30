@@ -31,7 +31,7 @@ export class DecisionCard extends DsElement {
 
 	render() {
 		const open = this.status === 'waiting'
-		return html`<section data-ds="decision-card" class=${`relative plate-container flex w-full flex-col gap-4 p-4 text-fg ${open ? 'rim-edge-caution' : 'rim-edge-strong'}`}>
+		return html`<section data-ds="decision-card" class=${`relative plate-container flex w-full flex-col gap-4 p-4 text-fg ${open ? 'rim-edge-caution' : 'rim-edge-card'}`}>
 			<header class="flex flex-wrap items-center justify-between gap-2 pr-4"><h3 class="type-heading-4">${this.heading}</h3><init-status-badge status=${this.status} .label=${this.statusLabel ?? (open ? 'Waiting on you' : undefined)}></init-status-badge></header>
 			<slot></slot>
 			${open ? html`<footer class="flex justify-end gap-2"><init-button size="sm" variant="secondary" @click=${() => this.tell('deny')}>${this.deny}</init-button><init-button size="sm" @click=${() => this.tell('approve')}>${this.approve}</init-button></footer>` : nothing}

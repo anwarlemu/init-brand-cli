@@ -23,6 +23,8 @@ export function PopoverPanel({ pop, tip, className, style, children, ...rest }: 
             {...rest}
             ref={(el) => { pop.panel.current = el }}
             className={cn('ds-pop', !tip && 'fade-y', className)}
+            data-surface={pop.look.surface}
+            data-theme={pop.look.theme}
             data-tip={tip || undefined}
             data-side={pop.pos.side}
             data-instant={pop.instant || undefined}
@@ -42,9 +44,9 @@ export function PopoverPanel({ pop, tip, className, style, children, ...rest }: 
 export default PopoverPanel
 
 const css = `
-.ds-pop { position: fixed; z-index: 60; max-width: calc(100vw - 16px); max-height: calc(100vh - 16px); overflow: auto; overscroll-behavior: contain; border: 0; box-shadow: var(--ds-shadow-float); background: var(--ds-color-surface-overlay); color: var(--ds-color-fg); font-family: var(--ds-font-text); font-size: var(--ds-text-ui); line-height: var(--ds-text-ui-leading); text-align: left; outline: none; }
+.ds-pop { position: fixed; z-index: 60; max-width: calc(100vw - 16px); max-height: calc(100vh - 16px); overflow: auto; overscroll-behavior: contain; border: 0; border-radius: var(--ds-radius-float); box-shadow: var(--ds-shadow-float); backdrop-filter: var(--ds-frost-raised); mask-clip: no-clip; background: var(--ds-color-surface-overlay); color: var(--ds-color-fg); font-family: var(--ds-font-text); font-size: var(--ds-text-ui); line-height: var(--ds-text-ui-leading); text-align: left; outline: none; }
 .ds-pop:not([data-placed]) { visibility: hidden; }
-.ds-pop[data-tip] { z-index: 70; overflow: visible; padding: var(--ds-space-xs) var(--ds-space-sm); border-color: var(--ds-color-surface-inverse); background: var(--ds-color-surface-inverse); color: var(--ds-color-fg-inverse); font-size: var(--ds-text-caption); line-height: var(--ds-text-caption-leading); white-space: nowrap; pointer-events: none; }
+.ds-pop[data-tip] { z-index: 70; overflow: visible; padding: var(--ds-space-xs) var(--ds-space-sm); border-radius: var(--ds-radius-control); background: var(--ds-color-surface-tip); color: var(--ds-color-fg-tip); font-size: var(--ds-text-caption); line-height: var(--ds-text-caption-leading); white-space: nowrap; pointer-events: none; }
 .ds-pop-enter-active { transition: opacity var(--ds-duration-enter) var(--ds-easing-out), transform var(--ds-duration-enter) var(--ds-easing-out); }
 .ds-pop-leave-active { transition: opacity var(--ds-duration-exit) var(--ds-easing-out), transform var(--ds-duration-exit) var(--ds-easing-out); }
 .ds-pop-enter-from, .ds-pop-leave-to { opacity: 0; }

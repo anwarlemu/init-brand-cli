@@ -101,7 +101,7 @@ export class Form extends DsElement {
 	render() {
 		return html`<slot></slot>
 			${this.failure
-				? html`<p class="border border-edge-danger bg-surface-danger px-4 py-3 type-ui text-fg-danger" role="alert">${this.failure}</p>`
+				? html`<p class="rounded-container border border-edge-danger bg-surface-danger px-4 py-3 type-ui text-fg-danger" role="alert">${this.failure}</p>`
 				: nothing}
 			${this.hasSlot('actions') ? html`<div class="flex flex-wrap items-center justify-end gap-2"><slot name="actions"></slot></div>` : nothing}`
 	}

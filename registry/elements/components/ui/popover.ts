@@ -3,7 +3,7 @@ import { DsElement, define, uid } from '@/elements/lib/element'
 import { firstFocusable, PopoverController, popoverStyles, type Align, type Side } from '@/elements/lib/popover'
 import styles from 'virtual:tw'
 
-const TRIGGER = 'inline-flex shrink-0 cursor-pointer items-center justify-center notch-control border whitespace-nowrap select-none transition-[background-color,color,scale] duration-(--ds-duration-micro) ease-out active:not-disabled:scale-[0.97] motion-reduce:active:not-disabled:scale-100 disabled:cursor-not-allowed disabled:rim-transparent disabled:bg-action-disabled disabled:text-action-disabled-fg h-control-sm gap-2 type-label px-4 rim-action-secondary-edge bg-action-secondary text-action-secondary-fg hover:not-disabled:rim-action-secondary-edge-hover hover:not-disabled:bg-action-secondary-hover'
+const TRIGGER = 'inline-flex shrink-0 cursor-pointer items-center justify-center notch-control border whitespace-nowrap select-none transition-[background-color,color,scale] duration-(--ds-duration-micro) ease-out active:not-disabled:scale-[0.97] motion-reduce:active:not-disabled:scale-100 disabled:cursor-not-allowed disabled:rim-transparent disabled:bg-action-disabled disabled:shadow-none disabled:text-action-disabled-fg h-control-sm gap-1.5 type-label-sm px-(--ds-pad-sm) rim-action-secondary-edge bg-action-secondary text-action-secondary-fg shadow-ds-control hover:not-disabled:rim-action-secondary-edge-hover hover:not-disabled:bg-action-secondary-hover'
 
 /**
  * @summary A panel for any content, opened from a button.

@@ -73,7 +73,7 @@ export class AlertDialog extends DsElement {
 
 	render() {
 		const button = tag('button')
-		return html`<dialog data-ds="alert-dialog" class="ds-alert plate-dialog rim-edge-strong paper-surface-overlay" role="alertdialog" aria-labelledby=${`${this.dialogId}-title`} aria-describedby=${`${this.dialogId}-text`} @cancel=${this.onCancel}>
+		return html`<dialog data-ds="alert-dialog" class="ds-alert plate-dialog rim-edge-float paper-surface-dialog" role="alertdialog" aria-labelledby=${`${this.dialogId}-title`} aria-describedby=${`${this.dialogId}-text`} @cancel=${this.onCancel}>
 			<h2 id=${`${this.dialogId}-title`} class="type-heading-3">${this.heading}</h2>
 			<p id=${`${this.dialogId}-text`} class="mt-3 type-ui text-fg-muted">${this.description}</p>
 			<slot></slot>

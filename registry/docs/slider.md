@@ -9,7 +9,7 @@ never:
   - "Exact values a person would rather type: use Input"
   - "A round, glowing or growing thumb"
   - "Animating the thumb: it follows the hand"
-source: "shadcn's component, drawn in Init's tokens from the Init app and init.inc: square corners with one cut corner, thin blue lines, DM Sans."
+source: "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans."
 files:
   - react/components/ui/Slider.tsx
 examples:

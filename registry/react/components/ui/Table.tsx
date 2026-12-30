@@ -15,7 +15,7 @@ export function Table({ framed, label, className, children }: TableProps) {
   return (
     <>
       <style href="ds-table" precedence="ds">{css}</style>
-      <div data-ds="table" className={cn('relative w-full', framed && 'overflow-hidden border border-edge', className)}>
+      <div data-ds="table" className={cn('relative w-full', framed && 'overflow-hidden rounded-container border border-edge', className)}>
         <div className="w-full overflow-x-auto -outline-offset-2 fade-x" role={label ? 'region' : undefined} aria-label={label} tabIndex={label ? 0 : undefined}>
           <table className="ds-table" data-framed={framed || undefined}>{children}</table>
         </div>

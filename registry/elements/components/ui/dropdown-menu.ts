@@ -153,7 +153,7 @@ export class DropdownMenu extends DsElement {
 			: nothing
 		const trigger = own
 			? html`<slot name="trigger"></slot>`
-			: html`<button data-trigger type="button" class="inline-flex h-control-sm cursor-pointer items-center gap-1.5 notch-control border rim-action-secondary-edge bg-action-secondary px-3 type-ui-strong text-action-secondary-fg transition-[background-color] duration-160 ease-standard hover:bg-action-secondary-hover aria-expanded:bg-action-secondary-hover max-md:h-control-touch" aria-haspopup="menu" aria-expanded=${String(this.open)} aria-label=${this.triggerLabel ?? nothing} @click=${this.toggle} @keydown=${this.onTriggerKey}><slot name="trigger"></slot></button>`
+			: html`<button data-trigger type="button" class="inline-flex h-control-sm cursor-pointer items-center gap-1.5 notch-control border rim-action-secondary-edge bg-action-secondary px-3 type-ui-strong text-action-secondary-fg shadow-ds-control transition-[background-color] duration-160 ease-standard hover:bg-action-secondary-hover aria-expanded:bg-action-secondary-hover max-md:h-control-touch" aria-haspopup="menu" aria-expanded=${String(this.open)} aria-label=${this.triggerLabel ?? nothing} @click=${this.toggle} @keydown=${this.onTriggerKey}><slot name="trigger"></slot></button>`
 		return html`${trigger}${panel}`
 	}
 }

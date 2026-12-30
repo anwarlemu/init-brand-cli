@@ -50,7 +50,7 @@ export class Sheet extends DsElement {
 					<h2 class="type-heading-4 text-fg">${this.heading}</h2>
 					${this.description ? html`<p class="type-ui text-fg-muted">${this.description}</p>` : nothing}
 				</div>
-				<button type="button" class="-mt-1.5 -mr-2 inline-flex size-control-sm shrink-0 cursor-pointer items-center justify-center text-fg-muted transition-[background-color,color] duration-160 ease-standard hover:bg-action-ghost-hover hover:text-fg max-md:size-control-touch" aria-label="Close" @click=${() => this.setOpen(false)}>${icon(X, { size: 16 })}</button>
+				<button type="button" class="rounded-control -mt-1.5 -mr-2 inline-flex size-control-sm shrink-0 cursor-pointer items-center justify-center text-fg-muted transition-[background-color,color] duration-160 ease-standard hover:bg-action-ghost-hover hover:text-fg max-md:size-control-touch" aria-label="Close" @click=${() => this.setOpen(false)}>${icon(X, { size: 16 })}</button>
 			</div>
 			<div class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pb-6 fade-y" data-sheet-body>
 				<slot></slot>

@@ -17,7 +17,7 @@ export class StatusBadge extends DsElement {
 
 	render() {
 		const s = STATUS[this.status] ?? STATUS.open
-		return html`<span data-ds="status-badge" class="inline-flex items-center gap-1.5 align-middle type-ui whitespace-nowrap text-fg-soft"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true" class=${`shrink-0 ${s.tone}`}>${s.ring ? svg`<path d=${s.ring} stroke="currentColor" stroke-width="1.5"></path>` : nothing}${s.fill ? svg`<path d=${s.fill} fill="currentColor"></path>` : nothing}${s.cut ? svg`<path d=${s.cut} stroke-width="1.5" class="stroke-surface-raised"></path>` : nothing}</svg>${this.label ?? s.word}</span>`
+		return html`<span data-ds="status-badge" class="inline-flex items-center gap-1.5 align-middle type-ui whitespace-nowrap text-fg-soft"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true" class=${`shrink-0 ${s.tone}`}>${s.ring ? svg`<path d=${s.ring} stroke="currentColor" stroke-width="1.5"></path>` : nothing}${s.fill ? svg`<path d=${s.fill} fill="currentColor"></path>` : nothing}${s.cut ? svg`<path d=${s.cut} stroke-width="1.5" class="stroke-surface-solid"></path>` : nothing}</svg>${this.label ?? s.word}</span>`
 	}
 }
 

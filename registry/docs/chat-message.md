@@ -6,7 +6,7 @@ group: product
 description: "One message in a chat with Init."
 use_for: "A chat in the app, or a picture of one on the site."
 never:
-  - "Bubbles with rounded corners"
+  - "Bubbles with tails"
   - "Init's mark on a person's message"
 source: "The Init app: the open chat."
 files:

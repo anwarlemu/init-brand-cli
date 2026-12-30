@@ -42,7 +42,7 @@ export class Composer extends DsElement {
 
 	render() {
 		return html`<div data-ds="composer" class="flex w-full flex-col gap-2">
-			<textarea rows="3" aria-label=${this.label} placeholder=${this.label} .value=${live(this.value)} @input=${(e: Event) => this.set((e.target as HTMLTextAreaElement).value)} @keydown=${this.onKeyDown} class="block w-full resize-none notch-control border rim-edge-strong bg-surface-raised p-3 type-body text-fg outline-none placeholder:text-fg-muted focus-visible:rim-edge-focus focus-visible:rim-thick focus-visible:shadow-ds-field-focus max-md:text-input"></textarea>
+			<textarea rows="3" aria-label=${this.label} placeholder=${this.label} .value=${live(this.value)} @input=${(e: Event) => this.set((e.target as HTMLTextAreaElement).value)} @keydown=${this.onKeyDown} class="block w-full resize-none notch-container border rim-edge-card bg-surface-raised p-3.5 type-body-lg shadow-ds-rest transition-[box-shadow] duration-160 ease-out text-fg outline-none placeholder:text-fg-muted focus-visible:rim-edge-focus focus-visible:rim-thick focus-visible:shadow-ds-field-focus max-md:text-input"></textarea>
 			<div class="flex items-center justify-between gap-2">
 				<div class="flex min-w-0 items-center gap-1"><slot></slot></div>
 				<init-button size="sm" ?disabled=${!this.value.trim() || this.busy} @click=${() => this.send()}>${this.action} <init-kbd>↵</init-kbd></init-button>

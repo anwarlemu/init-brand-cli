@@ -39,7 +39,7 @@ export function Composer({ label = 'Message Init', action = 'Ask Init', value, d
   }
   return (
     <div data-ds="composer" className={cn('flex w-full flex-col gap-2', className)}>
-      <textarea ref={field} rows={3} aria-label={label} placeholder={label} value={text} onChange={(e) => setText(e.target.value)} onKeyDown={onKeyDown} className="block w-full resize-none notch-control border rim-edge-strong bg-surface-raised p-3 type-body text-fg outline-none placeholder:text-fg-muted focus-visible:rim-edge-focus focus-visible:rim-thick focus-visible:shadow-ds-field-focus max-md:text-input" />
+      <textarea ref={field} rows={3} aria-label={label} placeholder={label} value={text} onChange={(e) => setText(e.target.value)} onKeyDown={onKeyDown} className="block w-full resize-none notch-container border rim-edge-card bg-surface-raised p-3.5 type-body-lg shadow-ds-rest transition-[box-shadow] duration-160 ease-out text-fg outline-none placeholder:text-fg-muted focus-visible:rim-edge-focus focus-visible:rim-thick focus-visible:shadow-ds-field-focus max-md:text-input" />
       <div className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-1">{children}</div>
         <Button size="sm" disabled={empty || busy} onClick={send}>{action} <Kbd>↵</Kbd></Button>

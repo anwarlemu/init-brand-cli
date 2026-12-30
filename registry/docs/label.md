@@ -9,7 +9,7 @@ never:
   - "A placeholder in place of a label"
   - "Bold, capitals or a color accent on a label"
   - "Long text in a label: say it in two or three words, and put the rest in a hint under the field"
-source: "shadcn's component, drawn in Init's tokens from the Init app and init.inc: square corners with one cut corner, thin blue lines, DM Sans."
+source: "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans."
 files:
   - react/components/ui/Label.tsx
 examples:

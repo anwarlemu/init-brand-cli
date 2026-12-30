@@ -32,7 +32,7 @@ export function LineChart({ title, series, format = String, formatAxis = compact
   const hovered = hover === null ? null : { left: `${(x(hover) / PLOT.w) * 100}%`, right: x(hover) > PLOT.w * 0.6, time: formatTime(hover), values: valuesAt(hover) }
 
   return (
-    <figure data-ds="line-chart" className={cn('flex min-w-0 flex-col gap-4', !bare && 'relative plate-container rim-edge-strong p-6 max-sm:p-4')}>
+    <figure data-ds="line-chart" className={cn('flex min-w-0 flex-col gap-4', !bare && 'relative plate-container rim-edge-card p-6 max-sm:p-4')}>
       <figcaption className="flex min-h-5 flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
         <span className="type-label text-fg-muted">{title}</span>
         {lines.length > 1 && (

@@ -5,9 +5,9 @@ import { icon } from '@/elements/lib/icon'
 import styles from 'virtual:tw'
 
 const VARIANTS = {
-	default: 'bg-transparent',
-	outline: ' border border-edge',
-	muted: 'relative plate-container rim-edge-strong',
+	default: 'rounded-container bg-transparent',
+	outline: 'rounded-container border border-edge',
+	muted: 'relative rounded-container plate-container rim-edge-card',
 } as const
 const SIZES = { default: 'gap-4 p-4', sm: 'gap-3 px-4 py-3' } as const
 

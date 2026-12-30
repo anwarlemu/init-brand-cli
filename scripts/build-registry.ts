@@ -16,6 +16,8 @@ const pinned = (p: string) => (ranges[p] ? `${p}@${ranges[p]}` : p);
 const fail = (msg: string) => errors.push(msg);
 
 type Example = { name: string; label: string; center: boolean; half: boolean; bleed?: boolean };
+const surfaceOf = (d: { name: string; group: string }) => (d.group === 'ui' ? 'both' : d.group === 'product' && d.name !== 'app-window' ? 'product' : 'website');
+
 type Doc = { name: string; title: string; type: string; group: string; description: string; use_for: string; never: string[]; source: string; files: string[]; examples: Example[]; body: string; elements_files?: string[] };
 
 function frontmatter(text: string, file: string): Record<string, string | string[]> & { body: string } {
@@ -136,7 +138,7 @@ for (const d of docs) {
 	const react = flavors.react.get(d.name);
 	const elements = flavors.elements.get(d.name);
 	const item = {
-		name: d.name, title: d.title, type: d.type, group: d.group, description: d.description, use_for: d.use_for, never: d.never, source: d.source, body: d.body,
+		name: d.name, title: d.title, type: d.type, group: d.group, surface: surfaceOf(d), description: d.description, use_for: d.use_for, never: d.never, source: d.source, body: d.body,
 		requires, dependencies: packages.map(pinned),
 		files: files.map((path) => ({ path, content: readFileSync(join(reg, path), 'utf8') })),
 		examples,
@@ -147,7 +149,7 @@ for (const d of docs) {
 	const { flavors: _full, ...listed } = item;
 	index.push({ ...listed, files, examples: d.examples.map((e) => e.name), flavors: flavorList });
 	site.push({
-		name: d.name, title: d.title, group: d.group, description: d.description, use_for: d.use_for, never: d.never, source: d.source, body: d.body, requires, dependencies: packages, files, examples: d.examples,
+		name: d.name, title: d.title, group: d.group, surface: surfaceOf(d), description: d.description, use_for: d.use_for, never: d.never, source: d.source, body: d.body, requires, dependencies: packages, files, examples: d.examples,
 		api: react?.api,
 		flavors: {
 			...(react ? { react: { files: react.files.map((f) => f.path) } } : {}),

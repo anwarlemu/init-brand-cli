@@ -40,7 +40,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ name
         <div id="preview" className="grid scroll-mt-6 gap-10">
           {item.examples.map((e) => {
             const Demo = all[e.name];
-            return Demo ? <Preview key={e.name} example={Demo} label={e.label} center={e.center} bleed={e.bleed} href={`/preview/${item.name}/${e.name}`} /> : null;
+            return Demo ? <Preview key={e.name} label={e.label} center={e.center} bleed={e.bleed} surface={item.surface} href={`/preview/${item.name}/${e.name}`}><Demo /></Preview> : null;
           })}
         </div>
 

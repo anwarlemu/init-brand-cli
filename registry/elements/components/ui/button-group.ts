@@ -6,8 +6,10 @@ import styles from 'virtual:tw'
 const CHILD_RULES = `
 :host([data-group]) > [data-ds] { position: relative; }
 :host([data-group]) > [data-ds]:is(:hover, :focus-visible, :focus-within) { z-index: 1; }
-:host([data-group~="before-x"]) > [data-ds] { --notch: 0px !important; margin-inline-end: -1px; }
-:host([data-group~="after-y"]) > [data-ds] { --notch: 0px !important; margin-block-start: -1px; }
+:host([data-group~="before-x"]) > [data-ds] { --notch: 0px !important; border-start-end-radius: 0 !important; border-end-end-radius: 0 !important; margin-inline-end: -1px; }
+:host([data-group~="after-x"]) > [data-ds] { border-start-start-radius: 0 !important; border-end-start-radius: 0 !important; }
+:host([data-group~="after-y"]) > [data-ds] { --notch: 0px !important; border-start-start-radius: 0 !important; border-start-end-radius: 0 !important; margin-block-start: -1px; }
+:host([data-group~="before-y"]) > [data-ds] { border-end-start-radius: 0 !important; border-end-end-radius: 0 !important; }
 `
 const childSheets = new WeakSet<ShadowRoot>()
 function adoptChildRules(root: ShadowRoot) {

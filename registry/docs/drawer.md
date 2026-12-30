@@ -9,7 +9,7 @@ never:
   - "A long form: use a page"
   - "A shadow: the scrim and the thin line set it apart"
   - "A cut corner on the edge it slides from"
-source: "shadcn's component, drawn in Init's tokens from the Init app and init.inc: square corners with one cut corner, thin blue lines, DM Sans."
+source: "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans."
 files:
   - react/components/ui/Drawer.tsx
 examples:

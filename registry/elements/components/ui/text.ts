@@ -24,7 +24,7 @@ const CLASSES: Record<TextVariant, string> = {
 	caption: 'type-caption text-fg-muted',
 	label: 'type-label text-fg-soft',
 	blockquote: 'border-l border-edge-accent pl-6 type-body-lg text-fg-soft',
-	code: ' bg-surface-subtle px-1 py-0.5 type-code text-fg',
+	code: 'rounded-check bg-surface-subtle px-1 py-0.5 type-code text-fg',
 }
 const ALLOWED = new Set(['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'span', 'div', 'blockquote', 'code', 'strong', 'em', 'small', 'label', 'li', 'figcaption'])
 

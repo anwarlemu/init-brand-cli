@@ -4,7 +4,7 @@
 .ds-radiorow[data-disabled] { color: var(--ds-color-fg-faint); cursor: not-allowed; }
 .ds-radio { display: inline-grid; width: var(--ds-size-icon-sm); height: var(--ds-size-icon-sm); flex-shrink: 0; margin-top: var(--ds-space-2xs); place-items: center; }
 .ds-radio > * { grid-area: 1 / 1; }
-.ds-radio > input { width: var(--ds-size-icon-sm); height: var(--ds-size-icon-sm); margin: 0; border: var(--ds-border-hairline) solid var(--ds-color-edge-strong); border-radius: var(--ds-radius-full); background: var(--ds-color-surface-field); appearance: none; cursor: inherit; transition: border-color var(--ds-duration-micro) var(--ds-easing-standard); }
+.ds-radio > input { width: var(--ds-size-icon-sm); height: var(--ds-size-icon-sm); margin: 0; border: var(--ds-border-hairline) solid var(--ds-color-edge-check); border-radius: var(--ds-radius-full); background: var(--ds-color-surface-check); appearance: none; cursor: inherit; transition: border-color var(--ds-duration-micro) var(--ds-easing-standard); }
 .ds-radio > input:checked { border-color: var(--ds-color-edge-accent); }
 .ds-radio > input:focus-visible { outline: var(--ds-border-focus) solid var(--ds-color-edge-focus); outline-offset: var(--ds-border-focus); }
 .ds-radio > input:disabled { border-color: var(--ds-color-edge); background: var(--ds-color-surface-sunken); }

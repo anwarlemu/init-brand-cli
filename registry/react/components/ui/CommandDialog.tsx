@@ -73,6 +73,6 @@ export function CommandDialog({ open: openProp, defaultOpen = false, onOpenChang
 export default CommandDialog
 
 const css = `
-.ds-cmd { position: fixed; inset: 15vh auto auto 50%; width: min(560px, calc(100vw - 32px)); max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: var(--ds-color-fg); font-family: var(--ds-font-text); overscroll-behavior: contain; transform: translateX(-50%); }
+.ds-cmd { overflow: visible; position: fixed; inset: 15vh auto auto 50%; width: min(560px, calc(100vw - 32px)); max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: var(--ds-color-fg); font-family: var(--ds-font-text); overscroll-behavior: contain; transform: translateX(-50%); }
 .ds-cmd::backdrop { background: var(--ds-color-scrim); }
 `

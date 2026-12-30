@@ -9,7 +9,7 @@ never:
   - "The only way to an action: right-clicks are hidden; keep a dropdown menu or a button in the row"
   - "Destructive actions that don't confirm: confirm with an alert dialog"
   - "A shadow or a glow of its own: the thin line and the ground set it apart"
-source: "shadcn's component, drawn in Init's tokens from the Init app and init.inc: square corners with one cut corner, thin blue lines, DM Sans."
+source: "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans."
 files:
   - react/components/ui/ContextMenu.tsx
 examples:

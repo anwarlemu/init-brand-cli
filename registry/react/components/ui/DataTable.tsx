@@ -28,7 +28,7 @@ export interface DataTableProps<Row extends Record<string, unknown>> {
 }
 
 const display = (v: unknown) => (typeof v === 'number' ? v.toLocaleString('en-US') : String(v ?? ''))
-export const FILTER = 'inline-flex h-control-sm cursor-pointer items-center gap-1.5 notch-field border rim-edge-strong bg-surface-field px-3 type-ui text-fg transition-[background-color,box-shadow] duration-160 ease-out hover:bg-surface-hover aria-expanded:rim-edge-focus aria-expanded:rim-thick aria-expanded:shadow-ds-field-focus max-md:h-control-touch'
+export const FILTER = 'inline-flex h-control-sm cursor-pointer items-center gap-1.5 notch-field border rim-edge-field bg-surface-field px-3 type-ui text-fg transition-[background-color,box-shadow] duration-160 ease-out hover:bg-surface-hover aria-expanded:rim-edge-focus aria-expanded:rim-thick aria-expanded:shadow-ds-field-focus max-md:h-control-touch'
 export const SORT = '-mx-1 inline-flex cursor-pointer items-center gap-1 px-1 align-middle transition-[color] duration-160 ease-standard hover:text-fg'
 
 export function DataTable<Row extends Record<string, unknown>>({ columns, rows, rowKey, label, filters = [], pageSize = 5, cell = {}, empty, className }: DataTableProps<Row>) {
@@ -77,7 +77,7 @@ export function DataTable<Row extends Record<string, unknown>>({ columns, rows, 
           {anyOn && <Button variant="ghost" size="sm" onClick={() => pick({})}>Clear filters</Button>}
         </div>
       )}
-      <div className="overflow-hidden border border-edge">
+      <div className="overflow-hidden rounded-container border border-edge">
         <div className="overflow-x-auto -outline-offset-2 fade-x" role="region" aria-label={label} tabIndex={0}>
           <table className="w-full border-collapse type-ui">
             <thead>

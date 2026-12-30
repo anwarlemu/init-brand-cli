@@ -58,8 +58,8 @@ const css = `
 .ds-checkrow[data-disabled] { color: var(--ds-color-fg-faint); cursor: not-allowed; }
 .ds-checkbox { position: relative; display: inline-grid; width: 16px; height: 16px; flex-shrink: 0; margin-top: 2px; }
 .ds-checkbox > * { grid-area: 1 / 1; }
-.ds-checkbox > input { width: 16px; height: 16px; margin: 0; border: var(--ds-border-hairline) solid var(--ds-color-edge-strong); border-radius: 0; background: linear-gradient(to top right, transparent calc(50% - 1px), var(--ds-color-edge-strong) calc(50% - 0.7px)) 100% 0 / 4px 4px no-repeat border-box, var(--ds-color-surface-field); clip-path: polygon(0 0, calc(100% - 4px) 0, 100% 4px, 100% 100%, 0 100%); appearance: none; cursor: inherit; transition: border-color var(--ds-duration-micro) var(--ds-easing-standard), background-color var(--ds-duration-micro) var(--ds-easing-standard); }
-.ds-checkbox > input:is(:checked, :indeterminate) { border-color: var(--ds-color-action-primary); background: var(--ds-color-action-primary); }
+.ds-checkbox > input { width: 16px; height: 16px; margin: 0; border: var(--ds-border-hairline) solid var(--ds-color-edge-check); border-radius: var(--ds-radius-check); background: linear-gradient(to top right, transparent calc(50% - 1px), var(--ds-color-edge-check) calc(50% - 0.7px)) 100% 0 / var(--ds-notch-check) var(--ds-notch-check) no-repeat border-box, var(--ds-color-surface-check); clip-path: var(--ds-cut, polygon(0 0, calc(100% - var(--ds-notch-check)) 0, 100% var(--ds-notch-check), 100% 100%, 0 100%)); appearance: none; cursor: inherit; transition: border-color var(--ds-duration-micro) var(--ds-easing-standard), background-color var(--ds-duration-micro) var(--ds-easing-standard); }
+.ds-checkbox > input:is(:checked, :indeterminate) { border-color: var(--ds-color-action-on-edge); background: var(--ds-color-action-on); }
 .ds-checkbox > input:focus-visible { outline: none; }
 .ds-checkbox:has(> input:focus-visible) { outline: var(--ds-border-focus) solid var(--ds-color-edge-focus); outline-offset: var(--ds-border-focus); }
 .ds-checkbox > input[aria-invalid="true"]:not(:checked) { border-color: var(--ds-color-edge-danger); }

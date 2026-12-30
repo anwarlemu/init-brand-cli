@@ -8,7 +8,7 @@ use_for: "Images in a grid, a screenshot of the app, a video or a slide that mus
 never:
   - "Stretching or cropping a logo to fit the box"
   - "Grading or filtering the picture inside"
-source: "shadcn's component, drawn in Init's tokens from the Init app and init.inc: square corners with one cut corner, thin blue lines, DM Sans."
+source: "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans."
 files:
   - react/components/ui/AspectRatio.tsx
 examples:

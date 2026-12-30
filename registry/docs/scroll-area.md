@@ -10,7 +10,7 @@ never:
   - "A scroll box a keyboard can't reach: give it a label"
   - "Hiding the scrollbar on content people need to find"
   - "A scroll box inside a scroll box going the same way"
-source: "shadcn's component, drawn in Init's tokens from the Init app and init.inc: square corners with one cut corner, thin blue lines, DM Sans."
+source: "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans."
 files:
   - react/components/ui/ScrollArea.tsx
 examples:

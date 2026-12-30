@@ -18,7 +18,7 @@ export class AppWindow extends DsElement {
 	render() {
 		return html`<div data-ds="app-window" class="w-full lift-float text-fg">
 			<div class="flex w-full overflow-hidden notch-panel border rim-edge-strong bg-surface-raised">
-				${this.hasSlot('rail') ? html`<div class="shrink-0 max-md:hidden"><slot name="rail"></slot></div>` : nothing}
+				${this.hasSlot('rail') ? html`<div class="shrink-0 border-r border-edge bg-surface-sunken max-md:hidden"><slot name="rail"></slot></div>` : nothing}
 				<div class="flex min-w-0 flex-1 flex-col">
 					<div class="flex h-header shrink-0 items-center justify-between gap-4 border-b border-edge pr-8 pl-4"><span class="min-w-0 truncate type-ui-strong">${this.heading}</span><slot name="end"></slot></div>
 					<div class="flex min-h-0 flex-1 flex-col gap-4 p-6 max-md:p-4"><slot></slot></div>
@@ -29,7 +29,7 @@ export class AppWindow extends DsElement {
 
 	connectedCallback() {
 		super.connectedCallback()
-		if (!this.dataset.surface) this.dataset.surface = 'product'
+		if (!this.dataset.surface) this.dataset.surface = 'window'
 	}
 }
 

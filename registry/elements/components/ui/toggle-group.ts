@@ -42,8 +42,8 @@ export class ToggleGroup extends DsElement {
 
 	render() {
 		const item = ITEM[this.size] ?? ITEM.md
-		const classes = `inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap type-ui-strong text-fg-soft select-none transition-[background-color,color] duration-160 ease-out not-aria-pressed:hover:not-disabled:text-fg aria-pressed:bg-surface-raised aria-pressed:text-fg disabled:cursor-not-allowed disabled:text-action-disabled-fg ${item}`
-		return html`<div data-ds="toggle-group" role="group" aria-label=${this.label} class="inline-flex max-w-full border border-edge bg-surface-field"><div class="flex min-w-0 items-center gap-1 overflow-x-auto p-1 fade-x">${this.options.map(norm).map((o) => html`<button type="button" aria-pressed=${String(this.on(o.value))} ?disabled=${o.disabled} class=${classes} @click=${() => this.press(o.value)}>${o.label}</button>`)}</div></div>`
+		const classes = `inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-chip whitespace-nowrap type-ui-strong text-fg-soft select-none transition-[background-color,color] duration-160 ease-out not-aria-pressed:hover:not-disabled:text-fg aria-pressed:bg-surface-raised aria-pressed:shadow-ds-control aria-pressed:text-fg disabled:cursor-not-allowed disabled:text-action-disabled-fg ${item}`
+		return html`<div data-ds="toggle-group" role="group" aria-label=${this.label} class="inline-flex max-w-full rounded-frame border border-edge bg-surface-field"><div class="flex min-w-0 items-center gap-1 overflow-x-auto p-1 fade-x">${this.options.map(norm).map((o) => html`<button type="button" aria-pressed=${String(this.on(o.value))} ?disabled=${o.disabled} class=${classes} @click=${() => this.press(o.value)}>${o.label}</button>`)}</div></div>`
 	}
 }
 

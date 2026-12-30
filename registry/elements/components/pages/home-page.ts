@@ -9,13 +9,13 @@ import '@/elements/components/product/app-window'
 import '@/elements/components/product/chat-message'
 import '@/elements/components/product/decision-card'
 import '@/elements/components/product/status-badge'
+import '@/elements/components/site/cause-figure'
 import '@/elements/components/site/cover-stamp'
 import '@/elements/components/site/feature'
 import '@/elements/components/site/section-head'
 import '@/elements/components/site/hero'
 import '@/elements/components/site/signup-form'
 import '@/elements/components/site/site-footer'
-import '@/elements/components/site/site-header'
 import '@/elements/components/site/trust-panel'
 import '@/elements/components/visuals/ribbon'
 import '@/elements/components/visuals/stamp-row'
@@ -36,14 +36,14 @@ export class HomePage extends DsElement {
 		return html`<div data-ds="home-page" data-theme=${ifDefined(this.theme.value)} class="relative isolate w-full overflow-hidden bg-surface text-fg">
 			<init-ribbon route="page"></init-ribbon>
 			<div data-ribbon="-0.14 -0.1 1, 0.2 0.06 1, 0.52 0.27 1, 0.8 0.6 1, 0.92 0.98 1" class="bg-lead">
-				<init-hero clear ribbon="none" heading=${H.hero.title} text=${H.hero.text} .actions=${H.hero.actions}><init-site-header ground="clear"></init-site-header></init-hero>
+				<init-hero clear logo ribbon="none" heading=${H.hero.title} text=${H.hero.text} .actions=${H.hero.actions}></init-hero>
 			</div>
 			<section data-ribbon="0.88 0.45 1, 1 0.94 0.9" class="bg-dusk pt-(--ds-layout-section) pb-(--ds-layout-section)">
 				<div class=${WRAP}><init-section-head label=${H.uses.label} heading=${H.uses.title}></init-section-head></div>
 				<div class="relative z-1 mx-auto mt-8 w-full max-w-(--ds-layout-page-wide) lg:px-10"><init-stamp-row .stamps=${H.uses.stamps}></init-stamp-row></div>
 			</section>
 			<section data-ground="day" data-ribbon="1.15 0.36 0.9" data-ribbon-day="0 1" class="bg-surface bg-dawn py-(--ds-layout-section)">
-				<div class=${WRAP}><init-section-head layout="split" label=${H.cause.label} heading=${H.cause.title} text=${H.cause.text}></init-section-head></div>
+				<div class=${WRAP}><init-section-head layout="split" label=${H.cause.label} heading=${H.cause.title} text=${H.cause.text}></init-section-head><init-cause-figure start=${H.cause.start} end=${H.cause.end} class="mt-8 lg:mt-12"></init-cause-figure></div>
 			</section>
 			<section data-ground="day" data-ribbon="1 0.2 1, 0.4 0.42 1, 0.62 0.68 1, 1.1 0.95 1" data-ribbon-day="1" class="bg-day py-(--ds-layout-section)">
 				<div class=${`${WRAP} flex flex-col gap-(--ds-layout-section)`}>
@@ -77,7 +77,7 @@ export class HomePage extends DsElement {
 			<section data-ribbon="0.6 0.45 1, 0.6 0.62 0.8" class="bg-close py-(--ds-layout-section)">
 				<div class=${WRAP}><init-cover-stamp heading=${H.close.title}></init-cover-stamp></div>
 			</section>
-			<div class="relative bg-foot pt-10"><div class="relative z-1"><init-site-footer legal=${H.footer.legal} .links=${H.footer.links}></init-site-footer></div></div>
+			<div class="relative bg-foot pt-10"><div class="relative z-1"><init-site-footer theme legal=${H.footer.legal} .links=${H.footer.links}></init-site-footer></div></div>
 		</div>`
 	}
 }

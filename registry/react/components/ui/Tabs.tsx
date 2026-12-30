@@ -24,14 +24,14 @@ export interface TabsProps<T extends string> {
 const norm = <T extends string>(o: TabOption<T>) => (typeof o === 'string' ? { value: o, label: o, disabled: false } : { disabled: false, ...o })
 
 const LIST: Record<TabsVariant, string> = {
-  default: 'inline-flex h-control-md w-fit max-w-full items-center gap-1 border border-edge bg-surface-field p-0.75',
+  default: 'inline-flex h-control-md w-fit max-w-full items-center gap-1 rounded-frame border border-edge bg-surface-field p-0.75',
   line: 'flex items-center gap-6 border-b border-edge',
 }
 const TAB: Record<TabsVariant, string> = {
   default: 'inline-flex h-full flex-1 cursor-pointer items-center justify-center notch-control border px-3 type-ui-strong whitespace-nowrap transition-[background-color,color] duration-160 ease-standard disabled:cursor-not-allowed disabled:text-fg-faint',
   line: '-mb-px inline-flex h-control-md cursor-pointer items-center border-b type-ui-strong whitespace-nowrap transition-[border-color,color] duration-160 ease-standard disabled:cursor-not-allowed disabled:text-fg-faint',
 }
-const ON: Record<TabsVariant, string> = { default: 'rim-edge-strong bg-surface-raised text-fg', line: 'border-edge-accent text-fg' }
+const ON: Record<TabsVariant, string> = { default: 'rim-edge-card bg-surface-raised shadow-ds-control text-fg', line: 'border-edge-accent text-fg' }
 const OFF: Record<TabsVariant, string> = { default: 'rim-transparent text-fg-muted hover:not-disabled:text-fg', line: 'border-transparent text-fg-muted hover:not-disabled:text-fg' }
 
 /** The id-safe form of a value. */

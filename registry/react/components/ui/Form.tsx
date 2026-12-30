@@ -28,7 +28,7 @@ export function Form({ failure, label, onSubmit, actions, children, className }:
   return (
     <form data-ds="form" ref={form} className={className ? `flex flex-col gap-6 ${className}` : 'flex flex-col gap-6'} noValidate aria-label={label} onSubmit={send}>
       {children}
-      {failure && <p className="border border-edge-danger bg-surface-danger px-4 py-3 type-ui text-fg-danger" role="alert">{failure}</p>}
+      {failure && <p className="rounded-container border border-edge-danger bg-surface-danger px-4 py-3 type-ui text-fg-danger" role="alert">{failure}</p>}
       {actions && <div className="flex flex-wrap items-center justify-end gap-2">{actions}</div>}
     </form>
   )

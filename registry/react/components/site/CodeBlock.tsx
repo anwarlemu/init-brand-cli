@@ -58,7 +58,7 @@ export function CodeBlock({ tabs = codeTabsExample, label = 'Code', copy = { lab
   const shown = tabs[active] ?? tabs[0]
 
   return (
-    <div data-ds="code-block" className={cn('min-w-0 relative plate-container rim-edge-strong text-fg', className)}>
+    <div data-ds="code-block" className={cn('min-w-0 relative plate-container rim-edge-card text-fg', className)}>
       <div className="relative flex h-control-lg items-center justify-between gap-2 pr-4 pl-1 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-edge-surface md:pl-2">
         <div ref={listRef} role="tablist" aria-label={label} onKeyDown={onKeyDown} className="fade-x relative isolate flex h-full min-w-0 overflow-x-auto [scrollbar-width:none]">
           {line ? <span aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 z-0 h-0.5 w-25 origin-left bg-fg transition-transform duration-160 ease-loop motion-reduce:transition-none" style={{ transform: `translateX(${line.x}px) scaleX(${line.w / 100})` }} /> : null}

@@ -32,7 +32,7 @@ export interface CommandProps {
   className?: string
 }
 
-export const COMMAND_ROW = 'flex h-control-sm shrink-0 cursor-pointer items-center gap-2 px-2 type-ui text-fg transition-[background-color] duration-160 ease-standard data-active:bg-action-ghost-hover aria-disabled:cursor-not-allowed aria-disabled:text-fg-faint max-md:h-auto max-md:min-h-control-touch'
+export const COMMAND_ROW = 'rounded-control flex h-control-sm shrink-0 cursor-pointer items-center gap-2 px-2 type-ui text-fg transition-[background-color] duration-160 ease-standard data-active:bg-action-ghost-hover aria-disabled:cursor-not-allowed aria-disabled:text-fg-faint max-md:h-auto max-md:min-h-control-touch'
 
 export function matches(item: CommandItem, q: string) {
   if (!q) return true
@@ -82,7 +82,7 @@ export function Command({ groups, label = 'Commands', placeholder = 'Type a comm
   }
 
   return (
-    <div data-ds="command" className={className ? `flex w-full flex-col overflow-hidden notch-container border rim-edge-strong bg-surface-overlay text-fg ${className}` : 'flex w-full flex-col overflow-hidden notch-container border rim-edge-strong bg-surface-overlay text-fg'}>
+    <div data-ds="command" className={className ? `flex w-full flex-col overflow-hidden notch-container border rim-edge-float bg-surface-dialog shadow-ds-dialog frost-raised text-fg ${className}` : 'flex w-full flex-col overflow-hidden notch-container border rim-edge-float bg-surface-dialog shadow-ds-dialog frost-raised text-fg'}>
       <label className="flex h-control-lg shrink-0 items-center gap-2 border-b border-edge px-3">
         <MagnifyingGlassIcon size={16} className="shrink-0 text-fg-muted" aria-hidden="true" />
         <input

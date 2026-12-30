@@ -19,11 +19,13 @@
   type-label...); without Tailwind, `var(--ds-*)` in CSS and the `ds-*` classes from kinds.css. `{{cli}} brand --json`
   lists color, type, spacing, radii, motion, fonts, logos and voice; `{{cli}} principles --json` is the guidance.
 - The page is near-white or night blue (`data-theme="dark"` on html), and blue is the one action color. An app or a
-  dashboard goes inside `data-surface="product"`: 13px text and 32px controls. A website does not.
-- Everything is square with one cut corner, top right: `notch-control border rim-edge-strong` on a control,
-  `relative plate-container rim-edge-strong` on a card. Nothing is rounded but radios, dots and spinners. DM Sans at 400
+  dashboard goes inside `data-surface="product"` (or the `app-shell` component): 13px text, 32px controls, round corners
+  and frosted glass over a soft wash. A website does not.
+- The surface sets the corners: `notch-control border rim-edge-strong` on a control and `relative plate-container
+  rim-edge-strong` on a card are square with one cut corner, top right, on the website, and round in the product. Do not
+  write your own radius, blur or shadow. DM Sans at 400
   and 500 only; sentence case, nothing in capitals. No ease-in, no transition-all, icons never move on hover.
-- One filled button per view. A headline is one or two short lines in regular weight.
+- One primary button per view. A headline is one or two short lines in regular weight.
 - The ribbon is generated, never pasted as an image: use the `ribbon` component once per page, behind the words, or
   `{{cli}} illustrate ribbon` for a file. Objects come from `thread-art` and stamps from `stamp`, never flat icons or
   photos in their place. Follow `brand/illustration.md`; social posts, decks, video and merch come from `image`, `deck`,

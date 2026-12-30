@@ -57,7 +57,7 @@ export class Menubar extends DsElement {
 	}
 
 	render() {
-		return html`<div data-ds="menubar" role="menubar" aria-label=${this.label} class="inline-flex items-center gap-1 border border-edge bg-surface p-1"><slot></slot></div>`
+		return html`<div data-ds="menubar" role="menubar" aria-label=${this.label} class="inline-flex items-center gap-1 rounded-frame border border-edge bg-surface p-1"><slot></slot></div>`
 	}
 }
 

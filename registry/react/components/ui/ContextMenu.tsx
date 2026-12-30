@@ -23,18 +23,20 @@ function context(target: EventTarget | null) {
 export function ContextMenu({ label, width, menu, onOpen, children }: ContextMenuProps) {
   const pop = usePopover({ side: 'bottom', align: 'start', gap: 0 })
 
-  async function onContextMenu(event: MouseEvent) {
+  async function onContextMenu(event: MouseEvent<HTMLElement>) {
+    const from = event.currentTarget
     event.preventDefault()
     onOpen?.(context(event.target))
-    await pop.show({ at: { x: event.clientX, y: event.clientY } })
+    await pop.show({ at: { x: event.clientX, y: event.clientY }, from })
     pop.panel.current?.focus({ preventScroll: true })
   }
-  async function onKey(event: KeyboardEvent) {
+  async function onKey(event: KeyboardEvent<HTMLElement>) {
+    const from = event.currentTarget
     if (event.key !== 'ContextMenu' && !(event.shiftKey && event.key === 'F10')) return
     event.preventDefault()
     const r = (event.target as HTMLElement).getBoundingClientRect()
     onOpen?.(context(event.target))
-    await pop.show({ keyboard: true, at: { x: r.left + 8, y: r.bottom } })
+    await pop.show({ keyboard: true, at: { x: r.left + 8, y: r.bottom }, from })
     pop.panel.current?.querySelector<HTMLElement>('[role^="menuitem"]:not([disabled])')?.focus()
   }
   return (

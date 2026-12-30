@@ -3,7 +3,7 @@ import { Resizable } from '@/react/components/ui/Resizable'
 export default function Panes() {
   return (
     <Resizable
-      className="h-64 w-full max-w-xl border border-edge"
+      className="h-64 w-full max-w-xl rounded-container border border-edge"
       label="Resize runbooks and run"
       defaultValue={40}
       withHandle
@@ -18,7 +18,7 @@ export default function Panes() {
       second={
         <div className="flex h-full flex-col gap-3 p-4">
           <p className="type-label text-fg-soft">Run</p>
-          <div className="flex-1 bg-surface-raised" />
+          <div className="flex-1 rounded-container bg-surface-raised" />
           <p className="type-caption text-fg-muted">VPN access for a new laptop. Finished today.</p>
         </div>
       }

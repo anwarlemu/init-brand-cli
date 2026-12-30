@@ -8,11 +8,11 @@ import { SCOPE, themeDeclarations } from './theme.js';
 
 const build = (f: string) => readFileSync(join(packageRoot, 'build', f), 'utf8');
 
-export function brandCss(file: 'brand.css' | 'brand-scoped.css', fonts: 'relative' | string): string {
+export function brandCss(file: 'brand.css' | 'brand-scoped.css', fonts: 'relative' | string, publicUrl = ''): string {
 	const base = brand().assetBase.replace(/\/$/, '');
-	const text = build(file);
+	const text = fonts === 'relative' ? build(file).replaceAll(`url("${base}/art/`, `url("${publicUrl}\0/art/`) : build(file);
 	const to = fonts === 'relative' ? './' : `${fonts}${base}/`;
-	return text.replaceAll(`url("${base}/`, `url("${to}`);
+	return text.replaceAll(`url("${base}/`, `url("${to}`).replaceAll('\0', base);
 }
 
 export function recipeClasses(): string[] {

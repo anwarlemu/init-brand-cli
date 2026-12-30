@@ -33,6 +33,8 @@ export function usePopover(options: PopoverOptions = {}) {
   const [instant, setInstant] = useState(false)
   /** Where the panel is portalled: the body, or the open modal dialog its anchor sits in (outside one is inert). */
   const [target, setTarget] = useState<HTMLElement | null>(null)
+  /** The surface and the theme its anchor sits in, for the panel's own colors and sizes. */
+  const [look, setLook] = useState<{ surface?: string, theme?: string }>({})
   const [pos, setPos] = useState<PopoverPosition>({ x: 0, y: 0, side: options.side ?? 'bottom', origin: '0px 0px', minWidth: 0, placed: false })
   const me = useMemo(() => ({}), [])
   const point = useRef<{ x: number, y: number } | null>(null)
@@ -60,13 +62,16 @@ export function usePopover(options: PopoverOptions = {}) {
     frame.current = requestAnimationFrame(update)
   }, [update])
 
-  /** Opens it; `at` puts it at a point (a context menu), `keyboard` skips the animation. It resolves once the panel is
+  /** Opens it; `at` puts it at a point (a context menu) and `from` is what was clicked there, `keyboard` skips the animation. It resolves once the panel is
    * placed and visible, so focus can move into it. */
-  const show = useCallback((how: { keyboard?: boolean, at?: { x: number, y: number } } = {}) => {
+  const show = useCallback((how: { keyboard?: boolean, at?: { x: number, y: number }, from?: HTMLElement } = {}) => {
+    const near = how.from ?? anchor.current
     returnTo.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
     point.current = how.at ?? null
     setInstant(!!how.keyboard)
-    setTarget((anchor.current?.closest('dialog[open]') as HTMLElement | null) ?? document.body)
+    setTarget((near?.closest('dialog[open]') as HTMLElement | null) ?? document.body)
+    const surface = near?.closest<HTMLElement>('[data-surface]')?.dataset.surface
+    setLook(surface ? { surface, theme: near?.closest<HTMLElement>('[data-theme]')?.dataset.theme } : {})
     setPos(p => ({ ...p, placed: false }))
     setOpen(true)
     return new Promise<void>((resolve) => { resolveShown.current = resolve })
@@ -131,7 +136,7 @@ export function usePopover(options: PopoverOptions = {}) {
     hide()
   }, [hide])
 
-  return { open, anchor, panel, instant, target, pos, show, hide, toggle, update, onFocusOut }
+  return { open, anchor, panel, instant, target, look, pos, show, hide, toggle, update, onFocusOut }
 }
 export type PopoverController = ReturnType<typeof usePopover>
 

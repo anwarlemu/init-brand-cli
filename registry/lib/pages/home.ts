@@ -16,7 +16,7 @@ export const HOME = {
 			{ title: 'Servers', text: 'Moves everything off, then shuts it down.', art: 'servers' as ThreadArtKind },
 		],
 	},
-	cause: { label: 'Root cause', title: 'Fixes it like an engineer,\nbefore the next ticket.', text: 'One person can’t connect to the VPN. Init digs in, finds an expired certificate, then checks who’s next. It renews the other 39 before they expire, so your team never gets those tickets.' },
+	cause: { label: 'Root cause', title: 'Fixes it like an engineer,\nbefore the next ticket.', text: 'One person can’t connect to the VPN. Init digs in, finds an expired certificate, then checks who’s next. It renews the other 39 before they expire, so your team never gets those tickets.', start: 'One ticket.', end: 'One expired certificate.' },
 	chat: {
 		label: 'Teams and Slack',
 		title: 'You can close the chat now.',

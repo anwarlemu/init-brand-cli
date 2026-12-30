@@ -8,7 +8,7 @@ const rows = [
 
 export default function Settings() {
   return (
-    <div className="flex w-120 max-w-full flex-col divide-y divide-edge bg-surface-raised px-6">
+    <div className="flex w-120 max-w-full flex-col divide-y divide-edge rounded-container bg-surface-raised px-6">
       {rows.map((r) => (
         <div key={r.title} className="flex items-center justify-between gap-6 py-4">
           <div className="flex min-w-0 flex-col gap-1">

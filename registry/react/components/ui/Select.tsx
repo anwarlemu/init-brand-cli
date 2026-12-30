@@ -100,7 +100,7 @@ export function Select({ options, value: given, defaultValue = '', onValueChange
         aria-label={label}
         aria-invalid={invalid || undefined}
         disabled={disabled}
-        className={cn('flex w-full min-w-0 cursor-pointer items-center justify-between gap-2 notch-field border rim-edge-strong bg-surface-field type-ui text-fg outline-none transition-[background-color,box-shadow] duration-160 ease-out hover:not-disabled:bg-surface-hover focus-visible:rim-edge-focus focus-visible:rim-thick focus-visible:shadow-ds-field-focus aria-expanded:rim-edge-focus aria-expanded:rim-thick aria-expanded:shadow-ds-field-focus aria-invalid:rim-edge-danger aria-invalid:bg-surface-danger disabled:cursor-not-allowed disabled:text-fg-faint max-md:text-input pointer-coarse:text-input', SIZES[size], className)}
+        className={cn('flex w-full min-w-0 cursor-pointer items-center justify-between gap-2 notch-field border rim-edge-field bg-surface-field type-ui text-fg outline-none transition-[background-color,box-shadow] duration-160 ease-out hover:not-disabled:bg-surface-hover focus-visible:rim-edge-focus focus-visible:rim-thick focus-visible:shadow-ds-field-focus aria-expanded:rim-edge-focus aria-expanded:rim-thick aria-expanded:shadow-ds-field-focus aria-invalid:rim-edge-danger aria-invalid:bg-surface-danger disabled:cursor-not-allowed disabled:text-fg-faint max-md:text-input pointer-coarse:text-input', SIZES[size], className)}
         onClick={onClick}
         onKeyDown={onTriggerKey}
       >
@@ -117,7 +117,7 @@ export function Select({ options, value: given, defaultValue = '', onValueChange
             data-value={o.value}
             aria-selected={o.value === value}
             aria-disabled={o.disabled || undefined}
-            className="flex h-control-sm cursor-pointer items-center justify-between gap-3 px-2 type-ui text-fg-soft outline-none transition-[background-color,color] duration-160 ease-standard focus:bg-action-ghost-hover focus:text-fg aria-disabled:cursor-not-allowed aria-disabled:text-fg-faint aria-selected:text-fg max-md:h-control-touch"
+            className="rounded-control flex h-control-sm cursor-pointer items-center justify-between gap-3 px-2 type-ui text-fg-soft outline-none transition-[background-color,color] duration-160 ease-standard focus:bg-action-ghost-hover focus:text-fg aria-disabled:cursor-not-allowed aria-disabled:text-fg-faint aria-selected:text-fg max-md:h-control-touch"
             onPointerMove={(event) => { if (!o.disabled && document.activeElement !== event.currentTarget) event.currentTarget.focus({ preventScroll: true }) }}
             onClick={(event) => { if (!o.disabled) pick(o.value, event.detail === 0) }}
           >

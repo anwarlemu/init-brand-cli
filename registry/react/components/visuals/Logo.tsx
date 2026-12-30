@@ -2,13 +2,13 @@ import type { CSSProperties } from 'react'
 import { LOGO_PATHS, LOGO_SIZE, type LogoVariant } from '@/lib/logos'
 import { cn } from '@/react/lib/cn'
 
-export type LogoTone = 'auto' | 'color' | 'ink' | 'white'
+export type LogoTone = 'auto' | 'color' | 'ink' | 'white' | 'text'
 export type LogoLoop = 'scan' | 'typing'
 
 export interface LogoProps {
   /** mark (the n in its square) or horizontal (the lettering). */
   variant?: LogoVariant
-  /** auto (the lettering in the text color, the mark in blue), color (blue), ink (night) or white. */
+  /** auto (the lettering in the text color, the mark in blue), color (blue), ink (night), white, or text (the color of the words around it). */
   tone?: LogoTone
   /** Height in px (28 is the site header's size). */
   height?: number
@@ -24,6 +24,7 @@ const TONES: Record<LogoTone, { ground: string; bars: string; letters: string }>
   color: { ground: 'fill-(--ds-color-blue)', bars: 'fill-(--ds-color-white)', letters: 'fill-(--ds-color-blue)' },
   ink: { ground: 'fill-(--ds-color-night)', bars: 'fill-(--ds-color-white)', letters: 'fill-(--ds-color-night)' },
   white: { ground: 'fill-(--ds-color-white)', bars: 'fill-(--ds-color-night)', letters: 'fill-(--ds-color-white)' },
+  text: { ground: 'fill-current', bars: 'fill-surface', letters: 'fill-current' },
 }
 
 export function Logo({ variant = 'horizontal', tone = 'auto', height = 28, loop, label = 'Init', className }: LogoProps) {
@@ -33,7 +34,7 @@ export function Logo({ variant = 'horizontal', tone = 'auto', height = 28, loop,
   return (
     <>
       {loop && <style href="ds-logo" precedence="ds">{css}</style>}
-      <svg data-ds="logo" data-loop={loop} role="img" aria-label={label} viewBox={`0 0 ${size.width} ${size.height}`} style={style} className={cn('block shrink-0', className)}>
+      <svg data-ds="logo" data-loop={loop} role="img" aria-label={label} viewBox={`0 0 ${size.width} ${size.height}`} style={style} className={cn('block shrink-0', variant === 'mark' && '[clip-path:inset(0_round_var(--ds-radius-mark))]', className)}>
         {variant === 'mark'
           ? <><path className={t.ground} d={LOGO_PATHS.ground} />{LOGO_PATHS.bars.map((d) => <path key={d} className={cn('ds-logo-bar', t.bars)} d={d} />)}</>
           : <path className={t.letters} d={LOGO_PATHS.letters} />}

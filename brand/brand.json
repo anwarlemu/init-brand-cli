@@ -92,7 +92,7 @@
     },
     "rules": [
       "The lettering is in the text color, white on night and blue grounds, blue where it is the only color on the page.",
-      "The mark is the n on a blue square, #4F6AAE. Its corners are never rounded or cut.",
+      "The mark is the n on a blue square, #4F6AAE. Its corners are square on the site and in every asset; inside the product they are rounded by 27%.",
       "Only the mark moves, and only its three bars: scan while loading, typing while Init writes.",
       "Never set the mark and the lettering side by side."
     ]

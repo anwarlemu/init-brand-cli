@@ -100,7 +100,7 @@ export async function init(root: string, opts: { dryRun?: boolean; whole?: boole
 		if (next !== code) write(project.cssEntry, next);
 		if (styling === 'tailwind 4') warnings.push(`No Tailwind stylesheet found: add @import "./${b.bin}/theme.css" (written beside brand.css) after @import "tailwindcss" in yours.`);
 	} else {
-		write(`${assets}/brand.css`, brandCss(brandFile, 'relative') + (tw3?.scope ? `\n${tw3.scope}` : ''));
+		write(`${assets}/brand.css`, brandCss(brandFile, 'relative', project.publicUrl) + (tw3?.scope ? `\n${tw3.scope}` : ''));
 		const files = ['brand.css'];
 		if (extra) {
 			write(`${assets}/kinds.css`, extra);

@@ -96,7 +96,7 @@ describe('cli', () => {
 		const dir = reactApp();
 		const out = JSON.parse(run(dir, 'add', 'home-page', '--no-install'));
 		expect(out.flavor).toBe('react');
-		for (const item of ['home-page', 'site-header', 'site-footer', 'hero', 'ribbon', 'stamp-row', 'thread-art', 'app-window', 'logo']) expect(out.items, item).toContain(item);
+		for (const item of ['home-page', 'cause-figure', 'site-footer', 'hero', 'ribbon', 'stamp-row', 'thread-art', 'app-window', 'logo']) expect(out.items, item).toContain(item);
 		for (const f of ['components/pages/HomePage.tsx', 'lib/pages/home.ts', 'lib/thread-art.ts', 'components/site/Hero.tsx', 'components/visuals/Ribbon.tsx']) expect(existsSync(join(dir, f)), f).toBe(true);
 		const page = readFileSync(join(dir, 'components/pages/HomePage.tsx'), 'utf8');
 		expect(page).toContain("from '@/lib/pages/home'");

@@ -28,7 +28,7 @@ export function mountThreadArt(canvas: HTMLCanvasElement, { art, still = false, 
 		paper = style.getPropertyValue('--paper').trim() || 'transparent'
 		const read = (name: string, fallback: string) => style.getPropertyValue(name).trim() || fallback
 		ramp = pulseRamp([read('--ds-color-lit-1', '#FFE2C6'), read('--ds-color-lit-2', '#FFB37A'), read('--ds-color-lit-3', '#FF8452')].map(parseRgb))
-		const from = parseRgb(ink), to: Rgb = art === 'curl' ? parseRgb(read('--ds-color-dawn', '#FCD5D0')) : from
+		const from = parseRgb(ink), to: Rgb = art === 'curl' ? parseRgb(read('--ds-color-cover-thread-end', '#FCD5D0')) : from
 		tones = [0, 1, 2, 3].map((i) => `rgb(${mix(from, to, i / 3).map(Math.round).join(',')})`)
 	}
 	const share = (list: { x: ArrayLike<number>; y: ArrayLike<number> }[]) => {

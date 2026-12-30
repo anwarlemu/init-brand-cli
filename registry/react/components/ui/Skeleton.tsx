@@ -8,7 +8,7 @@ export interface SkeletonProps extends HTMLAttributes<HTMLDivElement>, ImageSlot
 }
 
 export function Skeleton({ circle, src, alt = '', fit, position, className, ...rest }: SkeletonProps) {
-  const shape = circle ? 'rounded-full' : ''
+  const shape = circle ? 'rounded-full' : 'rounded-chip'
   if (src) {
     return (
       <div data-ds="skeleton" className={cn('overflow-hidden bg-surface-subtle', shape, className)} {...rest}>

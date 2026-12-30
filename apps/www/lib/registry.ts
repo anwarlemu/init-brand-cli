@@ -8,6 +8,7 @@ export type Item = {
   name: string;
   title: string;
   group: string;
+  surface: "website" | "product" | "both";
   description: string;
   use_for: string;
   never: string[];

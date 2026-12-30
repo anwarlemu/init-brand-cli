@@ -9,7 +9,7 @@ never:
   - "Errors that need an answer: keep them where they happened"
   - "What the page already shows"
   - "Notes that leave while someone is reading them: the time holds while the stack is pointed at"
-source: "shadcn's component, drawn in Init's tokens from the Init app and init.inc: square corners with one cut corner, thin blue lines, DM Sans."
+source: "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans."
 files:
   - react/components/ui/Sonner.tsx
   - lib/sonner.ts

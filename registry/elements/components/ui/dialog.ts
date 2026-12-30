@@ -59,16 +59,16 @@ export class Dialog extends DsElement {
 	}
 
 	render() {
-		return html`<dialog data-ds="dialog" class="ds-dialog plate-dialog rim-edge-strong paper-surface-overlay" ?data-wide=${this.wide} tabindex="-1" aria-label=${this.heading} @close=${() => this.setOpen(false)} @click=${this.backdrop}>
-			<div class="flex items-start justify-between gap-4 pt-5 pr-4 pl-6">
+		return html`<dialog data-ds="dialog" class="ds-dialog plate-dialog rim-edge-float paper-surface-dialog" ?data-wide=${this.wide} tabindex="-1" aria-label=${this.heading} @close=${() => this.setOpen(false)} @click=${this.backdrop}>
+			<div class="flex shrink-0 items-start justify-between gap-4 pt-5 pr-4 pl-6">
 				<div class="flex min-w-0 flex-1 flex-col gap-2 pt-1.5">
 					<h2 class="type-heading-3">${this.heading}</h2>
 					${this.description ? html`<p class="type-ui text-fg-muted">${this.description}</p>` : nothing}
 				</div>
 				<init-button variant="ghost" size="sm" icon aria-label="Close" @click=${() => this.setOpen(false)}>${icon(X, { size: 16, attrs: { 'aria-hidden': 'true' } })}</init-button>
 			</div>
-			<div class="ds-dialog-body px-6 pt-5 pb-6"><slot></slot></div>
-			${this.hasSlot('foot') ? html`<div class="flex flex-wrap justify-end gap-2 px-6 pb-6"><slot name="foot"></slot></div>` : nothing}
+			<div class="ds-dialog-body min-h-0 overflow-y-auto overscroll-contain px-6 pt-5 pb-6 fade-y"><slot></slot></div>
+			${this.hasSlot('foot') ? html`<div class="flex shrink-0 flex-wrap justify-end gap-2 px-6 pb-6"><slot name="foot"></slot></div>` : nothing}
 		</dialog>`
 	}
 }

@@ -28,7 +28,7 @@ const TYPE = [
   ["type-body", "DM Sans 400, 16: running copy"],
   ["type-label", "DM Sans 500, 16: buttons and labels"],
   ["type-ui", "DM Sans 400, 16: fields, rows and menus (13 in the product)"],
-  ["type-caption", "DM Sans 400, 13: times, hints and small print"],
+  ["type-caption", "DM Sans 400, 14: times, hints and small print (12 in the product)"],
   ["type-code", "DM Mono 13: keys, ids and code"],
 ] as const;
 const GRADIENTS = ["lead", "dusk", "dawn", "day", "evening", "close", "foot"] as const;
@@ -41,6 +41,12 @@ const CORNERS = [
   ["notch-container", "cards"],
   ["notch-panel", "menus and panels"],
   ["notch-dialog", "dialogs"],
+] as const;
+const GLASS = [
+  ["bg-surface-raised notch-container border rim-edge-card", "cards and tables"],
+  ["bg-surface-field notch-field border rim-edge", "fields"],
+  ["bg-action-secondary notch-control border rim-edge", "buttons"],
+  ["bg-surface-overlay notch-panel shadow-ds-float", "menus and floating bars"],
 ] as const;
 const STAMPS = [
   { title: "IT security", text: "Renews certificates before they expire.", art: "lock" as const },
@@ -143,13 +149,23 @@ export default function ThemePage() {
           <div className="min-w-0 border border-edge bg-dusk px-4 py-6"><StampRow stamps={STAMPS} /></div>
         </Section>
 
-        <Section id="shape" title="Corners, lines and shadows" description="Everything is square with one cut corner, top right, and a 1px line that follows the cut. Only what floats has a shadow.">
+        <Section id="shape" title="Corners, lines and shadows" description="On the website everything is square with one cut corner, top right, and a 1px line that follows the cut. Only what floats has a shadow. In the product the same classes give round corners and glass.">
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
             {CORNERS.map(([c, use]) => (
               <div key={c} className="grid gap-2"><div className={`h-20 border rim-edge-strong bg-surface-raised ${c}`} /><p className="type-code text-fg">{c}</p><p className="type-caption text-fg-muted">{use}</p></div>
             ))}
           </div>
-          <Table rows={[...pick("--ds-notch-"), ...pick("--ds-border-"), ...pick("--ds-shadow-"), ...pick("--ds-space-"), ...pick("--ds-size-"), ...pick("--ds-layout-")]} />
+          <Table rows={[...pick("--ds-notch-"), ...pick("--ds-radius-"), ...pick("--ds-border-"), ...pick("--ds-shadow-"), ...pick("--ds-space-"), ...pick("--ds-size-"), ...pick("--ds-layout-")]} />
+        </Section>
+
+        <Section id="product" title="Product surface" description="The app is a frosted pane over a soft, grainy wash. Set data-surface='product' on the app's root, or use the app shell, and every component inside takes round corners, glass fills and 13px text.">
+          <div data-surface="product" className="relative wash grid gap-2 overflow-hidden border border-edge p-2 type-ui text-fg">
+            <div className="relative pane grid gap-4 p-6 sm:grid-cols-4">
+              {GLASS.map(([c, use]) => (
+                <div key={c} className="grid content-start gap-2"><div className={`h-20 ${c}`} /><p className="type-code text-fg">{c.split(" ")[0]}</p><p className="type-caption text-fg-muted">{use}</p></div>
+              ))}
+            </div>
+          </div>
         </Section>
 
         <Section id="motion" title="Motion" description="One strong ease-out. Color changes in 160ms, a menu enters in 160ms and leaves in 120ms, a dialog enters in 240ms, and a press scales a button to 0.97. Icons never move on hover.">

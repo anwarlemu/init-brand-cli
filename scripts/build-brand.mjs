@@ -32,6 +32,7 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 cpSync(join(brandDir, 'fonts'), join(out, 'fonts'), { recursive: true });
 cpSync(join(brandDir, 'logo', 'svg'), join(out, 'logo'), { recursive: true });
+cpSync(join(brandDir, 'art'), join(out, 'art'), { recursive: true });
 
 const base = brand.assetBase ?? '/ds';
 const own = (family) => `${family} (${brand.name})`;
@@ -136,6 +137,7 @@ const type = {
 	'caption-strong': ['text', 'caption', 'medium'],
 	small: ['text', 'small', 'regular'],
 	label: ['text', 'label', 'medium', 'label'],
+	'label-sm': ['text', 'label-sm', 'medium', 'label'],
 	code: ['code', 'caption', 'regular'],
 };
 const utilities = Object.entries(type).map(([name, [font, size, weight, tracking]]) => {
@@ -160,12 +162,15 @@ utilities.push(steps('display-fluid', [[0, 'hero']]));
 const cut = 'polygon(0 0, calc(100% - var(--notch)) 0, 100% var(--notch), 100% 100%, 0 100%)';
 const corner = 'linear-gradient(to top right, transparent calc(50% - var(--rim-width, 1px)), var(--rim, transparent) calc(50% - var(--rim-width, 1px) + 0.3px))';
 const cornerRules = (indent) => [`background-image: ${corner};`, 'background-origin: border-box;', 'background-position: 100% 0;', 'background-size: var(--notch) var(--notch);', 'background-repeat: no-repeat;'].join(`\n${indent}`);
+const glass = new Set(['float', 'dialog']);
 for (const n of pick('--ds-notch-')) {
 	const step = n.slice('--ds-notch-'.length);
+	const shadow = glass.has(step) ? step : 'card';
 	utilities.push(`@utility notch-${step} {
   --notch: var(${n});
-  clip-path: ${cut};
-  ${cornerRules('  ')}${step === 'field' ? '' : '\n  &:focus-visible { outline: var(--ds-border-focus) solid currentColor; outline-offset: -4px; }'}
+  border-radius: var(--ds-radius-${step});
+  clip-path: var(--ds-cut, ${cut});
+  ${cornerRules('  ')}${step === 'field' ? '' : '\n  &:focus-visible { outline: var(--ds-border-focus) solid var(--ds-focus-ring, currentColor); outline-offset: var(--ds-focus-offset, -4px); }'}
 }`);
 	utilities.push(`@utility plate-${step} {
   --notch: var(${n});
@@ -182,17 +187,53 @@ for (const n of pick('--ds-notch-')) {
     border: var(--ds-border-hairline) solid var(--rim, transparent);
     background-color: var(--paper, var(--ds-color-surface-raised));
     ${cornerRules('    ')}
-    clip-path: ${cut};
+    border-radius: var(--ds-radius-${step});
+    box-shadow: var(--ds-shadow-${shadow});${glass.has(step) ? '\n    backdrop-filter: var(--ds-frost-raised);' : ''}
+    clip-path: var(--ds-cut, ${cut});
     pointer-events: none;
   }
 }`);
 }
 utilities.push('@utility rim-* {\n  --rim: --value(--color-*);\n  border-color: --value(--color-*);\n}');
 utilities.push('@utility rim-transparent {\n  --rim: transparent;\n  border-color: transparent;\n}');
+utilities.push('@utility tint-* {\n  --rim: color-mix(in srgb, --value(--color-*) var(--ds-tint-ring), var(--ds-color-edge-card));\n  --paper: color-mix(in srgb, --value(--color-*) var(--ds-tint-fill), var(--ds-color-surface-raised));\n}');
 utilities.push('@utility paper-* {\n  --paper: --value(--color-*);\n}');
 utilities.push('@utility rim-thick {\n  --rim-width: 2px;\n}');
-utilities.push('@utility lift-float {\n  filter: drop-shadow(0 16px 24px var(--ds-color-shade));\n}');
-for (const n of pick('--ds-gradient-')) utilities.push(`@utility bg-${n.slice('--ds-gradient-'.length)} {\n  background-image: var(${n});\n}`);
+utilities.push('@utility lift-float {\n  filter: var(--ds-lift, drop-shadow(0 16px 24px var(--ds-color-shade)));\n}');
+utilities.push('@utility lift-dialog {\n  filter: var(--ds-lift, drop-shadow(0 24px 32px var(--ds-color-scrim)));\n}');
+for (const n of pick('--ds-frost-')) utilities.push(`@utility frost-${n.slice('--ds-frost-'.length)} {\n  backdrop-filter: var(${n});\n}`);
+utilities.push(`@utility wash {
+  isolation: isolate;
+  background-color: var(--ds-color-surface);
+  background-image: var(--ds-gradient-wash);
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: var(--ds-art-grain);
+    background-size: 128px 128px;
+    opacity: var(--ds-grain-strength);
+    pointer-events: none;
+  }
+}`);
+utilities.push(`@utility pane {
+  isolation: isolate;
+  border-radius: var(--ds-radius-panel);
+  box-shadow: var(--ds-shadow-pane);
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background-image: var(--ds-gradient-pane);
+    box-shadow: var(--ds-shadow-pane-edge);
+    backdrop-filter: var(--ds-frost-pane);
+    pointer-events: none;
+  }
+}`);
+for (const n of pick('--ds-gradient-').filter((n) => !/-(wash|pane)$/.test(n))) utilities.push(`@utility bg-${n.slice('--ds-gradient-'.length)} {\n  background-image: var(${n});\n}`);
 utilities.push(`@utility stamp-edge {
   --bite: calc(var(--pitch, var(--ds-stamp-pitch)) * 0.3);
   --edge: calc(var(--pitch, var(--ds-stamp-pitch)) * 0.2);
@@ -217,8 +258,14 @@ writeFileSync(
 	`${header('the Tailwind 4 theme')}/* Import after @import "tailwindcss" and brand.css. */\n@theme inline {\n${lines.join('\n')}\n}\n\n${utilities.join('\n')}\n`,
 );
 
+const productLight = { ...light, ...block(tokensCss, '[data-surface="product"], [data-surface="window"]'), ...block(tokensCss, '\n[data-surface="product"]') };
+const productDark = { ...productLight, ...block(tokensCss, '[data-theme="dark"][data-surface="product"], [data-theme="dark"] [data-surface="product"]:not([data-theme="light"], [data-theme="dark"] [data-theme="light"] *)') };
 const json = { name: brand.name, tokens: {} };
-for (const n of names) json.tokens[n] = { value: light[n], light: resolve(light[n], light), dark: resolve(dark[n], dark) };
+for (const n of names) {
+	json.tokens[n] = { value: light[n], light: resolve(light[n], light), dark: resolve(dark[n], dark) };
+	const product = { light: resolve(productLight[n], productLight), dark: resolve(productDark[n], productDark) };
+	if (product.light !== json.tokens[n].light || product.dark !== json.tokens[n].dark) json.tokens[n].product = product;
+}
 writeFileSync(join(out, 'tokens.json'), `${JSON.stringify(json, null, 2)}\n`);
 
 const esbuild = await import('esbuild');
@@ -240,5 +287,6 @@ if (existsSync(join(root, 'apps', 'www'))) {
 	cpSync(join(out, 'fonts'), join(www, 'fonts'), { recursive: true });
 	cpSync(join(out, 'logo'), join(www, 'logo'), { recursive: true });
 	cpSync(join(out, 'icons'), join(www, 'icons'), { recursive: true });
+	cpSync(join(out, 'art'), join(www, 'art'), { recursive: true });
 }
 console.log(`build: ${names.length} tokens, ${brand.fonts.files.length} font files, generators, icons -> build/`);

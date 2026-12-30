@@ -3,9 +3,10 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpenIcon, ImageIcon, ImagesIcon, ListIcon, MagnifyingGlassIcon, MoonIcon, PaletteIcon, PenNibIcon, SparkleIcon, SquaresFourIcon, SunIcon, XIcon } from "@phosphor-icons/react/ssr";
+import { BookOpenIcon, ImageIcon, ImagesIcon, ListIcon, MagnifyingGlassIcon, PaletteIcon, PenNibIcon, SparkleIcon, SquaresFourIcon, XIcon } from "@phosphor-icons/react/ssr";
 
 import { Input } from "@/react/components/ui/Input";
+import { ThemeToggle } from "@/react/components/site/ThemeToggle";
 import { Logo } from "@/react/components/visuals/Logo";
 import { cn } from "@/react/lib/cn";
 
@@ -67,22 +68,6 @@ function Rows({ groups, query, onNavigate }: { groups: Group[]; query: string; o
   );
 }
 
-function ThemeButton() {
-  const flip = () => {
-    const root = document.documentElement;
-    const dark = root.dataset.theme !== "dark";
-    if (dark) root.dataset.theme = "dark";
-    else delete root.dataset.theme;
-    localStorage.setItem("ds-theme", dark ? "dark" : "light");
-  };
-  return (
-    <button type="button" aria-label="Switch between light and dark" onClick={flip} className="group inline-flex size-10 cursor-pointer items-center justify-center text-fg-muted transition-[color,background-color] duration-160 ease-standard hover:bg-surface-subtle hover:text-fg">
-      <MoonIcon size={18} aria-hidden="true" className="[[data-theme=dark]_&]:hidden" />
-      <SunIcon size={18} aria-hidden="true" className="hidden [[data-theme=dark]_&]:block" />
-    </button>
-  );
-}
-
 export function DocsRail({ groups }: { groups: Group[] }) {
   const [query, setQuery] = React.useState("");
   const [open, setOpen] = React.useState(false);
@@ -94,7 +79,7 @@ export function DocsRail({ groups }: { groups: Group[] }) {
           <Logo height={22} />
         </Link>
         <div className="flex items-center">
-        <ThemeButton />
+        <ThemeToggle />
         <button type="button" aria-expanded={open} aria-controls="docs-rail" onClick={() => setOpen((o) => !o)} className="inline-flex size-10 items-center justify-center text-fg transition-[background-color] duration-160 ease-standard hover:bg-surface-subtle">
           {open ? <XIcon size={20} aria-hidden="true" /> : <ListIcon size={20} aria-hidden="true" />}
           <span className="sr-only">{open ? "Close the library" : "Open the library"}</span>
@@ -110,7 +95,7 @@ export function DocsRail({ groups }: { groups: Group[] }) {
           <Link href="/" aria-label="Init design system" className="block w-fit">
             <Logo height={24} />
           </Link>
-          <ThemeButton />
+          <ThemeToggle />
         </div>
         <div className="relative mx-3 mt-3 mb-4 lg:mt-0">
           <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Filter components" aria-label="Filter components" size="sm" className="pl-9" />

@@ -35,7 +35,7 @@ export function ToggleGroup<T extends string>({ options, label, multiple, size =
     else setModel(model === v ? null : v)
   }
   return (
-    <div data-ds="toggle-group" role="group" aria-label={label} className={cn('inline-flex max-w-full border border-edge bg-surface-field', className)}>
+    <div data-ds="toggle-group" role="group" aria-label={label} className={cn('inline-flex max-w-full rounded-frame border border-edge bg-surface-field', className)}>
       <div className="flex min-w-0 items-center gap-1 overflow-x-auto p-1 fade-x">
         {options.map(norm).map(o => (
           <button
@@ -44,7 +44,7 @@ export function ToggleGroup<T extends string>({ options, label, multiple, size =
             aria-pressed={on(o.value)}
             disabled={o.disabled}
             onClick={() => press(o.value)}
-            className={cn('inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap type-ui-strong text-fg-soft select-none transition-[background-color,color] duration-160 ease-out not-aria-pressed:hover:not-disabled:text-fg aria-pressed:bg-surface-raised aria-pressed:text-fg disabled:cursor-not-allowed disabled:text-action-disabled-fg', ITEM[size])}
+            className={cn('inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-chip whitespace-nowrap type-ui-strong text-fg-soft select-none transition-[background-color,color] duration-160 ease-out not-aria-pressed:hover:not-disabled:text-fg aria-pressed:bg-surface-raised aria-pressed:shadow-ds-control aria-pressed:text-fg disabled:cursor-not-allowed disabled:text-action-disabled-fg', ITEM[size])}
           >
             {o.label}
           </button>

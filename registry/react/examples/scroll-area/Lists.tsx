@@ -28,7 +28,7 @@ const SCREENS = ['Run 1', 'Run 2', 'Run 3', 'Run 4', 'Run 5', 'Run 6']
 export default function Lists() {
   return (
     <div className="flex w-full max-w-sm flex-col gap-8">
-      <ScrollArea label="Runbooks" className="h-72 border border-edge">
+      <ScrollArea label="Runbooks" className="h-72 rounded-container border border-edge">
         <div className="p-4">
           <p className="type-label text-fg-soft">Runbooks</p>
           <ul className="mt-3">
@@ -36,11 +36,11 @@ export default function Lists() {
           </ul>
         </div>
       </ScrollArea>
-      <ScrollArea label="Runs" axis="x" className="border border-edge">
+      <ScrollArea label="Runs" axis="x" className="rounded-container border border-edge">
         <ul className="flex w-max gap-4 p-4">
           {SCREENS.map((c) => (
             <li key={c} className="flex w-36 shrink-0 flex-col gap-2">
-              <div className="aspect-square w-full bg-surface-raised" />
+              <div className="aspect-square w-full rounded-container bg-surface-raised" />
               <p className="type-caption text-fg-muted">{c}</p>
             </li>
           ))}

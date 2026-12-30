@@ -9,7 +9,7 @@ never:
   - "A filled current page: one primary per view, and this is not it"
   - "Infinite scroll for a list people need to come back to"
   - "Pages for a short list that fits on one screen"
-source: "shadcn's component, drawn in Init's tokens from the Init app and init.inc: square corners with one cut corner, thin blue lines, DM Sans."
+source: "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans."
 files:
   - react/components/ui/Pagination.tsx
   - lib/page-range.ts

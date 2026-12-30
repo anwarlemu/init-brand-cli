@@ -101,7 +101,7 @@ export class DatePicker extends DsFormElement {
 		return html`<button
 				data-ds="date-picker"
 				type="button"
-				class="flex h-control-md w-full cursor-pointer items-center gap-2 notch-field border rim-edge-strong bg-surface-field px-3 text-left type-ui text-fg outline-none transition-[background-color,box-shadow] duration-160 ease-out hover:not-disabled:bg-surface-hover focus-visible:rim-edge-focus focus-visible:rim-thick focus-visible:shadow-ds-field-focus aria-expanded:rim-edge-focus aria-expanded:rim-thick aria-expanded:shadow-ds-field-focus aria-invalid:rim-edge-danger aria-invalid:bg-surface-danger disabled:cursor-not-allowed disabled:text-fg-faint max-md:text-input"
+				class="flex h-control-md w-full cursor-pointer items-center gap-2 notch-field border rim-edge-field bg-surface-field px-3 text-left type-ui text-fg outline-none transition-[background-color,box-shadow] duration-160 ease-out hover:not-disabled:bg-surface-hover focus-visible:rim-edge-focus focus-visible:rim-thick focus-visible:shadow-ds-field-focus aria-expanded:rim-edge-focus aria-expanded:rim-thick aria-expanded:shadow-ds-field-focus aria-invalid:rim-edge-danger aria-invalid:bg-surface-danger disabled:cursor-not-allowed disabled:text-fg-faint max-md:text-input"
 				?disabled=${this.inactive}
 				aria-haspopup="dialog"
 				aria-expanded=${String(this.pop.open)}

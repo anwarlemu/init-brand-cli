@@ -5,13 +5,13 @@ import { AppWindow } from '@/react/components/product/AppWindow'
 import { ChatMessage } from '@/react/components/product/ChatMessage'
 import { DecisionCard } from '@/react/components/product/DecisionCard'
 import { StatusBadge } from '@/react/components/product/StatusBadge'
+import { CauseFigure } from '@/react/components/site/CauseFigure'
 import { CoverStamp } from '@/react/components/site/CoverStamp'
 import { Feature } from '@/react/components/site/Feature'
 import { Hero } from '@/react/components/site/Hero'
 import { SectionHead } from '@/react/components/site/SectionHead'
 import { SignupForm } from '@/react/components/site/SignupForm'
 import { SiteFooter } from '@/react/components/site/SiteFooter'
-import { SiteHeader } from '@/react/components/site/SiteHeader'
 import { TrustPanel } from '@/react/components/site/TrustPanel'
 import { Ribbon } from '@/react/components/visuals/Ribbon'
 import { StampRow } from '@/react/components/visuals/StampRow'
@@ -23,14 +23,14 @@ export function HomePage() {
     <div data-ds="home-page" className="relative isolate w-full overflow-hidden bg-surface text-fg">
       <Ribbon route="page" />
       <div data-ribbon="-0.14 -0.1 1, 0.2 0.06 1, 0.52 0.27 1, 0.8 0.6 1, 0.92 0.98 1" className="bg-lead">
-        <Hero clear ribbon={false} title={H.hero.title} text={H.hero.text} actions={H.hero.actions}><SiteHeader ground="clear" /></Hero>
+        <Hero clear logo ribbon={false} title={H.hero.title} text={H.hero.text} actions={H.hero.actions} />
       </div>
       <section data-ribbon="0.88 0.45 1, 1 0.94 0.9" className="bg-dusk pt-(--ds-layout-section) pb-(--ds-layout-section)">
         <div className={WRAP}><SectionHead label={H.uses.label} title={H.uses.title} /></div>
         <div className="relative z-1 mx-auto mt-8 w-full max-w-(--ds-layout-page-wide) lg:px-10"><StampRow stamps={H.uses.stamps} /></div>
       </section>
       <section data-ground="day" data-ribbon="1.15 0.36 0.9" data-ribbon-day="0 1" className="bg-surface bg-dawn py-(--ds-layout-section)">
-        <div className={WRAP}><SectionHead layout="split" label={H.cause.label} title={H.cause.title} text={H.cause.text} /></div>
+        <div className={WRAP}><SectionHead layout="split" label={H.cause.label} title={H.cause.title} text={H.cause.text} /><CauseFigure start={H.cause.start} end={H.cause.end} className="mt-8 lg:mt-12" /></div>
       </section>
       <section data-ground="day" data-ribbon="1 0.2 1, 0.4 0.42 1, 0.62 0.68 1, 1.1 0.95 1" data-ribbon-day="1" className="bg-day py-(--ds-layout-section)">
         <div className={`${WRAP} flex flex-col gap-(--ds-layout-section)`}>
@@ -64,7 +64,7 @@ export function HomePage() {
       <section data-ribbon="0.6 0.45 1, 0.6 0.62 0.8" className="bg-close py-(--ds-layout-section)">
         <div className={WRAP}><CoverStamp title={H.close.title} /></div>
       </section>
-      <div className="relative bg-foot pt-10"><div className="relative z-1"><SiteFooter legal={H.footer.legal} links={H.footer.links} /></div></div>
+      <div className="relative bg-foot pt-10"><div className="relative z-1"><SiteFooter theme legal={H.footer.legal} links={H.footer.links} /></div></div>
     </div>
   )
 }

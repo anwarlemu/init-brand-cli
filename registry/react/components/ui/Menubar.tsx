@@ -35,7 +35,7 @@ export function Menubar({ label, children }: MenubarProps) {
   }
   return (
     <MenubarContext.Provider value={{ active, setActive, focused, setFocused, entries, move }}>
-      <div data-ds="menubar" role="menubar" aria-label={label} className="inline-flex items-center gap-1 border border-edge bg-surface p-1">
+      <div data-ds="menubar" role="menubar" aria-label={label} className="inline-flex items-center gap-1 rounded-frame border border-edge bg-surface p-1">
         {children}
       </div>
     </MenubarContext.Provider>

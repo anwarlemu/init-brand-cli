@@ -18,7 +18,7 @@ export interface NativeSelectProps extends Omit<SelectHTMLAttributes<HTMLSelectE
 export function NativeSelect({ size = 'md', invalid, className, children, ...rest }: NativeSelectProps) {
   return (
     <span data-ds="native-select" className={cn('relative inline-flex w-full items-center', className)}>
-      <select {...rest} aria-invalid={invalid || undefined} className={cn('w-full min-w-0 cursor-pointer appearance-none notch-field border rim-edge-strong bg-surface-field type-ui text-fg outline-none transition-[background-color,box-shadow] duration-160 ease-out hover:not-disabled:bg-surface-hover focus-visible:rim-edge-focus focus-visible:rim-thick focus-visible:shadow-ds-field-focus aria-invalid:rim-edge-danger aria-invalid:bg-surface-danger disabled:cursor-not-allowed disabled:text-fg-faint max-md:text-input pointer-coarse:text-input', SIZES[size])}>{children}</select>
+      <select {...rest} aria-invalid={invalid || undefined} className={cn('w-full min-w-0 cursor-pointer appearance-none notch-field border rim-edge-field bg-surface-field type-ui text-fg outline-none transition-[background-color,box-shadow] duration-160 ease-out hover:not-disabled:bg-surface-hover focus-visible:rim-edge-focus focus-visible:rim-thick focus-visible:shadow-ds-field-focus aria-invalid:rim-edge-danger aria-invalid:bg-surface-danger disabled:cursor-not-allowed disabled:text-fg-faint max-md:text-input pointer-coarse:text-input', SIZES[size])}>{children}</select>
       <CaretDownIcon size={16} aria-hidden="true" className={cn('pointer-events-none absolute text-fg-muted', CHEVRON[size])} />
     </span>
   )

@@ -141,7 +141,7 @@ export function Combobox(props: ComboboxProps) {
         {...attrs}
         ref={(el) => { pop.anchor.current = el }}
         type="button"
-        className={triggerClass ?? 'group inline-flex h-control-md w-full min-w-0 cursor-pointer items-center gap-2 notch-field border rim-edge-strong bg-surface-field px-3 text-left type-ui text-fg outline-none transition-[background-color,box-shadow] duration-160 ease-out hover:not-disabled:bg-surface-hover focus-visible:rim-edge-focus focus-visible:rim-thick focus-visible:shadow-ds-field-focus aria-expanded:rim-edge-focus aria-expanded:rim-thick aria-expanded:shadow-ds-field-focus disabled:cursor-not-allowed disabled:text-fg-faint max-md:h-control-touch max-md:text-input pointer-coarse:h-control-touch'}
+        className={triggerClass ?? 'group inline-flex h-control-md w-full min-w-0 cursor-pointer items-center gap-2 notch-field border rim-edge-field bg-surface-field px-3 text-left type-ui text-fg outline-none transition-[background-color,box-shadow] duration-160 ease-out hover:not-disabled:bg-surface-hover focus-visible:rim-edge-focus focus-visible:rim-thick focus-visible:shadow-ds-field-focus aria-expanded:rim-edge-focus aria-expanded:rim-thick aria-expanded:shadow-ds-field-focus disabled:cursor-not-allowed disabled:text-fg-faint max-md:h-control-touch max-md:text-input pointer-coarse:h-control-touch'}
         aria-haspopup="listbox"
         aria-expanded={pop.open}
         aria-controls={pop.open ? `${id}-list` : undefined}
@@ -197,7 +197,7 @@ export function Combobox(props: ComboboxProps) {
               <div
                 id={optionId(i)}
                 role="option"
-                className="flex h-control-sm shrink-0 cursor-pointer items-center gap-2 px-2 type-ui text-fg transition-[background-color] duration-160 ease-standard data-active:bg-action-ghost-hover aria-disabled:cursor-not-allowed aria-disabled:text-fg-faint max-md:h-auto max-md:min-h-control-touch"
+                className="rounded-control flex h-control-sm shrink-0 cursor-pointer items-center gap-2 px-2 type-ui text-fg transition-[background-color] duration-160 ease-standard data-active:bg-action-ghost-hover aria-disabled:cursor-not-allowed aria-disabled:text-fg-faint max-md:h-auto max-md:min-h-control-touch"
                 aria-selected={o.value === model}
                 aria-disabled={o.disabled || undefined}
                 data-active={i === active || undefined}

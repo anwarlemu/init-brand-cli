@@ -9,7 +9,7 @@ import styles from 'virtual:tw'
 export interface CommandItem { id: string, label: string, keywords?: string[], shortcut?: string, disabled?: boolean }
 export interface CommandGroup { heading?: string, items: CommandItem[] }
 
-const ROW = 'flex h-control-sm shrink-0 cursor-pointer items-center gap-2 px-2 type-ui text-fg transition-[background-color] duration-160 ease-standard data-active:bg-action-ghost-hover aria-disabled:cursor-not-allowed aria-disabled:text-fg-faint max-md:h-auto max-md:min-h-control-touch'
+const ROW = 'rounded-control flex h-control-sm shrink-0 cursor-pointer items-center gap-2 px-2 type-ui text-fg transition-[background-color] duration-160 ease-standard data-active:bg-action-ghost-hover aria-disabled:cursor-not-allowed aria-disabled:text-fg-faint max-md:h-auto max-md:min-h-control-touch'
 
 function matches(item: CommandItem, q: string) {
 	if (!q) return true
@@ -89,7 +89,7 @@ export class Command extends DsElement {
 			else if (event.key === 'End' && !this.query) { event.preventDefault(); move(enabled.length - 1) }
 			else if (event.key === 'Enter') { event.preventDefault(); run(active) }
 		}
-		return html`<div data-ds="command" class="flex w-full flex-col overflow-hidden notch-container border rim-edge-strong bg-surface-overlay text-fg">
+		return html`<div data-ds="command" class="flex w-full flex-col overflow-hidden notch-container border rim-edge-float bg-surface-dialog shadow-ds-dialog frost-raised text-fg">
 			<label class="flex h-control-lg shrink-0 items-center gap-2 border-b border-edge px-3">
 				${icon(MagnifyingGlass, { size: 16, class: 'shrink-0 text-fg-muted', attrs: { 'aria-hidden': 'true' } })}
 				<input .value=${live(this.query)} class="h-full min-w-0 flex-1 bg-transparent type-ui text-fg outline-none placeholder:text-fg-muted max-md:text-input" role="combobox" aria-label=${this.placeholder} placeholder=${this.placeholder} aria-autocomplete="list" aria-expanded="true" aria-controls=${`${this.listId}-list`} aria-activedescendant=${active ? rowId(active) : nothing} autocomplete="off" spellcheck="false" @input=${(e: Event) => { this.query = (e.target as HTMLInputElement).value; this.activeId = '' }} @keydown=${onKey}>

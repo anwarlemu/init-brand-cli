@@ -103,7 +103,7 @@ export function Toaster({ label = 'Notifications' }: ToasterProps) {
     const y = expanded ? -(showing.slice(0, i).reduce((sum, x) => sum + (heights[x.id] ?? 0), 0) + i * GAP) : -i * PEEK
     const transform = `translateY(${y}px) scale(${expanded ? 1 : 1 - i * 0.05})`
     last.current.set(item.id, transform)
-    return { transform, opacity: i < TOAST_MOST ? 1 : 0, zIndex: showing.length - i, height: !expanded && i > 0 && front ? `${front}px` : undefined }
+    return { transform, opacity: i < TOAST_MOST ? 1 : 0, zIndex: showing.length - i, ...(!expanded && i > 0 && front ? { height: `${front}px`, overflow: 'hidden' } : {}) }
   }
 
   return (
@@ -145,7 +145,7 @@ export default Toaster
 
 const css = `
 .ds-sonner { position: fixed; right: var(--ds-space-lg); bottom: calc(var(--ds-space-lg) + env(safe-area-inset-bottom)); z-index: 70; width: min(22.5rem, calc(100vw - 2 * var(--ds-space-lg))); margin: 0; padding: 0; list-style: none; }
-.ds-sonner-toast { position: absolute; right: 0; bottom: 0; left: 0; overflow: hidden; transform-origin: 50% 100%; transition: transform var(--ds-duration-entrance) var(--ds-easing-out), opacity var(--ds-duration-entrance) var(--ds-easing-out); }
+.ds-sonner-toast { position: absolute; right: 0; bottom: 0; left: 0; transform-origin: 50% 100%; transition: transform var(--ds-duration-entrance) var(--ds-easing-out), opacity var(--ds-duration-entrance) var(--ds-easing-out); }
 .ds-sonner-toast[data-removed] { pointer-events: none; transition-duration: var(--ds-duration-exit); }
 @media (prefers-reduced-motion: reduce) {
   .ds-sonner-toast { transition: opacity var(--ds-duration-enter) var(--ds-easing-out); }

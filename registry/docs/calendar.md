@@ -9,7 +9,7 @@ never:
   - "A second color for the picked day: it takes the blue fill"
   - "Animating the change of month: it is pressed many times in a row"
   - "A calendar where a typed date would do (a birthday)"
-source: "shadcn's component, drawn in Init's tokens from the Init app and init.inc: square corners with one cut corner, thin blue lines, DM Sans."
+source: "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans."
 files:
   - react/components/ui/Calendar.tsx
 examples:

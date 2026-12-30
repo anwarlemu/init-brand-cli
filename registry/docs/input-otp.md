@@ -9,7 +9,7 @@ never:
   - "Passwords or keys"
   - "Cells that move focus on their own: it is one field"
   - "A glowing cell for the one being typed: it takes the blue line"
-source: "shadcn's component, drawn in Init's tokens from the Init app and init.inc: square corners with one cut corner, thin blue lines, DM Sans."
+source: "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans."
 files:
   - react/components/ui/InputOtp.tsx
 examples:

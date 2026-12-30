@@ -25,19 +25,19 @@
     "dont": [
       {
         "id": "refuse",
-        "text": "Rounded corners on controls and cards, a cut on any corner but the top right, pill buttons, floating bars, bold or black weights, a third font family, capitals, sizes off the scale, soft shadows on resting cards, a second ribbon, a ribbon crossing words, colors outside the palette, neon or flashing light, icons that move on hover, other icon sets, stock photos, emoji, other companies' logos, invented customers, quotes, figures or certifications."
+        "text": "Rounded corners on the website, cut corners in the app, a cut on any corner but the top right, a floating navbar, bold or black weights, a third font family, capitals, sizes off the scale, shadows on resting website cards, a second ribbon, a ribbon crossing words, colors outside the palette, neon or flashing light, icons that move on hover, other icon sets, stock photos, emoji, other companies' logos, invented customers, quotes, figures or certifications."
       }
     ],
     "rules": [
       {
         "id": "product-1",
         "source": "brand/principles.md",
-        "text": "The page is near-white (#FDFDFF) in light and night blue (#0C1230) in dark, with the type in night blue or white. Cards and menus sit one step above the page and fields one step below it. Every grey in the system leans blue."
+        "text": "The website's page is near-white (#FDFDFF) in light and night blue (#0C1230) in dark, with the type in night blue or white. The app sits on a soft wash of pale blue, lilac and peach with fine grain, near-black in dark, and the page is one frosted glass pane over it. Every grey in the system leans blue."
       },
       {
         "id": "product-2",
         "source": "brand/principles.md",
-        "text": "Blue (#4F6AAE) is the one action color: the filled button, the selected tab, a checked box, the mark. Links and focus on dark use the lighter blue (#7E9FEE). Red, amber and green only say that something failed, needs care or is done."
+        "text": "Blue (#4F6AAE) is the one action color: the main button, a checked box, the mark. On the website it is a solid fill; in the app it is a pale blue tint with blue words. Links and focus on dark use the lighter blue (#7E9FEE). Red, amber and green only say that something failed, needs care or is done."
       },
       {
         "id": "product-3",
@@ -47,17 +47,17 @@
       {
         "id": "product-4",
         "source": "brand/principles.md",
-        "text": "Everything is square except radio buttons, status dots and spinners. A control, a card or a dialog has one cut corner, always the top right: 6px on an app control, 12px on an app card, 8px and 16px on the site. The line follows the cut."
+        "text": "On the website everything is square except radio buttons, status dots and spinners, and a control, a card or a dialog has one cut corner, always the top right: 8px on a control, 16px on a card. The line follows the cut. In the app nothing is cut: controls, cards, menus and the pane have round corners that grow with their size. The surface decides; a component never sets its own corner."
       },
       {
         "id": "product-5",
         "source": "brand/principles.md",
-        "text": "Lines are thin and blue-grey, 1px. Depth comes from a step in the ground, not from a shadow; only what floats (menus, dialogs, app windows, stamps) casts one."
+        "text": "Lines are thin, 1px. On the website depth comes from a step in the ground, and only what floats (menus, dialogs, app windows, stamps) casts a shadow. In the app depth comes from glass: a clearer fill, a light upper edge and a soft shadow, more of each the higher a thing sits. With reduced transparency the glass turns solid."
       },
       {
         "id": "product-6",
         "source": "brand/principles.md",
-        "text": "One filled button per view. The second button is a thin line, the third plain text. A destructive button is red words on the quiet button, and it asks before it acts."
+        "text": "One main button per view. The second button is a thin line on the website and clear glass in the app, the third plain text. A destructive button is red words on the quiet button, and it asks before it acts."
       },
       {
         "id": "product-7",
@@ -97,7 +97,7 @@
     "dont": [
       {
         "id": "refuse",
-        "text": "Rounded corners on controls and cards, a cut on any corner but the top right, pill buttons, floating bars, bold or black weights, a third font family, capitals, sizes off the scale, soft shadows on resting cards, a second ribbon, a ribbon crossing words, colors outside the palette, neon or flashing light, icons that move on hover, other icon sets, stock photos, emoji, other companies' logos, invented customers, quotes, figures or certifications."
+        "text": "Rounded corners on the website, cut corners in the app, a cut on any corner but the top right, a floating navbar, bold or black weights, a third font family, capitals, sizes off the scale, shadows on resting website cards, a second ribbon, a ribbon crossing words, colors outside the palette, neon or flashing light, icons that move on hover, other icon sets, stock photos, emoji, other companies' logos, invented customers, quotes, figures or certifications."
       }
     ],
     "rules": [
@@ -139,7 +139,7 @@
       {
         "id": "website-8",
         "source": "brand/principles.md",
-        "text": "Logo: the lettering, in the text color of its ground, or the mark, the n on a blue square. Never both side by side, never recolored, stretched, outlined or rounded."
+        "text": "Logo: the lettering, in the text color of its ground, or the mark, the n on a blue square. Never both side by side, never recolored, stretched or outlined. The mark is square, and rounded by 27% only inside the product."
       }
     ]
   }

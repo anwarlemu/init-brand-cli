@@ -25,7 +25,7 @@ export function Avatar({ name, src, size = 'md', className, ...rest }: AvatarPro
   return (
     <span
       data-ds="avatar"
-      className={cn('inline-flex shrink-0 items-center justify-center overflow-hidden border border-edge bg-surface-subtle leading-none font-medium text-fg-accent-text select-none', SIZES[size] ?? SIZES.md, className)}
+      className={cn('inline-flex shrink-0 items-center justify-center overflow-hidden rounded-pill border border-edge bg-surface-subtle leading-none font-medium text-fg-accent-text select-none', SIZES[size] ?? SIZES.md, className)}
       role={name ? 'img' : undefined}
       aria-label={name}
       aria-hidden={name ? undefined : 'true'}

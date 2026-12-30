@@ -59,7 +59,7 @@ export function DatePicker({ id, placeholder = 'Pick a date', min, max, disabled
         id={id}
         ref={(el) => { pop.anchor.current = el }}
         type="button"
-        className={cn('flex h-control-md w-full cursor-pointer items-center gap-2 notch-field border rim-edge-strong bg-surface-field px-3 text-left type-ui text-fg outline-none transition-[background-color,box-shadow] duration-160 ease-out hover:not-disabled:bg-surface-hover focus-visible:rim-edge-focus focus-visible:rim-thick focus-visible:shadow-ds-field-focus aria-expanded:rim-edge-focus aria-expanded:rim-thick aria-expanded:shadow-ds-field-focus aria-invalid:rim-edge-danger aria-invalid:bg-surface-danger disabled:cursor-not-allowed disabled:text-fg-faint max-md:text-input', className)}
+        className={cn('flex h-control-md w-full cursor-pointer items-center gap-2 notch-field border rim-edge-field bg-surface-field px-3 text-left type-ui text-fg outline-none transition-[background-color,box-shadow] duration-160 ease-out hover:not-disabled:bg-surface-hover focus-visible:rim-edge-focus focus-visible:rim-thick focus-visible:shadow-ds-field-focus aria-expanded:rim-edge-focus aria-expanded:rim-thick aria-expanded:shadow-ds-field-focus aria-invalid:rim-edge-danger aria-invalid:bg-surface-danger disabled:cursor-not-allowed disabled:text-fg-faint max-md:text-input', className)}
         aria-haspopup="dialog"
         aria-expanded={pop.open}
         aria-controls={pop.open ? panelId : undefined}

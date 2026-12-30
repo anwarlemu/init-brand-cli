@@ -25,7 +25,8 @@ sweeps it.
 ## Where things are
 
 - `brand/`: the only brand-specific content. `tokens.css` is the single source of values (`--ds-*`: light at `:root`, dark
-  under `[data-theme="dark"]`, the compact product sizes under `[data-surface="product"]`, sections that stay light or blue
+  under `[data-theme="dark"]`, the product's look (compact sizes, round corners, frosted glass) under
+  `[data-surface="product"]`, an app window on the website under `[data-surface="window"]`, sections that stay light or blue
   under `[data-ground]`, the 1080 canvas as `--ds-asset-*`); `base.css` the base layer; `fade.css` the scroll fade
   (`fade-y`, `fade-x`, `fade-xy`): every scroll box that can cut content off takes it; `brand.json` names, fonts, icons,
   groups and the logo rules; `principles.md` and `principles.json` (product and website rules, voice), `illustration.md`,
@@ -49,7 +50,7 @@ sweeps it.
   (install, previews, usage, props, React and element examples, source, previous and next), the theme page (every
   token, the logo set, the ribbon, the drawings and what moves).
 - `apps/parity/`: React and element examples in the same frame; `scripts/check-parity.mjs` compares them (pixels under
-  0.5% at 1440 and 390, computed styles of every `data-ds` element, the keyboard trail and the steps in
+  0.5% at 1440 and 390, shared components also on the product surface, computed styles of every `data-ds` element, the keyboard trail and the steps in
   `apps/parity/interactions/<item>.mjs`). `PORTING.md` is the recipe.
 - `src/`: the CLI (`bin.js` -> `dist/cli.js`). `check/` (the value check), `convert/` (apply's restyle, in every file
   type including Vue SFCs), `project/graph.ts`, `commands/` (apply, add, init, library: view, search, info, diff; list,
@@ -61,9 +62,8 @@ sweeps it.
 
 ## Source of truth
 
-- The website: github.com/anwarlemu/init-website (a clone at `~/Desktop/TRIAGE/Work/Agencidev/init-website`, read only),
-  with color 6 in dark, color 6B in light, effect 2 and hover 6. `components/home/` has the ribbon, the stamps and the
-  sections. Its `.env.local` and its preview password never come into this repository.
+- The website: github.com/anwarlemu/init-website (a clone at `~/Desktop/TRIAGE/Work/Agencidev/init-website`, read only).
+  It is plain HTML and CSS: `index.html` and `assets/site/`. Its `.env.local` and its preview password never come into this repository.
 - The product: init-intelligence/platform-design-sandbox, branch `init-branding`, read only.
 - `brand/site-coverage.md` maps every part to its source. Measure computed styles at 1440 and 390 in both themes. Never
   ship customers' logos, quotes, names or certification links: examples use Acme.
@@ -78,6 +78,8 @@ sweeps it.
   and have a docs entry, a React example and its element twin. Every component root carries `data-ds="<file-name>"`.
 - The ribbon and the drawings are generated (`registry/lib/ribbon.ts`, `threads.ts`, `thread-art.ts`), never pasted as images.
 - `cn` joins classes and does not merge them: a component's own width wins over one passed in, so size a wrapper instead.
+- The surface sets corners, glass and shadow through tokens: a component uses `notch-*`, `plate-*` or `rounded-container`
+  and never asks which surface it is on. Check every change on both (`?surface=product` in `apps/parity`).
 - `plate-*` draws behind an element and needs `relative`; `notch-*` clips it, so menus and focus rings need a plate.
 - Apps install the `release` branch, a compiled tree (`scripts/make-release.mjs`); `bun run release` runs CI,
   `registry:release` (every item in React and web components) and parity, builds it and force-pushes it.

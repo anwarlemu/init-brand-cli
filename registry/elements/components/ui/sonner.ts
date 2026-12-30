@@ -134,7 +134,7 @@ export class Sonner extends DsElement {
 			const y = this.expanded ? -(showing.slice(0, i).reduce((sum, x) => sum + (h[x.id] ?? 0), 0) + i * GAP) : -i * PEEK
 			const transform = `translateY(${y}px) scale(${this.expanded ? 1 : 1 - i * 0.05})`
 			this.last.set(item.id, transform)
-			return { transform, opacity: i < TOAST_MOST ? '1' : '0', zIndex: String(showing.length - i), height: !this.expanded && i > 0 && front ? `${front}px` : undefined }
+			return { transform, opacity: i < TOAST_MOST ? '1' : '0', zIndex: String(showing.length - i), ...(!this.expanded && i > 0 && front ? { height: `${front}px`, overflow: 'hidden' } : {}) }
 		}
 		return html`<section data-ds="sonner" aria-label=${this.label} aria-live="polite"><ol class="ds-sonner" style=${styleMap({ height: `${height}px` })} @pointerenter=${() => { this.hovered = true }} @pointerleave=${() => { this.hovered = false }} @focusin=${() => { this.focused = true }} @focusout=${this.onFocusOut}>${repeat(
 			this.items,

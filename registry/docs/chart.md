@@ -10,7 +10,7 @@ never:
   - "Color alone to tell series apart: every other series is dashed and every series is in the legend"
   - "An axis that starts above 0"
   - "Bars that regrow on every hover: they rise once"
-source: "shadcn's component, drawn in Init's tokens from the Init app and init.inc: square corners with one cut corner, thin blue lines, DM Sans."
+source: "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans."
 files:
   - react/components/ui/BarChart.tsx
   - react/components/ui/LineChart.tsx

@@ -23,7 +23,7 @@ export function InputGroup({ start, end, size = 'md', invalid, className, ...res
     <div
       data-ds="input-group"
       data-invalid={invalid || undefined}
-      className={cn('flex w-full min-w-0 items-center notch-field border rim-edge-strong bg-surface-field text-fg transition-[background-color,box-shadow] duration-160 ease-out hover:not-has-[input:disabled]:bg-surface-hover has-[input:focus-visible]:rim-edge-focus has-[input:focus-visible]:rim-thick has-[input:focus-visible]:shadow-ds-field-focus data-invalid:rim-edge-danger data-invalid:bg-surface-danger has-[input:disabled]:cursor-not-allowed', SIZES[size], className)}
+      className={cn('flex w-full min-w-0 items-center notch-field border rim-edge-field bg-surface-field text-fg transition-[background-color,box-shadow] duration-160 ease-out hover:not-has-[input:disabled]:bg-surface-hover has-[input:focus-visible]:rim-edge-focus has-[input:focus-visible]:rim-thick has-[input:focus-visible]:shadow-ds-field-focus data-invalid:rim-edge-danger data-invalid:bg-surface-danger has-[input:disabled]:cursor-not-allowed', SIZES[size], className)}
     >
       {start && <span className="flex shrink-0 items-center gap-1.5 type-ui text-fg-muted">{start}</span>}
       <input {...rest} aria-invalid={invalid || undefined} className="h-full w-full min-w-0 flex-1 bg-transparent type-ui text-fg outline-none placeholder:text-fg-muted disabled:cursor-not-allowed disabled:text-fg-faint max-md:text-input pointer-coarse:text-input" />

@@ -23,7 +23,7 @@ export function ChatMessage({ from = 'init', name, time, writing = false, childr
       {init ? <Logo variant="mark" height={24} label="" loop={writing ? 'typing' : undefined} /> : <Avatar name={name} size="sm" />}
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <p className="flex h-6 items-center gap-2"><span className="type-ui-strong">{name ?? 'Init'}</span>{time && <time className="type-caption text-fg-muted">{time}</time>}</p>
-        <div className={cn('flex flex-col items-start gap-3 type-body text-fg', !init && 'bg-surface-subtle px-3 py-2')}>{writing && !children ? <span role="status" className="text-fg-muted">Writing…</span> : children}</div>
+        <div className={cn('flex flex-col items-start gap-3 type-body text-fg', !init && 'rounded-container rounded-tl-check bg-surface-subtle px-3 py-2')}>{writing && !children ? <span role="status" className="text-fg-muted">Writing…</span> : children}</div>
       </div>
     </article>
   )

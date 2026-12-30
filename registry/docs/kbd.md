@@ -8,7 +8,7 @@ use_for: "Keyboard shortcuts beside the action they run (in a menu, a tooltip, a
 never:
   - "The only way to learn an action: the action must be visible on its own"
   - "Shortcuts shown on touch screens with no keyboard"
-source: "shadcn's component, drawn in Init's tokens from the Init app and init.inc: square corners with one cut corner, thin blue lines, DM Sans."
+source: "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans."
 files:
   - react/components/ui/Kbd.tsx
   - react/components/ui/KbdGroup.tsx

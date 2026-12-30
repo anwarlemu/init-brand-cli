@@ -16,7 +16,7 @@ export interface CopyButtonProps {
 }
 
 export const COPY_BUTTON =
-  'ds-copy relative inline-flex h-control-sm shrink-0 cursor-pointer items-center justify-center bg-transparent px-3 type-label text-fg-muted select-none transition-[background-color,color,scale] duration-(--ds-duration-micro) ease-out hover:bg-action-ghost-hover hover:text-fg active:scale-[0.97] motion-reduce:active:scale-100 before:absolute before:-inset-y-1 before:inset-x-0'
+  'rounded-control ds-copy relative inline-flex h-control-sm shrink-0 cursor-pointer items-center justify-center bg-transparent px-3 type-label text-fg-muted select-none transition-[background-color,color,scale] duration-(--ds-duration-micro) ease-out hover:bg-action-ghost-hover hover:text-fg active:scale-[0.97] motion-reduce:active:scale-100 before:absolute before:-inset-y-1 before:inset-x-0'
 
 export function CopyButton({ text, label = 'Copy', copiedLabel = 'Copied', name = 'Copy code', selectId, onCopy, className }: CopyButtonProps) {
   const [copied, setCopied] = useState(false)

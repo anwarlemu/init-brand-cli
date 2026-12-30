@@ -10,7 +10,7 @@ never:
   - "A chevron or arrow that moves on hover"
   - "A row of rows for many columns: use Table"
   - "A shadow or a glow of its own: the thin line and the ground set it apart"
-source: "shadcn's component, drawn in Init's tokens from the Init app and init.inc: square corners with one cut corner, thin blue lines, DM Sans."
+source: "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans."
 files:
   - react/components/ui/Item.tsx
   - react/components/ui/ItemGroup.tsx

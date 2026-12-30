@@ -73,7 +73,7 @@ export class Textarea extends DsFormElement {
 	}
 
 	render() {
-		const classes = 'block w-full min-w-0 resize-y notch-field border rim-edge-strong bg-surface-field px-3 py-2.5 type-ui text-fg outline-none transition-[background-color,box-shadow] duration-160 ease-out placeholder:text-fg-muted hover:not-disabled:not-focus-visible:bg-surface-hover focus-visible:rim-edge-focus focus-visible:rim-thick focus-visible:shadow-ds-field-focus aria-invalid:rim-edge-danger aria-invalid:bg-surface-danger disabled:cursor-not-allowed disabled:text-fg-faint max-md:text-input pointer-coarse:text-input'
+		const classes = 'block w-full min-w-0 resize-y notch-field border rim-edge-field bg-surface-field px-3 py-2.5 type-ui text-fg outline-none transition-[background-color,box-shadow] duration-160 ease-out placeholder:text-fg-muted hover:not-disabled:not-focus-visible:bg-surface-hover focus-visible:rim-edge-focus focus-visible:rim-thick focus-visible:shadow-ds-field-focus aria-invalid:rim-edge-danger aria-invalid:bg-surface-danger disabled:cursor-not-allowed disabled:text-fg-faint max-md:text-input pointer-coarse:text-input'
 		return html`<textarea data-ds="textarea" .value=${live(this.value)} rows=${this.rows} name=${ifDefined(this.name)} placeholder=${ifDefined(this.placeholder)} maxlength=${ifDefined(this.maxlength)} ?disabled=${this.inactive} ?readonly=${this.readonly} ?required=${this.required} aria-invalid=${ifDefined(this.invalid ? 'true' : undefined)} aria-label=${ifDefined(this.label)} aria-description=${ifDefined(this.description)} class=${classes} @input=${this.onInput} @change=${this.onChange}></textarea>`
 	}
 }

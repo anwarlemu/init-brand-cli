@@ -31,7 +31,7 @@ export interface DropdownMenuProps {
   ref?: Ref<DropdownMenuHandle>
 }
 
-export const MENU_TRIGGER = 'inline-flex h-control-sm cursor-pointer items-center gap-1.5 notch-control border rim-action-secondary-edge bg-action-secondary px-3 type-ui-strong text-action-secondary-fg transition-[background-color] duration-160 ease-standard hover:bg-action-secondary-hover aria-expanded:bg-action-secondary-hover max-md:h-control-touch'
+export const MENU_TRIGGER = 'inline-flex h-control-sm cursor-pointer items-center gap-1.5 notch-control border rim-action-secondary-edge bg-action-secondary px-3 type-ui-strong text-action-secondary-fg shadow-ds-control transition-[background-color] duration-160 ease-standard hover:bg-action-secondary-hover aria-expanded:bg-action-secondary-hover max-md:h-control-touch'
 
 export function DropdownMenu({ label, up, align = 'start', width = '240px', offset = '0px', triggerClass, triggerLabel, trigger: triggerContent, defaultOpen, onOpenChange, className, children, ref }: DropdownMenuProps) {
   const { open, root, trigger, show, close, toggle, onTriggerKey, onMenuKey } = useMenu(defaultOpen)
@@ -84,7 +84,7 @@ export function DropdownMenu({ label, up, align = 'start', width = '240px', offs
 export default DropdownMenu
 
 const css = `
-.ds-menu { position: absolute; z-index: 40; display: flex; max-width: calc(100vw - 16px); flex-direction: column; padding: var(--ds-space-xs); border: 0; box-shadow: var(--ds-shadow-float); background: var(--ds-color-surface-overlay); color: var(--ds-color-fg); transform-origin: top left; animation: ds-menu-in var(--ds-duration-enter) var(--ds-easing-out) both; scroll-margin: 8px; }
+.ds-menu { position: absolute; z-index: 40; display: flex; max-width: calc(100vw - 16px); flex-direction: column; padding: var(--ds-space-xs); border: 0; border-radius: var(--ds-radius-float); box-shadow: var(--ds-shadow-float); backdrop-filter: var(--ds-frost-raised); background: var(--ds-color-surface-overlay); color: var(--ds-color-fg); transform-origin: top left; animation: ds-menu-in var(--ds-duration-enter) var(--ds-easing-out) both; scroll-margin: 8px; }
 .ds-menu[data-align="end"] { transform-origin: top right; }
 .ds-menu[data-up] { transform-origin: bottom left; animation-name: ds-menu-up; }
 .ds-menu[data-up][data-align="end"] { transform-origin: bottom right; }

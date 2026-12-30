@@ -3,7 +3,7 @@ import { Collapsible } from '@/react/components/ui/Collapsible'
 
 export default function Filters() {
   return (
-    <div className="w-100 max-w-full bg-surface-raised px-4 py-2">
+    <div className="w-100 max-w-full rounded-container bg-surface-raised px-4 py-2">
       <Collapsible trigger="More filters">
         <div className="flex flex-col pb-2">
           <Checkbox label="Still running" defaultChecked />

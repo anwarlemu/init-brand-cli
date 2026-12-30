@@ -22,11 +22,11 @@ export class SidebarLink extends DsElement {
 	render() {
 		const collapsed = !!(this.closest(tagName('sidebar')) as (Element & { collapsed?: boolean }) | null)?.collapsed
 		const classes = [
-			'flex h-row shrink-0 cursor-pointer items-center gap-3 type-ui -outline-offset-2 transition-[background-color,color] duration-160 ease-standard max-md:h-control-touch',
+			'flex h-row shrink-0 cursor-pointer rounded-control items-center gap-3 type-ui -outline-offset-2 transition-[background-color,color] duration-160 ease-standard max-md:h-control-touch',
 			collapsed ? 'w-row justify-center px-0' : 'px-3',
-			this.active ? 'bg-action-primary text-action-primary-fg' : 'text-fg-soft hover:bg-action-ghost-hover hover:text-fg',
+			this.active ? 'bg-surface-selected text-fg-selected' : 'text-fg-soft hover:bg-action-ghost-hover hover:text-fg',
 		].join(' ')
-		return html`<a data-ds="sidebar-link" href=${ifDefined(this.href)} aria-current=${ifDefined(this.active ? 'page' : undefined)} class=${classes}>${this.hasSlot('icon') ? html`<span class=${`flex shrink-0 ${this.active ? 'text-action-primary-fg' : 'text-fg-muted'}`}><slot name="icon"></slot></span>` : nothing}<span class=${collapsed ? 'sr-only' : 'min-w-0 flex-1 truncate'}><slot></slot></span>${this.status && !collapsed ? html`<span class=${`type-caption tabular-nums ${this.active ? 'text-action-primary-fg' : 'text-fg-muted'}`}>${this.status}</span>` : nothing}</a>`
+		return html`<a data-ds="sidebar-link" href=${ifDefined(this.href)} aria-current=${ifDefined(this.active ? 'page' : undefined)} class=${classes}>${this.hasSlot('icon') ? html`<span class=${`flex shrink-0 ${this.active ? 'text-fg-selected' : 'text-fg-muted'}`}><slot name="icon"></slot></span>` : nothing}<span class=${collapsed ? 'sr-only' : 'min-w-0 flex-1 truncate'}><slot></slot></span>${this.status && !collapsed ? html`<span class=${`type-caption tabular-nums ${this.active ? 'text-fg-selected' : 'text-fg-muted'}`}>${this.status}</span>` : nothing}</a>`
 	}
 }
 

@@ -27,7 +27,7 @@ export class ChatMessage extends DsElement {
 			${init ? html`<init-logo variant="mark" height="24" aria-label="" loop=${ifDefined(this.writing ? 'typing' : undefined)}></init-logo>` : html`<init-avatar name=${ifDefined(this.name)} size="sm"></init-avatar>`}
 			<div class="flex min-w-0 flex-1 flex-col gap-1">
 				<p class="flex h-6 items-center gap-2"><span class="type-ui-strong">${this.name ?? 'Init'}</span>${this.time ? html`<time class="type-caption text-fg-muted">${this.time}</time>` : nothing}</p>
-				<div class=${`flex flex-col items-start gap-3 type-body text-fg ${init ? '' : 'bg-surface-subtle px-3 py-2'}`}>${this.writing && !this.hasSlot('') ? html`<span role="status" class="text-fg-muted">Writing…</span>` : html`<slot></slot>`}</div>
+				<div class=${`flex flex-col items-start gap-3 type-body text-fg ${init ? '' : 'rounded-container rounded-tl-check bg-surface-subtle px-3 py-2'}`}>${this.writing && !this.hasSlot('') ? html`<span role="status" class="text-fg-muted">Writing…</span>` : html`<slot></slot>`}</div>
 			</div>
 		</article>`
 	}

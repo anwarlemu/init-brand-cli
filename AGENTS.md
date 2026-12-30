@@ -41,8 +41,8 @@ init-ds principles --surface website --json
 ```
 
 The page is near-white in light and night blue in dark. Blue (#4F6AAE) is the one action color. DM Sans at 400 and 500, DM
-Mono for keys and code, sentence case, nothing in capitals. Everything is square with one cut corner, top right, and a
-1px blue-grey line that follows the cut. The ribbon of threads is the signature: one per page, behind the words. The
+Mono for keys and code, sentence case, nothing in capitals. The website is square with one cut corner, top right,
+and a 1px line that follows the cut. The app is rounded frosted glass over a soft wash (`data-surface="product"`). The ribbon of threads is the signature: one per page, behind the words. The
 voice is calm and exact: short sentences that say what Init does with a concrete job.
 
 ## Components

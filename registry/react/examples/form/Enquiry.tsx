@@ -54,7 +54,7 @@ export default function Message() {
             </Form>
           )
         : (
-            <div className="flex flex-col items-start gap-4 bg-surface-raised p-6" role="status">
+            <div className="flex flex-col items-start gap-4 rounded-container bg-surface-raised p-6" role="status">
               <p className="type-ui text-fg">Thanks, {added}. We reply within a day.</p>
               <Button variant="secondary" onClick={() => { setAdded(''); reset() }}>Send another</Button>
             </div>

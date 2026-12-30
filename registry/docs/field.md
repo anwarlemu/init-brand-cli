@@ -9,7 +9,7 @@ never:
   - "A placeholder in place of the label"
   - "A red field before anything is wrong: errors show once a field is left or the form is sent"
   - "Fields under 16px on phones (the input switches to 16px there)"
-source: "shadcn's component, drawn in Init's tokens from the Init app and init.inc: square corners with one cut corner, thin blue lines, DM Sans."
+source: "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans."
 files:
   - react/components/ui/Field.tsx
 examples:

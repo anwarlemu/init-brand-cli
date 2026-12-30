@@ -8,6 +8,8 @@ const VARIANTS: Record<AlertVariant, string> = {
   destructive: 'text-fg-danger',
 }
 
+const EDGES: Record<AlertVariant, string> = { default: 'rim-edge-card', destructive: 'tint-fg-danger' }
+
 export interface AlertProps {
   /** The subject, in DM Sans. */
   title: ReactNode
@@ -26,7 +28,7 @@ export interface AlertProps {
 
 export function Alert({ title, variant = 'default', icon, action, role = 'alert', className, children }: AlertProps) {
   return (
-    <div data-ds="alert" role={role} className={cn('flex w-full items-start gap-3 relative plate-container rim-edge-strong p-4 max-sm:flex-wrap', className)}>
+    <div data-ds="alert" role={role} className={cn('flex w-full items-start gap-3 relative plate-container p-4 max-sm:flex-wrap', EDGES[variant] ?? EDGES.default, className)}>
       {icon && <span className={cn('mt-0.5 flex shrink-0', VARIANTS[variant] ?? VARIANTS.default)} aria-hidden="true">{icon}</span>}
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <p className={cn('type-ui-strong', VARIANTS[variant] ?? VARIANTS.default)}>{title}</p>

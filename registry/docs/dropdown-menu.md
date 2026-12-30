@@ -10,7 +10,7 @@ never:
   - "A shadow or a glow of its own: the thin line and the ground set it apart"
   - "A color for a row or its marker"
   - "Two or three views of one thing (use tabs)"
-source: "shadcn's component, drawn in Init's tokens from the Init app and init.inc: square corners with one cut corner, thin blue lines, DM Sans."
+source: "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans."
 files:
   - react/components/ui/DropdownMenu.tsx
   - react/components/ui/MenuItem.tsx

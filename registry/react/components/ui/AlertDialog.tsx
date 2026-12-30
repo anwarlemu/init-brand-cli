@@ -63,7 +63,7 @@ export function AlertDialog({ title, description, action, cancel = 'Cancel', dan
   return (
     <>
       <style href="ds-alert-dialog" precedence="ds">{css}</style>
-      <dialog data-ds="alert-dialog" ref={dialog} className="ds-alert plate-dialog rim-edge-strong paper-surface-overlay" role="alertdialog" aria-labelledby={`${id}-title`} aria-describedby={`${id}-text`} onCancel={cancelled}>
+      <dialog data-ds="alert-dialog" ref={dialog} className="ds-alert plate-dialog rim-edge-float paper-surface-dialog" role="alertdialog" aria-labelledby={`${id}-title`} aria-describedby={`${id}-text`} onCancel={cancelled}>
         <h2 id={`${id}-title`} className="type-heading-3">{title}</h2>
         <p id={`${id}-text`} className="mt-3 type-ui text-fg-muted">{description}</p>
         {children}
@@ -81,7 +81,7 @@ export function AlertDialog({ title, description, action, cancel = 'Cancel', dan
 export default AlertDialog
 
 const css = `
-.ds-alert { width: min(440px, calc(100vw - 32px)); margin: auto; padding: var(--ds-space-xl); border: 0; background: transparent; filter: drop-shadow(0 24px 32px var(--ds-color-scrim)); color: var(--ds-color-fg); font-family: var(--ds-font-text); font-size: var(--ds-text-ui); line-height: var(--ds-text-ui-leading); }
+.ds-alert { width: min(440px, calc(100vw - 32px)); overflow: visible; margin: auto; padding: var(--ds-space-xl); border: 0; background: transparent; filter: var(--ds-lift, drop-shadow(0 24px 32px var(--ds-color-scrim))); color: var(--ds-color-fg); font-family: var(--ds-font-text); font-size: var(--ds-text-ui); line-height: var(--ds-text-ui-leading); }
 .ds-alert::backdrop { background: var(--ds-color-scrim); }
 .ds-alert[open] { animation: ds-alert-in var(--ds-duration-entrance) var(--ds-easing-out); }
 .ds-alert[open]::backdrop { animation: ds-alert-fade var(--ds-duration-entrance) var(--ds-easing-out); }

@@ -10,7 +10,7 @@ never:
   - "Zebra stripes, colored rows or shadows: the thin line separates"
   - "A scroll box a keyboard can't reach: give a framed table a label"
   - "Heads in capitals: heads are small DM Sans in sentence case"
-source: "shadcn's component, drawn in Init's tokens from the Init app and init.inc: square corners with one cut corner, thin blue lines, DM Sans."
+source: "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans."
 files:
   - react/components/ui/Table.tsx
 examples:

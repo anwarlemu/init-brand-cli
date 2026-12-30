@@ -13,7 +13,7 @@ const groups = [
 export default function App() {
   const [picked, setPicked] = useState('Search')
   return (
-    <div className="flex h-120 overflow-hidden border border-edge">
+    <div className="flex h-120 overflow-hidden rounded-container border border-edge">
       <Sidebar
         label="App"
         collapsible

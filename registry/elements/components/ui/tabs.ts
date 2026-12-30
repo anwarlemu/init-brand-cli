@@ -7,14 +7,14 @@ export type TabOption = string | { value: string, label: string, disabled?: bool
 const norm = (o: TabOption) => (typeof o === 'string' ? { value: o, label: o, disabled: false } : { disabled: false, ...o })
 
 const LIST = {
-	default: 'inline-flex h-control-md w-fit max-w-full items-center gap-1 border border-edge bg-surface-field p-0.75',
+	default: 'inline-flex h-control-md w-fit max-w-full items-center gap-1 rounded-frame border border-edge bg-surface-field p-0.75',
 	line: 'flex items-center gap-6 border-b border-edge',
 } as const
 const TAB = {
 	default: 'inline-flex h-full flex-1 cursor-pointer items-center justify-center notch-control border px-3 type-ui-strong whitespace-nowrap transition-[background-color,color] duration-160 ease-standard disabled:cursor-not-allowed disabled:text-fg-faint',
 	line: '-mb-px inline-flex h-control-md cursor-pointer items-center border-b type-ui-strong whitespace-nowrap transition-[border-color,color] duration-160 ease-standard disabled:cursor-not-allowed disabled:text-fg-faint',
 } as const
-const ON = { default: 'rim-edge-strong bg-surface-raised text-fg', line: 'border-edge-accent text-fg' } as const
+const ON = { default: 'rim-edge-card bg-surface-raised shadow-ds-control text-fg', line: 'border-edge-accent text-fg' } as const
 const OFF = { default: 'rim-transparent text-fg-muted hover:not-disabled:text-fg', line: 'border-transparent text-fg-muted hover:not-disabled:text-fg' } as const
 const slug = (v: string) => v.replace(/[^\w-]/g, '-')
 

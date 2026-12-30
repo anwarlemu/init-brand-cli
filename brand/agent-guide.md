@@ -63,22 +63,26 @@ Angular needs `schemas: [CUSTOM_ELEMENTS_SCHEMA]` for the elements; Vue and Nuxt
 
 ## Compose
 
-- The look comes from two sources: the website (init.inc, color 6 in dark and 6B in light, effect 2, hover 6) and the
+- The look comes from two sources: the website (init.inc) and the
   product (the init-branding branch of the platform). `brand/principles.md` holds the rules.
 - Themes: `data-theme="dark"` on `<html>` for dark, nothing for light. `data-surface="product"` on an app's root sets the
-  compact app sizes (13px text, 32px controls, 6px and 12px cuts); without it the site's sizes apply (16px, 48px, 8px and
-  16px). `data-ground="day"` keeps a section light inside a dark page, `data-ground="blue"` is for words on blue.
+  app's look: 13px text, 32px controls, round corners and frosted glass. Without it the site's apply: 16px, 48px and one
+  cut corner of 8px or 16px. `app-shell` draws the app's frame (`wash` behind, `pane` for the page) and sets the surface;
+  put `app-rail` in its `rail`. `data-ground="day"` keeps a section light inside a dark page, `data-ground="blue"` is for words on blue.
 - Surfaces: `bg-surface` (the page), `bg-surface-raised` (cards, menus), `bg-surface-subtle` and `bg-surface-hover`
   (a quiet block, a hovered row), `bg-surface-field` (fields), `bg-surface-accent` (blue), `bg-surface-inverse`. Text:
   `text-fg`, `text-fg-soft` (running copy), `text-fg-muted` (labels, times), `text-fg-faint` (placeholders),
   `text-fg-accent` (links, a small label), `text-fg-danger`, `text-fg-caution`, `text-fg-success`. Lines: `border-edge`
   (between rows), `border-edge-strong` (around a control), `border-edge-focus`.
-- Everything is square with one cut corner, top right. `notch-control`, `notch-field`, `notch-container`, `notch-panel`
+- The surface sets the corners: square with one cut corner, top right, on the website, round in the product. `notch-control`, `notch-field`, `notch-container`, `notch-panel`
   and `notch-dialog` cut an element and draw its line along the cut; color that line with `rim-<color>` (`border
   notch-container rim-edge`). `plate-*` draws the same shape behind an element that must not be clipped (it needs
-  `relative`): use it where a menu, a focus ring or a shadow leaves the box. Never `rounded-*`, except `rounded-full` on
-  radios, dots and spinners.
-- One filled button per view: `Button variant="primary"` (blue), `secondary` (a thin line), `ghost` (bare), `danger` (red
+  `relative`): use it where a menu, a focus ring or a shadow leaves the box. For a plain box use
+  `rounded-control`, `rounded-container` or `rounded-panel` (square on the website). Never a fixed `rounded-*`, except
+  `rounded-full` on radios, dots and spinners. Never write your own blur or shadow: `frost-*`, `lift-*` and `shadow-ds-*`
+  hold them and turn solid when the reader asks for less transparency.
+- One primary button per view: `Button variant="primary"` (solid blue on the site, a blue tint in the product), `secondary`
+  (a thin line on the site, clear glass in the product), `ghost` (bare), `danger` (red
   words), `inverse` (white, on blue and night grounds). Sizes `xs`, `sm`, `md`, `lg`, `form`: 32, 40, 48, 56 and 56px on
   the site, 24, 28, 32, 36 and 36px in the product.
 - Type: DM Sans at 400 and 500, DM Mono for keys and code. `type-display-fluid` for the home headline (92px, 44px on
@@ -91,6 +95,7 @@ Angular needs `schemas: [CUSTOM_ELEMENTS_SCHEMA]` for the elements; Vue and Nuxt
   `rise`, `close`, or `page` to follow sections marked `data-ribbon`). It is drawn live, answers the pointer with a soft
   light and holds still with reduced motion. Never replace it with a picture or a CSS gradient.
 - Use cases sit on stamps (`stamp`, `stamp-row`), objects are `thread-art` (lock, key, laptop, licenses, servers) and
+  the page's one long explanation is a `cause-figure`, and
   proof is an `app-window` with the product's own parts (`chat-message`, `decision-card`, `run-bars`, `status-badge`).
 - Icons are Phosphor, regular weight, 16px in the product and 20px on the site. No other set.
 - Data comes through props; components call no API and read no session.
@@ -108,15 +113,16 @@ Angular needs `schemas: [CUSTOM_ELEMENTS_SCHEMA]` for the elements; Vue and Nuxt
   copy: replace all of it, and never keep a figure or a quote the user did not give.
 
 ```tsx
-<div data-surface="product">
-  <AppWindow title="Runbooks"><ChatMessage>Trying it on a copy.</ChatMessage></AppWindow>
-</div>
+<AppShell rail={<AppRail items={pages} current="chat" />}>
+  <ChatMessage>Trying it on a copy.</ChatMessage>
+</AppShell>
 ```
 
 ```html
-<div data-surface="product">
-  <{{elementPrefix}}-app-window heading="Runbooks"><{{elementPrefix}}-chat-message>Trying it on a copy.</{{elementPrefix}}-chat-message></{{elementPrefix}}-app-window>
-</div>
+<{{elementPrefix}}-app-shell>
+  <{{elementPrefix}}-app-rail slot="rail"></{{elementPrefix}}-app-rail>
+  <{{elementPrefix}}-chat-message>Trying it on a copy.</{{elementPrefix}}-chat-message>
+</{{elementPrefix}}-app-shell>
 ```
 
 ## Assets

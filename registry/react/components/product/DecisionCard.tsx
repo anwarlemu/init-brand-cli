@@ -24,7 +24,7 @@ export interface DecisionCardProps {
 export function DecisionCard({ title, status = 'waiting', statusLabel = status === 'waiting' ? 'Waiting on you' : undefined, children, approve = 'Apply', deny = 'Deny', onApprove, onDeny, className }: DecisionCardProps) {
   const open = status === 'waiting'
   return (
-    <section data-ds="decision-card" className={cn('relative plate-container flex w-full flex-col gap-4 p-4 text-fg', open ? 'rim-edge-caution' : 'rim-edge-strong', className)}>
+    <section data-ds="decision-card" className={cn('relative plate-container flex w-full flex-col gap-4 p-4 text-fg', open ? 'rim-edge-caution' : 'rim-edge-card', className)}>
       <header className="flex flex-wrap items-center justify-between gap-2 pr-4">
         <h3 className="type-heading-4">{title}</h3>
         <StatusBadge status={status} label={statusLabel} />

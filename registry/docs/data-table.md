@@ -9,7 +9,7 @@ never:
   - "Heads in capitals"
   - "A color for a sorted column or a picked filter"
   - "A table wider than the page without its own scroll"
-source: "shadcn's component, drawn in Init's tokens from the Init app and init.inc: square corners with one cut corner, thin blue lines, DM Sans."
+source: "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans."
 files:
   - react/components/ui/DataTable.tsx
 examples:

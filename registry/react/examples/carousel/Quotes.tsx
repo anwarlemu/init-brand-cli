@@ -13,7 +13,7 @@ export default function Quotes() {
         label="Quotes"
         count={quotes.length}
         slide={({ index }) => (
-          <figure className="flex h-full flex-col justify-between gap-8 bg-surface-raised p-8 max-sm:p-6">
+          <figure className="flex h-full flex-col justify-between gap-8 rounded-container bg-surface-raised p-8 max-sm:p-6">
             <blockquote className="type-heading-3">{quotes[index]}</blockquote>
             <figcaption className="type-caption text-fg-muted">Acme IT team</figcaption>
           </figure>

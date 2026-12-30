@@ -84,7 +84,7 @@ const STYLES = `(() => {
   });
 })()`;
 const HEIGHT = `(() => {
-  const frame = document.querySelector('body .bg-surface');
+  const frame = document.querySelector('[data-frame]');
   let bottom = frame ? frame.getBoundingClientRect().bottom + scrollY : document.documentElement.scrollHeight;
   for (const el of ${FLAT}) {
     const cs = getComputedStyle(el);
@@ -278,15 +278,17 @@ for (const name of names) {
 		if (mod.settle === false) settle = false;
 	}
 	for (const ex of detail.examples) {
-		for (const width of widths) {
-			const ref = await capture(`${parity}/react/${name}/${ex.name}`, width, settle, still);
-			const refFile = `img/${name}-${ex.name}-${width}-react.png`;
+		for (const [width, surface] of [...widths.map((w) => [w, '']), ...(item.surface === 'both' ? [[widths[0], 'product']] : [])]) {
+			const query = surface ? `?surface=${surface}` : item.surface === 'both' ? '?surface=website' : '';
+			const tagged = `${width}${surface && `-${surface}`}`;
+			const ref = await capture(`${parity}/react/${name}/${ex.name}${query}`, width, settle, still);
+			const refFile = `img/${name}-${ex.name}-${tagged}-react.png`;
 			writeFileSync(join(out, refFile), ref.png);
 			const exSteps = steps.filter((s) => (!s.example || s.example === ex.name) && (!s.width || s.width === width));
 			const refKeys = await keyboard(ref.page, exSteps);
 			await ref.context.close();
 			for (const flavor of flavorsWanted) {
-				const r = { item: name, example: ex.name, width, flavor, ok: true, notes: [] };
+				const r = { item: name, example: ex.name, width: tagged, flavor, ok: true, notes: [] };
 				results.push(r);
 				if (!item.flavors.includes(flavor)) {
 					r.ok = false;
@@ -295,7 +297,7 @@ for (const name of names) {
 					failed++;
 					continue;
 				}
-				const url = `${parity}/${flavor}/${name}/${ex.name}`;
+				const url = `${parity}/${flavor}/${name}/${ex.name}${query}`;
 				let got;
 				try {
 					got = await capture(url, width, settle, still);
@@ -303,13 +305,13 @@ for (const name of names) {
 					r.ok = false;
 					r.notes.push(`load: ${String(error.message).split('\n')[0]}`);
 					failed++;
-					console.log(`FAIL ${name}/${ex.name} ${width} ${flavor}: ${r.notes[0]}`);
+					console.log(`FAIL ${name}/${ex.name} ${tagged} ${flavor}: ${r.notes[0]}`);
 					continue;
 				}
-				const file = `img/${name}-${ex.name}-${width}-${flavor}.png`;
+				const file = `img/${name}-${ex.name}-${tagged}-${flavor}.png`;
 				writeFileSync(join(out, file), got.png);
-				const d = diff(ref.png, got.png, join(out, `img/${name}-${ex.name}-${width}-${flavor}-diff.png`));
-				Object.assign(r, { ref: refFile, image: file, diff: `img/${name}-${ex.name}-${width}-${flavor}-diff.png`, ratio: d.ratio, size: d.size });
+				const d = diff(ref.png, got.png, join(out, `img/${name}-${ex.name}-${tagged}-${flavor}-diff.png`));
+				Object.assign(r, { ref: refFile, image: file, diff: `img/${name}-${ex.name}-${tagged}-${flavor}-diff.png`, ratio: d.ratio, size: d.size });
 				if (d.ratio * 100 > THRESHOLD) r.notes.push(`pixels: ${pct(d.ratio)} differ (${d.pixels}); React ${d.size[0]}x${d.size[1]}, here ${d.size[2]}x${d.size[3]}`);
 				r.styles = compareStyles(ref.styles, got.styles);
 				if (r.styles.length) r.notes.push(`styles: ${r.styles.length} difference(s)`);
@@ -324,7 +326,7 @@ for (const name of names) {
 					r.shots = [];
 					keys.forEach((k, i) => {
 						if (!k.png || !refKeys[i]?.png) return;
-						const tag = `${name}-${ex.name}-${width}-step${i}-${flavor}`;
+						const tag = `${name}-${ex.name}-${tagged}-step${i}-${flavor}`;
 						writeFileSync(join(out, `img/${tag}.png`), k.png);
 						writeFileSync(join(out, `img/${tag}-react.png`), refKeys[i].png);
 						const sd = diff(refKeys[i].png, k.png, join(out, `img/${tag}-diff.png`));
@@ -335,7 +337,7 @@ for (const name of names) {
 				await got.context.close();
 				r.ok = !r.notes.length;
 				if (!r.ok) failed++;
-				console.log(`${r.ok ? 'ok  ' : 'FAIL'} ${name}/${ex.name} ${width} ${flavor}: ${pct(d.ratio)}${r.notes.length ? `  ${r.notes.join('  ')}` : ''}`);
+				console.log(`${r.ok ? 'ok  ' : 'FAIL'} ${name}/${ex.name} ${tagged} ${flavor}: ${pct(d.ratio)}${r.notes.length ? `  ${r.notes.join('  ')}` : ''}`);
 			}
 		}
 	}

@@ -10,7 +10,7 @@ export interface CardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'>
 
 export function Card({ title, description, actions, className, children, ...rest }: CardProps) {
   return (
-    <div data-ds="card" {...rest} className={cn('flex flex-col gap-6 relative plate-container rim-edge-strong p-6 text-fg', className)}>
+    <div data-ds="card" {...rest} className={cn('flex flex-col gap-6 relative plate-container rim-edge-card p-6 text-fg', className)}>
       {(title || description) && (
         <div className="flex flex-col gap-2">
           {title && <h3 className="type-heading-3">{title}</h3>}

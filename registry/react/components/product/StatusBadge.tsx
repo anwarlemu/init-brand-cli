@@ -16,7 +16,7 @@ export function StatusBadge({ status, label, className }: StatusBadgeProps) {
       <svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true" className={cn('shrink-0', s.tone)}>
         {s.ring && <path d={s.ring} stroke="currentColor" strokeWidth="1.5" />}
         {s.fill && <path d={s.fill} fill="currentColor" />}
-        {s.cut && <path d={s.cut} strokeWidth="1.5" className="stroke-surface-raised" />}
+        {s.cut && <path d={s.cut} strokeWidth="1.5" className="stroke-surface-solid" />}
       </svg>
       {label ?? s.word}
     </span>

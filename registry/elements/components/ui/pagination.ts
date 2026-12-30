@@ -9,7 +9,7 @@ import { pageRange } from '@/lib/page-range'
 import styles from 'virtual:tw'
 
 const BASE = 'inline-flex h-control-sm min-w-control-sm cursor-pointer items-center justify-center gap-1.5 px-2 type-ui whitespace-nowrap select-none transition-[background-color,color] duration-160 ease-out disabled:cursor-not-allowed disabled:text-fg-faint'
-const IDLE = 'text-fg-muted hover:not-disabled:bg-action-ghost-hover hover:not-disabled:text-fg'
+const IDLE = 'rounded-control text-fg-muted hover:not-disabled:bg-action-ghost-hover hover:not-disabled:text-fg'
 const CURRENT = 'notch-control border rim-edge-strong text-fg'
 
 /**

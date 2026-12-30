@@ -9,7 +9,7 @@ never:
   - "The only way to reach what it shows: the link must work on its own"
   - "Actions someone has to take: use Popover or Dropdown Menu"
   - "A shadow or a glow of its own: the thin line and the ground set it apart"
-source: "shadcn's component, drawn in Init's tokens from the Init app and init.inc: square corners with one cut corner, thin blue lines, DM Sans."
+source: "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans."
 files:
   - react/components/ui/HoverCard.tsx
 examples:

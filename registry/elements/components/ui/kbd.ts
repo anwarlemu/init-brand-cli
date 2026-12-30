@@ -11,7 +11,7 @@ export class Kbd extends DsElement {
 	protected readonly layout = new HostLayoutController(this, () => this.renderRoot.querySelector<HTMLElement>('kbd'))
 
 	render() {
-		return html`<kbd data-ds="kbd" class="inline-flex h-4.5 min-w-4.5 shrink-0 items-center justify-center gap-1 border border-kbd-edge bg-kbd px-1 font-code text-small whitespace-nowrap text-fg-soft select-none"><slot></slot></kbd>`
+		return html`<kbd data-ds="kbd" class="inline-flex h-4.5 min-w-4.5 shrink-0 items-center justify-center gap-1 rounded-check border border-kbd-edge bg-kbd px-1 font-code text-small whitespace-nowrap text-fg-soft select-none"><slot></slot></kbd>`
 	}
 }
 

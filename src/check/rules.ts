@@ -138,7 +138,7 @@ export function checkClass(token: string, offset: number, push: Push) {
 	else if (TW_TEXT_DEFAULT.test(cls)) f('off-scale', `Default text size \`${cls}\``, 'Use a type utility: type-caption, type-ui, type-body, type-body-lg, type-heading-4 to type-heading-1, or type-display-fluid.');
 	else if (TW_WEIGHT.test(cls) && !brand().type.bold) f('font', `\`${cls}\``, 'Use the type utilities (type-heading-*, type-label) or font-heading weights from the tokens.');
 	else if (TW_SHADOW.test(cls)) f('shadow', `Shadow \`${cls}\``, `Use a brand shadow: ${shadowTokens().map((n) => n.replace('--ds-shadow-', 'shadow-ds-')).join(', ')}.`);
-	else if (TW_ROUNDED_DEFAULT.test(cls)) f('off-scale', `Radius \`${cls}\``, 'Use the brand corners: notch-control, notch-field, notch-container or plate-container; rounded-full only on radios, dots and spinners (`' + cli() + ' tokens radius`).');
+	else if (TW_ROUNDED_DEFAULT.test(cls)) f('off-scale', `Radius \`${cls}\``, 'Use the brand corners: notch-control, notch-field, notch-container, plate-container or rounded-container; rounded-full only on radios, dots and spinners (`' + cli() + ' tokens radius`).');
 	else if (TW_EASE_IN.test(cls)) f('motion', '`ease-in`', 'Use ease-out or ease-standard.');
 	else if (TW_TRANSITION_ALL.test(cls)) f('motion', `Broad transition \`${cls}\``, 'Name the properties: transition-colors, transition-opacity, transition-transform.');
 	else if (TW_UPPERCASE.test(cls) && !brand().type.caps && !/type-tag/.test(cls)) f('font', '`uppercase`', 'The brand sets nothing in capitals: sentence case everywhere.');

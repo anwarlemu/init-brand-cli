@@ -8,7 +8,7 @@ use_for: "The app's main pages, up to eight."
 never:
   - "A page that belongs under another: use Sidebar"
   - "Without labels under the icons"
-source: "The Init app: the 72px bar (40px tiles, blue for the open page, a count on the corner)."
+source: "The Init app: the 72px bar on the wash (a line under the lettering, 40px tiles, glass under the open page, a count on the corner)."
 files:
   - react/components/product/AppRail.tsx
 examples:

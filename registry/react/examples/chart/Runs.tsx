@@ -6,7 +6,7 @@ const total = points.reduce((a, p) => a + p.value, 0)
 
 export default function Runs() {
   return (
-    <div className="flex w-150 max-w-full flex-col gap-6 bg-surface-raised p-6 max-sm:p-4">
+    <div className="flex w-150 max-w-full flex-col gap-6 rounded-container bg-surface-raised p-6 max-sm:p-4">
       <div className="flex flex-col gap-2">
         <p className="type-label text-fg-muted">Runs, October</p>
         <p className="type-heading-1 tabular-nums">{formatNumber(total)}</p>

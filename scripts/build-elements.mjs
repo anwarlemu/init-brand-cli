@@ -48,8 +48,8 @@ async function tailwind() {
 			css += `\n:host { display: contents; }\n:host([hidden]) { display: none !important; }\n`;
 			return css;
 		},
-		async element(text, extra) {
-			const candidates = candidatesOf(`${text}\n${extra}`, 'ts');
+		async element(text, extra, shared = '') {
+			const candidates = candidatesOf(`${text}\n${extra}\n${shared}`, 'ts');
 			const css = await run(`${head}@import "tailwindcss/utilities.css" layer(utilities);\n${themeImport}${extra}\n`, candidates);
 			return css;
 		},
@@ -120,7 +120,7 @@ export async function buildElements({ out = elementsOut } = {}) {
 
 	const baseCss = await tw.base();
 	const props = properties(baseCss);
-	const scopes = [...readFileSync(join(root, 'brand', 'tokens.css'), 'utf8').matchAll(/^\[data-[^{]*\{[^}]*\}/gm)].map((m) => m[0]).filter((rule) => /\[data-(surface|ground)=/.test(rule.slice(0, rule.indexOf('{')))).join('\n');
+	const scopes = [...readFileSync(join(root, 'brand', 'tokens.css'), 'utf8').matchAll(/^\[data-[^{]*\{[^}]*\}/gm)].map((m) => m[0]).filter((rule) => /\[data-(surface|ground)=/.test(rule.slice(0, rule.indexOf('{')))).concat(readFileSync(join(root, 'brand', 'tokens.css'), 'utf8').match(/^@media \(prefers-reduced-transparency[\s\S]*?^\}/m) ?? []).join('\n');
 	const base = tw.optimize(`${stripProperties(baseCss)}\n${scopes}`);
 	const define = { __DS_PREFIX__: JSON.stringify(prefix) };
 	const tsconfigRaw = { compilerOptions: { useDefineForClassFields: false, experimentalDecorators: false, target: 'es2022' } };
@@ -132,7 +132,8 @@ export async function buildElements({ out = elementsOut } = {}) {
 		const sibling = f.file.replace(/\.ts$/, '.css');
 		const extra = existsSync(sibling) ? readFileSync(sibling, 'utf8') : '';
 		try {
-			const css = await tw.element(text, extra);
+			const shared = [...text.matchAll(/from '@\/(lib\/[\w./-]+)'/g)].map((m) => join(reg, `${m[1]}.ts`)).filter((p) => existsSync(p)).map((p) => readFileSync(p, 'utf8')).join('\n');
+			const css = await tw.element(text, extra, shared);
 			for (const [k, v] of properties(css)) props.set(k, v);
 			sheets.set(f.file, tw.optimize(stripProperties(css)));
 		} catch (error) {

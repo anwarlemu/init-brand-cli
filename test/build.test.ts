@@ -61,7 +61,7 @@ describe('registry', () => {
 			for (const d of i.dependencies) expect(d).not.toBe('vue');
 		}
 		expect(index.items.find((i: { name: string }) => i.name === 'site-header').requires).toContain('logo');
-		expect(index.items.find((i: { name: string }) => i.name === 'home-page').requires).toEqual(expect.arrayContaining(['hero', 'ribbon', 'stamp-row', 'site-header', 'site-footer', 'app-window']));
+		expect(index.items.find((i: { name: string }) => i.name === 'home-page').requires).toEqual(expect.arrayContaining(['hero', 'ribbon', 'stamp-row', 'site-footer', 'app-window']));
 	});
 	it('ships component content in each item file', () => {
 		const button = JSON.parse(read('apps/www/public/r/button.json'));

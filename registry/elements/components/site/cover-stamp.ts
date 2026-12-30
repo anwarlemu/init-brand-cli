@@ -22,14 +22,15 @@ export class CoverStamp extends DsElement {
 
 	render() {
 		const a = this.action
-		return html`<section data-ds="cover-stamp" data-thread-area="" class="relative aspect-[4/5] w-full bg-(--ds-color-scrim) p-4 text-(--ds-color-white) md:aspect-[12/5] md:p-8">
+		return html`<section data-ds="cover-stamp" data-thread-area="" class="@container relative aspect-[4/5] w-full bg-cover-frame p-4 text-cover-fg shadow-ds-cover md:aspect-video lg:aspect-[36/13] md:p-8">
 			<div class="relative size-full">
-				<span class="absolute inset-0 stamp-edge bg-stamp-ink" aria-hidden="true"></span>
-				<div class="absolute inset-1 overflow-hidden"><init-thread-art art="curl" ?still=${this.still}></init-thread-art></div>
-				<div class="absolute inset-0 flex flex-col items-start p-8 md:p-16">
-					<init-logo tone="white" height="36"></init-logo>
-					<h2 class="mt-auto type-heading-1 whitespace-pre-line">${this.heading}</h2>
-					${a ? html`<div class="mt-8"><init-button href=${a.href} variant=${a.variant ?? 'inverse'}>${a.label}</init-button></div>` : nothing}
+				<div class="absolute inset-0 stamp-edge bg-cover-paper [--pitch:4cqw] md:[--pitch:2.5cqw]" aria-hidden="true">
+					<div class="absolute inset-[calc(var(--edge)*-1)] text-cover-thread"><init-thread-art art="curl" ?still=${this.still}></init-thread-art></div>
+				</div>
+				<div class="absolute inset-0 flex flex-col items-start p-8 pb-7 md:p-12 md:pb-10 lg:px-16">
+					<init-logo tone="text" height="26"></init-logo>
+					<h2 class="mt-auto type-heading-1 leading-10 whitespace-pre-line md:leading-16">${this.heading}</h2>
+					${a ? html`<div class="mt-8"><init-button href=${a.href} variant=${a.variant ?? 'primary'}>${a.label}</init-button></div>` : nothing}
 				</div>
 			</div>
 		</section>`

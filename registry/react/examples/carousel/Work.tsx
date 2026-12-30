@@ -17,7 +17,7 @@ export default function Work() {
         perView={3}
         slide={({ index }) => (
           <div className="flex flex-col gap-3">
-            <div className="flex aspect-[4/5] items-end bg-surface-raised p-4">
+            <div className="flex aspect-[4/5] items-end rounded-container bg-surface-raised p-4">
               <span className="type-label text-fg-muted">{`Runbook ${index + 1}`}</span>
             </div>
             <div className="flex flex-col gap-1">
