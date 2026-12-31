@@ -1,0 +1,5027 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "init-elements",
+  "homepage": "https://init-ds.vercel.app",
+  "items": [
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "accordion",
+      "type": "registry:item",
+      "title": "Accordion",
+      "description": "Rows of questions that open to show their answers.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/accordion.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/accordion.js"
+        },
+        {
+          "path": "elements/accordion.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/accordion.d.ts"
+        },
+        {
+          "path": "elements/accordion-item.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/accordion-item.js"
+        },
+        {
+          "path": "elements/accordion-item.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/accordion-item.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-accordion",
+        "tags": [
+          "init-accordion",
+          "init-accordion-item"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/accordion.js",
+          "elements/accordion-item.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "alert-dialog",
+      "type": "registry:item",
+      "title": "Alert dialog",
+      "description": "A dialog that asks someone to confirm or cancel before continuing.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://init-ds.vercel.app/r/elements/button.json"
+      ],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/alert-dialog.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/alert-dialog.js"
+        },
+        {
+          "path": "elements/alert-dialog.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/alert-dialog.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-alert-dialog",
+        "tags": [
+          "init-alert-dialog"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/alert-dialog.js",
+          "elements/button.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "alert",
+      "type": "registry:item",
+      "title": "Alert",
+      "description": "A message box for a note, a warning or an error, with an icon and an optional action.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/alert.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/alert.js"
+        },
+        {
+          "path": "elements/alert.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/alert.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-alert",
+        "tags": [
+          "init-alert"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/alert.js",
+          "elements/button.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "app-rail",
+      "type": "registry:item",
+      "title": "App rail",
+      "description": "The narrow bar of pages down the left of the app.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://init-ds.vercel.app/r/elements/logo.json"
+      ],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/app-rail.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/app-rail.js"
+        },
+        {
+          "path": "elements/app-rail.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/app-rail.d.ts"
+        },
+        {
+          "path": "elements/logo.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/logo.js"
+        },
+        {
+          "path": "elements/logo.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/logo.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-app-rail",
+        "tags": [
+          "init-app-rail"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/app-rail.js",
+          "elements/logo.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "app-shell",
+      "type": "registry:item",
+      "title": "App shell",
+      "description": "The app's frame: the rail on a soft wash and the page on a glass pane.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/app-shell.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/app-shell.js"
+        },
+        {
+          "path": "elements/app-shell.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/app-shell.d.ts"
+        },
+        {
+          "path": "elements/app-rail.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/app-rail.js"
+        },
+        {
+          "path": "elements/app-rail.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/app-rail.d.ts"
+        },
+        {
+          "path": "elements/page-header.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/page-header.js"
+        },
+        {
+          "path": "elements/page-header.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/page-header.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.d.ts"
+        },
+        {
+          "path": "elements/card.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/card.js"
+        },
+        {
+          "path": "elements/card.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/card.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-app-shell",
+        "tags": [
+          "init-app-shell"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/app-shell.js",
+          "elements/app-rail.js",
+          "elements/page-header.js",
+          "elements/button.js",
+          "elements/card.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "app-window",
+      "type": "registry:item",
+      "title": "App window",
+      "description": "A window of the app, for showing the product on the site.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/app-window.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/app-window.js"
+        },
+        {
+          "path": "elements/app-window.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/app-window.d.ts"
+        },
+        {
+          "path": "elements/status-badge.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/status-badge.js"
+        },
+        {
+          "path": "elements/status-badge.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/status-badge.d.ts"
+        },
+        {
+          "path": "elements/checkbox.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/checkbox.js"
+        },
+        {
+          "path": "elements/checkbox.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/checkbox.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-app-window",
+        "tags": [
+          "init-app-window"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/app-window.js",
+          "elements/status-badge.js",
+          "elements/checkbox.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "aspect-ratio",
+      "type": "registry:item",
+      "title": "Aspect ratio",
+      "description": "Keeps its content at a fixed shape, such as 1:1, 4:5 or 16:9.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/aspect-ratio.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/aspect-ratio.js"
+        },
+        {
+          "path": "elements/aspect-ratio.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/aspect-ratio.d.ts"
+        },
+        {
+          "path": "elements/thread-art.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/thread-art.js"
+        },
+        {
+          "path": "elements/thread-art.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/thread-art.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-aspect-ratio",
+        "tags": [
+          "init-aspect-ratio"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/aspect-ratio.js",
+          "elements/thread-art.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "avatar",
+      "type": "registry:item",
+      "title": "Avatar",
+      "description": "A profile picture, or initials when there is no picture. Square on the site, round in the product.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/avatar.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/avatar.js"
+        },
+        {
+          "path": "elements/avatar.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/avatar.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-avatar",
+        "tags": [
+          "init-avatar"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/avatar.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "badge",
+      "type": "registry:item",
+      "title": "Badge",
+      "description": "A short label in blue, green, amber, red or a neutral fill, with an optional dot.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/badge.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/badge.js"
+        },
+        {
+          "path": "elements/badge.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/badge.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-badge",
+        "tags": [
+          "init-badge"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/badge.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "breadcrumb",
+      "type": "registry:item",
+      "title": "Breadcrumb",
+      "description": "Shows where the current page sits, with links back to the pages above it.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/breadcrumb.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/breadcrumb.js"
+        },
+        {
+          "path": "elements/breadcrumb.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/breadcrumb.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-breadcrumb",
+        "tags": [
+          "init-breadcrumb"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/breadcrumb.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "button-group",
+      "type": "registry:item",
+      "title": "Button group",
+      "description": "Related buttons joined into one block.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/button-group.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button-group.js"
+        },
+        {
+          "path": "elements/button-group.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button-group.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.d.ts"
+        },
+        {
+          "path": "elements/input.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/input.js"
+        },
+        {
+          "path": "elements/input.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/input.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-button-group",
+        "tags": [
+          "init-button-group"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/button-group.js",
+          "elements/button.js",
+          "elements/input.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "button",
+      "type": "registry:item",
+      "title": "Button",
+      "description": "Buttons in five styles (primary, secondary, ghost, danger, inverse) and five sizes, with one cut corner on the site and round corners in the product.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-button",
+        "tags": [
+          "init-button"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/button.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "calendar",
+      "type": "registry:item",
+      "title": "Calendar",
+      "description": "A month view for picking a date or a range.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://init-ds.vercel.app/r/elements/button.json"
+      ],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/calendar.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/calendar.js"
+        },
+        {
+          "path": "elements/calendar.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/calendar.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-calendar",
+        "tags": [
+          "init-calendar"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/calendar.js",
+          "elements/button.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "card",
+      "type": "registry:item",
+      "title": "Card",
+      "description": "A panel with a title, a description, content and actions.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/card.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/card.js"
+        },
+        {
+          "path": "elements/card.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/card.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-card",
+        "tags": [
+          "init-card"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/card.js",
+          "elements/button.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "carousel",
+      "type": "registry:item",
+      "title": "Carousel",
+      "description": "A row of slides with previous and next buttons.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://init-ds.vercel.app/r/elements/button.json"
+      ],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/carousel.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/carousel.js"
+        },
+        {
+          "path": "elements/carousel.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/carousel.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-carousel",
+        "tags": [
+          "init-carousel"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/carousel.js",
+          "elements/button.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "cause-figure",
+      "type": "registry:item",
+      "title": "Cause figure",
+      "description": "One ticket runs to Init, which finds the cause and settles the other 39.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/cause-figure.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/cause-figure.js"
+        },
+        {
+          "path": "elements/cause-figure.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/cause-figure.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-cause-figure",
+        "tags": [
+          "init-cause-figure"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/cause-figure.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "chart",
+      "type": "registry:item",
+      "title": "Chart",
+      "description": "Bar and line charts in the brand colors.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/bar-chart.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/bar-chart.js"
+        },
+        {
+          "path": "elements/bar-chart.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/bar-chart.d.ts"
+        },
+        {
+          "path": "elements/line-chart.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/line-chart.js"
+        },
+        {
+          "path": "elements/line-chart.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/line-chart.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-bar-chart",
+        "tags": [
+          "init-bar-chart",
+          "init-line-chart"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/bar-chart.js",
+          "elements/line-chart.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "chat-message",
+      "type": "registry:item",
+      "title": "Chat message",
+      "description": "One message in a chat with Init.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://init-ds.vercel.app/r/elements/avatar.json",
+        "https://init-ds.vercel.app/r/elements/logo.json"
+      ],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/chat-message.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/chat-message.js"
+        },
+        {
+          "path": "elements/chat-message.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/chat-message.d.ts"
+        },
+        {
+          "path": "elements/avatar.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/avatar.js"
+        },
+        {
+          "path": "elements/avatar.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/avatar.d.ts"
+        },
+        {
+          "path": "elements/logo.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/logo.js"
+        },
+        {
+          "path": "elements/logo.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/logo.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-chat-message",
+        "tags": [
+          "init-chat-message"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/chat-message.js",
+          "elements/avatar.js",
+          "elements/logo.js",
+          "elements/button.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "chat-page",
+      "type": "registry:item",
+      "title": "Chat page",
+      "description": "The app's first page template.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://init-ds.vercel.app/r/elements/app-rail.json",
+        "https://init-ds.vercel.app/r/elements/app-shell.json",
+        "https://init-ds.vercel.app/r/elements/button.json",
+        "https://init-ds.vercel.app/r/elements/composer.json",
+        "https://init-ds.vercel.app/r/elements/input-group.json",
+        "https://init-ds.vercel.app/r/elements/kbd.json",
+        "https://init-ds.vercel.app/r/elements/logo.json",
+        "https://init-ds.vercel.app/r/elements/page-header.json",
+        "https://init-ds.vercel.app/r/elements/ribbon.json"
+      ],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/chat-page.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/chat-page.js"
+        },
+        {
+          "path": "elements/chat-page.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/chat-page.d.ts"
+        },
+        {
+          "path": "elements/app-rail.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/app-rail.js"
+        },
+        {
+          "path": "elements/app-rail.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/app-rail.d.ts"
+        },
+        {
+          "path": "elements/app-shell.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/app-shell.js"
+        },
+        {
+          "path": "elements/app-shell.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/app-shell.d.ts"
+        },
+        {
+          "path": "elements/composer.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/composer.js"
+        },
+        {
+          "path": "elements/composer.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/composer.d.ts"
+        },
+        {
+          "path": "elements/page-header.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/page-header.js"
+        },
+        {
+          "path": "elements/page-header.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/page-header.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.d.ts"
+        },
+        {
+          "path": "elements/input-group.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/input-group.js"
+        },
+        {
+          "path": "elements/input-group.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/input-group.d.ts"
+        },
+        {
+          "path": "elements/kbd.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/kbd.js"
+        },
+        {
+          "path": "elements/kbd.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/kbd.d.ts"
+        },
+        {
+          "path": "elements/logo.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/logo.js"
+        },
+        {
+          "path": "elements/logo.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/logo.d.ts"
+        },
+        {
+          "path": "elements/ribbon.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/ribbon.js"
+        },
+        {
+          "path": "elements/ribbon.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/ribbon.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-chat-page",
+        "tags": [
+          "init-chat-page"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/chat-page.js",
+          "elements/app-rail.js",
+          "elements/app-shell.js",
+          "elements/composer.js",
+          "elements/page-header.js",
+          "elements/button.js",
+          "elements/input-group.js",
+          "elements/kbd.js",
+          "elements/logo.js",
+          "elements/ribbon.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "checkbox",
+      "type": "registry:item",
+      "title": "Checkbox",
+      "description": "A checkbox with a label and an optional hint.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/checkbox.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/checkbox.js"
+        },
+        {
+          "path": "elements/checkbox.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/checkbox.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-checkbox",
+        "tags": [
+          "init-checkbox"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/checkbox.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "code-block",
+      "type": "registry:item",
+      "title": "Code block",
+      "description": "Code in tabs with a copy button.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/code-block.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/code-block.js"
+        },
+        {
+          "path": "elements/code-block.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/code-block.d.ts"
+        },
+        {
+          "path": "elements/code.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/code.js"
+        },
+        {
+          "path": "elements/code.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/code.d.ts"
+        },
+        {
+          "path": "elements/copy-button.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/copy-button.js"
+        },
+        {
+          "path": "elements/copy-button.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/copy-button.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-code-block",
+        "tags": [
+          "init-code-block",
+          "init-code",
+          "init-copy-button"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/code-block.js",
+          "elements/code.js",
+          "elements/copy-button.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "collapsible",
+      "type": "registry:item",
+      "title": "Collapsible",
+      "description": "A section that opens and closes in place.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/collapsible.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/collapsible.js"
+        },
+        {
+          "path": "elements/collapsible.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/collapsible.d.ts"
+        },
+        {
+          "path": "elements/checkbox.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/checkbox.js"
+        },
+        {
+          "path": "elements/checkbox.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/checkbox.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-collapsible",
+        "tags": [
+          "init-collapsible"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/collapsible.js",
+          "elements/checkbox.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "combobox",
+      "type": "registry:item",
+      "title": "Combobox",
+      "description": "A dropdown with a search box for picking one option.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/combobox.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/combobox.js"
+        },
+        {
+          "path": "elements/combobox.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/combobox.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-combobox",
+        "tags": [
+          "init-combobox"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/combobox.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "command",
+      "type": "registry:item",
+      "title": "Command",
+      "description": "A search box over a list of actions and pages, like a command palette.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/command.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/command.js"
+        },
+        {
+          "path": "elements/command.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/command.d.ts"
+        },
+        {
+          "path": "elements/command-dialog.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/command-dialog.js"
+        },
+        {
+          "path": "elements/command-dialog.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/command-dialog.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-command",
+        "tags": [
+          "init-command",
+          "init-command-dialog"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/command.js",
+          "elements/command-dialog.js",
+          "elements/button.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "composer",
+      "type": "registry:item",
+      "title": "Composer",
+      "description": "The field for writing to Init.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://init-ds.vercel.app/r/elements/button.json",
+        "https://init-ds.vercel.app/r/elements/kbd.json"
+      ],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/composer.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/composer.js"
+        },
+        {
+          "path": "elements/composer.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/composer.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.d.ts"
+        },
+        {
+          "path": "elements/kbd.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/kbd.js"
+        },
+        {
+          "path": "elements/kbd.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/kbd.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-composer",
+        "tags": [
+          "init-composer"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/composer.js",
+          "elements/button.js",
+          "elements/kbd.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "context-menu",
+      "type": "registry:item",
+      "title": "Context menu",
+      "description": "A menu that opens on right-click.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/context-menu.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/context-menu.js"
+        },
+        {
+          "path": "elements/context-menu.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/context-menu.d.ts"
+        },
+        {
+          "path": "elements/menu-label.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/menu-label.js"
+        },
+        {
+          "path": "elements/menu-label.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/menu-label.d.ts"
+        },
+        {
+          "path": "elements/menu-item.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/menu-item.js"
+        },
+        {
+          "path": "elements/menu-item.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/menu-item.d.ts"
+        },
+        {
+          "path": "elements/menu-separator.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/menu-separator.js"
+        },
+        {
+          "path": "elements/menu-separator.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/menu-separator.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-context-menu",
+        "tags": [
+          "init-context-menu"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/context-menu.js",
+          "elements/menu-label.js",
+          "elements/menu-item.js",
+          "elements/menu-separator.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "cover-stamp",
+      "type": "registry:item",
+      "title": "Cover stamp",
+      "description": "A wide stamp with one line and a curl of threads.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://init-ds.vercel.app/r/elements/button.json",
+        "https://init-ds.vercel.app/r/elements/logo.json",
+        "https://init-ds.vercel.app/r/elements/thread-art.json"
+      ],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/cover-stamp.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/cover-stamp.js"
+        },
+        {
+          "path": "elements/cover-stamp.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/cover-stamp.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.d.ts"
+        },
+        {
+          "path": "elements/logo.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/logo.js"
+        },
+        {
+          "path": "elements/logo.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/logo.d.ts"
+        },
+        {
+          "path": "elements/thread-art.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/thread-art.js"
+        },
+        {
+          "path": "elements/thread-art.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/thread-art.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-cover-stamp",
+        "tags": [
+          "init-cover-stamp"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/cover-stamp.js",
+          "elements/button.js",
+          "elements/logo.js",
+          "elements/thread-art.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "data-table",
+      "type": "registry:item",
+      "title": "Data table",
+      "description": "A table with filters, sorting and pages.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://init-ds.vercel.app/r/elements/button.json",
+        "https://init-ds.vercel.app/r/elements/dropdown-menu.json"
+      ],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/data-table.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/data-table.js"
+        },
+        {
+          "path": "elements/data-table.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/data-table.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.d.ts"
+        },
+        {
+          "path": "elements/dropdown-menu.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/dropdown-menu.js"
+        },
+        {
+          "path": "elements/dropdown-menu.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/dropdown-menu.d.ts"
+        },
+        {
+          "path": "elements/menu-item.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/menu-item.js"
+        },
+        {
+          "path": "elements/menu-item.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/menu-item.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-data-table",
+        "tags": [
+          "init-data-table"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/data-table.js",
+          "elements/button.js",
+          "elements/dropdown-menu.js",
+          "elements/menu-item.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "date-picker",
+      "type": "registry:item",
+      "title": "Date picker",
+      "description": "A date field that opens a calendar.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://init-ds.vercel.app/r/elements/button.json",
+        "https://init-ds.vercel.app/r/elements/calendar.json"
+      ],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/date-picker.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/date-picker.js"
+        },
+        {
+          "path": "elements/date-picker.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/date-picker.d.ts"
+        },
+        {
+          "path": "elements/calendar.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/calendar.js"
+        },
+        {
+          "path": "elements/calendar.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/calendar.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-date-picker",
+        "tags": [
+          "init-date-picker"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/date-picker.js",
+          "elements/calendar.js",
+          "elements/button.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "decision-card",
+      "type": "registry:item",
+      "title": "Decision card",
+      "description": "A change that waits for someone to approve or deny it.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://init-ds.vercel.app/r/elements/button.json",
+        "https://init-ds.vercel.app/r/elements/status-badge.json"
+      ],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/decision-card.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/decision-card.js"
+        },
+        {
+          "path": "elements/decision-card.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/decision-card.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.d.ts"
+        },
+        {
+          "path": "elements/status-badge.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/status-badge.js"
+        },
+        {
+          "path": "elements/status-badge.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/status-badge.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-decision-card",
+        "tags": [
+          "init-decision-card"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/decision-card.js",
+          "elements/button.js",
+          "elements/status-badge.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "dialog",
+      "type": "registry:item",
+      "title": "Dialog",
+      "description": "A modal window with a title, content and actions.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://init-ds.vercel.app/r/elements/button.json"
+      ],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/dialog.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/dialog.js"
+        },
+        {
+          "path": "elements/dialog.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/dialog.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.d.ts"
+        },
+        {
+          "path": "elements/input.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/input.js"
+        },
+        {
+          "path": "elements/input.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/input.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-dialog",
+        "tags": [
+          "init-dialog"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/dialog.js",
+          "elements/button.js",
+          "elements/input.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "direction",
+      "type": "registry:item",
+      "title": "Direction",
+      "description": "Sets left-to-right or right-to-left text direction for its content.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/direction.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/direction.js"
+        },
+        {
+          "path": "elements/direction.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/direction.d.ts"
+        },
+        {
+          "path": "elements/breadcrumb.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/breadcrumb.js"
+        },
+        {
+          "path": "elements/breadcrumb.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/breadcrumb.d.ts"
+        },
+        {
+          "path": "elements/badge.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/badge.js"
+        },
+        {
+          "path": "elements/badge.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/badge.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-direction",
+        "tags": [
+          "init-direction"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/direction.js",
+          "elements/breadcrumb.js",
+          "elements/badge.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "drawer",
+      "type": "registry:item",
+      "title": "Drawer",
+      "description": "A panel that slides in from the edge of the screen.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://init-ds.vercel.app/r/elements/button.json"
+      ],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/drawer.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/drawer.js"
+        },
+        {
+          "path": "elements/drawer.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/drawer.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-drawer",
+        "tags": [
+          "init-drawer"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/drawer.js",
+          "elements/button.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "dropdown-menu",
+      "type": "registry:item",
+      "title": "Dropdown menu",
+      "description": "A button that opens a list of actions or options.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/dropdown-menu.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/dropdown-menu.js"
+        },
+        {
+          "path": "elements/dropdown-menu.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/dropdown-menu.d.ts"
+        },
+        {
+          "path": "elements/menu-item.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/menu-item.js"
+        },
+        {
+          "path": "elements/menu-item.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/menu-item.d.ts"
+        },
+        {
+          "path": "elements/menu-label.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/menu-label.js"
+        },
+        {
+          "path": "elements/menu-label.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/menu-label.d.ts"
+        },
+        {
+          "path": "elements/menu-separator.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/menu-separator.js"
+        },
+        {
+          "path": "elements/menu-separator.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/menu-separator.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-dropdown-menu",
+        "tags": [
+          "init-dropdown-menu",
+          "init-menu-item",
+          "init-menu-label",
+          "init-menu-separator"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/dropdown-menu.js",
+          "elements/menu-item.js",
+          "elements/menu-label.js",
+          "elements/menu-separator.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "empty",
+      "type": "registry:item",
+      "title": "Empty",
+      "description": "What to show when a list has nothing in it yet.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/empty.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/empty.js"
+        },
+        {
+          "path": "elements/empty.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/empty.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-empty",
+        "tags": [
+          "init-empty"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/empty.js",
+          "elements/button.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "feature",
+      "type": "registry:item",
+      "title": "Feature",
+      "description": "A headline and paragraph beside a picture of the product.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/feature.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/feature.js"
+        },
+        {
+          "path": "elements/feature.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/feature.d.ts"
+        },
+        {
+          "path": "elements/app-window.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/app-window.js"
+        },
+        {
+          "path": "elements/app-window.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/app-window.d.ts"
+        },
+        {
+          "path": "elements/chat-message.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/chat-message.js"
+        },
+        {
+          "path": "elements/chat-message.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/chat-message.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-feature",
+        "tags": [
+          "init-feature"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/feature.js",
+          "elements/app-window.js",
+          "elements/chat-message.js",
+          "elements/button.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "field",
+      "type": "registry:item",
+      "title": "Field",
+      "description": "A form field: label, control, and help or error text.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/field.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/field.js"
+        },
+        {
+          "path": "elements/field.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/field.d.ts"
+        },
+        {
+          "path": "elements/input.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/input.js"
+        },
+        {
+          "path": "elements/input.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/input.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-field",
+        "tags": [
+          "init-field"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/field.js",
+          "elements/input.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "form",
+      "type": "registry:item",
+      "title": "Form",
+      "description": "Form layout with fields, an error message and actions.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/form.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/form.js"
+        },
+        {
+          "path": "elements/form.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/form.d.ts"
+        },
+        {
+          "path": "elements/field.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/field.js"
+        },
+        {
+          "path": "elements/field.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/field.d.ts"
+        },
+        {
+          "path": "elements/input.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/input.js"
+        },
+        {
+          "path": "elements/input.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/input.d.ts"
+        },
+        {
+          "path": "elements/native-select.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/native-select.js"
+        },
+        {
+          "path": "elements/native-select.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/native-select.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-form",
+        "tags": [
+          "init-form"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/form.js",
+          "elements/field.js",
+          "elements/input.js",
+          "elements/native-select.js",
+          "elements/button.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "hero",
+      "type": "registry:item",
+      "title": "Hero",
+      "description": "A page's first screen: the ribbon, a headline, a paragraph and buttons.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://init-ds.vercel.app/r/elements/button.json",
+        "https://init-ds.vercel.app/r/elements/logo.json",
+        "https://init-ds.vercel.app/r/elements/ribbon.json"
+      ],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/hero.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/hero.js"
+        },
+        {
+          "path": "elements/hero.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/hero.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.d.ts"
+        },
+        {
+          "path": "elements/logo.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/logo.js"
+        },
+        {
+          "path": "elements/logo.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/logo.d.ts"
+        },
+        {
+          "path": "elements/ribbon.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/ribbon.js"
+        },
+        {
+          "path": "elements/ribbon.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/ribbon.d.ts"
+        },
+        {
+          "path": "elements/site-header.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/site-header.js"
+        },
+        {
+          "path": "elements/site-header.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/site-header.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-hero",
+        "tags": [
+          "init-hero"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/hero.js",
+          "elements/button.js",
+          "elements/logo.js",
+          "elements/ribbon.js",
+          "elements/site-header.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "home-page",
+      "type": "registry:item",
+      "title": "Home page",
+      "description": "The home page template.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://init-ds.vercel.app/r/elements/app-window.json",
+        "https://init-ds.vercel.app/r/elements/avatar.json",
+        "https://init-ds.vercel.app/r/elements/button.json",
+        "https://init-ds.vercel.app/r/elements/cause-figure.json",
+        "https://init-ds.vercel.app/r/elements/chat-message.json",
+        "https://init-ds.vercel.app/r/elements/checkbox.json",
+        "https://init-ds.vercel.app/r/elements/cover-stamp.json",
+        "https://init-ds.vercel.app/r/elements/decision-card.json",
+        "https://init-ds.vercel.app/r/elements/feature.json",
+        "https://init-ds.vercel.app/r/elements/hero.json",
+        "https://init-ds.vercel.app/r/elements/input.json",
+        "https://init-ds.vercel.app/r/elements/logo.json",
+        "https://init-ds.vercel.app/r/elements/ribbon.json",
+        "https://init-ds.vercel.app/r/elements/seal.json",
+        "https://init-ds.vercel.app/r/elements/section-head.json",
+        "https://init-ds.vercel.app/r/elements/signup-form.json",
+        "https://init-ds.vercel.app/r/elements/site-footer.json",
+        "https://init-ds.vercel.app/r/elements/stamp.json",
+        "https://init-ds.vercel.app/r/elements/stamp-row.json",
+        "https://init-ds.vercel.app/r/elements/status-badge.json",
+        "https://init-ds.vercel.app/r/elements/theme-toggle.json",
+        "https://init-ds.vercel.app/r/elements/thread-art.json",
+        "https://init-ds.vercel.app/r/elements/trust-panel.json"
+      ],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/home-page.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/home-page.js"
+        },
+        {
+          "path": "elements/home-page.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/home-page.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.d.ts"
+        },
+        {
+          "path": "elements/checkbox.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/checkbox.js"
+        },
+        {
+          "path": "elements/checkbox.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/checkbox.d.ts"
+        },
+        {
+          "path": "elements/app-window.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/app-window.js"
+        },
+        {
+          "path": "elements/app-window.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/app-window.d.ts"
+        },
+        {
+          "path": "elements/chat-message.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/chat-message.js"
+        },
+        {
+          "path": "elements/chat-message.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/chat-message.d.ts"
+        },
+        {
+          "path": "elements/decision-card.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/decision-card.js"
+        },
+        {
+          "path": "elements/decision-card.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/decision-card.d.ts"
+        },
+        {
+          "path": "elements/status-badge.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/status-badge.js"
+        },
+        {
+          "path": "elements/status-badge.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/status-badge.d.ts"
+        },
+        {
+          "path": "elements/cause-figure.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/cause-figure.js"
+        },
+        {
+          "path": "elements/cause-figure.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/cause-figure.d.ts"
+        },
+        {
+          "path": "elements/cover-stamp.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/cover-stamp.js"
+        },
+        {
+          "path": "elements/cover-stamp.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/cover-stamp.d.ts"
+        },
+        {
+          "path": "elements/feature.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/feature.js"
+        },
+        {
+          "path": "elements/feature.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/feature.d.ts"
+        },
+        {
+          "path": "elements/section-head.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/section-head.js"
+        },
+        {
+          "path": "elements/section-head.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/section-head.d.ts"
+        },
+        {
+          "path": "elements/hero.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/hero.js"
+        },
+        {
+          "path": "elements/hero.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/hero.d.ts"
+        },
+        {
+          "path": "elements/signup-form.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/signup-form.js"
+        },
+        {
+          "path": "elements/signup-form.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/signup-form.d.ts"
+        },
+        {
+          "path": "elements/site-footer.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/site-footer.js"
+        },
+        {
+          "path": "elements/site-footer.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/site-footer.d.ts"
+        },
+        {
+          "path": "elements/trust-panel.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/trust-panel.js"
+        },
+        {
+          "path": "elements/trust-panel.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/trust-panel.d.ts"
+        },
+        {
+          "path": "elements/ribbon.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/ribbon.js"
+        },
+        {
+          "path": "elements/ribbon.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/ribbon.d.ts"
+        },
+        {
+          "path": "elements/stamp-row.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/stamp-row.js"
+        },
+        {
+          "path": "elements/stamp-row.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/stamp-row.d.ts"
+        },
+        {
+          "path": "elements/avatar.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/avatar.js"
+        },
+        {
+          "path": "elements/avatar.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/avatar.d.ts"
+        },
+        {
+          "path": "elements/logo.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/logo.js"
+        },
+        {
+          "path": "elements/logo.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/logo.d.ts"
+        },
+        {
+          "path": "elements/thread-art.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/thread-art.js"
+        },
+        {
+          "path": "elements/thread-art.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/thread-art.d.ts"
+        },
+        {
+          "path": "elements/input.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/input.js"
+        },
+        {
+          "path": "elements/input.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/input.d.ts"
+        },
+        {
+          "path": "elements/theme-toggle.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/theme-toggle.js"
+        },
+        {
+          "path": "elements/theme-toggle.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/theme-toggle.d.ts"
+        },
+        {
+          "path": "elements/seal.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/seal.js"
+        },
+        {
+          "path": "elements/seal.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/seal.d.ts"
+        },
+        {
+          "path": "elements/stamp.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/stamp.js"
+        },
+        {
+          "path": "elements/stamp.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/stamp.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-home-page",
+        "tags": [
+          "init-home-page"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/home-page.js",
+          "elements/button.js",
+          "elements/checkbox.js",
+          "elements/app-window.js",
+          "elements/chat-message.js",
+          "elements/decision-card.js",
+          "elements/status-badge.js",
+          "elements/cause-figure.js",
+          "elements/cover-stamp.js",
+          "elements/feature.js",
+          "elements/section-head.js",
+          "elements/hero.js",
+          "elements/signup-form.js",
+          "elements/site-footer.js",
+          "elements/trust-panel.js",
+          "elements/ribbon.js",
+          "elements/stamp-row.js",
+          "elements/avatar.js",
+          "elements/logo.js",
+          "elements/thread-art.js",
+          "elements/input.js",
+          "elements/theme-toggle.js",
+          "elements/seal.js",
+          "elements/stamp.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "hover-card",
+      "type": "registry:item",
+      "title": "Hover Card",
+      "description": "A card that appears when hovering over a link.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/hover-card.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/hover-card.js"
+        },
+        {
+          "path": "elements/hover-card.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/hover-card.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-hover-card",
+        "tags": [
+          "init-hover-card"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/hover-card.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "input-group",
+      "type": "registry:item",
+      "title": "Input Group",
+      "description": "A text field with an icon, prefix, unit or button inside it.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/input-group.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/input-group.js"
+        },
+        {
+          "path": "elements/input-group.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/input-group.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-input-group",
+        "tags": [
+          "init-input-group"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/input-group.js",
+          "elements/button.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "input-otp",
+      "type": "registry:item",
+      "title": "Input OTP",
+      "description": "A field for one-time codes, one box per character.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/input-otp.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/input-otp.js"
+        },
+        {
+          "path": "elements/input-otp.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/input-otp.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-input-otp",
+        "tags": [
+          "init-input-otp"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/input-otp.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "input",
+      "type": "registry:item",
+      "title": "Input",
+      "description": "A text field.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/input.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/input.js"
+        },
+        {
+          "path": "elements/input.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/input.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-input",
+        "tags": [
+          "init-input"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/input.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "item",
+      "type": "registry:item",
+      "title": "Item",
+      "description": "A list row with media, a title, a description and actions.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/item.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/item.js"
+        },
+        {
+          "path": "elements/item.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/item.d.ts"
+        },
+        {
+          "path": "elements/item-group.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/item-group.js"
+        },
+        {
+          "path": "elements/item-group.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/item-group.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-item",
+        "tags": [
+          "init-item",
+          "init-item-group"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/item.js",
+          "elements/item-group.js",
+          "elements/button.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "kbd",
+      "type": "registry:item",
+      "title": "Kbd",
+      "description": "Shows a keyboard key or shortcut.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/kbd.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/kbd.js"
+        },
+        {
+          "path": "elements/kbd.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/kbd.d.ts"
+        },
+        {
+          "path": "elements/kbd-group.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/kbd-group.js"
+        },
+        {
+          "path": "elements/kbd-group.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/kbd-group.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-kbd",
+        "tags": [
+          "init-kbd",
+          "init-kbd-group"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/kbd.js",
+          "elements/kbd-group.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "label",
+      "type": "registry:item",
+      "title": "Label",
+      "description": "A label for a form control.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/label.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/label.js"
+        },
+        {
+          "path": "elements/label.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/label.d.ts"
+        },
+        {
+          "path": "elements/input.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/input.js"
+        },
+        {
+          "path": "elements/input.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/input.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-label",
+        "tags": [
+          "init-label"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/label.js",
+          "elements/input.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "logo",
+      "type": "registry:item",
+      "title": "Logo",
+      "description": "The logo: the lettering, or the mark alone.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/logo.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/logo.js"
+        },
+        {
+          "path": "elements/logo.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/logo.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-logo",
+        "tags": [
+          "init-logo"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/logo.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "menubar",
+      "type": "registry:item",
+      "title": "Menubar",
+      "description": "A row of menus, like an app menu bar.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/menubar.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/menubar.js"
+        },
+        {
+          "path": "elements/menubar.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/menubar.d.ts"
+        },
+        {
+          "path": "elements/menubar-menu.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/menubar-menu.js"
+        },
+        {
+          "path": "elements/menubar-menu.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/menubar-menu.d.ts"
+        },
+        {
+          "path": "elements/menubar-item.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/menubar-item.js"
+        },
+        {
+          "path": "elements/menubar-item.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/menubar-item.d.ts"
+        },
+        {
+          "path": "elements/menubar-label.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/menubar-label.js"
+        },
+        {
+          "path": "elements/menubar-label.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/menubar-label.d.ts"
+        },
+        {
+          "path": "elements/menubar-separator.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/menubar-separator.js"
+        },
+        {
+          "path": "elements/menubar-separator.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/menubar-separator.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-menubar",
+        "tags": [
+          "init-menubar",
+          "init-menubar-menu",
+          "init-menubar-item",
+          "init-menubar-label",
+          "init-menubar-separator"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/menubar.js",
+          "elements/menubar-menu.js",
+          "elements/menubar-item.js",
+          "elements/menubar-label.js",
+          "elements/menubar-separator.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "native-select",
+      "type": "registry:item",
+      "title": "Native Select",
+      "description": "The browser's own dropdown, styled to match the fields.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/native-select.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/native-select.js"
+        },
+        {
+          "path": "elements/native-select.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/native-select.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-native-select",
+        "tags": [
+          "init-native-select"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/native-select.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "navigation-menu",
+      "type": "registry:item",
+      "title": "Navigation Menu",
+      "description": "Top navigation with dropdown panels of links.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/navigation-menu.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/navigation-menu.js"
+        },
+        {
+          "path": "elements/navigation-menu.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/navigation-menu.d.ts"
+        },
+        {
+          "path": "elements/navigation-menu-item.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/navigation-menu-item.js"
+        },
+        {
+          "path": "elements/navigation-menu-item.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/navigation-menu-item.d.ts"
+        },
+        {
+          "path": "elements/navigation-menu-link.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/navigation-menu-link.js"
+        },
+        {
+          "path": "elements/navigation-menu-link.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/navigation-menu-link.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-navigation-menu",
+        "tags": [
+          "init-navigation-menu",
+          "init-navigation-menu-item",
+          "init-navigation-menu-link"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/navigation-menu.js",
+          "elements/navigation-menu-item.js",
+          "elements/navigation-menu-link.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "page-header",
+      "type": "registry:item",
+      "title": "Page header",
+      "description": "The bar over an app page.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://init-ds.vercel.app/r/elements/logo.json"
+      ],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/page-header.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/page-header.js"
+        },
+        {
+          "path": "elements/page-header.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/page-header.d.ts"
+        },
+        {
+          "path": "elements/logo.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/logo.js"
+        },
+        {
+          "path": "elements/logo.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/logo.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-page-header",
+        "tags": [
+          "init-page-header"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/page-header.js",
+          "elements/logo.js",
+          "elements/button.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "pagination",
+      "type": "registry:item",
+      "title": "Pagination",
+      "description": "Previous, next and page number links.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/pagination.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/pagination.js"
+        },
+        {
+          "path": "elements/pagination.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/pagination.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-pagination",
+        "tags": [
+          "init-pagination"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/pagination.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "popover",
+      "type": "registry:item",
+      "title": "Popover",
+      "description": "A small panel that opens from a button.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/popover.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/popover.js"
+        },
+        {
+          "path": "elements/popover.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/popover.d.ts"
+        },
+        {
+          "path": "elements/popover-panel.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/popover-panel.js"
+        },
+        {
+          "path": "elements/popover-panel.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/popover-panel.d.ts"
+        },
+        {
+          "path": "elements/input.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/input.js"
+        },
+        {
+          "path": "elements/input.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/input.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-popover",
+        "tags": [
+          "init-popover",
+          "init-popover-panel"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/popover.js",
+          "elements/popover-panel.js",
+          "elements/input.js",
+          "elements/button.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "progress",
+      "type": "registry:item",
+      "title": "Progress",
+      "description": "A progress bar.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/progress.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/progress.js"
+        },
+        {
+          "path": "elements/progress.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/progress.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-progress",
+        "tags": [
+          "init-progress"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/progress.js",
+          "elements/button.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "radio-group",
+      "type": "registry:item",
+      "title": "Radio Group",
+      "description": "A set of options where only one can be picked.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/radio-group.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/radio-group.js"
+        },
+        {
+          "path": "elements/radio-group.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/radio-group.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-radio-group",
+        "tags": [
+          "init-radio-group"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/radio-group.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "resizable",
+      "type": "registry:item",
+      "title": "Resizable",
+      "description": "Two panes with a draggable divider.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/resizable.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/resizable.js"
+        },
+        {
+          "path": "elements/resizable.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/resizable.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-resizable",
+        "tags": [
+          "init-resizable"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/resizable.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "ribbon",
+      "type": "registry:item",
+      "title": "Ribbon",
+      "description": "The band of colored threads that runs behind a page.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/ribbon.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/ribbon.js"
+        },
+        {
+          "path": "elements/ribbon.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/ribbon.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-ribbon",
+        "tags": [
+          "init-ribbon"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/ribbon.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "run-bars",
+      "type": "registry:item",
+      "title": "Run bars",
+      "description": "A row of small bars, one a day.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/run-bars.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/run-bars.js"
+        },
+        {
+          "path": "elements/run-bars.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/run-bars.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-run-bars",
+        "tags": [
+          "init-run-bars"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/run-bars.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "scroll-area",
+      "type": "registry:item",
+      "title": "Scroll Area",
+      "description": "A scrollable region with thin scrollbars.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/scroll-area.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/scroll-area.js"
+        },
+        {
+          "path": "elements/scroll-area.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/scroll-area.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-scroll-area",
+        "tags": [
+          "init-scroll-area"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/scroll-area.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "seal",
+      "type": "registry:item",
+      "title": "Seal",
+      "description": "A round line drawing with a name in the middle.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/seal.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/seal.js"
+        },
+        {
+          "path": "elements/seal.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/seal.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-seal",
+        "tags": [
+          "init-seal"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/seal.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "section-head",
+      "type": "registry:item",
+      "title": "Section head",
+      "description": "A label, a headline and a paragraph.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/section-head.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/section-head.js"
+        },
+        {
+          "path": "elements/section-head.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/section-head.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-section-head",
+        "tags": [
+          "init-section-head"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/section-head.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "select",
+      "type": "registry:item",
+      "title": "Select",
+      "description": "A dropdown for picking one option.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/select.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/select.js"
+        },
+        {
+          "path": "elements/select.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/select.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-select",
+        "tags": [
+          "init-select"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/select.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "selection-bar",
+      "type": "registry:item",
+      "title": "Selection bar",
+      "description": "The bar that floats over the bottom of a list while rows are selected.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://init-ds.vercel.app/r/elements/button.json"
+      ],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/selection-bar.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/selection-bar.js"
+        },
+        {
+          "path": "elements/selection-bar.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/selection-bar.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-selection-bar",
+        "tags": [
+          "init-selection-bar"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/selection-bar.js",
+          "elements/button.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "separator",
+      "type": "registry:item",
+      "title": "Separator",
+      "description": "A dividing line, horizontal or vertical.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/separator.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/separator.js"
+        },
+        {
+          "path": "elements/separator.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/separator.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-separator",
+        "tags": [
+          "init-separator"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/separator.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "settings-group",
+      "type": "registry:item",
+      "title": "Settings group",
+      "description": "Settings that belong together, in one card.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/settings-group.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/settings-group.js"
+        },
+        {
+          "path": "elements/settings-group.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/settings-group.d.ts"
+        },
+        {
+          "path": "elements/settings-row.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/settings-row.js"
+        },
+        {
+          "path": "elements/settings-row.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/settings-row.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.d.ts"
+        },
+        {
+          "path": "elements/switch.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/switch.js"
+        },
+        {
+          "path": "elements/switch.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/switch.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-settings-group",
+        "tags": [
+          "init-settings-group",
+          "init-settings-row"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/settings-group.js",
+          "elements/settings-row.js",
+          "elements/button.js",
+          "elements/switch.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "sheet",
+      "type": "registry:item",
+      "title": "Sheet",
+      "description": "A side panel that opens over the page.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/sheet.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/sheet.js"
+        },
+        {
+          "path": "elements/sheet.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/sheet.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.d.ts"
+        },
+        {
+          "path": "elements/input.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/input.js"
+        },
+        {
+          "path": "elements/input.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/input.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-sheet",
+        "tags": [
+          "init-sheet"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/sheet.js",
+          "elements/button.js",
+          "elements/input.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "sidebar",
+      "type": "registry:item",
+      "title": "Sidebar",
+      "description": "App navigation down the side of the screen.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/sidebar.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/sidebar.js"
+        },
+        {
+          "path": "elements/sidebar.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/sidebar.d.ts"
+        },
+        {
+          "path": "elements/sidebar-label.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/sidebar-label.js"
+        },
+        {
+          "path": "elements/sidebar-label.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/sidebar-label.d.ts"
+        },
+        {
+          "path": "elements/sidebar-link.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/sidebar-link.js"
+        },
+        {
+          "path": "elements/sidebar-link.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/sidebar-link.d.ts"
+        },
+        {
+          "path": "elements/logo.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/logo.js"
+        },
+        {
+          "path": "elements/logo.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/logo.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-sidebar",
+        "tags": [
+          "init-sidebar",
+          "init-sidebar-label",
+          "init-sidebar-link"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/sidebar.js",
+          "elements/sidebar-label.js",
+          "elements/sidebar-link.js",
+          "elements/logo.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "signup-form",
+      "type": "registry:item",
+      "title": "Sign-up form",
+      "description": "One email field and a button.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://init-ds.vercel.app/r/elements/button.json",
+        "https://init-ds.vercel.app/r/elements/input.json"
+      ],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/signup-form.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/signup-form.js"
+        },
+        {
+          "path": "elements/signup-form.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/signup-form.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.d.ts"
+        },
+        {
+          "path": "elements/input.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/input.js"
+        },
+        {
+          "path": "elements/input.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/input.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-signup-form",
+        "tags": [
+          "init-signup-form"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/signup-form.js",
+          "elements/button.js",
+          "elements/input.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "site-footer",
+      "type": "registry:item",
+      "title": "Site footer",
+      "description": "The copyright line, links and the name drawn in lines.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://init-ds.vercel.app/r/elements/theme-toggle.json"
+      ],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/site-footer.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/site-footer.js"
+        },
+        {
+          "path": "elements/site-footer.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/site-footer.d.ts"
+        },
+        {
+          "path": "elements/theme-toggle.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/theme-toggle.js"
+        },
+        {
+          "path": "elements/theme-toggle.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/theme-toggle.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-site-footer",
+        "tags": [
+          "init-site-footer"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/site-footer.js",
+          "elements/theme-toggle.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "site-header",
+      "type": "registry:item",
+      "title": "Site header",
+      "description": "The logo, links and one or two buttons across the top.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://init-ds.vercel.app/r/elements/button.json",
+        "https://init-ds.vercel.app/r/elements/logo.json"
+      ],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/site-header.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/site-header.js"
+        },
+        {
+          "path": "elements/site-header.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/site-header.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.d.ts"
+        },
+        {
+          "path": "elements/logo.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/logo.js"
+        },
+        {
+          "path": "elements/logo.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/logo.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-site-header",
+        "tags": [
+          "init-site-header"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/site-header.js",
+          "elements/button.js",
+          "elements/logo.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "skeleton",
+      "type": "registry:item",
+      "title": "Skeleton",
+      "description": "Placeholder shapes shown while content loads.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/skeleton.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/skeleton.js"
+        },
+        {
+          "path": "elements/skeleton.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/skeleton.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-skeleton",
+        "tags": [
+          "init-skeleton"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/skeleton.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "slider",
+      "type": "registry:item",
+      "title": "Slider",
+      "description": "A slider for picking a value in a range.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/slider.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/slider.js"
+        },
+        {
+          "path": "elements/slider.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/slider.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-slider",
+        "tags": [
+          "init-slider"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/slider.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "sonner",
+      "type": "registry:item",
+      "title": "Sonner",
+      "description": "Where toast notifications stack up.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://init-ds.vercel.app/r/elements/button.json",
+        "https://init-ds.vercel.app/r/elements/toast.json"
+      ],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/sonner.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/sonner.js"
+        },
+        {
+          "path": "elements/sonner.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/sonner.d.ts"
+        },
+        {
+          "path": "elements/toast.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/toast.js"
+        },
+        {
+          "path": "elements/toast.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/toast.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-sonner",
+        "tags": [
+          "init-sonner"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/sonner.js",
+          "elements/toast.js",
+          "elements/button.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "spinner",
+      "type": "registry:item",
+      "title": "Spinner",
+      "description": "A loading spinner.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/spinner.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/spinner.js"
+        },
+        {
+          "path": "elements/spinner.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/spinner.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-spinner",
+        "tags": [
+          "init-spinner"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/spinner.js",
+          "elements/button.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "stamp-row",
+      "type": "registry:item",
+      "title": "Stamp row",
+      "description": "Three to five stamps side by side, or three in a pile.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://init-ds.vercel.app/r/elements/stamp.json",
+        "https://init-ds.vercel.app/r/elements/thread-art.json"
+      ],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/stamp-row.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/stamp-row.js"
+        },
+        {
+          "path": "elements/stamp-row.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/stamp-row.d.ts"
+        },
+        {
+          "path": "elements/stamp.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/stamp.js"
+        },
+        {
+          "path": "elements/stamp.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/stamp.d.ts"
+        },
+        {
+          "path": "elements/thread-art.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/thread-art.js"
+        },
+        {
+          "path": "elements/thread-art.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/thread-art.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-stamp-row",
+        "tags": [
+          "init-stamp-row"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/stamp-row.js",
+          "elements/stamp.js",
+          "elements/thread-art.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "stamp",
+      "type": "registry:item",
+      "title": "Stamp",
+      "description": "A perforated stamp with a title, a drawing and a sentence.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://init-ds.vercel.app/r/elements/thread-art.json"
+      ],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/stamp.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/stamp.js"
+        },
+        {
+          "path": "elements/stamp.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/stamp.d.ts"
+        },
+        {
+          "path": "elements/thread-art.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/thread-art.js"
+        },
+        {
+          "path": "elements/thread-art.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/thread-art.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-stamp",
+        "tags": [
+          "init-stamp"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/stamp.js",
+          "elements/thread-art.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "status-badge",
+      "type": "registry:item",
+      "title": "Status badge",
+      "description": "A state as a small sign and a word.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/status-badge.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/status-badge.js"
+        },
+        {
+          "path": "elements/status-badge.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/status-badge.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-status-badge",
+        "tags": [
+          "init-status-badge"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/status-badge.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "switch",
+      "type": "registry:item",
+      "title": "Switch",
+      "description": "An on/off switch.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/switch.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/switch.js"
+        },
+        {
+          "path": "elements/switch.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/switch.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-switch",
+        "tags": [
+          "init-switch"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/switch.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "table",
+      "type": "registry:item",
+      "title": "Table",
+      "description": "A table for rows of data.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/table.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/table.js"
+        },
+        {
+          "path": "elements/table.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/table.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-table",
+        "tags": [
+          "init-table"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/table.js",
+          "elements/button.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "tabs",
+      "type": "registry:item",
+      "title": "Tabs",
+      "description": "Tabs for switching between views.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/tabs.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/tabs.js"
+        },
+        {
+          "path": "elements/tabs.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/tabs.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-tabs",
+        "tags": [
+          "init-tabs"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/tabs.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "textarea",
+      "type": "registry:item",
+      "title": "Textarea",
+      "description": "A multi-line text field.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/textarea.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/textarea.js"
+        },
+        {
+          "path": "elements/textarea.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/textarea.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-textarea",
+        "tags": [
+          "init-textarea"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/textarea.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "theme-toggle",
+      "type": "registry:item",
+      "title": "Theme toggle",
+      "description": "The button that switches the site between light and dark.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/theme-toggle.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/theme-toggle.js"
+        },
+        {
+          "path": "elements/theme-toggle.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/theme-toggle.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-theme-toggle",
+        "tags": [
+          "init-theme-toggle"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/theme-toggle.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "thread-art",
+      "type": "registry:item",
+      "title": "Thread art",
+      "description": "Objects and waves drawn in fine lines.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/thread-art.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/thread-art.js"
+        },
+        {
+          "path": "elements/thread-art.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/thread-art.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-thread-art",
+        "tags": [
+          "init-thread-art"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/thread-art.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "tickets-page",
+      "type": "registry:item",
+      "title": "Tickets page",
+      "description": "A list page template.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://init-ds.vercel.app/r/elements/app-rail.json",
+        "https://init-ds.vercel.app/r/elements/app-shell.json",
+        "https://init-ds.vercel.app/r/elements/avatar.json",
+        "https://init-ds.vercel.app/r/elements/button.json",
+        "https://init-ds.vercel.app/r/elements/checkbox.json",
+        "https://init-ds.vercel.app/r/elements/input-group.json",
+        "https://init-ds.vercel.app/r/elements/kbd.json",
+        "https://init-ds.vercel.app/r/elements/logo.json",
+        "https://init-ds.vercel.app/r/elements/page-header.json",
+        "https://init-ds.vercel.app/r/elements/selection-bar.json",
+        "https://init-ds.vercel.app/r/elements/status-badge.json",
+        "https://init-ds.vercel.app/r/elements/table.json"
+      ],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/tickets-page.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/tickets-page.js"
+        },
+        {
+          "path": "elements/tickets-page.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/tickets-page.d.ts"
+        },
+        {
+          "path": "elements/app-rail.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/app-rail.js"
+        },
+        {
+          "path": "elements/app-rail.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/app-rail.d.ts"
+        },
+        {
+          "path": "elements/app-shell.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/app-shell.js"
+        },
+        {
+          "path": "elements/app-shell.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/app-shell.d.ts"
+        },
+        {
+          "path": "elements/page-header.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/page-header.js"
+        },
+        {
+          "path": "elements/page-header.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/page-header.d.ts"
+        },
+        {
+          "path": "elements/selection-bar.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/selection-bar.js"
+        },
+        {
+          "path": "elements/selection-bar.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/selection-bar.d.ts"
+        },
+        {
+          "path": "elements/status-badge.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/status-badge.js"
+        },
+        {
+          "path": "elements/status-badge.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/status-badge.d.ts"
+        },
+        {
+          "path": "elements/avatar.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/avatar.js"
+        },
+        {
+          "path": "elements/avatar.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/avatar.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.d.ts"
+        },
+        {
+          "path": "elements/checkbox.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/checkbox.js"
+        },
+        {
+          "path": "elements/checkbox.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/checkbox.d.ts"
+        },
+        {
+          "path": "elements/input-group.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/input-group.js"
+        },
+        {
+          "path": "elements/input-group.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/input-group.d.ts"
+        },
+        {
+          "path": "elements/kbd.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/kbd.js"
+        },
+        {
+          "path": "elements/kbd.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/kbd.d.ts"
+        },
+        {
+          "path": "elements/table.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/table.js"
+        },
+        {
+          "path": "elements/table.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/table.d.ts"
+        },
+        {
+          "path": "elements/logo.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/logo.js"
+        },
+        {
+          "path": "elements/logo.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/logo.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-tickets-page",
+        "tags": [
+          "init-tickets-page"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/tickets-page.js",
+          "elements/app-rail.js",
+          "elements/app-shell.js",
+          "elements/page-header.js",
+          "elements/selection-bar.js",
+          "elements/status-badge.js",
+          "elements/avatar.js",
+          "elements/button.js",
+          "elements/checkbox.js",
+          "elements/input-group.js",
+          "elements/kbd.js",
+          "elements/table.js",
+          "elements/logo.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "toast",
+      "type": "registry:item",
+      "title": "Toast",
+      "description": "A short notification that appears and goes away.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://init-ds.vercel.app/r/elements/button.json"
+      ],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/toast.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/toast.js"
+        },
+        {
+          "path": "elements/toast.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/toast.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-toast",
+        "tags": [
+          "init-toast"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/toast.js",
+          "elements/button.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "toggle-group",
+      "type": "registry:item",
+      "title": "Toggle Group",
+      "description": "A set of buttons where one or more stay pressed.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/toggle-group.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/toggle-group.js"
+        },
+        {
+          "path": "elements/toggle-group.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/toggle-group.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-toggle-group",
+        "tags": [
+          "init-toggle-group"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/toggle-group.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "toggle",
+      "type": "registry:item",
+      "title": "Toggle",
+      "description": "A button that stays pressed when on.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/toggle.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/toggle.js"
+        },
+        {
+          "path": "elements/toggle.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/toggle.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-toggle",
+        "tags": [
+          "init-toggle"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/toggle.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "tooltip",
+      "type": "registry:item",
+      "title": "Tooltip",
+      "description": "A short label that appears on hover, for icon buttons.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/tooltip.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/tooltip.js"
+        },
+        {
+          "path": "elements/tooltip.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/tooltip.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-tooltip",
+        "tags": [
+          "init-tooltip"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/tooltip.js",
+          "elements/button.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "trust-panel",
+      "type": "registry:item",
+      "title": "Trust panel",
+      "description": "A panel about security, with up to three seals.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://init-ds.vercel.app/r/elements/button.json",
+        "https://init-ds.vercel.app/r/elements/seal.json"
+      ],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/trust-panel.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/trust-panel.js"
+        },
+        {
+          "path": "elements/trust-panel.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/trust-panel.d.ts"
+        },
+        {
+          "path": "elements/button.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.js"
+        },
+        {
+          "path": "elements/button.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/button.d.ts"
+        },
+        {
+          "path": "elements/seal.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/seal.js"
+        },
+        {
+          "path": "elements/seal.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/seal.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-trust-panel",
+        "tags": [
+          "init-trust-panel"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/trust-panel.js",
+          "elements/button.js",
+          "elements/seal.js"
+        ]
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "typography",
+      "type": "registry:item",
+      "title": "Typography",
+      "description": "The text styles: headings, body, labels and code.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "elements/shared.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/shared.js"
+        },
+        {
+          "path": "elements/text.js",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/text.js"
+        },
+        {
+          "path": "elements/text.d.ts",
+          "type": "registry:file",
+          "target": "public/init-ds/elements/text.d.ts"
+        }
+      ],
+      "meta": {
+        "tag": "init-text",
+        "tags": [
+          "init-text"
+        ],
+        "modules": [
+          "elements/shared.js",
+          "elements/text.js"
+        ]
+      }
+    }
+  ]
+}

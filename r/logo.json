@@ -1,0 +1,307 @@
+{
+  "name": "logo",
+  "title": "Logo",
+  "type": "registry:ui",
+  "group": "visuals",
+  "surface": "website",
+  "description": "The logo: the lettering, or the mark alone.",
+  "use_for": "The lettering in the site header, the footer and a post's corner. The mark for the favicon, an avatar and Init in a chat.",
+  "never": [
+    "Recoloring, outlining, stretching or rotating it",
+    "The mark and the lettering side by side",
+    "Rounding or cutting the mark's corners",
+    "Text or pictures inside its clear space"
+  ],
+  "source": "init.inc: the lettering (28px high in the header). The Init app: the mark, and its scan and typing loops.",
+  "body": "",
+  "requires": [],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "react/components/visuals/Logo.tsx",
+      "content": "import type { CSSProperties } from 'react'\nimport { LOGO_PATHS, LOGO_SIZE, type LogoVariant } from '@/lib/logos'\nimport { cn } from '@/react/lib/cn'\n\nexport type LogoTone = 'auto' | 'color' | 'ink' | 'white' | 'text'\nexport type LogoLoop = 'scan' | 'typing'\n\nexport interface LogoProps {\n  /** mark (the n in its square) or horizontal (the lettering). */\n  variant?: LogoVariant\n  /** auto (the lettering in the text color, the mark in blue), color (blue), ink (night), white, or text (the color of the words around it). */\n  tone?: LogoTone\n  /** Height in px (28 is the site header's size). */\n  height?: number\n  /** Move the mark's three bars: scan while loading, typing while a reply is written. */\n  loop?: LogoLoop\n  /** The accessible name. */\n  label?: string\n  className?: string\n}\n\nconst TONES: Record<LogoTone, { ground: string; bars: string; letters: string }> = {\n  auto: { ground: 'fill-(--ds-color-blue)', bars: 'fill-(--ds-color-white)', letters: 'fill-fg' },\n  color: { ground: 'fill-(--ds-color-blue)', bars: 'fill-(--ds-color-white)', letters: 'fill-(--ds-color-blue)' },\n  ink: { ground: 'fill-(--ds-color-night)', bars: 'fill-(--ds-color-white)', letters: 'fill-(--ds-color-night)' },\n  white: { ground: 'fill-(--ds-color-white)', bars: 'fill-(--ds-color-night)', letters: 'fill-(--ds-color-white)' },\n  text: { ground: 'fill-current', bars: 'fill-surface', letters: 'fill-current' },\n}\n\nexport function Logo({ variant = 'horizontal', tone = 'auto', height = 28, loop, label = 'Init', className }: LogoProps) {\n  const size = LOGO_SIZE[variant] ?? LOGO_SIZE.horizontal\n  const t = TONES[tone] ?? TONES.auto\n  const style: CSSProperties = { height: `${height}px`, width: `${Math.round(((height * size.width) / size.height) * 100) / 100}px` }\n  return (\n    <>\n      {loop && <style href=\"ds-logo\" precedence=\"ds\">{css}</style>}\n      <svg data-ds=\"logo\" data-loop={loop} role=\"img\" aria-label={label} viewBox={`0 0 ${size.width} ${size.height}`} style={style} className={cn('block shrink-0', variant === 'mark' && '[clip-path:inset(0_round_var(--ds-radius-mark))]', className)}>\n        {variant === 'mark'\n          ? <><path className={t.ground} d={LOGO_PATHS.ground} />{LOGO_PATHS.bars.map((d) => <path key={d} className={cn('ds-logo-bar', t.bars)} d={d} />)}</>\n          : <path className={t.letters} d={LOGO_PATHS.letters} />}\n      </svg>\n    </>\n  )\n}\n\nexport default Logo\n\nconst css = `\n.ds-logo-bar { transform-box: fill-box; transform-origin: 50% 100%; }\n.ds-logo-bar:nth-of-type(3) { transform-origin: 50% 50%; }\n[data-loop='scan'] .ds-logo-bar { animation: ds-logo-scan 1800ms var(--ds-easing-in-out) infinite; }\n[data-loop='scan'] .ds-logo-bar:nth-of-type(3) { animation-delay: 160ms; }\n[data-loop='scan'] .ds-logo-bar:nth-of-type(4) { animation-delay: 320ms; }\n@media (prefers-reduced-motion: no-preference) {\n  [data-loop='typing'] .ds-logo-bar { animation: ds-logo-typing 2400ms var(--ds-easing-in-out) infinite; }\n  [data-loop='typing'] .ds-logo-bar:nth-of-type(3) { animation-name: ds-logo-typing-arch; animation-delay: 80ms; }\n  [data-loop='typing'] .ds-logo-bar:nth-of-type(4) { animation-delay: 160ms; }\n}\n@keyframes ds-logo-scan { 0%, 60%, 100% { opacity: 0.4; } 12%, 32% { opacity: 1; } }\n@keyframes ds-logo-typing { 0%, 100% { transform: none; } 12%, 46%, 88% { transform: scaleY(0.22); } 30% { transform: translateY(-3.5px) scaleY(0.22); } }\n@keyframes ds-logo-typing-arch { 0%, 100% { transform: none; } 12%, 46%, 88% { transform: translateY(14px) scaleX(0.364); } 30% { transform: translateY(10.5px) scaleX(0.364); } }\n`\n"
+    },
+    {
+      "path": "lib/logos.ts",
+      "content": "export type LogoVariant = 'mark' | 'horizontal'\nexport const LOGO_VARIANTS: LogoVariant[] = ['mark', 'horizontal']\nexport const LOGO_SIZE: Record<LogoVariant, { width: number; height: number }> = { mark: { width: 32, height: 32 }, horizontal: { width: 359.341, height: 200 } }\nexport const LOGO_PATHS = {\n\tground: \"M0 0h32v32H0z\",\n\tbars: [\"M8 7H12V25H8Z\",\"M11 7H22V11H11Z\",\"M21 7H22L25 10V25H21Z\"],\n\tletters: \"M59.341 200V46.154H175.824L195.605 65.934V200H164.835V76.923H90.11V200H59.341ZM0 46.154H30.769V200H0V46.154ZM0 0H30.769V30.769H0V0ZM224.18 46.154H254.949V200H224.18V46.154ZM224.18 0H254.949V30.769H224.18V0ZM295.6 6.593H326.37V46.154H359.341V76.923H326.37V200H295.6V76.923H273.63V46.154H295.6V6.593Z\",\n}\n"
+    },
+    {
+      "path": "lib/site.ts",
+      "content": "export interface SiteAction { label: string; href: string; variant?: 'primary' | 'secondary' | 'ghost' | 'danger' | 'inverse' }\nexport interface SiteLink { label: string; href: string }\n\nconst round = (n: number) => Math.round(n * 1000) / 1000\nconst STROKE = 30.769\n\nfunction lettering(count: number) {\n\tconst at = Array.from({ length: count }, (_, i) => (STROKE / count) * (i + 0.5))\n\tconst each = (draw: (d: number) => string) => at.map(draw).join('')\n\tconst stem = (x: number, top: number) => each((d) => `M${round(x + d)} ${top}V140`)\n\tconst dot = (x: number) => at.slice(0, Math.floor(count / 2)).map((d) => `M${round(x + d)} ${round(d)}H${round(x + STROKE - d)}V${round(STROKE - d)}H${round(x + d)}Z`).join('')\n\tconst arch = each((d) => `M${round(59.341 + d)} 140V${round(46.154 + d)}H${round(175.824 - 0.4142 * d)}L${round(195.605 - d)} ${round(65.934 + 0.4142 * d)}V140`)\n\tconst bar = each((d) => `M273.63 ${round(46.154 + d)}H359.341`)\n\treturn stem(0, 46.154) + dot(0) + arch + stem(224.18, 46.154) + dot(224.18) + stem(295.6, 6.593) + bar\n}\n\nexport const LINED_WORDMARK = { width: 359.34, height: 140, lines: lettering(11), phone: lettering(5) }\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Lockups",
+      "label": "Lettering and mark",
+      "center": true,
+      "half": false,
+      "path": "react/examples/logo/Lockups.tsx",
+      "content": "import { Logo } from '@/react/components/visuals/Logo'\n\nexport default function Lockups() {\n  return (\n    <div className=\"flex items-center gap-12\">\n      <Logo height={56} />\n      <Logo variant=\"mark\" height={56} />\n    </div>\n  )\n}\n",
+      "requires": [],
+      "packages": []
+    },
+    {
+      "name": "Tones",
+      "label": "Tones",
+      "center": true,
+      "half": false,
+      "path": "react/examples/logo/Tones.tsx",
+      "content": "import { Logo } from '@/react/components/visuals/Logo'\n\nexport default function Tones() {\n  return (\n    <div className=\"grid grid-cols-2 gap-4\">\n      <div className=\"flex h-32 w-64 items-center justify-center gap-8 border border-edge bg-surface-raised\"><Logo height={32} tone=\"auto\" /><Logo variant=\"mark\" height={32} tone=\"auto\" /></div>\n      <div className=\"flex h-32 w-64 items-center justify-center gap-8 border border-edge bg-(--ds-color-white)\"><Logo height={32} tone=\"color\" /><Logo variant=\"mark\" height={32} tone=\"color\" /></div>\n      <div className=\"flex h-32 w-64 items-center justify-center gap-8 border border-edge bg-(--ds-color-tint)\"><Logo height={32} tone=\"ink\" /><Logo variant=\"mark\" height={32} tone=\"ink\" /></div>\n      <div className=\"flex h-32 w-64 items-center justify-center gap-8 border border-edge bg-(--ds-color-blue)\"><Logo height={32} tone=\"white\" /><Logo variant=\"mark\" height={32} tone=\"white\" /></div>\n    </div>\n  )\n}\n",
+      "requires": [],
+      "packages": []
+    },
+    {
+      "name": "Loops",
+      "label": "Loading and typing",
+      "center": true,
+      "half": false,
+      "path": "react/examples/logo/Loops.tsx",
+      "content": "import { Logo } from '@/react/components/visuals/Logo'\n\nexport default function Loops() {\n  return (\n    <div className=\"flex items-center gap-12\">\n      <Logo variant=\"mark\" height={56} loop=\"scan\" label=\"Loading\" />\n      <Logo variant=\"mark\" height={56} loop=\"typing\" label=\"Writing\" />\n    </div>\n  )\n}\n",
+      "requires": [],
+      "packages": []
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/visuals/Logo.tsx",
+          "content": "import type { CSSProperties } from 'react'\nimport { LOGO_PATHS, LOGO_SIZE, type LogoVariant } from '@/lib/logos'\nimport { cn } from '@/react/lib/cn'\n\nexport type LogoTone = 'auto' | 'color' | 'ink' | 'white' | 'text'\nexport type LogoLoop = 'scan' | 'typing'\n\nexport interface LogoProps {\n  /** mark (the n in its square) or horizontal (the lettering). */\n  variant?: LogoVariant\n  /** auto (the lettering in the text color, the mark in blue), color (blue), ink (night), white, or text (the color of the words around it). */\n  tone?: LogoTone\n  /** Height in px (28 is the site header's size). */\n  height?: number\n  /** Move the mark's three bars: scan while loading, typing while a reply is written. */\n  loop?: LogoLoop\n  /** The accessible name. */\n  label?: string\n  className?: string\n}\n\nconst TONES: Record<LogoTone, { ground: string; bars: string; letters: string }> = {\n  auto: { ground: 'fill-(--ds-color-blue)', bars: 'fill-(--ds-color-white)', letters: 'fill-fg' },\n  color: { ground: 'fill-(--ds-color-blue)', bars: 'fill-(--ds-color-white)', letters: 'fill-(--ds-color-blue)' },\n  ink: { ground: 'fill-(--ds-color-night)', bars: 'fill-(--ds-color-white)', letters: 'fill-(--ds-color-night)' },\n  white: { ground: 'fill-(--ds-color-white)', bars: 'fill-(--ds-color-night)', letters: 'fill-(--ds-color-white)' },\n  text: { ground: 'fill-current', bars: 'fill-surface', letters: 'fill-current' },\n}\n\nexport function Logo({ variant = 'horizontal', tone = 'auto', height = 28, loop, label = 'Init', className }: LogoProps) {\n  const size = LOGO_SIZE[variant] ?? LOGO_SIZE.horizontal\n  const t = TONES[tone] ?? TONES.auto\n  const style: CSSProperties = { height: `${height}px`, width: `${Math.round(((height * size.width) / size.height) * 100) / 100}px` }\n  return (\n    <>\n      {loop && <style href=\"ds-logo\" precedence=\"ds\">{css}</style>}\n      <svg data-ds=\"logo\" data-loop={loop} role=\"img\" aria-label={label} viewBox={`0 0 ${size.width} ${size.height}`} style={style} className={cn('block shrink-0', variant === 'mark' && '[clip-path:inset(0_round_var(--ds-radius-mark))]', className)}>\n        {variant === 'mark'\n          ? <><path className={t.ground} d={LOGO_PATHS.ground} />{LOGO_PATHS.bars.map((d) => <path key={d} className={cn('ds-logo-bar', t.bars)} d={d} />)}</>\n          : <path className={t.letters} d={LOGO_PATHS.letters} />}\n      </svg>\n    </>\n  )\n}\n\nexport default Logo\n\nconst css = `\n.ds-logo-bar { transform-box: fill-box; transform-origin: 50% 100%; }\n.ds-logo-bar:nth-of-type(3) { transform-origin: 50% 50%; }\n[data-loop='scan'] .ds-logo-bar { animation: ds-logo-scan 1800ms var(--ds-easing-in-out) infinite; }\n[data-loop='scan'] .ds-logo-bar:nth-of-type(3) { animation-delay: 160ms; }\n[data-loop='scan'] .ds-logo-bar:nth-of-type(4) { animation-delay: 320ms; }\n@media (prefers-reduced-motion: no-preference) {\n  [data-loop='typing'] .ds-logo-bar { animation: ds-logo-typing 2400ms var(--ds-easing-in-out) infinite; }\n  [data-loop='typing'] .ds-logo-bar:nth-of-type(3) { animation-name: ds-logo-typing-arch; animation-delay: 80ms; }\n  [data-loop='typing'] .ds-logo-bar:nth-of-type(4) { animation-delay: 160ms; }\n}\n@keyframes ds-logo-scan { 0%, 60%, 100% { opacity: 0.4; } 12%, 32% { opacity: 1; } }\n@keyframes ds-logo-typing { 0%, 100% { transform: none; } 12%, 46%, 88% { transform: scaleY(0.22); } 30% { transform: translateY(-3.5px) scaleY(0.22); } }\n@keyframes ds-logo-typing-arch { 0%, 100% { transform: none; } 12%, 46%, 88% { transform: translateY(14px) scaleX(0.364); } 30% { transform: translateY(10.5px) scaleX(0.364); } }\n`\n"
+        },
+        {
+          "path": "lib/logos.ts",
+          "content": "export type LogoVariant = 'mark' | 'horizontal'\nexport const LOGO_VARIANTS: LogoVariant[] = ['mark', 'horizontal']\nexport const LOGO_SIZE: Record<LogoVariant, { width: number; height: number }> = { mark: { width: 32, height: 32 }, horizontal: { width: 359.341, height: 200 } }\nexport const LOGO_PATHS = {\n\tground: \"M0 0h32v32H0z\",\n\tbars: [\"M8 7H12V25H8Z\",\"M11 7H22V11H11Z\",\"M21 7H22L25 10V25H21Z\"],\n\tletters: \"M59.341 200V46.154H175.824L195.605 65.934V200H164.835V76.923H90.11V200H59.341ZM0 46.154H30.769V200H0V46.154ZM0 0H30.769V30.769H0V0ZM224.18 46.154H254.949V200H224.18V46.154ZM224.18 0H254.949V30.769H224.18V0ZM295.6 6.593H326.37V46.154H359.341V76.923H326.37V200H295.6V76.923H273.63V46.154H295.6V6.593Z\",\n}\n"
+        },
+        {
+          "path": "lib/site.ts",
+          "content": "export interface SiteAction { label: string; href: string; variant?: 'primary' | 'secondary' | 'ghost' | 'danger' | 'inverse' }\nexport interface SiteLink { label: string; href: string }\n\nconst round = (n: number) => Math.round(n * 1000) / 1000\nconst STROKE = 30.769\n\nfunction lettering(count: number) {\n\tconst at = Array.from({ length: count }, (_, i) => (STROKE / count) * (i + 0.5))\n\tconst each = (draw: (d: number) => string) => at.map(draw).join('')\n\tconst stem = (x: number, top: number) => each((d) => `M${round(x + d)} ${top}V140`)\n\tconst dot = (x: number) => at.slice(0, Math.floor(count / 2)).map((d) => `M${round(x + d)} ${round(d)}H${round(x + STROKE - d)}V${round(STROKE - d)}H${round(x + d)}Z`).join('')\n\tconst arch = each((d) => `M${round(59.341 + d)} 140V${round(46.154 + d)}H${round(175.824 - 0.4142 * d)}L${round(195.605 - d)} ${round(65.934 + 0.4142 * d)}V140`)\n\tconst bar = each((d) => `M273.63 ${round(46.154 + d)}H359.341`)\n\treturn stem(0, 46.154) + dot(0) + arch + stem(224.18, 46.154) + dot(224.18) + stem(295.6, 6.593) + bar\n}\n\nexport const LINED_WORDMARK = { width: 359.34, height: 140, lines: lettering(11), phone: lettering(5) }\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "components": [
+          {
+            "name": "Logo",
+            "file": "react/components/visuals/Logo.tsx",
+            "props": [
+              {
+                "name": "variant",
+                "type": "LogoVariant",
+                "required": false,
+                "default": "'horizontal'",
+                "description": "mark (the n in its square) or horizontal (the lettering)."
+              },
+              {
+                "name": "tone",
+                "type": "LogoTone",
+                "required": false,
+                "default": "'auto'",
+                "description": "auto (the lettering in the text color, the mark in blue), color (blue), ink (night), white, or text (the color of the words around it)."
+              },
+              {
+                "name": "height",
+                "type": "number",
+                "required": false,
+                "default": "28",
+                "description": "Height in px (28 is the site header's size)."
+              },
+              {
+                "name": "loop",
+                "type": "LogoLoop",
+                "required": false,
+                "description": "Move the mark's three bars: scan while loading, typing while a reply is written."
+              },
+              {
+                "name": "label",
+                "type": "string",
+                "required": false,
+                "default": "'Init'",
+                "description": "The accessible name."
+              },
+              {
+                "name": "className",
+                "type": "string",
+                "required": false
+              }
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Lockups",
+          "label": "Lettering and mark",
+          "center": true,
+          "half": false,
+          "path": "react/examples/logo/Lockups.tsx",
+          "content": "import { Logo } from '@/react/components/visuals/Logo'\n\nexport default function Lockups() {\n  return (\n    <div className=\"flex items-center gap-12\">\n      <Logo height={56} />\n      <Logo variant=\"mark\" height={56} />\n    </div>\n  )\n}\n",
+          "registryDependencies": [],
+          "dependencies": []
+        },
+        {
+          "name": "Tones",
+          "label": "Tones",
+          "center": true,
+          "half": false,
+          "path": "react/examples/logo/Tones.tsx",
+          "content": "import { Logo } from '@/react/components/visuals/Logo'\n\nexport default function Tones() {\n  return (\n    <div className=\"grid grid-cols-2 gap-4\">\n      <div className=\"flex h-32 w-64 items-center justify-center gap-8 border border-edge bg-surface-raised\"><Logo height={32} tone=\"auto\" /><Logo variant=\"mark\" height={32} tone=\"auto\" /></div>\n      <div className=\"flex h-32 w-64 items-center justify-center gap-8 border border-edge bg-(--ds-color-white)\"><Logo height={32} tone=\"color\" /><Logo variant=\"mark\" height={32} tone=\"color\" /></div>\n      <div className=\"flex h-32 w-64 items-center justify-center gap-8 border border-edge bg-(--ds-color-tint)\"><Logo height={32} tone=\"ink\" /><Logo variant=\"mark\" height={32} tone=\"ink\" /></div>\n      <div className=\"flex h-32 w-64 items-center justify-center gap-8 border border-edge bg-(--ds-color-blue)\"><Logo height={32} tone=\"white\" /><Logo variant=\"mark\" height={32} tone=\"white\" /></div>\n    </div>\n  )\n}\n",
+          "registryDependencies": [],
+          "dependencies": []
+        },
+        {
+          "name": "Loops",
+          "label": "Loading and typing",
+          "center": true,
+          "half": false,
+          "path": "react/examples/logo/Loops.tsx",
+          "content": "import { Logo } from '@/react/components/visuals/Logo'\n\nexport default function Loops() {\n  return (\n    <div className=\"flex items-center gap-12\">\n      <Logo variant=\"mark\" height={56} loop=\"scan\" label=\"Loading\" />\n      <Logo variant=\"mark\" height={56} loop=\"typing\" label=\"Writing\" />\n    </div>\n  )\n}\n",
+          "registryDependencies": [],
+          "dependencies": []
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/visuals/logo.ts",
+          "content": "import { html, svg } from 'lit'\nimport { ifDefined } from 'lit/directives/if-defined.js'\nimport { DsElement, define } from '@/elements/lib/element'\nimport { LOGO_PATHS, LOGO_SIZE, type LogoVariant } from '@/lib/logos'\nimport styles from 'virtual:tw'\n\nexport type LogoTone = 'auto' | 'color' | 'ink' | 'white' | 'text'\nexport type LogoLoop = 'scan' | 'typing'\nconst TONES: Record<LogoTone, { ground: string; bars: string; letters: string }> = {\n\tauto: { ground: 'fill-(--ds-color-blue)', bars: 'fill-(--ds-color-white)', letters: 'fill-fg' },\n\tcolor: { ground: 'fill-(--ds-color-blue)', bars: 'fill-(--ds-color-white)', letters: 'fill-(--ds-color-blue)' },\n\tink: { ground: 'fill-(--ds-color-night)', bars: 'fill-(--ds-color-white)', letters: 'fill-(--ds-color-night)' },\n\twhite: { ground: 'fill-(--ds-color-white)', bars: 'fill-(--ds-color-night)', letters: 'fill-(--ds-color-white)' },\n\ttext: { ground: 'fill-current', bars: 'fill-surface', letters: 'fill-current' },\n}\n\n/**\n * @summary The logo: the n in its square, or the lettering, from the brand's paths.\n */\nexport class Logo extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tstatic properties = { variant: {}, tone: {}, height: { type: Number }, loop: {}, label: { attribute: 'aria-label' } }\n\t/** mark (the n in its square) or horizontal (the lettering). */\n\tvariant: LogoVariant = 'horizontal'\n\t/** auto (the lettering in the text color, the mark in blue), color (blue), ink (night), white, or text (the color of the words around it). */\n\ttone: LogoTone = 'auto'\n\t/** Height in px. */\n\theight = 28\n\t/** Move the mark's three bars: scan while loading, typing while a reply is written. */\n\tloop?: LogoLoop\n\t/** The accessible name (aria-label on the element). */\n\tlabel = 'Init'\n\n\trender() {\n\t\tconst size = LOGO_SIZE[this.variant] ?? LOGO_SIZE.horizontal\n\t\tconst t = TONES[this.tone] ?? TONES.auto\n\t\tconst width = Math.round(((this.height * size.width) / size.height) * 100) / 100\n\t\treturn html`<svg data-ds=\"logo\" data-loop=${ifDefined(this.loop)} role=\"img\" aria-label=${this.label} viewBox=\"0 0 ${size.width} ${size.height}\" style=\"height: ${this.height}px; width: ${width}px;\" class=${this.variant === 'mark' ? 'block shrink-0 [clip-path:inset(0_round_var(--ds-radius-mark))]' : 'block shrink-0'}>\n\t\t\t${this.variant === 'mark'\n\t\t\t\t? svg`<path class=${t.ground} d=${LOGO_PATHS.ground}></path>${LOGO_PATHS.bars.map((d) => svg`<path class=${`ds-logo-bar ${t.bars}`} d=${d}></path>`)}`\n\t\t\t\t: svg`<path class=${t.letters} d=${LOGO_PATHS.letters}></path>`}\n\t\t</svg>`\n\t}\n}\n\ndefine('logo', Logo)\n"
+        },
+        {
+          "path": "elements/components/visuals/logo.css",
+          "content": ".ds-logo-bar { transform-box: fill-box; transform-origin: 50% 100%; }\n.ds-logo-bar:nth-of-type(3) { transform-origin: 50% 50%; }\n[data-loop='scan'] .ds-logo-bar { animation: ds-logo-scan 1800ms var(--ds-easing-in-out) infinite; }\n[data-loop='scan'] .ds-logo-bar:nth-of-type(3) { animation-delay: 160ms; }\n[data-loop='scan'] .ds-logo-bar:nth-of-type(4) { animation-delay: 320ms; }\n@media (prefers-reduced-motion: no-preference) {\n  [data-loop='typing'] .ds-logo-bar { animation: ds-logo-typing 2400ms var(--ds-easing-in-out) infinite; }\n  [data-loop='typing'] .ds-logo-bar:nth-of-type(3) { animation-name: ds-logo-typing-arch; animation-delay: 80ms; }\n  [data-loop='typing'] .ds-logo-bar:nth-of-type(4) { animation-delay: 160ms; }\n}\n@keyframes ds-logo-scan { 0%, 60%, 100% { opacity: 0.4; } 12%, 32% { opacity: 1; } }\n@keyframes ds-logo-typing { 0%, 100% { transform: none; } 12%, 46%, 88% { transform: scaleY(0.22); } 30% { transform: translateY(-3.5px) scaleY(0.22); } }\n@keyframes ds-logo-typing-arch { 0%, 100% { transform: none; } 12%, 46%, 88% { transform: translateY(14px) scaleX(0.364); } 30% { transform: translateY(10.5px) scaleX(0.364); } }\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/logo.js"
+      ],
+      "tag": "init-logo",
+      "tags": [
+        "init-logo"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "elements": [
+          {
+            "tag": "init-logo",
+            "name": "Logo",
+            "module": "elements/logo.js",
+            "description": "The logo: the n in its square, or the lettering, from the brand's paths.",
+            "attributes": [
+              {
+                "name": "variant",
+                "field": "variant",
+                "type": "LogoVariant",
+                "default": "'horizontal'",
+                "description": "mark (the n in its square) or horizontal (the lettering)."
+              },
+              {
+                "name": "tone",
+                "field": "tone",
+                "type": "LogoTone",
+                "default": "'auto'",
+                "description": "auto (the lettering in the text color, the mark in blue), color (blue), ink (night), white, or text (the color of the words around it)."
+              },
+              {
+                "name": "height",
+                "field": "height",
+                "type": "number",
+                "default": "28",
+                "description": "Height in px."
+              },
+              {
+                "name": "loop",
+                "field": "loop",
+                "type": "LogoLoop | undefined",
+                "description": "Move the mark's three bars: scan while loading, typing while a reply is written."
+              },
+              {
+                "name": "aria-label",
+                "field": "label",
+                "type": "string",
+                "default": "'Init'",
+                "description": "The accessible name (aria-label on the element)."
+              }
+            ],
+            "properties": [
+              {
+                "name": "variant",
+                "type": "LogoVariant",
+                "default": "'horizontal'",
+                "description": "mark (the n in its square) or horizontal (the lettering).",
+                "attribute": "variant"
+              },
+              {
+                "name": "tone",
+                "type": "LogoTone",
+                "default": "'auto'",
+                "description": "auto (the lettering in the text color, the mark in blue), color (blue), ink (night), white, or text (the color of the words around it).",
+                "attribute": "tone"
+              },
+              {
+                "name": "height",
+                "type": "number",
+                "default": "28",
+                "description": "Height in px.",
+                "attribute": "height"
+              },
+              {
+                "name": "loop",
+                "type": "LogoLoop | undefined",
+                "description": "Move the mark's three bars: scan while loading, typing while a reply is written.",
+                "attribute": "loop"
+              },
+              {
+                "name": "label",
+                "type": "string",
+                "default": "'Init'",
+                "description": "The accessible name (aria-label on the element).",
+                "attribute": "aria-label"
+              }
+            ],
+            "events": [],
+            "slots": [],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Lockups",
+          "label": "Lettering and mark",
+          "center": true,
+          "half": false,
+          "path": "elements/examples/logo/Lockups.html",
+          "content": "<div class=\"flex items-center gap-12\">\n  <init-logo height=\"56\"></init-logo>\n  <init-logo variant=\"mark\" height=\"56\"></init-logo>\n</div>\n"
+        },
+        {
+          "name": "Tones",
+          "label": "Tones",
+          "center": true,
+          "half": false,
+          "path": "elements/examples/logo/Tones.html",
+          "content": "<div class=\"grid grid-cols-2 gap-4\">\n  <div class=\"flex h-32 w-64 items-center justify-center gap-8 border border-edge bg-surface-raised\"><init-logo height=\"32\" tone=\"auto\"></init-logo><init-logo variant=\"mark\" height=\"32\" tone=\"auto\"></init-logo></div>\n  <div class=\"flex h-32 w-64 items-center justify-center gap-8 border border-edge bg-(--ds-color-white)\"><init-logo height=\"32\" tone=\"color\"></init-logo><init-logo variant=\"mark\" height=\"32\" tone=\"color\"></init-logo></div>\n  <div class=\"flex h-32 w-64 items-center justify-center gap-8 border border-edge bg-(--ds-color-tint)\"><init-logo height=\"32\" tone=\"ink\"></init-logo><init-logo variant=\"mark\" height=\"32\" tone=\"ink\"></init-logo></div>\n  <div class=\"flex h-32 w-64 items-center justify-center gap-8 border border-edge bg-(--ds-color-blue)\"><init-logo height=\"32\" tone=\"white\"></init-logo><init-logo variant=\"mark\" height=\"32\" tone=\"white\"></init-logo></div>\n</div>\n"
+        },
+        {
+          "name": "Loops",
+          "label": "Loading and typing",
+          "center": true,
+          "half": false,
+          "path": "elements/examples/logo/Loops.html",
+          "content": "<div class=\"flex items-center gap-12\">\n  <init-logo variant=\"mark\" height=\"56\" loop=\"scan\" aria-label=\"Loading\"></init-logo>\n  <init-logo variant=\"mark\" height=\"56\" loop=\"typing\" aria-label=\"Writing\"></init-logo>\n</div>\n"
+        }
+      ]
+    }
+  }
+}

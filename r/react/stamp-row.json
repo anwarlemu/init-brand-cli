@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stamp-row",
+  "type": "registry:ui",
+  "title": "Stamp row",
+  "description": "Three to five stamps side by side, or three in a pile.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://init-ds.vercel.app/r/react/stamp.json"
+  ],
+  "files": [
+    {
+      "path": "components/visuals/StampRow.tsx",
+      "type": "registry:ui",
+      "content": "import { Stamp, type StampProps } from '@/components/visuals/Stamp'\nimport { cn } from '@/lib/cn'\n\nconst LEANS = [-2, 1.6, -1, 2.4, -1.6]\nconst TONES = ['blue', 'cream', 'ink', 'beige', 'blue'] as const\n\nexport interface StampRowProps {\n  /** Three to five stamps. Tones and leans are picked by place when left out. */\n  stamps: Omit<StampProps, 'className'>[]\n  /** row (side by side, a scroller on small screens) or pile (one large, two small). */\n  layout?: 'row' | 'pile'\n  className?: string\n}\n\nexport function StampRow({ stamps, layout = 'row', className }: StampRowProps) {\n  if (layout === 'pile') {\n    const [a, b, c] = stamps\n    return (\n      <div data-ds=\"stamp-row\" className={cn('relative aspect-[9/8] w-full max-w-150', className)}>\n        {b && <div className=\"absolute top-0 right-[2%] w-[36%]\"><Stamp tone=\"cream\" lean={3} {...b} /></div>}\n        {a && <div className=\"absolute top-[2%] left-0 w-[62%]\"><Stamp tone=\"blue\" lean={-2} {...a} /></div>}\n        {c && <div className=\"absolute right-0 bottom-0 w-[43%]\"><Stamp tone=\"ink\" lean={2} {...c} /></div>}\n      </div>\n    )\n  }\n  return (\n    <ul data-ds=\"stamp-row\" role=\"list\" className={cn('fade-x flex w-full gap-3 overflow-x-auto px-4 pt-6 pb-8 lg:gap-0 lg:overflow-visible lg:px-0', className)} style={{ scrollbarWidth: 'none' }}>\n      {stamps.map((s, i) => <li key={s.title} className=\"relative w-64 shrink-0 md:w-78 lg:-mr-4 lg:w-auto lg:min-w-0 lg:flex-1 lg:last:mr-0\"><Stamp tone={TONES[i % 5]} lean={LEANS[i % 5]} {...s} /></li>)}\n    </ul>\n  )\n}\n\nexport default StampRow\n"
+    },
+    {
+      "path": "lib/cn.ts",
+      "type": "registry:lib",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ]
+}

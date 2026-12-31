@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "site-header",
+  "type": "registry:ui",
+  "title": "Site header",
+  "description": "The logo, links and one or two buttons across the top.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://init-ds.vercel.app/r/react/button.json",
+    "https://init-ds.vercel.app/r/react/logo.json"
+  ],
+  "files": [
+    {
+      "path": "components/site/SiteHeader.tsx",
+      "type": "registry:ui",
+      "content": "import type { SiteAction, SiteLink } from '@/lib/site'\nimport { Button } from '@/components/ui/Button'\nimport { Logo } from '@/components/visuals/Logo'\nimport { cn } from '@/lib/cn'\n\nexport interface SiteHeaderProps {\n  links?: SiteLink[]\n  /** One or two buttons on the right. */\n  actions?: SiteAction[]\n  homeHref?: string\n  /** solid (sticks to the top of the page) or clear (over the ribbon). */\n  ground?: 'solid' | 'clear'\n  className?: string\n}\n\nexport function SiteHeader({ links = [], actions = [], homeHref = '/', ground = 'solid', className }: SiteHeaderProps) {\n  return (\n    <header data-ds=\"site-header\" className={cn('w-full', ground === 'solid' ? 'sticky top-0 z-30 border-b border-edge bg-surface' : 'relative z-1', className)}>\n      <div className=\"mx-auto flex h-header w-full max-w-(--ds-layout-page) items-center justify-between gap-6 px-(--ds-layout-gutter)\">\n        <a href={homeHref} aria-label=\"Init, home\" className=\"flex h-control-touch items-center\"><Logo height={28} /></a>\n        <div className=\"flex items-center gap-8\">\n          {links.length > 0 && <nav aria-label=\"Main\" className=\"hidden items-center gap-8 md:flex\">{links.map((l) => <a key={l.label} href={l.href} className=\"type-ui text-fg-soft transition-[color] duration-160 ease-out hover:text-fg\">{l.label}</a>)}</nav>}\n          {actions.length > 0 && <div className=\"flex gap-2\">{actions.map((a, i) => <Button key={a.label} href={a.href} size=\"sm\" variant={a.variant ?? (i === actions.length - 1 ? 'primary' : 'secondary')} className={i < actions.length - 1 ? 'max-md:hidden' : undefined}>{a.label}</Button>)}</div>}\n        </div>\n      </div>\n    </header>\n  )\n}\n\nexport default SiteHeader\n"
+    },
+    {
+      "path": "lib/cn.ts",
+      "type": "registry:lib",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ]
+}

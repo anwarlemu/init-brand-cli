@@ -1,0 +1,225 @@
+{
+  "name": "trust-panel",
+  "title": "Trust panel",
+  "type": "registry:ui",
+  "group": "site",
+  "surface": "website",
+  "description": "A panel about security, with up to three seals.",
+  "use_for": "Once on a page, near the end.",
+  "never": [
+    "A report the company does not have",
+    "More than three seals"
+  ],
+  "source": "init.inc: the security panel (a white panel with a 24px cut corner).",
+  "body": "",
+  "requires": [
+    "button",
+    "logo",
+    "seal"
+  ],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "react/components/site/TrustPanel.tsx",
+      "content": "import type { SiteAction } from '@/lib/site'\nimport { Button } from '@/react/components/ui/Button'\nimport { Seal, type SealProps } from '@/react/components/visuals/Seal'\nimport { cn } from '@/react/lib/cn'\n\nconst KINDS = ['swirl', 'net', 'rays'] as const\n\nexport interface TrustPanelProps {\n  title: string\n  text?: string\n  action?: SiteAction\n  /** Up to three seals. Their drawings are picked by place when left out. */\n  seals?: Omit<SealProps, 'className'>[]\n  className?: string\n}\n\nexport function TrustPanel({ title, text, action, seals = [], className }: TrustPanelProps) {\n  return (\n    <section data-ds=\"trust-panel\" className={cn('relative plate-panel flex w-full flex-col gap-10 p-8 text-fg md:p-10 lg:flex-row lg:items-center lg:justify-between lg:gap-16', className)}>\n      <div className=\"flex max-w-140 flex-col items-start\">\n        <h2 className=\"type-heading-3\">{title}</h2>\n        {text && <p className=\"mt-3 type-ui text-pretty text-fg-soft\">{text}</p>}\n        {action && <div className=\"mt-6\"><Button href={action.href} variant={action.variant ?? 'secondary'}>{action.label}</Button></div>}\n      </div>\n      {seals.length > 0 && <div className=\"flex flex-wrap gap-4 md:gap-6\">{seals.map((s, i) => <Seal key={s.title} kind={KINDS[i % 3]} {...s} />)}</div>}\n    </section>\n  )\n}\n\nexport default TrustPanel\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Panel",
+      "label": "The panel",
+      "center": false,
+      "half": false,
+      "bleed": true,
+      "path": "react/examples/trust-panel/Panel.tsx",
+      "content": "import { TrustPanel } from '@/react/components/site/TrustPanel'\nimport { HOME } from '@/lib/pages/home'\n\nexport default function Panel() {\n  return (\n    <div className=\"p-10\"><TrustPanel title={HOME.trust.title} text={HOME.trust.text} action={HOME.trust.action} seals={HOME.trust.seals} /></div>\n  )\n}\n",
+      "requires": [
+        "button",
+        "home-page",
+        "logo",
+        "seal"
+      ],
+      "packages": []
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/site/TrustPanel.tsx",
+          "content": "import type { SiteAction } from '@/lib/site'\nimport { Button } from '@/react/components/ui/Button'\nimport { Seal, type SealProps } from '@/react/components/visuals/Seal'\nimport { cn } from '@/react/lib/cn'\n\nconst KINDS = ['swirl', 'net', 'rays'] as const\n\nexport interface TrustPanelProps {\n  title: string\n  text?: string\n  action?: SiteAction\n  /** Up to three seals. Their drawings are picked by place when left out. */\n  seals?: Omit<SealProps, 'className'>[]\n  className?: string\n}\n\nexport function TrustPanel({ title, text, action, seals = [], className }: TrustPanelProps) {\n  return (\n    <section data-ds=\"trust-panel\" className={cn('relative plate-panel flex w-full flex-col gap-10 p-8 text-fg md:p-10 lg:flex-row lg:items-center lg:justify-between lg:gap-16', className)}>\n      <div className=\"flex max-w-140 flex-col items-start\">\n        <h2 className=\"type-heading-3\">{title}</h2>\n        {text && <p className=\"mt-3 type-ui text-pretty text-fg-soft\">{text}</p>}\n        {action && <div className=\"mt-6\"><Button href={action.href} variant={action.variant ?? 'secondary'}>{action.label}</Button></div>}\n      </div>\n      {seals.length > 0 && <div className=\"flex flex-wrap gap-4 md:gap-6\">{seals.map((s, i) => <Seal key={s.title} kind={KINDS[i % 3]} {...s} />)}</div>}\n    </section>\n  )\n}\n\nexport default TrustPanel\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "button",
+        "logo",
+        "seal"
+      ],
+      "api": {
+        "components": [
+          {
+            "name": "TrustPanel",
+            "file": "react/components/site/TrustPanel.tsx",
+            "props": [
+              {
+                "name": "title",
+                "type": "string",
+                "required": true
+              },
+              {
+                "name": "text",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "action",
+                "type": "SiteAction",
+                "required": false
+              },
+              {
+                "name": "seals",
+                "type": "Omit<SealProps, 'className'>[]",
+                "required": false,
+                "default": "[]",
+                "description": "Up to three seals. Their drawings are picked by place when left out."
+              },
+              {
+                "name": "className",
+                "type": "string",
+                "required": false
+              }
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Panel",
+          "label": "The panel",
+          "center": false,
+          "half": false,
+          "bleed": true,
+          "path": "react/examples/trust-panel/Panel.tsx",
+          "content": "import { TrustPanel } from '@/react/components/site/TrustPanel'\nimport { HOME } from '@/lib/pages/home'\n\nexport default function Panel() {\n  return (\n    <div className=\"p-10\"><TrustPanel title={HOME.trust.title} text={HOME.trust.text} action={HOME.trust.action} seals={HOME.trust.seals} /></div>\n  )\n}\n",
+          "registryDependencies": [
+            "button",
+            "home-page",
+            "logo",
+            "seal"
+          ],
+          "dependencies": []
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/site/trust-panel.ts",
+          "content": "import { html, nothing } from 'lit'\nimport { DsElement, define, HostLayoutController } from '@/elements/lib/element'\nimport type { SiteAction } from '@/lib/site'\nimport type { SealKind } from '@/lib/threads'\nimport '@/elements/components/ui/button'\nimport '@/elements/components/visuals/seal'\nimport styles from 'virtual:tw'\n\nconst KINDS = ['swirl', 'net', 'rays'] as const\nexport interface TrustSeal { title: string; note?: string; kind?: SealKind; turning?: boolean }\n\n/**\n * @summary A panel about security, with up to three seals.\n */\nexport class TrustPanel extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tprotected readonly layout = new HostLayoutController(this, () => this.renderRoot.querySelector<HTMLElement>('[data-ds=\"trust-panel\"]'))\n\tstatic properties = { heading: {}, text: {}, action: { type: Object }, seals: { type: Array } }\n\t/** The headline (React's `title`). */\n\theading = ''\n\ttext?: string\n\t/** { label, href, variant }. */\n\taction?: SiteAction\n\t/** Up to three seals: [{ title, note, kind }]. Their drawings are picked by place when left out. */\n\tseals: TrustSeal[] = []\n\n\trender() {\n\t\tconst seals = this.seals ?? [], a = this.action\n\t\treturn html`<section data-ds=\"trust-panel\" class=\"relative plate-panel flex w-full flex-col gap-10 p-8 text-fg md:p-10 lg:flex-row lg:items-center lg:justify-between lg:gap-16\">\n\t\t\t<div class=\"flex max-w-140 flex-col items-start\">\n\t\t\t\t<h2 class=\"type-heading-3\">${this.heading}</h2>\n\t\t\t\t${this.text ? html`<p class=\"mt-3 type-ui text-pretty text-fg-soft\">${this.text}</p>` : nothing}\n\t\t\t\t${a ? html`<div class=\"mt-6\"><init-button href=${a.href} variant=${a.variant ?? 'secondary'}>${a.label}</init-button></div>` : nothing}\n\t\t\t</div>\n\t\t\t${seals.length ? html`<div class=\"flex flex-wrap gap-4 md:gap-6\">${seals.map((s, i) => html`<init-seal kind=${s.kind ?? KINDS[i % 3]!} heading=${s.title} .note=${s.note} .turning=${s.turning ?? true}></init-seal>`)}</div>` : nothing}\n\t\t</section>`\n\t}\n}\n\ndefine('trust-panel', TrustPanel)\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/trust-panel.js",
+        "elements/button.js",
+        "elements/seal.js"
+      ],
+      "tag": "init-trust-panel",
+      "tags": [
+        "init-trust-panel"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "button",
+        "seal"
+      ],
+      "api": {
+        "elements": [
+          {
+            "tag": "init-trust-panel",
+            "name": "TrustPanel",
+            "module": "elements/trust-panel.js",
+            "description": "A panel about security, with up to three seals.",
+            "attributes": [
+              {
+                "name": "heading",
+                "field": "heading",
+                "type": "string",
+                "default": "''",
+                "description": "The headline (React's `title`)."
+              },
+              {
+                "name": "text",
+                "field": "text",
+                "type": "string | undefined"
+              },
+              {
+                "name": "action",
+                "field": "action",
+                "type": "SiteAction | undefined",
+                "description": "{ label, href, variant }."
+              },
+              {
+                "name": "seals",
+                "field": "seals",
+                "type": "TrustSeal[]",
+                "default": "[]",
+                "description": "Up to three seals: [{ title, note, kind }]. Their drawings are picked by place when left out."
+              }
+            ],
+            "properties": [
+              {
+                "name": "heading",
+                "type": "string",
+                "default": "''",
+                "description": "The headline (React's `title`).",
+                "attribute": "heading"
+              },
+              {
+                "name": "text",
+                "type": "string | undefined",
+                "attribute": "text"
+              },
+              {
+                "name": "action",
+                "type": "SiteAction | undefined",
+                "description": "{ label, href, variant }.",
+                "attribute": "action"
+              },
+              {
+                "name": "seals",
+                "type": "TrustSeal[]",
+                "default": "[]",
+                "description": "Up to three seals: [{ title, note, kind }]. Their drawings are picked by place when left out.",
+                "attribute": "seals"
+              }
+            ],
+            "events": [],
+            "slots": [],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Panel",
+          "label": "The panel",
+          "center": false,
+          "half": false,
+          "bleed": true,
+          "path": "elements/examples/trust-panel/Panel.html",
+          "content": "<div class=\"p-10\"><init-trust-panel heading=\"Built to pass your security review.\" text=\"SOC 2 Type 1, GDPR and HIPAA reports are in the Trust Center. Init is penetration tested by an independent firm, with zero data retention at every AI model provider.\" action='{\"label\":\"Trust Center\",\"href\":\"#trust\"}' seals='[{\"title\":\"SOC 2\",\"note\":\"Type 1\"},{\"title\":\"GDPR\",\"note\":\"Assessed\"},{\"title\":\"HIPAA\",\"note\":\"Assessed\"}]'></init-trust-panel></div>\n"
+        }
+      ]
+    }
+  }
+}

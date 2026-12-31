@@ -1,0 +1,263 @@
+{
+  "name": "section-head",
+  "title": "Section head",
+  "type": "registry:ui",
+  "group": "site",
+  "surface": "website",
+  "description": "A label, a headline and a paragraph.",
+  "use_for": "The start of a section.",
+  "never": [
+    "A headline of more than three lines",
+    "The label in capitals"
+  ],
+  "source": "init.inc: section labels (16px, medium, blue) and headlines (56px, regular, tracking -0.045em).",
+  "body": "",
+  "requires": [],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "react/components/site/SectionHead.tsx",
+      "content": "import { cn } from '@/react/lib/cn'\n\nexport interface SectionHeadProps {\n  /** A word or two over the headline, in blue. */\n  label?: string\n  /** The headline. A line break in it shows from 768px up. */\n  title: string\n  /** The paragraph. */\n  text?: string\n  /** stack (the paragraph under the headline) or split (beside it). */\n  layout?: 'stack' | 'split'\n  /** The heading's level. */\n  level?: 1 | 2 | 3\n  className?: string\n}\n\nexport function SectionHead({ label, title, text, layout = 'stack', level = 2, className }: SectionHeadProps) {\n  const H = `h${level}` as 'h1' | 'h2' | 'h3'\n  return (\n    <header data-ds=\"section-head\" className={cn('flex w-full flex-col gap-6', layout === 'split' && 'lg:flex-row lg:items-end lg:justify-between lg:gap-16', className)}>\n      <div className=\"flex flex-col gap-4\">\n        {label && <p className=\"type-label text-fg-accent\">{label}</p>}\n        <H className=\"type-heading-1 text-fg md:whitespace-pre-line\">{title}</H>\n      </div>\n      {text && <p className={cn('type-body text-pretty text-fg-soft', layout === 'split' ? 'max-w-115 lg:pb-3' : 'max-w-140')}>{text}</p>}\n    </header>\n  )\n}\n\nexport default SectionHead\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Stack",
+      "label": "Stacked",
+      "center": false,
+      "half": false,
+      "bleed": true,
+      "path": "react/examples/section-head/Stack.tsx",
+      "content": "import { SectionHead } from '@/react/components/site/SectionHead'\n\nexport default function Stack() {\n  return (\n    <div className=\"p-10\"><SectionHead label=\"Use cases\" title={'What you can\\nhand to Init.'} text=\"Give Init a project and get back to yours.\" /></div>\n  )\n}\n",
+      "requires": [],
+      "packages": []
+    },
+    {
+      "name": "Split",
+      "label": "Paragraph beside",
+      "center": false,
+      "half": false,
+      "bleed": true,
+      "path": "react/examples/section-head/Split.tsx",
+      "content": "import { SectionHead } from '@/react/components/site/SectionHead'\nimport { HOME } from '@/lib/pages/home'\n\nexport default function Split() {\n  return (\n    <div className=\"p-10\"><SectionHead layout=\"split\" label={HOME.cause.label} title={HOME.cause.title} text={HOME.cause.text} /></div>\n  )\n}\n",
+      "requires": [
+        "home-page"
+      ],
+      "packages": []
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/site/SectionHead.tsx",
+          "content": "import { cn } from '@/react/lib/cn'\n\nexport interface SectionHeadProps {\n  /** A word or two over the headline, in blue. */\n  label?: string\n  /** The headline. A line break in it shows from 768px up. */\n  title: string\n  /** The paragraph. */\n  text?: string\n  /** stack (the paragraph under the headline) or split (beside it). */\n  layout?: 'stack' | 'split'\n  /** The heading's level. */\n  level?: 1 | 2 | 3\n  className?: string\n}\n\nexport function SectionHead({ label, title, text, layout = 'stack', level = 2, className }: SectionHeadProps) {\n  const H = `h${level}` as 'h1' | 'h2' | 'h3'\n  return (\n    <header data-ds=\"section-head\" className={cn('flex w-full flex-col gap-6', layout === 'split' && 'lg:flex-row lg:items-end lg:justify-between lg:gap-16', className)}>\n      <div className=\"flex flex-col gap-4\">\n        {label && <p className=\"type-label text-fg-accent\">{label}</p>}\n        <H className=\"type-heading-1 text-fg md:whitespace-pre-line\">{title}</H>\n      </div>\n      {text && <p className={cn('type-body text-pretty text-fg-soft', layout === 'split' ? 'max-w-115 lg:pb-3' : 'max-w-140')}>{text}</p>}\n    </header>\n  )\n}\n\nexport default SectionHead\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "components": [
+          {
+            "name": "SectionHead",
+            "file": "react/components/site/SectionHead.tsx",
+            "props": [
+              {
+                "name": "label",
+                "type": "string",
+                "required": false,
+                "description": "A word or two over the headline, in blue."
+              },
+              {
+                "name": "title",
+                "type": "string",
+                "required": true,
+                "description": "The headline. A line break in it shows from 768px up."
+              },
+              {
+                "name": "text",
+                "type": "string",
+                "required": false,
+                "description": "The paragraph."
+              },
+              {
+                "name": "layout",
+                "type": "'stack' | 'split'",
+                "required": false,
+                "default": "'stack'",
+                "description": "stack (the paragraph under the headline) or split (beside it)."
+              },
+              {
+                "name": "level",
+                "type": "1 | 2 | 3",
+                "required": false,
+                "default": "2",
+                "description": "The heading's level."
+              },
+              {
+                "name": "className",
+                "type": "string",
+                "required": false
+              }
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Stack",
+          "label": "Stacked",
+          "center": false,
+          "half": false,
+          "bleed": true,
+          "path": "react/examples/section-head/Stack.tsx",
+          "content": "import { SectionHead } from '@/react/components/site/SectionHead'\n\nexport default function Stack() {\n  return (\n    <div className=\"p-10\"><SectionHead label=\"Use cases\" title={'What you can\\nhand to Init.'} text=\"Give Init a project and get back to yours.\" /></div>\n  )\n}\n",
+          "registryDependencies": [],
+          "dependencies": []
+        },
+        {
+          "name": "Split",
+          "label": "Paragraph beside",
+          "center": false,
+          "half": false,
+          "bleed": true,
+          "path": "react/examples/section-head/Split.tsx",
+          "content": "import { SectionHead } from '@/react/components/site/SectionHead'\nimport { HOME } from '@/lib/pages/home'\n\nexport default function Split() {\n  return (\n    <div className=\"p-10\"><SectionHead layout=\"split\" label={HOME.cause.label} title={HOME.cause.title} text={HOME.cause.text} /></div>\n  )\n}\n",
+          "registryDependencies": [
+            "home-page"
+          ],
+          "dependencies": []
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/site/section-head.ts",
+          "content": "import { nothing } from 'lit'\nimport { html, literal } from 'lit/static-html.js'\nimport { DsElement, define, HostLayoutController } from '@/elements/lib/element'\nimport styles from 'virtual:tw'\n\nconst LEVELS = { 1: literal`h1`, 2: literal`h2`, 3: literal`h3` }\n\n/**\n * @summary A section's label, headline and paragraph.\n */\nexport class SectionHead extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tprotected readonly layoutBox = new HostLayoutController(this, () => this.renderRoot.querySelector<HTMLElement>('[data-ds=\"section-head\"]'))\n\tstatic properties = { label: {}, heading: {}, text: {}, layout: {}, level: { type: Number } }\n\t/** A word or two over the headline, in blue. */\n\tlabel?: string\n\t/** The headline (React's `title`). A line break in it shows from 768px up. */\n\theading = ''\n\t/** The paragraph. */\n\ttext?: string\n\t/** stack (the paragraph under the headline) or split (beside it). */\n\tlayout: 'stack' | 'split' = 'stack'\n\t/** The heading's level. */\n\tlevel: 1 | 2 | 3 = 2\n\n\trender() {\n\t\tconst H = LEVELS[this.level] ?? LEVELS[2]\n\t\tconst split = this.layout === 'split'\n\t\treturn html`<header data-ds=\"section-head\" class=${`flex w-full flex-col gap-6 ${split ? 'lg:flex-row lg:items-end lg:justify-between lg:gap-16' : ''}`}>\n\t\t\t<div class=\"flex flex-col gap-4\">\n\t\t\t\t${this.label ? html`<p class=\"type-label text-fg-accent\">${this.label}</p>` : nothing}\n\t\t\t\t<${H} class=\"type-heading-1 text-fg md:whitespace-pre-line\">${this.heading}</${H}>\n\t\t\t</div>\n\t\t\t${this.text ? html`<p class=${`type-body text-pretty text-fg-soft ${split ? 'max-w-115 lg:pb-3' : 'max-w-140'}`}>${this.text}</p>` : nothing}\n\t\t</header>`\n\t}\n}\n\ndefine('section-head', SectionHead)\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/section-head.js"
+      ],
+      "tag": "init-section-head",
+      "tags": [
+        "init-section-head"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "elements": [
+          {
+            "tag": "init-section-head",
+            "name": "SectionHead",
+            "module": "elements/section-head.js",
+            "description": "A section's label, headline and paragraph.",
+            "attributes": [
+              {
+                "name": "label",
+                "field": "label",
+                "type": "string | undefined",
+                "description": "A word or two over the headline, in blue."
+              },
+              {
+                "name": "heading",
+                "field": "heading",
+                "type": "string",
+                "default": "''",
+                "description": "The headline (React's `title`). A line break in it shows from 768px up."
+              },
+              {
+                "name": "text",
+                "field": "text",
+                "type": "string | undefined",
+                "description": "The paragraph."
+              },
+              {
+                "name": "layout",
+                "field": "layout",
+                "type": "\"stack\" | \"split\"",
+                "default": "'stack'",
+                "description": "stack (the paragraph under the headline) or split (beside it)."
+              },
+              {
+                "name": "level",
+                "field": "level",
+                "type": "1 | 2 | 3",
+                "default": "2",
+                "description": "The heading's level."
+              }
+            ],
+            "properties": [
+              {
+                "name": "label",
+                "type": "string | undefined",
+                "description": "A word or two over the headline, in blue.",
+                "attribute": "label"
+              },
+              {
+                "name": "heading",
+                "type": "string",
+                "default": "''",
+                "description": "The headline (React's `title`). A line break in it shows from 768px up.",
+                "attribute": "heading"
+              },
+              {
+                "name": "text",
+                "type": "string | undefined",
+                "description": "The paragraph.",
+                "attribute": "text"
+              },
+              {
+                "name": "layout",
+                "type": "\"stack\" | \"split\"",
+                "default": "'stack'",
+                "description": "stack (the paragraph under the headline) or split (beside it).",
+                "attribute": "layout"
+              },
+              {
+                "name": "level",
+                "type": "1 | 2 | 3",
+                "default": "2",
+                "description": "The heading's level.",
+                "attribute": "level"
+              }
+            ],
+            "events": [],
+            "slots": [],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Stack",
+          "label": "Stacked",
+          "center": false,
+          "half": false,
+          "bleed": true,
+          "path": "elements/examples/section-head/Stack.html",
+          "content": "<div class=\"p-10\"><init-section-head label=\"Use cases\" heading=\"What you can&#10;hand to Init.\" text=\"Give Init a project and get back to yours.\"></init-section-head></div>\n"
+        },
+        {
+          "name": "Split",
+          "label": "Paragraph beside",
+          "center": false,
+          "half": false,
+          "bleed": true,
+          "path": "elements/examples/section-head/Split.html",
+          "content": "<div class=\"p-10\"><init-section-head layout=\"split\" label=\"Root cause\" heading=\"Fixes it like an engineer,&#10;before the next ticket.\" text=\"One person can’t connect to the VPN. Init digs in, finds an expired certificate, then checks who’s next. It renews the other 39 before they expire, so your team never gets those tickets.\"></init-section-head></div>\n"
+        }
+      ]
+    }
+  }
+}

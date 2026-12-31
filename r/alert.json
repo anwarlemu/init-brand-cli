@@ -1,0 +1,230 @@
+{
+  "name": "alert",
+  "title": "Alert",
+  "type": "registry:ui",
+  "group": "ui",
+  "surface": "both",
+  "description": "A message box for a note, a warning or an error, with an icon and an optional action.",
+  "use_for": "A run that needs approval, a failed sign-in, a certificate about to lapse: one box per message, with the action that settles it.",
+  "never": [
+    "A shadow or a glow of its own: the thin line and the ground set it apart",
+    "Red for anything that did not break",
+    "Several messages in one box"
+  ],
+  "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+  "body": "",
+  "requires": [],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "react/components/ui/Alert.tsx",
+      "content": "import type { ReactNode } from 'react'\nimport { cn } from '@/react/lib/cn'\n\nexport type AlertVariant = 'default' | 'destructive'\n\nconst VARIANTS: Record<AlertVariant, string> = {\n  default: 'text-fg',\n  destructive: 'text-fg-danger',\n}\n\nconst EDGES: Record<AlertVariant, string> = { default: 'rim-edge-card', destructive: 'tint-fg-danger' }\n\nexport interface AlertProps {\n  /** The subject, in DM Sans. */\n  title: ReactNode\n  /** default, or destructive (red) for what broke. */\n  variant?: AlertVariant\n  /** A 16px Phosphor icon before it. */\n  icon?: ReactNode\n  /** A button at the end. */\n  action?: ReactNode\n  /** alert (read out at once) or status (polite). */\n  role?: 'alert' | 'status'\n  className?: string\n  /** The line under the subject. */\n  children?: ReactNode\n}\n\nexport function Alert({ title, variant = 'default', icon, action, role = 'alert', className, children }: AlertProps) {\n  return (\n    <div data-ds=\"alert\" role={role} className={cn('flex w-full items-start gap-3 relative plate-container p-4 max-sm:flex-wrap', EDGES[variant] ?? EDGES.default, className)}>\n      {icon && <span className={cn('mt-0.5 flex shrink-0', VARIANTS[variant] ?? VARIANTS.default)} aria-hidden=\"true\">{icon}</span>}\n      <div className=\"flex min-w-0 flex-1 flex-col gap-1\">\n        <p className={cn('type-ui-strong', VARIANTS[variant] ?? VARIANTS.default)}>{title}</p>\n        {children && <div className=\"type-ui text-fg-muted\">{children}</div>}\n      </div>\n      {action && <div className=\"shrink-0 self-center max-sm:basis-full max-sm:pl-7\">{action}</div>}\n    </div>\n  )\n}\n\nexport default Alert\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Variants",
+      "label": "Variants",
+      "center": true,
+      "half": false,
+      "path": "react/examples/alert/Variants.tsx",
+      "content": "import { InfoIcon, WarningCircleIcon } from '@phosphor-icons/react/ssr'\nimport { Alert } from '@/react/components/ui/Alert'\nimport { Button } from '@/react/components/ui/Button'\n\nexport default function Variants() {\n  return (\n    <div className=\"flex w-160 max-w-full flex-col gap-3\">\n      <Alert role=\"status\" title=\"Your next review is on Thursday.\" icon={<InfoIcon size={16} />} action={<Button size=\"sm\">Add to calendar</Button>}>\n        Bring the questions the team should answer first.\n      </Alert>\n      <Alert variant=\"destructive\" title=\"The VPN certificate did not renew.\" icon={<WarningCircleIcon size={16} />} action={<Button size=\"sm\" variant=\"secondary\">Renew now</Button>}>\n        It ends on Friday. After that, nobody can sign in from home.\n      </Alert>\n      <Alert role=\"status\" title=\"Dry runs use a copy of your systems.\" icon={<InfoIcon size={16} />} />\n    </div>\n  )\n}\n",
+      "requires": [
+        "button"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/ui/Alert.tsx",
+          "content": "import type { ReactNode } from 'react'\nimport { cn } from '@/react/lib/cn'\n\nexport type AlertVariant = 'default' | 'destructive'\n\nconst VARIANTS: Record<AlertVariant, string> = {\n  default: 'text-fg',\n  destructive: 'text-fg-danger',\n}\n\nconst EDGES: Record<AlertVariant, string> = { default: 'rim-edge-card', destructive: 'tint-fg-danger' }\n\nexport interface AlertProps {\n  /** The subject, in DM Sans. */\n  title: ReactNode\n  /** default, or destructive (red) for what broke. */\n  variant?: AlertVariant\n  /** A 16px Phosphor icon before it. */\n  icon?: ReactNode\n  /** A button at the end. */\n  action?: ReactNode\n  /** alert (read out at once) or status (polite). */\n  role?: 'alert' | 'status'\n  className?: string\n  /** The line under the subject. */\n  children?: ReactNode\n}\n\nexport function Alert({ title, variant = 'default', icon, action, role = 'alert', className, children }: AlertProps) {\n  return (\n    <div data-ds=\"alert\" role={role} className={cn('flex w-full items-start gap-3 relative plate-container p-4 max-sm:flex-wrap', EDGES[variant] ?? EDGES.default, className)}>\n      {icon && <span className={cn('mt-0.5 flex shrink-0', VARIANTS[variant] ?? VARIANTS.default)} aria-hidden=\"true\">{icon}</span>}\n      <div className=\"flex min-w-0 flex-1 flex-col gap-1\">\n        <p className={cn('type-ui-strong', VARIANTS[variant] ?? VARIANTS.default)}>{title}</p>\n        {children && <div className=\"type-ui text-fg-muted\">{children}</div>}\n      </div>\n      {action && <div className=\"shrink-0 self-center max-sm:basis-full max-sm:pl-7\">{action}</div>}\n    </div>\n  )\n}\n\nexport default Alert\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "components": [
+          {
+            "name": "Alert",
+            "file": "react/components/ui/Alert.tsx",
+            "props": [
+              {
+                "name": "title",
+                "type": "ReactNode",
+                "required": true,
+                "description": "The subject, in DM Sans."
+              },
+              {
+                "name": "variant",
+                "type": "AlertVariant",
+                "required": false,
+                "default": "'default'",
+                "description": "default, or destructive (red) for what broke."
+              },
+              {
+                "name": "icon",
+                "type": "ReactNode",
+                "required": false,
+                "description": "A 16px Phosphor icon before it."
+              },
+              {
+                "name": "action",
+                "type": "ReactNode",
+                "required": false,
+                "description": "A button at the end."
+              },
+              {
+                "name": "role",
+                "type": "'alert' | 'status'",
+                "required": false,
+                "default": "'alert'",
+                "description": "alert (read out at once) or status (polite)."
+              },
+              {
+                "name": "className",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "children",
+                "type": "ReactNode",
+                "required": false,
+                "description": "The line under the subject."
+              }
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Variants",
+          "label": "Variants",
+          "center": true,
+          "half": false,
+          "path": "react/examples/alert/Variants.tsx",
+          "content": "import { InfoIcon, WarningCircleIcon } from '@phosphor-icons/react/ssr'\nimport { Alert } from '@/react/components/ui/Alert'\nimport { Button } from '@/react/components/ui/Button'\n\nexport default function Variants() {\n  return (\n    <div className=\"flex w-160 max-w-full flex-col gap-3\">\n      <Alert role=\"status\" title=\"Your next review is on Thursday.\" icon={<InfoIcon size={16} />} action={<Button size=\"sm\">Add to calendar</Button>}>\n        Bring the questions the team should answer first.\n      </Alert>\n      <Alert variant=\"destructive\" title=\"The VPN certificate did not renew.\" icon={<WarningCircleIcon size={16} />} action={<Button size=\"sm\" variant=\"secondary\">Renew now</Button>}>\n        It ends on Friday. After that, nobody can sign in from home.\n      </Alert>\n      <Alert role=\"status\" title=\"Dry runs use a copy of your systems.\" icon={<InfoIcon size={16} />} />\n    </div>\n  )\n}\n",
+          "registryDependencies": [
+            "button"
+          ],
+          "dependencies": [
+            "@phosphor-icons/react@^2.1.10"
+          ]
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/ui/alert.ts",
+          "content": "import { html, nothing } from 'lit'\nimport { DsElement, define, HostLayoutController } from '@/elements/lib/element'\nimport styles from 'virtual:tw'\n\nexport type AlertVariant = 'default' | 'destructive'\nconst VARIANTS: Record<AlertVariant, string> = {\n\tdefault: 'text-fg',\n\tdestructive: 'text-fg-danger',\n}\n\nconst EDGES: Record<AlertVariant, string> = { default: 'rim-edge-card', destructive: 'tint-fg-danger' }\n\n/**\n * @summary A note or a problem in a white box: an icon, the subject and a line.\n * @slot - The line under the subject.\n * @slot icon - A 16px Phosphor icon.\n * @slot action - A button at the end.\n */\nexport class Alert extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tprotected readonly layout = new HostLayoutController(this, () => this.renderRoot.querySelector<HTMLElement>('[data-ds=\"alert\"]'))\n\tstatic properties = { heading: {}, variant: { reflect: true }, alertRole: { attribute: 'alert-role' } }\n\n\t/** The subject (React's `title`). */\n\theading = ''\n\t/** default, or destructive (red) for what broke. */\n\tvariant: AlertVariant = 'default'\n\t/** alert (read out at once) or status (polite): React's `role`. */\n\talertRole: 'alert' | 'status' = 'alert'\n\n\trender() {\n\t\tconst tone = VARIANTS[this.variant] ?? VARIANTS.default\n\t\treturn html`<div data-ds=\"alert\" role=${this.alertRole} class=${`flex w-full items-start gap-3 relative plate-container p-4 max-sm:flex-wrap ${EDGES[this.variant] ?? EDGES.default}`}>${this.hasSlot('icon') ? html`<span class=${['mt-0.5 flex shrink-0', tone].join(' ')} aria-hidden=\"true\"><slot name=\"icon\"></slot></span>` : nothing}<div class=\"flex min-w-0 flex-1 flex-col gap-1\"><p class=${['type-ui-strong', tone].join(' ')}>${this.heading}</p>${this.hasSlot() ? html`<div class=\"type-ui text-fg-muted\"><slot></slot></div>` : nothing}</div>${this.hasSlot('action') ? html`<div class=\"shrink-0 self-center max-sm:basis-full max-sm:pl-7\"><slot name=\"action\"></slot></div>` : nothing}</div>`\n\t}\n}\n\ndefine('alert', Alert)\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/alert.js",
+        "elements/button.js"
+      ],
+      "tag": "init-alert",
+      "tags": [
+        "init-alert"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "elements": [
+          {
+            "tag": "init-alert",
+            "name": "Alert",
+            "module": "elements/alert.js",
+            "description": "A note or a problem in a white box: an icon, the subject and a line.",
+            "attributes": [
+              {
+                "name": "heading",
+                "field": "heading",
+                "type": "string",
+                "default": "''",
+                "description": "The subject (React's `title`)."
+              },
+              {
+                "name": "variant",
+                "field": "variant",
+                "type": "AlertVariant",
+                "default": "'default'",
+                "description": "default, or destructive (red) for what broke."
+              },
+              {
+                "name": "alert-role",
+                "field": "alertRole",
+                "type": "\"alert\" | \"status\"",
+                "default": "'alert'",
+                "description": "alert (read out at once) or status (polite): React's `role`."
+              }
+            ],
+            "properties": [
+              {
+                "name": "heading",
+                "type": "string",
+                "default": "''",
+                "description": "The subject (React's `title`).",
+                "attribute": "heading"
+              },
+              {
+                "name": "variant",
+                "type": "AlertVariant",
+                "default": "'default'",
+                "description": "default, or destructive (red) for what broke.",
+                "attribute": "variant"
+              },
+              {
+                "name": "alertRole",
+                "type": "\"alert\" | \"status\"",
+                "default": "'alert'",
+                "description": "alert (read out at once) or status (polite): React's `role`.",
+                "attribute": "alert-role"
+              }
+            ],
+            "events": [],
+            "slots": [
+              {
+                "name": "",
+                "description": "The line under the subject."
+              },
+              {
+                "name": "icon",
+                "description": "A 16px Phosphor icon."
+              },
+              {
+                "name": "action",
+                "description": "A button at the end."
+              }
+            ],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Variants",
+          "label": "Variants",
+          "center": true,
+          "half": false,
+          "path": "elements/examples/alert/Variants.html",
+          "content": "<div class=\"flex w-160 max-w-full flex-col gap-3\">\n  <init-alert alert-role=\"status\" heading=\"Your next review is on Thursday.\">\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 256 256\" slot=\"icon\"><path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z\"/></svg>\n    Bring the questions the team should answer first.\n    <init-button slot=\"action\" size=\"sm\">Add to calendar</init-button>\n  </init-alert>\n  <init-alert variant=\"destructive\" heading=\"The VPN certificate did not renew.\">\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 256 256\" slot=\"icon\"><path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-8-80V80a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,172Z\"/></svg>\n    It ends on Friday. After that, nobody can sign in from home.\n    <init-button slot=\"action\" size=\"sm\" variant=\"secondary\">Renew now</init-button>\n  </init-alert>\n  <init-alert alert-role=\"status\" heading=\"Dry runs use a copy of your systems.\">\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 256 256\" slot=\"icon\"><path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z\"/></svg>\n  </init-alert>\n</div>\n"
+        }
+      ]
+    }
+  }
+}

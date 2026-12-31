@@ -1,0 +1,276 @@
+{
+  "name": "stamp",
+  "title": "Stamp",
+  "type": "registry:ui",
+  "group": "visuals",
+  "surface": "website",
+  "description": "A perforated stamp with a title, a drawing and a sentence.",
+  "use_for": "One use case, one feature, or a picture in a post.",
+  "never": [
+    "Long text: a title of one or two words and one short sentence",
+    "A photo or a logo in place of the drawing",
+    "Rounded corners or a border"
+  ],
+  "source": "init.inc: the use case stamps (428 by 548, 16px perforation, leaning up to 2.4 degrees, lifting 12px under the pointer).",
+  "body": "",
+  "requires": [
+    "thread-art"
+  ],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "react/components/visuals/Stamp.tsx",
+      "content": "import type { CSSProperties } from 'react'\nimport type { ThreadArtKind } from '@/lib/thread-art'\nimport type { ThreadPart } from '@/lib/threads'\nimport { ThreadArt } from '@/react/components/visuals/ThreadArt'\nimport { cn } from '@/react/lib/cn'\n\nexport type StampTone = 'blue' | 'cream' | 'ink' | 'beige'\n\nconst TONES: Record<StampTone, { sheet: string; paper: string; ink: string }> = {\n  blue: { sheet: 'bg-stamp-blue', paper: 'paper-stamp-blue', ink: 'text-(--ds-color-white)' },\n  cream: { sheet: 'bg-stamp-cream', paper: 'paper-stamp-cream', ink: 'text-(--ds-color-night)' },\n  ink: { sheet: 'bg-stamp-ink', paper: 'paper-stamp-ink', ink: 'text-(--ds-color-white)' },\n  beige: { sheet: 'bg-stamp-beige', paper: 'paper-stamp-beige', ink: 'text-(--ds-color-night)' },\n}\nconst OBJECTS = ['lock', 'key', 'laptop', 'licenses', 'servers']\n\nexport interface StampProps {\n  /** One or two words at the top. */\n  title: string\n  /** A short sentence at the bottom. */\n  text?: string\n  /** The drawing: an object, a wave or your own parts. */\n  art?: ThreadArtKind | ThreadPart[]\n  /** blue, cream, ink or beige. */\n  tone?: StampTone\n  /** How far it leans, in degrees. It straightens under the pointer. */\n  lean?: number\n  /** Hold the drawing still. */\n  still?: boolean\n  className?: string\n}\n\nexport function Stamp({ title, text, art = 'lock', tone = 'blue', lean = 0, still, className }: StampProps) {\n  const t = TONES[tone] ?? TONES.blue\n  const object = typeof art !== 'string' || OBJECTS.includes(art)\n  return (\n    <>\n      <style href=\"ds-stamp\" precedence=\"ds\">{css}</style>\n      <article data-ds=\"stamp\" data-thread-area=\"\" className={cn('ds-stamp relative aspect-[428/548] w-full', t.ink, className)} style={{ '--lean': `${lean}deg` } as CSSProperties}>\n        <div className=\"ds-stamp-card absolute inset-0\">\n          <span className=\"ds-stamp-sheet absolute inset-0\" aria-hidden=\"true\"><span className={cn('absolute inset-0 stamp-edge', t.sheet)} /></span>\n          <div className={cn('absolute overflow-hidden', object ? 'inset-x-1 top-14 bottom-17' : 'inset-1')}><ThreadArt art={art} still={still} className={t.paper} /></div>\n          <h3 className=\"absolute inset-x-6 top-6 type-heading-4\">{title}</h3>\n          {text && <p className=\"absolute right-8 bottom-6 left-6 type-ui text-balance\">{text}</p>}\n        </div>\n      </article>\n    </>\n  )\n}\n\nexport default Stamp\n\nconst css = `\n.ds-stamp-card { rotate: var(--lean, 0deg); transition: translate var(--ds-duration-lift) var(--ds-easing-out), rotate var(--ds-duration-lift) var(--ds-easing-out); }\n.ds-stamp-sheet { filter: drop-shadow(0 1px 1px var(--ds-color-stamp-shade)) drop-shadow(0 6px 12px var(--ds-color-stamp-shade)); }\n@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .ds-stamp:hover .ds-stamp-card { rotate: 0deg; translate: 0 -12px; } }\n`\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Tones",
+      "label": "Tones",
+      "center": true,
+      "half": false,
+      "path": "react/examples/stamp/Tones.tsx",
+      "content": "import { Stamp } from '@/react/components/visuals/Stamp'\n\nexport default function Tones() {\n  return (\n    <div className=\"grid w-220 max-w-full grid-cols-4 gap-6 max-md:grid-cols-2\">\n      <Stamp title=\"IT security\" text=\"Renews certificates before they expire.\" art=\"lock\" tone=\"blue\" />\n      <Stamp title=\"Access\" text=\"Lets people back in, day or night.\" art=\"key\" tone=\"cream\" />\n      <Stamp title=\"Devices\" text=\"Sets up laptops before day one.\" art=\"laptop\" tone=\"ink\" />\n      <Stamp title=\"Licenses\" text=\"Frees the seats nobody uses.\" art=\"licenses\" tone=\"beige\" />\n    </div>\n  )\n}\n",
+      "requires": [
+        "thread-art"
+      ],
+      "packages": []
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/visuals/Stamp.tsx",
+          "content": "import type { CSSProperties } from 'react'\nimport type { ThreadArtKind } from '@/lib/thread-art'\nimport type { ThreadPart } from '@/lib/threads'\nimport { ThreadArt } from '@/react/components/visuals/ThreadArt'\nimport { cn } from '@/react/lib/cn'\n\nexport type StampTone = 'blue' | 'cream' | 'ink' | 'beige'\n\nconst TONES: Record<StampTone, { sheet: string; paper: string; ink: string }> = {\n  blue: { sheet: 'bg-stamp-blue', paper: 'paper-stamp-blue', ink: 'text-(--ds-color-white)' },\n  cream: { sheet: 'bg-stamp-cream', paper: 'paper-stamp-cream', ink: 'text-(--ds-color-night)' },\n  ink: { sheet: 'bg-stamp-ink', paper: 'paper-stamp-ink', ink: 'text-(--ds-color-white)' },\n  beige: { sheet: 'bg-stamp-beige', paper: 'paper-stamp-beige', ink: 'text-(--ds-color-night)' },\n}\nconst OBJECTS = ['lock', 'key', 'laptop', 'licenses', 'servers']\n\nexport interface StampProps {\n  /** One or two words at the top. */\n  title: string\n  /** A short sentence at the bottom. */\n  text?: string\n  /** The drawing: an object, a wave or your own parts. */\n  art?: ThreadArtKind | ThreadPart[]\n  /** blue, cream, ink or beige. */\n  tone?: StampTone\n  /** How far it leans, in degrees. It straightens under the pointer. */\n  lean?: number\n  /** Hold the drawing still. */\n  still?: boolean\n  className?: string\n}\n\nexport function Stamp({ title, text, art = 'lock', tone = 'blue', lean = 0, still, className }: StampProps) {\n  const t = TONES[tone] ?? TONES.blue\n  const object = typeof art !== 'string' || OBJECTS.includes(art)\n  return (\n    <>\n      <style href=\"ds-stamp\" precedence=\"ds\">{css}</style>\n      <article data-ds=\"stamp\" data-thread-area=\"\" className={cn('ds-stamp relative aspect-[428/548] w-full', t.ink, className)} style={{ '--lean': `${lean}deg` } as CSSProperties}>\n        <div className=\"ds-stamp-card absolute inset-0\">\n          <span className=\"ds-stamp-sheet absolute inset-0\" aria-hidden=\"true\"><span className={cn('absolute inset-0 stamp-edge', t.sheet)} /></span>\n          <div className={cn('absolute overflow-hidden', object ? 'inset-x-1 top-14 bottom-17' : 'inset-1')}><ThreadArt art={art} still={still} className={t.paper} /></div>\n          <h3 className=\"absolute inset-x-6 top-6 type-heading-4\">{title}</h3>\n          {text && <p className=\"absolute right-8 bottom-6 left-6 type-ui text-balance\">{text}</p>}\n        </div>\n      </article>\n    </>\n  )\n}\n\nexport default Stamp\n\nconst css = `\n.ds-stamp-card { rotate: var(--lean, 0deg); transition: translate var(--ds-duration-lift) var(--ds-easing-out), rotate var(--ds-duration-lift) var(--ds-easing-out); }\n.ds-stamp-sheet { filter: drop-shadow(0 1px 1px var(--ds-color-stamp-shade)) drop-shadow(0 6px 12px var(--ds-color-stamp-shade)); }\n@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .ds-stamp:hover .ds-stamp-card { rotate: 0deg; translate: 0 -12px; } }\n`\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "thread-art"
+      ],
+      "api": {
+        "components": [
+          {
+            "name": "Stamp",
+            "file": "react/components/visuals/Stamp.tsx",
+            "props": [
+              {
+                "name": "title",
+                "type": "string",
+                "required": true,
+                "description": "One or two words at the top."
+              },
+              {
+                "name": "text",
+                "type": "string",
+                "required": false,
+                "description": "A short sentence at the bottom."
+              },
+              {
+                "name": "art",
+                "type": "ThreadArtKind | ThreadPart[]",
+                "required": false,
+                "default": "'lock'",
+                "description": "The drawing: an object, a wave or your own parts."
+              },
+              {
+                "name": "tone",
+                "type": "StampTone",
+                "required": false,
+                "default": "'blue'",
+                "description": "blue, cream, ink or beige."
+              },
+              {
+                "name": "lean",
+                "type": "number",
+                "required": false,
+                "default": "0",
+                "description": "How far it leans, in degrees. It straightens under the pointer."
+              },
+              {
+                "name": "still",
+                "type": "boolean",
+                "required": false,
+                "description": "Hold the drawing still."
+              },
+              {
+                "name": "className",
+                "type": "string",
+                "required": false
+              }
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Tones",
+          "label": "Tones",
+          "center": true,
+          "half": false,
+          "path": "react/examples/stamp/Tones.tsx",
+          "content": "import { Stamp } from '@/react/components/visuals/Stamp'\n\nexport default function Tones() {\n  return (\n    <div className=\"grid w-220 max-w-full grid-cols-4 gap-6 max-md:grid-cols-2\">\n      <Stamp title=\"IT security\" text=\"Renews certificates before they expire.\" art=\"lock\" tone=\"blue\" />\n      <Stamp title=\"Access\" text=\"Lets people back in, day or night.\" art=\"key\" tone=\"cream\" />\n      <Stamp title=\"Devices\" text=\"Sets up laptops before day one.\" art=\"laptop\" tone=\"ink\" />\n      <Stamp title=\"Licenses\" text=\"Frees the seats nobody uses.\" art=\"licenses\" tone=\"beige\" />\n    </div>\n  )\n}\n",
+          "registryDependencies": [
+            "thread-art"
+          ],
+          "dependencies": []
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/visuals/stamp.ts",
+          "content": "import { html, nothing } from 'lit'\nimport { DsElement, define, HostLayoutController } from '@/elements/lib/element'\nimport type { ThreadArtKind } from '@/lib/thread-art'\nimport type { ThreadPart } from '@/lib/threads'\nimport '@/elements/components/visuals/thread-art'\nimport styles from 'virtual:tw'\n\nexport type StampTone = 'blue' | 'cream' | 'ink' | 'beige'\n\nconst TONES: Record<StampTone, { sheet: string; paper: string; ink: string }> = {\n\tblue: { sheet: 'bg-stamp-blue', paper: 'paper-stamp-blue', ink: 'text-(--ds-color-white)' },\n\tcream: { sheet: 'bg-stamp-cream', paper: 'paper-stamp-cream', ink: 'text-(--ds-color-night)' },\n\tink: { sheet: 'bg-stamp-ink', paper: 'paper-stamp-ink', ink: 'text-(--ds-color-white)' },\n\tbeige: { sheet: 'bg-stamp-beige', paper: 'paper-stamp-beige', ink: 'text-(--ds-color-night)' },\n}\nconst OBJECTS = ['lock', 'key', 'laptop', 'licenses', 'servers']\n\n/**\n * @summary A perforated stamp: a title, a drawing in fine lines and a short sentence.\n */\nexport class Stamp extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tprotected readonly layout = new HostLayoutController(this, () => this.renderRoot.querySelector<HTMLElement>('[data-ds=\"stamp\"]'))\n\tstatic properties = { heading: {}, text: {}, art: {}, parts: { type: Array }, tone: { reflect: true }, lean: { type: Number }, still: { type: Boolean } }\n\t/** One or two words at the top (React's `title`). */\n\theading = ''\n\t/** A short sentence at the bottom. */\n\ttext?: string\n\t/** The drawing: an object or a wave. */\n\tart: ThreadArtKind = 'lock'\n\t/** Your own object in place of `art`. */\n\tparts?: ThreadPart[]\n\t/** blue, cream, ink or beige. */\n\ttone: StampTone = 'blue'\n\t/** How far it leans, in degrees. It straightens under the pointer. */\n\tlean = 0\n\t/** Hold the drawing still. */\n\tstill = false\n\n\trender() {\n\t\tconst t = TONES[this.tone] ?? TONES.blue\n\t\tconst object = !!this.parts?.length || OBJECTS.includes(this.art)\n\t\treturn html`<article data-ds=\"stamp\" data-thread-area=\"\" class=${`ds-stamp relative aspect-[428/548] w-full ${t.ink}`} style=${`--lean: ${this.lean}deg`}>\n\t\t\t<div class=\"ds-stamp-card absolute inset-0\">\n\t\t\t\t<span class=\"ds-stamp-sheet absolute inset-0\" aria-hidden=\"true\"><span class=${`absolute inset-0 stamp-edge ${t.sheet}`}></span></span>\n\t\t\t\t<div class=${`absolute overflow-hidden ${object ? 'inset-x-1 top-14 bottom-17' : 'inset-1'}`}><init-thread-art art=${this.art} .parts=${this.parts} ?still=${this.still} class=${t.paper}></init-thread-art></div>\n\t\t\t\t<h3 class=\"absolute inset-x-6 top-6 type-heading-4\">${this.heading}</h3>\n\t\t\t\t${this.text ? html`<p class=\"absolute right-8 bottom-6 left-6 type-ui text-balance\">${this.text}</p>` : nothing}\n\t\t\t</div>\n\t\t</article>`\n\t}\n}\n\ndefine('stamp', Stamp)\n"
+        },
+        {
+          "path": "elements/components/visuals/stamp.css",
+          "content": ".ds-stamp-card { rotate: var(--lean, 0deg); transition: translate var(--ds-duration-lift) var(--ds-easing-out), rotate var(--ds-duration-lift) var(--ds-easing-out); }\n.ds-stamp-sheet { filter: drop-shadow(0 1px 1px var(--ds-color-stamp-shade)) drop-shadow(0 6px 12px var(--ds-color-stamp-shade)); }\n@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .ds-stamp:hover .ds-stamp-card { rotate: 0deg; translate: 0 -12px; } }\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/stamp.js",
+        "elements/thread-art.js"
+      ],
+      "tag": "init-stamp",
+      "tags": [
+        "init-stamp"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "thread-art"
+      ],
+      "api": {
+        "elements": [
+          {
+            "tag": "init-stamp",
+            "name": "Stamp",
+            "module": "elements/stamp.js",
+            "description": "A perforated stamp: a title, a drawing in fine lines and a short sentence.",
+            "attributes": [
+              {
+                "name": "heading",
+                "field": "heading",
+                "type": "string",
+                "default": "''",
+                "description": "One or two words at the top (React's `title`)."
+              },
+              {
+                "name": "text",
+                "field": "text",
+                "type": "string | undefined",
+                "description": "A short sentence at the bottom."
+              },
+              {
+                "name": "art",
+                "field": "art",
+                "type": "ThreadArtKind",
+                "default": "'lock'",
+                "description": "The drawing: an object or a wave."
+              },
+              {
+                "name": "parts",
+                "field": "parts",
+                "type": "ThreadPart[] | undefined",
+                "description": "Your own object in place of `art`."
+              },
+              {
+                "name": "tone",
+                "field": "tone",
+                "type": "StampTone",
+                "default": "'blue'",
+                "description": "blue, cream, ink or beige."
+              },
+              {
+                "name": "lean",
+                "field": "lean",
+                "type": "number",
+                "default": "0",
+                "description": "How far it leans, in degrees. It straightens under the pointer."
+              },
+              {
+                "name": "still",
+                "field": "still",
+                "type": "boolean",
+                "default": "false",
+                "description": "Hold the drawing still."
+              }
+            ],
+            "properties": [
+              {
+                "name": "heading",
+                "type": "string",
+                "default": "''",
+                "description": "One or two words at the top (React's `title`).",
+                "attribute": "heading"
+              },
+              {
+                "name": "text",
+                "type": "string | undefined",
+                "description": "A short sentence at the bottom.",
+                "attribute": "text"
+              },
+              {
+                "name": "art",
+                "type": "ThreadArtKind",
+                "default": "'lock'",
+                "description": "The drawing: an object or a wave.",
+                "attribute": "art"
+              },
+              {
+                "name": "parts",
+                "type": "ThreadPart[] | undefined",
+                "description": "Your own object in place of `art`.",
+                "attribute": "parts"
+              },
+              {
+                "name": "tone",
+                "type": "StampTone",
+                "default": "'blue'",
+                "description": "blue, cream, ink or beige.",
+                "attribute": "tone"
+              },
+              {
+                "name": "lean",
+                "type": "number",
+                "default": "0",
+                "description": "How far it leans, in degrees. It straightens under the pointer.",
+                "attribute": "lean"
+              },
+              {
+                "name": "still",
+                "type": "boolean",
+                "default": "false",
+                "description": "Hold the drawing still.",
+                "attribute": "still"
+              }
+            ],
+            "events": [],
+            "slots": [],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Tones",
+          "label": "Tones",
+          "center": true,
+          "half": false,
+          "path": "elements/examples/stamp/Tones.html",
+          "content": "<div class=\"grid w-220 max-w-full grid-cols-4 gap-6 max-md:grid-cols-2\">\n  <init-stamp heading=\"IT security\" text=\"Renews certificates before they expire.\" art=\"lock\" tone=\"blue\"></init-stamp>\n  <init-stamp heading=\"Access\" text=\"Lets people back in, day or night.\" art=\"key\" tone=\"cream\"></init-stamp>\n  <init-stamp heading=\"Devices\" text=\"Sets up laptops before day one.\" art=\"laptop\" tone=\"ink\"></init-stamp>\n  <init-stamp heading=\"Licenses\" text=\"Frees the seats nobody uses.\" art=\"licenses\" tone=\"beige\"></init-stamp>\n</div>\n"
+        }
+      ]
+    }
+  }
+}

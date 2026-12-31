@@ -1,0 +1,224 @@
+{
+  "name": "selection-bar",
+  "title": "Selection bar",
+  "type": "registry:ui",
+  "group": "product",
+  "surface": "product",
+  "description": "The bar that floats over the bottom of a list while rows are selected.",
+  "use_for": "Acting on several rows at once: change, assign, clear. Place it last in a relative box around the list.",
+  "never": [
+    "A bar that pushes the list down: rows stay where they are",
+    "More than four buttons"
+  ],
+  "source": "The Init app: the bar over the ticket list (44px high, raised glass, 12px from the bottom).",
+  "body": "",
+  "requires": [
+    "button"
+  ],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "react/components/product/SelectionBar.tsx",
+      "content": "import type { ReactNode } from 'react'\nimport { Button } from '@/react/components/ui/Button'\nimport { cn } from '@/react/lib/cn'\n\nexport interface SelectionBarProps {\n  /** How many rows are selected. At 0 there is no bar. */\n  count: number\n  /** What the group of buttons is for, for assistive tech. */\n  label?: string\n  /** The words of the last button. */\n  clear?: string\n  onClear?: () => void\n  /** Small secondary buttons: what to do with the selected rows. */\n  children?: ReactNode\n  className?: string\n}\n\nexport function SelectionBar({ count, label = 'Actions for the selected rows', clear = 'Clear selection', onClear, children, className }: SelectionBarProps) {\n  if (!count) return null\n  return (\n    <div data-ds=\"selection-bar\" className={cn('pointer-events-none absolute inset-x-0 bottom-3 z-30 flex justify-center px-3', className)}>\n      <div className=\"pointer-events-auto relative plate-float rim-edge-float paper-surface-overlay flex max-w-full py-1 pr-1 pl-3 text-fg\">\n        <div role=\"group\" aria-label={label} className=\"flex min-w-0 items-center gap-2 overflow-x-auto p-1 fade-x\" style={{ scrollbarWidth: 'none' }}>\n          <span role=\"status\" className=\"mr-1 shrink-0 type-ui-strong whitespace-nowrap text-fg-muted tabular-nums\">{count} selected</span>\n          {children}\n          <Button size=\"sm\" variant=\"ghost\" onClick={onClear}>{clear}</Button>\n        </div>\n      </div>\n    </div>\n  )\n}\n\nexport default SelectionBar\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Tickets",
+      "label": "Two rows selected",
+      "center": false,
+      "half": false,
+      "bleed": true,
+      "path": "react/examples/selection-bar/Tickets.tsx",
+      "content": "import { SelectionBar } from '@/react/components/product/SelectionBar'\nimport { Button } from '@/react/components/ui/Button'\n\nexport default function Tickets() {\n  return (\n    <div className=\"relative h-40\">\n      <SelectionBar count={2} label=\"Actions for the selected tickets\">\n        <Button size=\"sm\" variant=\"secondary\">Change status</Button>\n        <Button size=\"sm\" variant=\"secondary\">Assign</Button>\n        <Button size=\"sm\" variant=\"secondary\">Change priority</Button>\n      </SelectionBar>\n    </div>\n  )\n}\n",
+      "requires": [
+        "button"
+      ],
+      "packages": []
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/product/SelectionBar.tsx",
+          "content": "import type { ReactNode } from 'react'\nimport { Button } from '@/react/components/ui/Button'\nimport { cn } from '@/react/lib/cn'\n\nexport interface SelectionBarProps {\n  /** How many rows are selected. At 0 there is no bar. */\n  count: number\n  /** What the group of buttons is for, for assistive tech. */\n  label?: string\n  /** The words of the last button. */\n  clear?: string\n  onClear?: () => void\n  /** Small secondary buttons: what to do with the selected rows. */\n  children?: ReactNode\n  className?: string\n}\n\nexport function SelectionBar({ count, label = 'Actions for the selected rows', clear = 'Clear selection', onClear, children, className }: SelectionBarProps) {\n  if (!count) return null\n  return (\n    <div data-ds=\"selection-bar\" className={cn('pointer-events-none absolute inset-x-0 bottom-3 z-30 flex justify-center px-3', className)}>\n      <div className=\"pointer-events-auto relative plate-float rim-edge-float paper-surface-overlay flex max-w-full py-1 pr-1 pl-3 text-fg\">\n        <div role=\"group\" aria-label={label} className=\"flex min-w-0 items-center gap-2 overflow-x-auto p-1 fade-x\" style={{ scrollbarWidth: 'none' }}>\n          <span role=\"status\" className=\"mr-1 shrink-0 type-ui-strong whitespace-nowrap text-fg-muted tabular-nums\">{count} selected</span>\n          {children}\n          <Button size=\"sm\" variant=\"ghost\" onClick={onClear}>{clear}</Button>\n        </div>\n      </div>\n    </div>\n  )\n}\n\nexport default SelectionBar\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "button"
+      ],
+      "api": {
+        "components": [
+          {
+            "name": "SelectionBar",
+            "file": "react/components/product/SelectionBar.tsx",
+            "props": [
+              {
+                "name": "count",
+                "type": "number",
+                "required": true,
+                "description": "How many rows are selected. At 0 there is no bar."
+              },
+              {
+                "name": "label",
+                "type": "string",
+                "required": false,
+                "default": "'Actions for the selected rows'",
+                "description": "What the group of buttons is for, for assistive tech."
+              },
+              {
+                "name": "clear",
+                "type": "string",
+                "required": false,
+                "default": "'Clear selection'",
+                "description": "The words of the last button."
+              },
+              {
+                "name": "onClear",
+                "type": "() => void",
+                "required": false
+              },
+              {
+                "name": "children",
+                "type": "ReactNode",
+                "required": false,
+                "description": "Small secondary buttons: what to do with the selected rows."
+              },
+              {
+                "name": "className",
+                "type": "string",
+                "required": false
+              }
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Tickets",
+          "label": "Two rows selected",
+          "center": false,
+          "half": false,
+          "bleed": true,
+          "path": "react/examples/selection-bar/Tickets.tsx",
+          "content": "import { SelectionBar } from '@/react/components/product/SelectionBar'\nimport { Button } from '@/react/components/ui/Button'\n\nexport default function Tickets() {\n  return (\n    <div className=\"relative h-40\">\n      <SelectionBar count={2} label=\"Actions for the selected tickets\">\n        <Button size=\"sm\" variant=\"secondary\">Change status</Button>\n        <Button size=\"sm\" variant=\"secondary\">Assign</Button>\n        <Button size=\"sm\" variant=\"secondary\">Change priority</Button>\n      </SelectionBar>\n    </div>\n  )\n}\n",
+          "registryDependencies": [
+            "button"
+          ],
+          "dependencies": []
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/product/selection-bar.ts",
+          "content": "import { html, nothing } from 'lit'\nimport { DsElement, define, HostLayoutController } from '@/elements/lib/element'\nimport '@/elements/components/ui/button'\nimport styles from 'virtual:tw'\n\n/**\n * @summary The bar that floats over the bottom of a list while rows are selected.\n * @slot - Small secondary buttons: what to do with the selected rows.\n * @fires clear - On the last button.\n */\nexport class SelectionBar extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tprotected readonly layout = new HostLayoutController(this, () => this.renderRoot.querySelector<HTMLElement>('[data-ds=\"selection-bar\"]'))\n\tstatic properties = { count: { type: Number }, label: {}, clear: {} }\n\t/** How many rows are selected. At 0 there is no bar. */\n\tcount = 0\n\t/** What the group of buttons is for, for assistive tech. */\n\tlabel = 'Actions for the selected rows'\n\t/** The words of the last button. */\n\tclear = 'Clear selection'\n\n\trender() {\n\t\tif (!this.count) return nothing\n\t\treturn html`<div data-ds=\"selection-bar\" class=\"pointer-events-none absolute inset-x-0 bottom-3 z-30 flex justify-center px-3\">\n\t\t\t<div class=\"pointer-events-auto relative plate-float rim-edge-float paper-surface-overlay flex max-w-full py-1 pr-1 pl-3 text-fg\">\n\t\t\t\t<div role=\"group\" aria-label=${this.label} class=\"flex min-w-0 items-center gap-2 overflow-x-auto p-1 fade-x\" style=\"scrollbar-width: none\">\n\t\t\t\t\t<span role=\"status\" class=\"mr-1 shrink-0 type-ui-strong whitespace-nowrap text-fg-muted tabular-nums\">${this.count} selected</span>\n\t\t\t\t\t<slot></slot>\n\t\t\t\t\t<init-button size=\"sm\" variant=\"ghost\" @click=${() => this.dispatchEvent(new CustomEvent('clear', { bubbles: true, composed: true }))}>${this.clear}</init-button>\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t</div>`\n\t}\n}\n\ndefine('selection-bar', SelectionBar)\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/selection-bar.js",
+        "elements/button.js"
+      ],
+      "tag": "init-selection-bar",
+      "tags": [
+        "init-selection-bar"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "button"
+      ],
+      "api": {
+        "elements": [
+          {
+            "tag": "init-selection-bar",
+            "name": "SelectionBar",
+            "module": "elements/selection-bar.js",
+            "description": "The bar that floats over the bottom of a list while rows are selected.",
+            "attributes": [
+              {
+                "name": "count",
+                "field": "count",
+                "type": "number",
+                "default": "0",
+                "description": "How many rows are selected. At 0 there is no bar."
+              },
+              {
+                "name": "label",
+                "field": "label",
+                "type": "string",
+                "default": "'Actions for the selected rows'",
+                "description": "What the group of buttons is for, for assistive tech."
+              },
+              {
+                "name": "clear",
+                "field": "clear",
+                "type": "string",
+                "default": "'Clear selection'",
+                "description": "The words of the last button."
+              }
+            ],
+            "properties": [
+              {
+                "name": "count",
+                "type": "number",
+                "default": "0",
+                "description": "How many rows are selected. At 0 there is no bar.",
+                "attribute": "count"
+              },
+              {
+                "name": "label",
+                "type": "string",
+                "default": "'Actions for the selected rows'",
+                "description": "What the group of buttons is for, for assistive tech.",
+                "attribute": "label"
+              },
+              {
+                "name": "clear",
+                "type": "string",
+                "default": "'Clear selection'",
+                "description": "The words of the last button.",
+                "attribute": "clear"
+              }
+            ],
+            "events": [
+              {
+                "name": "clear",
+                "description": "On the last button."
+              }
+            ],
+            "slots": [
+              {
+                "name": "",
+                "description": "Small secondary buttons: what to do with the selected rows."
+              }
+            ],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Tickets",
+          "label": "Two rows selected",
+          "center": false,
+          "half": false,
+          "bleed": true,
+          "path": "elements/examples/selection-bar/Tickets.html",
+          "content": "<div class=\"relative h-40\">\n  <init-selection-bar count=\"2\" label=\"Actions for the selected tickets\">\n    <init-button size=\"sm\" variant=\"secondary\">Change status</init-button>\n    <init-button size=\"sm\" variant=\"secondary\">Assign</init-button>\n    <init-button size=\"sm\" variant=\"secondary\">Change priority</init-button>\n  </init-selection-bar>\n</div>\n"
+        }
+      ]
+    }
+  }
+}

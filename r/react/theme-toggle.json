@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-toggle",
+  "type": "registry:ui",
+  "title": "Theme toggle",
+  "description": "The button that switches the site between light and dark.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/site/ThemeToggle.tsx",
+      "type": "registry:ui",
+      "content": "'use client'\nimport { useEffect, useState } from 'react'\nimport { flipTheme, THEME_BUTTON, THEME_FACE, THEME_MOON, THEME_SUN, watchTheme, type ThemeMode } from '@/lib/theme-mode'\nimport { cn } from '@/lib/cn'\n\nexport interface ThemeToggleProps {\n  className?: string\n}\n\nexport function ThemeToggle({ className }: ThemeToggleProps) {\n  const [theme, setTheme] = useState<ThemeMode | null>(null)\n  useEffect(() => watchTheme(setTheme), [])\n  return (\n    <button data-ds=\"theme-toggle\" type=\"button\" aria-label={theme ? `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode` : 'Switch between light and dark mode'} className={cn(THEME_BUTTON, className)} onClick={(event) => flipTheme(event.detail > 0)}>\n      <span className={THEME_FACE}>\n        <svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1.25\" strokeLinecap=\"round\" strokeLinejoin=\"round\" aria-hidden=\"true\">\n          <path className=\"hidden [[data-theme=dark]_&]:block\" d={THEME_SUN} />\n          <path className=\"[[data-theme=dark]_&]:hidden\" d={THEME_MOON} />\n        </svg>\n      </span>\n    </button>\n  )\n}\n\nexport default ThemeToggle\n"
+    },
+    {
+      "path": "lib/theme-mode.ts",
+      "type": "registry:lib",
+      "content": "export type ThemeMode = 'light' | 'dark'\n\nexport const THEME_KEY = 'init-theme'\n\nexport const THEME_SCRIPT = `(function(){var v=null;try{v=localStorage.getItem(\"${THEME_KEY}\")}catch(e){}if(v!==\"light\"&&v!==\"dark\")v=matchMedia(\"(prefers-color-scheme: light)\").matches?\"light\":\"dark\";document.documentElement.setAttribute(\"data-theme\",v)})()`\n\nlet picked: ThemeMode | null = null\nconst mode = (v: string | null): ThemeMode | null => (v === 'light' || v === 'dark' ? v : null)\nconst light = () => matchMedia('(prefers-color-scheme: light)')\nconst usual = (): ThemeMode => (light().matches ? 'light' : 'dark')\n\nfunction kept(): ThemeMode | null {\n\ttry {\n\t\treturn mode(localStorage.getItem(THEME_KEY))\n\t} catch {\n\t\treturn picked\n\t}\n}\n\nfunction apply() {\n\tconst next = kept() ?? usual()\n\tif (themeNow() === next) return\n\tdocument.documentElement.dataset.theme = next\n}\n\nfunction fade() {\n\tif (!document.startViewTransition || document.hidden) return apply()\n\tdocument.startViewTransition(apply).ready.catch(() => {})\n}\n\nexport const themeNow = (): ThemeMode => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light')\n\nexport function flipTheme(smooth: boolean) {\n\tconst next: ThemeMode = themeNow() === 'dark' ? 'light' : 'dark'\n\tpicked = next === usual() ? null : next\n\ttry {\n\t\tif (picked) localStorage.setItem(THEME_KEY, picked)\n\t\telse localStorage.removeItem(THEME_KEY)\n\t} catch {}\n\tif (smooth) fade()\n\telse apply()\n}\n\nexport function watchTheme(changed: (theme: ThemeMode) => void): () => void {\n\tconst system = light()\n\tconst onStorage = (event: StorageEvent) => {\n\t\tif (event.key === THEME_KEY || event.key === null) apply()\n\t}\n\tconst onShow = (event: PageTransitionEvent) => {\n\t\tif (event.persisted) apply()\n\t}\n\tconst seen = new MutationObserver(() => changed(themeNow()))\n\tseen.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })\n\tsystem.addEventListener('change', fade)\n\taddEventListener('storage', onStorage)\n\taddEventListener('pageshow', onShow)\n\tchanged(themeNow())\n\treturn () => {\n\t\tseen.disconnect()\n\t\tsystem.removeEventListener('change', fade)\n\t\tremoveEventListener('storage', onStorage)\n\t\tremoveEventListener('pageshow', onShow)\n\t}\n}\n\nexport const THEME_SUN = 'M8 5.5a2.5 2.5 0 1 1 0 5a2.5 2.5 0 0 1 0-5ZM8 2.25v1.25M8 12.5v1.25M2.25 8H3.5M12.5 8h1.25M3.93 3.93l.89.89M11.18 11.18l.89.89M3.93 12.07l.89-.89M11.18 4.82l.89-.89'\nexport const THEME_MOON = 'M12.75 9.7A5.25 5.25 0 0 1 6.3 3.25 5.25 5.25 0 1 0 12.75 9.7Z'\nexport const THEME_BUTTON = 'group/theme grid size-control-touch shrink-0 cursor-pointer place-items-center text-fg outline-none noscript:hidden'\nexport const THEME_FACE = 'grid size-6 place-items-center notch-check bg-action-glass transition-[background-color,scale] duration-160 ease-out group-hover/theme:bg-action-glass-hover group-active/theme:scale-95 group-focus-visible/theme:outline-2 group-focus-visible/theme:outline-edge-focus motion-reduce:group-active/theme:scale-100'\n"
+    },
+    {
+      "path": "lib/cn.ts",
+      "type": "registry:lib",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ]
+}

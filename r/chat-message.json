@@ -1,0 +1,233 @@
+{
+  "name": "chat-message",
+  "title": "Chat message",
+  "type": "registry:ui",
+  "group": "product",
+  "surface": "product",
+  "description": "One message in a chat with Init.",
+  "use_for": "A chat in the app, or a picture of one on the site.",
+  "never": [
+    "Bubbles with tails",
+    "Init's mark on a person's message"
+  ],
+  "source": "The Init app: the open chat.",
+  "body": "",
+  "requires": [
+    "avatar",
+    "logo"
+  ],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "react/components/product/ChatMessage.tsx",
+      "content": "import type { ReactNode } from 'react'\nimport { Avatar } from '@/react/components/ui/Avatar'\nimport { Logo } from '@/react/components/visuals/Logo'\nimport { cn } from '@/react/lib/cn'\n\nexport interface ChatMessageProps {\n  /** init or person. A person's message sits on a soft fill. */\n  from?: 'init' | 'person'\n  /** Who wrote it. */\n  name?: string\n  time?: string\n  /** Init is still writing: its mark moves. */\n  writing?: boolean\n  /** The message, and buttons or a card under it. */\n  children?: ReactNode\n  className?: string\n}\n\nexport function ChatMessage({ from = 'init', name, time, writing = false, children, className }: ChatMessageProps) {\n  const init = from === 'init'\n  return (\n    <article data-ds=\"chat-message\" className={cn('flex w-full items-start gap-3 text-fg', className)}>\n      {init ? <Logo variant=\"mark\" height={24} label=\"\" loop={writing ? 'typing' : undefined} /> : <Avatar name={name} size=\"sm\" />}\n      <div className=\"flex min-w-0 flex-1 flex-col gap-1\">\n        <p className=\"flex h-6 items-center gap-2\"><span className=\"type-ui-strong\">{name ?? 'Init'}</span>{time && <time className=\"type-caption text-fg-muted\">{time}</time>}</p>\n        <div className={cn('flex flex-col items-start gap-3 type-body text-fg', !init && 'rounded-container rounded-tl-check bg-surface-subtle px-3 py-2')}>{writing && !children ? <span role=\"status\" className=\"text-fg-muted\">Writing…</span> : children}</div>\n      </div>\n    </article>\n  )\n}\n\nexport default ChatMessage\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Chat",
+      "label": "A short chat",
+      "center": true,
+      "half": false,
+      "path": "react/examples/chat-message/Chat.tsx",
+      "content": "import { ChatMessage } from '@/react/components/product/ChatMessage'\nimport { Button } from '@/react/components/ui/Button'\n\nexport default function Chat() {\n  return (\n    <div className=\"flex w-120 max-w-full flex-col gap-6\">\n      <ChatMessage from=\"person\" name=\"Sam Lee\" time=\"10:12\">Can you buy 20 more design seats for the new team?</ChatMessage>\n      <ChatMessage time=\"10:13\"><p>We’re still paying for 23 seats assigned to people who’ve left. Want me to use those first?</p><Button size=\"sm\">Yes, please.</Button></ChatMessage>\n      <ChatMessage writing />\n    </div>\n  )\n}\n",
+      "requires": [
+        "avatar",
+        "button",
+        "logo"
+      ],
+      "packages": []
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/product/ChatMessage.tsx",
+          "content": "import type { ReactNode } from 'react'\nimport { Avatar } from '@/react/components/ui/Avatar'\nimport { Logo } from '@/react/components/visuals/Logo'\nimport { cn } from '@/react/lib/cn'\n\nexport interface ChatMessageProps {\n  /** init or person. A person's message sits on a soft fill. */\n  from?: 'init' | 'person'\n  /** Who wrote it. */\n  name?: string\n  time?: string\n  /** Init is still writing: its mark moves. */\n  writing?: boolean\n  /** The message, and buttons or a card under it. */\n  children?: ReactNode\n  className?: string\n}\n\nexport function ChatMessage({ from = 'init', name, time, writing = false, children, className }: ChatMessageProps) {\n  const init = from === 'init'\n  return (\n    <article data-ds=\"chat-message\" className={cn('flex w-full items-start gap-3 text-fg', className)}>\n      {init ? <Logo variant=\"mark\" height={24} label=\"\" loop={writing ? 'typing' : undefined} /> : <Avatar name={name} size=\"sm\" />}\n      <div className=\"flex min-w-0 flex-1 flex-col gap-1\">\n        <p className=\"flex h-6 items-center gap-2\"><span className=\"type-ui-strong\">{name ?? 'Init'}</span>{time && <time className=\"type-caption text-fg-muted\">{time}</time>}</p>\n        <div className={cn('flex flex-col items-start gap-3 type-body text-fg', !init && 'rounded-container rounded-tl-check bg-surface-subtle px-3 py-2')}>{writing && !children ? <span role=\"status\" className=\"text-fg-muted\">Writing…</span> : children}</div>\n      </div>\n    </article>\n  )\n}\n\nexport default ChatMessage\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "avatar",
+        "logo"
+      ],
+      "api": {
+        "components": [
+          {
+            "name": "ChatMessage",
+            "file": "react/components/product/ChatMessage.tsx",
+            "props": [
+              {
+                "name": "from",
+                "type": "'init' | 'person'",
+                "required": false,
+                "default": "'init'",
+                "description": "init or person. A person's message sits on a soft fill."
+              },
+              {
+                "name": "name",
+                "type": "string",
+                "required": false,
+                "description": "Who wrote it."
+              },
+              {
+                "name": "time",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "writing",
+                "type": "boolean",
+                "required": false,
+                "default": "false",
+                "description": "Init is still writing: its mark moves."
+              },
+              {
+                "name": "children",
+                "type": "ReactNode",
+                "required": false,
+                "description": "The message, and buttons or a card under it."
+              },
+              {
+                "name": "className",
+                "type": "string",
+                "required": false
+              }
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Chat",
+          "label": "A short chat",
+          "center": true,
+          "half": false,
+          "path": "react/examples/chat-message/Chat.tsx",
+          "content": "import { ChatMessage } from '@/react/components/product/ChatMessage'\nimport { Button } from '@/react/components/ui/Button'\n\nexport default function Chat() {\n  return (\n    <div className=\"flex w-120 max-w-full flex-col gap-6\">\n      <ChatMessage from=\"person\" name=\"Sam Lee\" time=\"10:12\">Can you buy 20 more design seats for the new team?</ChatMessage>\n      <ChatMessage time=\"10:13\"><p>We’re still paying for 23 seats assigned to people who’ve left. Want me to use those first?</p><Button size=\"sm\">Yes, please.</Button></ChatMessage>\n      <ChatMessage writing />\n    </div>\n  )\n}\n",
+          "registryDependencies": [
+            "avatar",
+            "button",
+            "logo"
+          ],
+          "dependencies": []
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/product/chat-message.ts",
+          "content": "import { html, nothing } from 'lit'\nimport { ifDefined } from 'lit/directives/if-defined.js'\nimport { DsElement, define, HostLayoutController } from '@/elements/lib/element'\nimport '@/elements/components/ui/avatar'\nimport '@/elements/components/visuals/logo'\nimport styles from 'virtual:tw'\n\n/**\n * @summary One message in a chat with Init.\n * @slot - The message, and buttons or a card under it.\n */\nexport class ChatMessage extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tprotected readonly layout = new HostLayoutController(this, () => this.renderRoot.querySelector<HTMLElement>('[data-ds=\"chat-message\"]'))\n\tstatic properties = { from: {}, name: {}, time: {}, writing: { type: Boolean } }\n\t/** init or person. A person's message sits on a soft fill. */\n\tfrom: 'init' | 'person' = 'init'\n\t/** Who wrote it. */\n\tname?: string\n\ttime?: string\n\t/** Init is still writing: its mark moves. */\n\twriting = false\n\n\trender() {\n\t\tconst init = this.from === 'init'\n\t\treturn html`<article data-ds=\"chat-message\" class=\"flex w-full items-start gap-3 text-fg\">\n\t\t\t${init ? html`<init-logo variant=\"mark\" height=\"24\" aria-label=\"\" loop=${ifDefined(this.writing ? 'typing' : undefined)}></init-logo>` : html`<init-avatar name=${ifDefined(this.name)} size=\"sm\"></init-avatar>`}\n\t\t\t<div class=\"flex min-w-0 flex-1 flex-col gap-1\">\n\t\t\t\t<p class=\"flex h-6 items-center gap-2\"><span class=\"type-ui-strong\">${this.name ?? 'Init'}</span>${this.time ? html`<time class=\"type-caption text-fg-muted\">${this.time}</time>` : nothing}</p>\n\t\t\t\t<div class=${`flex flex-col items-start gap-3 type-body text-fg ${init ? '' : 'rounded-container rounded-tl-check bg-surface-subtle px-3 py-2'}`}>${this.writing && !this.hasSlot('') ? html`<span role=\"status\" class=\"text-fg-muted\">Writing…</span>` : html`<slot></slot>`}</div>\n\t\t\t</div>\n\t\t</article>`\n\t}\n}\n\ndefine('chat-message', ChatMessage)\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/chat-message.js",
+        "elements/avatar.js",
+        "elements/logo.js",
+        "elements/button.js"
+      ],
+      "tag": "init-chat-message",
+      "tags": [
+        "init-chat-message"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "avatar",
+        "logo"
+      ],
+      "api": {
+        "elements": [
+          {
+            "tag": "init-chat-message",
+            "name": "ChatMessage",
+            "module": "elements/chat-message.js",
+            "description": "One message in a chat with Init.",
+            "attributes": [
+              {
+                "name": "from",
+                "field": "from",
+                "type": "\"init\" | \"person\"",
+                "default": "'init'",
+                "description": "init or person. A person's message sits on a soft fill."
+              },
+              {
+                "name": "name",
+                "field": "name",
+                "type": "string | undefined",
+                "description": "Who wrote it."
+              },
+              {
+                "name": "time",
+                "field": "time",
+                "type": "string | undefined"
+              },
+              {
+                "name": "writing",
+                "field": "writing",
+                "type": "boolean",
+                "default": "false",
+                "description": "Init is still writing: its mark moves."
+              }
+            ],
+            "properties": [
+              {
+                "name": "from",
+                "type": "\"init\" | \"person\"",
+                "default": "'init'",
+                "description": "init or person. A person's message sits on a soft fill.",
+                "attribute": "from"
+              },
+              {
+                "name": "name",
+                "type": "string | undefined",
+                "description": "Who wrote it.",
+                "attribute": "name"
+              },
+              {
+                "name": "time",
+                "type": "string | undefined",
+                "attribute": "time"
+              },
+              {
+                "name": "writing",
+                "type": "boolean",
+                "default": "false",
+                "description": "Init is still writing: its mark moves.",
+                "attribute": "writing"
+              }
+            ],
+            "events": [],
+            "slots": [
+              {
+                "name": "",
+                "description": "The message, and buttons or a card under it."
+              }
+            ],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Chat",
+          "label": "A short chat",
+          "center": true,
+          "half": false,
+          "path": "elements/examples/chat-message/Chat.html",
+          "content": "<div class=\"flex w-120 max-w-full flex-col gap-6\">\n  <init-chat-message from=\"person\" name=\"Sam Lee\" time=\"10:12\">Can you buy 20 more design seats for the new team?</init-chat-message>\n  <init-chat-message time=\"10:13\"><p>We’re still paying for 23 seats assigned to people who’ve left. Want me to use those first?</p><init-button size=\"sm\">Yes, please.</init-button></init-chat-message>\n  <init-chat-message writing></init-chat-message>\n</div>\n"
+        }
+      ]
+    }
+  }
+}

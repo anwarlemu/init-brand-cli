@@ -1,0 +1,49 @@
+@layer base {
+  html {
+    background-color: var(--ds-color-surface);
+    color-scheme: light;
+    scrollbar-width: thin;
+    scrollbar-color: var(--ds-color-edge-strong) transparent;
+  }
+  html[data-theme="dark"] { color-scheme: dark; }
+  *, ::before, ::after, ::backdrop { border-color: var(--ds-color-edge); }
+  body {
+    background-color: var(--ds-color-surface);
+    color: var(--ds-color-fg);
+    font-family: var(--ds-font-text);
+    font-size: var(--ds-text-body);
+    line-height: var(--ds-text-body-leading);
+    font-variation-settings: normal;
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  :where(h1, h2, h3, h4) {
+    font-family: var(--ds-font-heading);
+    font-weight: var(--ds-font-weight-display);
+    line-height: var(--ds-text-heading-1-leading);
+    letter-spacing: var(--ds-tracking-display);
+    font-variation-settings: normal;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: var(--ds-border-focus) solid var(--ds-color-edge-focus);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--ds-color-selection);
+    color: var(--ds-color-selection-fg);
+  }
+  a,
+  button,
+  [role="button"],
+  [role="tab"] {
+    touch-action: manipulation;
+  }
+  :where([data-surface="product"]) { font-size: var(--ds-text-body); line-height: var(--ds-text-body-leading); font-variant-numeric: tabular-nums slashed-zero; }
+  @media (pointer: coarse), (max-width: 767px) {
+    input:not([type="checkbox"], [type="radio"], [type="file"]), textarea, select {
+      font-size: var(--ds-size-type-touch);
+    }
+  }
+}

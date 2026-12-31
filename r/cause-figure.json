@@ -1,0 +1,206 @@
+{
+  "name": "cause-figure",
+  "title": "Cause figure",
+  "type": "registry:ui",
+  "group": "site",
+  "surface": "website",
+  "description": "One ticket runs to Init, which finds the cause and settles the other 39.",
+  "use_for": "The Root cause section of the home page, or a page about finding causes.",
+  "never": [
+    "Other words that do not match what the drawing shows",
+    "Two on one page"
+  ],
+  "source": "init.inc: the Root cause drawing (forty tickets, 1.5px threads, 1.9 seconds, once, when it comes into view).",
+  "body": "",
+  "requires": [
+    "logo"
+  ],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "react/components/site/CauseFigure.tsx",
+      "content": "'use client'\nimport { useEffect, useRef, type CSSProperties } from 'react'\nimport { CAUSE_BANG, CAUSE_CSS, CAUSE_DRAWINGS, CAUSE_TICK, playCause, type CauseDrawing } from '@/lib/cause'\nimport { LOGO_PATHS } from '@/lib/logos'\nimport { cn } from '@/react/lib/cn'\n\nexport interface CauseFigureProps {\n  /** The words over the first ticket. */\n  start?: string\n  /** The words over what was found. */\n  end?: string\n  /** Show the end without the animation. */\n  still?: boolean\n  className?: string\n}\n\nfunction Sign({ at }: { at: string }) {\n  return <g transform={at}><path className=\"ds-cause-bang\" d={CAUSE_BANG} /><path className=\"ds-cause-tick\" d={CAUSE_TICK} /></g>\n}\n\nfunction Drawing({ of: d, className }: { of: CauseDrawing, className: string }) {\n  return (\n    <svg className={className} viewBox={d.view} aria-hidden=\"true\">\n      {['ds-cause-trace', 'ds-cause-live'].map((c) => (\n        <g key={c} className={`ds-cause-threads ${c}`}>\n          {d.threads.map((t) => <path key={t.d} d={t.d} pathLength={1} style={{ '--far': t.far } as CSSProperties} />)}\n          <path className=\"ds-cause-out\" d={d.out} pathLength={1} />\n        </g>\n      ))}\n      {d.tickets.map((t, i) => <g key={t.tile} className={i ? 'ds-cause-ticket' : 'ds-cause-ticket ds-cause-first'} style={{ '--turn': t.turn, '--far': t.far } as CSSProperties}><g className=\"ds-cause-pop\"><path className=\"ds-cause-tile\" d={t.tile} /><Sign at={t.at} /></g></g>)}\n      <svg x={d.mark.x} y={d.mark.y} width={d.mark.size} height={d.mark.size} viewBox=\"0 0 32 32\"><path className=\"fill-(--ds-color-blue)\" d={LOGO_PATHS.ground} />{LOGO_PATHS.bars.map((b) => <path key={b} className=\"fill-(--ds-color-white)\" d={b} />)}</svg>\n      <g className=\"ds-cause-found\"><g className=\"ds-cause-pop\"><path className=\"ds-cause-tile\" d={d.cause.tile} /><Sign at={d.cause.at} /></g></g>\n    </svg>\n  )\n}\n\nexport function CauseFigure({ start = 'One ticket.', end = 'One expired certificate.', still = false, className }: CauseFigureProps) {\n  const figure = useRef<HTMLDivElement | null>(null)\n  useEffect(() => {\n    if (!figure.current || still) return\n    return playCause(figure.current)\n  }, [still])\n  return (\n    <>\n      <style href=\"ds-cause\" precedence=\"ds\">{CAUSE_CSS}</style>\n      <div data-ds=\"cause-figure\" ref={figure} role=\"img\" aria-label={`${start} ${end}`} className={cn('ds-cause', className)}>\n        <div className=\"ds-cause-art\">\n          <p className=\"ds-cause-word ds-cause-before\">{start}</p>\n          <div className=\"ds-cause-plot\"><Drawing of={CAUSE_DRAWINGS.wide} className=\"ds-cause-wide\" /><Drawing of={CAUSE_DRAWINGS.narrow} className=\"ds-cause-narrow\" /></div>\n          <p className=\"ds-cause-word ds-cause-after\">{end}</p>\n        </div>\n      </div>\n    </>\n  )\n}\n\nexport default CauseFigure\n"
+    },
+    {
+      "path": "lib/cause.ts",
+      "content": "export interface CauseTicket { tile: string; at: string; far: number; turn: number }\nexport interface CauseDrawing {\n\tview: string\n\tthreads: { d: string; far: number }[]\n\tout: string\n\ttickets: CauseTicket[]\n\tmark: { x: number; y: number; size: number }\n\tcause: { tile: string; at: string }\n}\n\nconst round = (n: number) => Math.round(n * 100) / 100\nconst tile = (x: number, y: number, w: number, h: number, cut: number) => `M${x} ${y}H${x + w - cut}L${x + w} ${y + cut}V${y + h}H${x}Z`\nconst turn = (i: number) => (i * 17) % 40\n\nfunction wide(): CauseDrawing {\n\tconst threads: CauseDrawing['threads'] = []\n\tconst tickets: CauseTicket[] = []\n\tconst rows = [3, 5, 6, 6, 6, 6, 5, 3]\n\trows.forEach((count, r) => {\n\t\tconst before = threads.length\n\t\tfor (let i = 0; i < count; i++) {\n\t\t\tconst x = (r % 2 ? 38 : 0) + i * 76\n\t\t\tconst y = 18 + r * 52\n\t\t\tconst far = round(0.923 - 0.00172 * x)\n\t\t\tconst end = round(173.2 + 2.4 * (before + (r < 4 ? count - 1 - i : i)))\n\t\t\tconst middle = (x + 640) / 2\n\t\t\ttickets.push({ tile: tile(x, y, 52, 40, 8), at: `translate(${x + 26} ${y + 20})`, far, turn: turn(before + i) })\n\t\t\tthreads.push({ d: `M${x + 52} ${y + 20}C${middle} ${y + 20} ${middle} ${end} 588 ${end}`, far })\n\t\t}\n\t})\n\treturn { view: '0 0 1200 440', threads, out: 'M700 220L1084 220', tickets, mark: { x: 580, y: 156, size: 128 }, cause: { tile: tile(1076, 172, 124, 96, 20), at: 'translate(1138 220) scale(2.4)' } }\n}\n\nfunction narrow(): CauseDrawing {\n\tconst threads: CauseDrawing['threads'] = []\n\tconst tickets: CauseTicket[] = []\n\tconst columns = [4, 6, 7, 6, 7, 6, 4]\n\tcolumns.forEach((count, c) => {\n\t\tconst before = threads.length\n\t\tfor (let i = 0; i < count; i++) {\n\t\t\tconst x = 15 + c * 44\n\t\t\tconst y = (c % 2 ? 19 : 0) + i * 38\n\t\t\tconst far = round(0.946 - 0.00305 * y)\n\t\t\tconst end = 125 + 2 * (before + (c < 3 ? count - 1 - i : i))\n\t\t\tconst middle = (y + 362) / 2\n\t\t\ttickets.push({ tile: tile(x, y, 34, 26, 6), at: `translate(${x + 17} ${y + 13}) scale(0.7)`, far, turn: turn(before + i) })\n\t\t\tthreads.push({ d: `M${x + 17} ${y + 26}C${x + 17} ${middle} ${end} ${middle} ${end} 336`, far })\n\t\t}\n\t})\n\treturn { view: '0 0 328 560', threads, out: 'M164 416L164 488', tickets, mark: { x: 116, y: 328, size: 96 }, cause: { tile: tile(112, 480, 104, 80, 16), at: 'translate(164 520) scale(1.68)' } }\n}\n\nexport const CAUSE_DRAWINGS: Record<'wide' | 'narrow', CauseDrawing> = { wide: wide(), narrow: narrow() }\nexport const CAUSE_BANG = 'M-1.5-8.5h3v11h-3zM-1.5 5.5h3v3h-3z'\nexport const CAUSE_TICK = 'M-6 0.5l4 4 8-9'\n\nconst AT = [0, 40, 260, 540, 960, 1220]\nconst END = AT.length - 1\n\nexport function playCause(figure: HTMLElement): () => void {\n\tconst reduced = matchMedia('(prefers-reduced-motion: reduce)')\n\tlet clock = 0\n\tlet last = 0\n\tlet frame = 0\n\tlet step = END\n\tlet seen = false\n\tconst show = (i: number) => {\n\t\tstep = i\n\t\tfigure.dataset.step = String(i)\n\t}\n\tconst tick = (time: number) => {\n\t\tframe = 0\n\t\tclock += Math.max(0, Math.min(250, time - last))\n\t\tlast = time\n\t\tlet next = step\n\t\twhile (next < END && AT[next + 1]! <= clock) next++\n\t\tif (next !== step) show(next)\n\t\tif (step !== END) frame = requestAnimationFrame(tick)\n\t}\n\tconst run = () => {\n\t\tif (frame || step === END || !seen || document.hidden) return\n\t\tlast = performance.now()\n\t\tframe = requestAnimationFrame(tick)\n\t}\n\tconst stop = () => {\n\t\tcancelAnimationFrame(frame)\n\t\tframe = 0\n\t}\n\tconst finish = () => {\n\t\tstop()\n\t\tstep = END\n\t\tdelete figure.dataset.step\n\t}\n\tconst onVisible = () => (document.hidden ? stop() : run())\n\tif (reduced.matches) return finish\n\tshow(0)\n\tconst watch = new IntersectionObserver((entries) => {\n\t\tconst e = entries[entries.length - 1]!\n\t\tseen = e.isIntersecting && (clock > 0 || e.intersectionRect.height >= 0.6 * Math.min(e.boundingClientRect.height, innerHeight))\n\t\tif (seen) run()\n\t\telse stop()\n\t}, { threshold: [0, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8] })\n\twatch.observe(figure)\n\tdocument.addEventListener('visibilitychange', onVisible)\n\treduced.addEventListener('change', finish)\n\treturn () => {\n\t\twatch.disconnect()\n\t\tdocument.removeEventListener('visibilitychange', onVisible)\n\t\treduced.removeEventListener('change', finish)\n\t\tfinish()\n\t}\n}\n\nconst FROM = (to: number) => `:is(${Array.from({ length: to + 1 }, (_, i) => `[data-step=\"${i}\"]`).join(', ')})`\n\nexport const CAUSE_CSS = `\n.ds-cause { --drawn: 304px; --in: var(--ds-duration-glide) var(--ds-easing-out); width: 100%; container-type: inline-size; color: var(--ds-color-fg); font-family: var(--ds-font-heading); }\n.ds-cause-art { position: relative; width: var(--drawn); }\n.ds-cause-plot { position: relative; margin: var(--ds-space-md) 0 0 -4.792%; }\n.ds-cause-plot > svg { display: block; width: 100%; height: auto; overflow: visible; }\n.ds-cause-plot > .ds-cause-wide { display: none; }\n.ds-cause-word { margin: 0; font-size: 24px; line-height: 24px; font-weight: var(--ds-font-weight-medium); letter-spacing: -0.02em; white-space: nowrap; }\n.ds-cause-after { position: absolute; bottom: calc(var(--drawn) * 0.122 - 24px); left: calc(64.22% + var(--ds-space-md)); width: 6.5em; white-space: normal; }\n.ds-cause-tile { fill: var(--ds-color-surface-subtle); }\n.ds-cause-bang { fill: var(--ds-color-fg); opacity: 0; }\n.ds-cause-tick { fill: none; stroke: var(--ds-color-surface-accent); stroke-width: 2; stroke-dasharray: 18 18; }\n.ds-cause-pop { transform-box: fill-box; transform-origin: center; }\n.ds-cause :is(.ds-cause-first, .ds-cause-found) .ds-cause-tile { fill: var(--ds-color-surface-accent); }\n.ds-cause :is(.ds-cause-first, .ds-cause-found) .ds-cause-bang { fill: var(--ds-color-white); }\n.ds-cause :is(.ds-cause-first, .ds-cause-found) .ds-cause-tick { stroke: var(--ds-color-white); }\n.ds-cause .ds-cause-found .ds-cause-tick { stroke-width: 1.25; }\n.ds-cause-threads path { fill: none; stroke-width: var(--ds-border-thread); stroke-dasharray: 1.2 2; stroke-dashoffset: 0.16; }\n.ds-cause-trace path { stroke: var(--ds-color-thread); }\n.ds-cause-live path { stroke: var(--ds-color-surface-accent); stroke-dasharray: 0.16 2; }\n.ds-cause .ds-cause-threads :is(path:first-child, .ds-cause-out) { stroke: var(--ds-color-surface-accent); stroke-dasharray: 1 1; stroke-dashoffset: 0; }\n.ds-cause :is(.ds-cause-threads path, .ds-cause-ticket) { --run: calc(240ms + 420ms * var(--far)); --there: calc(var(--run) * 0.84); }\n.ds-cause[data-step] .ds-cause-ticket .ds-cause-pop { transition: opacity var(--in) calc(var(--turn) * 5ms), transform var(--in) calc(var(--turn) * 5ms); }\n.ds-cause[data-step] .ds-cause-before { transition: opacity var(--in), transform var(--in); }\n.ds-cause[data-step=\"0\"] :is(.ds-cause-ticket .ds-cause-pop, .ds-cause-before), .ds-cause${FROM(2)} :is(.ds-cause-found .ds-cause-pop, .ds-cause-after) { opacity: 0; transform: translateY(8px); transition: none; }\n.ds-cause${FROM(4)} .ds-cause-trace :is(path:first-child, .ds-cause-out) { stroke: var(--ds-color-fg); }\n.ds-cause[data-step] .ds-cause-trace path:first-child { transition: stroke-dashoffset var(--ds-duration-slow) var(--ds-easing-in-out); }\n.ds-cause${FROM(1)} .ds-cause-trace path:first-child, .ds-cause${FROM(2)} .ds-cause-trace .ds-cause-out { stroke-dashoffset: 1; transition: none; }\n.ds-cause[data-step]:not(${FROM(2)}) .ds-cause-trace .ds-cause-out { transition: stroke-dashoffset var(--ds-duration-glide) var(--ds-easing-in-out); }\n.ds-cause[data-step]:not(${FROM(2)}) :is(.ds-cause-found .ds-cause-pop, .ds-cause-after) { transition: opacity var(--in) 120ms, transform var(--in) 120ms; }\n.ds-cause${FROM(3)} :is(.ds-cause-first, .ds-cause-found) .ds-cause-tile { fill: var(--ds-color-fg); }\n.ds-cause${FROM(3)} :is(.ds-cause-first, .ds-cause-found) .ds-cause-bang { fill: var(--ds-color-surface-solid); opacity: 1; }\n.ds-cause${FROM(4)} .ds-cause-tick { stroke-dashoffset: 18; opacity: 0; }\n.ds-cause:is([data-step=\"4\"], [data-step=\"5\"]) :is(.ds-cause-first, .ds-cause-found) .ds-cause-tick { stroke-dashoffset: 0; opacity: 1; }\n.ds-cause[data-step=\"4\"] .ds-cause-found { --at: 0ms; }\n.ds-cause[data-step=\"4\"] .ds-cause-first { --at: 240ms; }\n.ds-cause[data-step=\"4\"] :is(.ds-cause-first, .ds-cause-found) .ds-cause-tile { transition: fill var(--ds-duration-press) var(--at); }\n.ds-cause[data-step=\"4\"] :is(.ds-cause-first, .ds-cause-found) .ds-cause-bang { transition: opacity 80ms linear var(--at); }\n.ds-cause[data-step=\"4\"] :is(.ds-cause-first, .ds-cause-found) .ds-cause-tick { transition: stroke-dashoffset var(--ds-duration-micro) var(--ds-easing-out) calc(var(--at) + 40ms), opacity 0s calc(var(--at) + 40ms); }\n.ds-cause${FROM(3)} .ds-cause-live :is(path:first-child, .ds-cause-out) { stroke-dashoffset: -1; transition: none; }\n.ds-cause:is([data-step=\"4\"], [data-step=\"5\"]) .ds-cause-live .ds-cause-out { transition: stroke-dashoffset 130ms linear; }\n.ds-cause:is([data-step=\"4\"], [data-step=\"5\"]) .ds-cause-live path:first-child { transition: stroke-dashoffset var(--ds-duration-micro) linear 100ms; }\n.ds-cause${FROM(4)} .ds-cause-threads path:not(:first-child, .ds-cause-out) { stroke-dashoffset: -1; transition: none; }\n.ds-cause[data-step=\"5\"] .ds-cause-threads path:not(:first-child, .ds-cause-out) { transition: stroke-dashoffset var(--run) linear; }\n.ds-cause[data-step=\"5\"] .ds-cause-ticket:not(.ds-cause-first) .ds-cause-tick { transition: stroke-dashoffset var(--ds-duration-micro) var(--ds-easing-out) var(--there), opacity 0s var(--there); }\n.ds-cause[data-step=\"5\"] .ds-cause-ticket:not(.ds-cause-first) .ds-cause-tile { transform-box: fill-box; transform-origin: center; animation: ds-cause-solved 220ms var(--ds-easing-out) var(--there); }\n@keyframes ds-cause-solved { 30% { transform: scale(1.08); } }\n@media (max-width: 359px) { .ds-cause { --drawn: 232px; } }\n@media (prefers-reduced-motion: reduce) { .ds-cause * { transition: none !important; animation: none !important; } }\n@media (min-width: 560px) {\n  .ds-cause-art { width: auto; padding-top: calc(24px + var(--ds-space-md) - 1.5%); }\n  .ds-cause-plot { margin: 0 0 -1.5%; }\n  .ds-cause-plot > .ds-cause-narrow { display: none; }\n  .ds-cause-plot > .ds-cause-wide { display: block; }\n  .ds-cause-word { position: absolute; }\n  .ds-cause-before { top: 0; left: 0; text-indent: -0.05em; }\n  .ds-cause-after { right: 0; bottom: calc(22.333cqw + var(--ds-space-md)); left: auto; width: auto; white-space: nowrap; }\n}\n@media (min-width: 768px) {\n  .ds-cause-word { line-height: 32px; }\n  .ds-cause-art { padding-top: calc(32px + var(--ds-space-md) - 1.5%); }\n}\n`\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Figure",
+      "label": "The drawing",
+      "center": false,
+      "half": false,
+      "path": "react/examples/cause-figure/Figure.tsx",
+      "content": "import { CauseFigure } from '@/react/components/site/CauseFigure'\n\nexport default function Figure() {\n  return <CauseFigure />\n}\n",
+      "requires": [
+        "logo"
+      ],
+      "packages": []
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/site/CauseFigure.tsx",
+          "content": "'use client'\nimport { useEffect, useRef, type CSSProperties } from 'react'\nimport { CAUSE_BANG, CAUSE_CSS, CAUSE_DRAWINGS, CAUSE_TICK, playCause, type CauseDrawing } from '@/lib/cause'\nimport { LOGO_PATHS } from '@/lib/logos'\nimport { cn } from '@/react/lib/cn'\n\nexport interface CauseFigureProps {\n  /** The words over the first ticket. */\n  start?: string\n  /** The words over what was found. */\n  end?: string\n  /** Show the end without the animation. */\n  still?: boolean\n  className?: string\n}\n\nfunction Sign({ at }: { at: string }) {\n  return <g transform={at}><path className=\"ds-cause-bang\" d={CAUSE_BANG} /><path className=\"ds-cause-tick\" d={CAUSE_TICK} /></g>\n}\n\nfunction Drawing({ of: d, className }: { of: CauseDrawing, className: string }) {\n  return (\n    <svg className={className} viewBox={d.view} aria-hidden=\"true\">\n      {['ds-cause-trace', 'ds-cause-live'].map((c) => (\n        <g key={c} className={`ds-cause-threads ${c}`}>\n          {d.threads.map((t) => <path key={t.d} d={t.d} pathLength={1} style={{ '--far': t.far } as CSSProperties} />)}\n          <path className=\"ds-cause-out\" d={d.out} pathLength={1} />\n        </g>\n      ))}\n      {d.tickets.map((t, i) => <g key={t.tile} className={i ? 'ds-cause-ticket' : 'ds-cause-ticket ds-cause-first'} style={{ '--turn': t.turn, '--far': t.far } as CSSProperties}><g className=\"ds-cause-pop\"><path className=\"ds-cause-tile\" d={t.tile} /><Sign at={t.at} /></g></g>)}\n      <svg x={d.mark.x} y={d.mark.y} width={d.mark.size} height={d.mark.size} viewBox=\"0 0 32 32\"><path className=\"fill-(--ds-color-blue)\" d={LOGO_PATHS.ground} />{LOGO_PATHS.bars.map((b) => <path key={b} className=\"fill-(--ds-color-white)\" d={b} />)}</svg>\n      <g className=\"ds-cause-found\"><g className=\"ds-cause-pop\"><path className=\"ds-cause-tile\" d={d.cause.tile} /><Sign at={d.cause.at} /></g></g>\n    </svg>\n  )\n}\n\nexport function CauseFigure({ start = 'One ticket.', end = 'One expired certificate.', still = false, className }: CauseFigureProps) {\n  const figure = useRef<HTMLDivElement | null>(null)\n  useEffect(() => {\n    if (!figure.current || still) return\n    return playCause(figure.current)\n  }, [still])\n  return (\n    <>\n      <style href=\"ds-cause\" precedence=\"ds\">{CAUSE_CSS}</style>\n      <div data-ds=\"cause-figure\" ref={figure} role=\"img\" aria-label={`${start} ${end}`} className={cn('ds-cause', className)}>\n        <div className=\"ds-cause-art\">\n          <p className=\"ds-cause-word ds-cause-before\">{start}</p>\n          <div className=\"ds-cause-plot\"><Drawing of={CAUSE_DRAWINGS.wide} className=\"ds-cause-wide\" /><Drawing of={CAUSE_DRAWINGS.narrow} className=\"ds-cause-narrow\" /></div>\n          <p className=\"ds-cause-word ds-cause-after\">{end}</p>\n        </div>\n      </div>\n    </>\n  )\n}\n\nexport default CauseFigure\n"
+        },
+        {
+          "path": "lib/cause.ts",
+          "content": "export interface CauseTicket { tile: string; at: string; far: number; turn: number }\nexport interface CauseDrawing {\n\tview: string\n\tthreads: { d: string; far: number }[]\n\tout: string\n\ttickets: CauseTicket[]\n\tmark: { x: number; y: number; size: number }\n\tcause: { tile: string; at: string }\n}\n\nconst round = (n: number) => Math.round(n * 100) / 100\nconst tile = (x: number, y: number, w: number, h: number, cut: number) => `M${x} ${y}H${x + w - cut}L${x + w} ${y + cut}V${y + h}H${x}Z`\nconst turn = (i: number) => (i * 17) % 40\n\nfunction wide(): CauseDrawing {\n\tconst threads: CauseDrawing['threads'] = []\n\tconst tickets: CauseTicket[] = []\n\tconst rows = [3, 5, 6, 6, 6, 6, 5, 3]\n\trows.forEach((count, r) => {\n\t\tconst before = threads.length\n\t\tfor (let i = 0; i < count; i++) {\n\t\t\tconst x = (r % 2 ? 38 : 0) + i * 76\n\t\t\tconst y = 18 + r * 52\n\t\t\tconst far = round(0.923 - 0.00172 * x)\n\t\t\tconst end = round(173.2 + 2.4 * (before + (r < 4 ? count - 1 - i : i)))\n\t\t\tconst middle = (x + 640) / 2\n\t\t\ttickets.push({ tile: tile(x, y, 52, 40, 8), at: `translate(${x + 26} ${y + 20})`, far, turn: turn(before + i) })\n\t\t\tthreads.push({ d: `M${x + 52} ${y + 20}C${middle} ${y + 20} ${middle} ${end} 588 ${end}`, far })\n\t\t}\n\t})\n\treturn { view: '0 0 1200 440', threads, out: 'M700 220L1084 220', tickets, mark: { x: 580, y: 156, size: 128 }, cause: { tile: tile(1076, 172, 124, 96, 20), at: 'translate(1138 220) scale(2.4)' } }\n}\n\nfunction narrow(): CauseDrawing {\n\tconst threads: CauseDrawing['threads'] = []\n\tconst tickets: CauseTicket[] = []\n\tconst columns = [4, 6, 7, 6, 7, 6, 4]\n\tcolumns.forEach((count, c) => {\n\t\tconst before = threads.length\n\t\tfor (let i = 0; i < count; i++) {\n\t\t\tconst x = 15 + c * 44\n\t\t\tconst y = (c % 2 ? 19 : 0) + i * 38\n\t\t\tconst far = round(0.946 - 0.00305 * y)\n\t\t\tconst end = 125 + 2 * (before + (c < 3 ? count - 1 - i : i))\n\t\t\tconst middle = (y + 362) / 2\n\t\t\ttickets.push({ tile: tile(x, y, 34, 26, 6), at: `translate(${x + 17} ${y + 13}) scale(0.7)`, far, turn: turn(before + i) })\n\t\t\tthreads.push({ d: `M${x + 17} ${y + 26}C${x + 17} ${middle} ${end} ${middle} ${end} 336`, far })\n\t\t}\n\t})\n\treturn { view: '0 0 328 560', threads, out: 'M164 416L164 488', tickets, mark: { x: 116, y: 328, size: 96 }, cause: { tile: tile(112, 480, 104, 80, 16), at: 'translate(164 520) scale(1.68)' } }\n}\n\nexport const CAUSE_DRAWINGS: Record<'wide' | 'narrow', CauseDrawing> = { wide: wide(), narrow: narrow() }\nexport const CAUSE_BANG = 'M-1.5-8.5h3v11h-3zM-1.5 5.5h3v3h-3z'\nexport const CAUSE_TICK = 'M-6 0.5l4 4 8-9'\n\nconst AT = [0, 40, 260, 540, 960, 1220]\nconst END = AT.length - 1\n\nexport function playCause(figure: HTMLElement): () => void {\n\tconst reduced = matchMedia('(prefers-reduced-motion: reduce)')\n\tlet clock = 0\n\tlet last = 0\n\tlet frame = 0\n\tlet step = END\n\tlet seen = false\n\tconst show = (i: number) => {\n\t\tstep = i\n\t\tfigure.dataset.step = String(i)\n\t}\n\tconst tick = (time: number) => {\n\t\tframe = 0\n\t\tclock += Math.max(0, Math.min(250, time - last))\n\t\tlast = time\n\t\tlet next = step\n\t\twhile (next < END && AT[next + 1]! <= clock) next++\n\t\tif (next !== step) show(next)\n\t\tif (step !== END) frame = requestAnimationFrame(tick)\n\t}\n\tconst run = () => {\n\t\tif (frame || step === END || !seen || document.hidden) return\n\t\tlast = performance.now()\n\t\tframe = requestAnimationFrame(tick)\n\t}\n\tconst stop = () => {\n\t\tcancelAnimationFrame(frame)\n\t\tframe = 0\n\t}\n\tconst finish = () => {\n\t\tstop()\n\t\tstep = END\n\t\tdelete figure.dataset.step\n\t}\n\tconst onVisible = () => (document.hidden ? stop() : run())\n\tif (reduced.matches) return finish\n\tshow(0)\n\tconst watch = new IntersectionObserver((entries) => {\n\t\tconst e = entries[entries.length - 1]!\n\t\tseen = e.isIntersecting && (clock > 0 || e.intersectionRect.height >= 0.6 * Math.min(e.boundingClientRect.height, innerHeight))\n\t\tif (seen) run()\n\t\telse stop()\n\t}, { threshold: [0, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8] })\n\twatch.observe(figure)\n\tdocument.addEventListener('visibilitychange', onVisible)\n\treduced.addEventListener('change', finish)\n\treturn () => {\n\t\twatch.disconnect()\n\t\tdocument.removeEventListener('visibilitychange', onVisible)\n\t\treduced.removeEventListener('change', finish)\n\t\tfinish()\n\t}\n}\n\nconst FROM = (to: number) => `:is(${Array.from({ length: to + 1 }, (_, i) => `[data-step=\"${i}\"]`).join(', ')})`\n\nexport const CAUSE_CSS = `\n.ds-cause { --drawn: 304px; --in: var(--ds-duration-glide) var(--ds-easing-out); width: 100%; container-type: inline-size; color: var(--ds-color-fg); font-family: var(--ds-font-heading); }\n.ds-cause-art { position: relative; width: var(--drawn); }\n.ds-cause-plot { position: relative; margin: var(--ds-space-md) 0 0 -4.792%; }\n.ds-cause-plot > svg { display: block; width: 100%; height: auto; overflow: visible; }\n.ds-cause-plot > .ds-cause-wide { display: none; }\n.ds-cause-word { margin: 0; font-size: 24px; line-height: 24px; font-weight: var(--ds-font-weight-medium); letter-spacing: -0.02em; white-space: nowrap; }\n.ds-cause-after { position: absolute; bottom: calc(var(--drawn) * 0.122 - 24px); left: calc(64.22% + var(--ds-space-md)); width: 6.5em; white-space: normal; }\n.ds-cause-tile { fill: var(--ds-color-surface-subtle); }\n.ds-cause-bang { fill: var(--ds-color-fg); opacity: 0; }\n.ds-cause-tick { fill: none; stroke: var(--ds-color-surface-accent); stroke-width: 2; stroke-dasharray: 18 18; }\n.ds-cause-pop { transform-box: fill-box; transform-origin: center; }\n.ds-cause :is(.ds-cause-first, .ds-cause-found) .ds-cause-tile { fill: var(--ds-color-surface-accent); }\n.ds-cause :is(.ds-cause-first, .ds-cause-found) .ds-cause-bang { fill: var(--ds-color-white); }\n.ds-cause :is(.ds-cause-first, .ds-cause-found) .ds-cause-tick { stroke: var(--ds-color-white); }\n.ds-cause .ds-cause-found .ds-cause-tick { stroke-width: 1.25; }\n.ds-cause-threads path { fill: none; stroke-width: var(--ds-border-thread); stroke-dasharray: 1.2 2; stroke-dashoffset: 0.16; }\n.ds-cause-trace path { stroke: var(--ds-color-thread); }\n.ds-cause-live path { stroke: var(--ds-color-surface-accent); stroke-dasharray: 0.16 2; }\n.ds-cause .ds-cause-threads :is(path:first-child, .ds-cause-out) { stroke: var(--ds-color-surface-accent); stroke-dasharray: 1 1; stroke-dashoffset: 0; }\n.ds-cause :is(.ds-cause-threads path, .ds-cause-ticket) { --run: calc(240ms + 420ms * var(--far)); --there: calc(var(--run) * 0.84); }\n.ds-cause[data-step] .ds-cause-ticket .ds-cause-pop { transition: opacity var(--in) calc(var(--turn) * 5ms), transform var(--in) calc(var(--turn) * 5ms); }\n.ds-cause[data-step] .ds-cause-before { transition: opacity var(--in), transform var(--in); }\n.ds-cause[data-step=\"0\"] :is(.ds-cause-ticket .ds-cause-pop, .ds-cause-before), .ds-cause${FROM(2)} :is(.ds-cause-found .ds-cause-pop, .ds-cause-after) { opacity: 0; transform: translateY(8px); transition: none; }\n.ds-cause${FROM(4)} .ds-cause-trace :is(path:first-child, .ds-cause-out) { stroke: var(--ds-color-fg); }\n.ds-cause[data-step] .ds-cause-trace path:first-child { transition: stroke-dashoffset var(--ds-duration-slow) var(--ds-easing-in-out); }\n.ds-cause${FROM(1)} .ds-cause-trace path:first-child, .ds-cause${FROM(2)} .ds-cause-trace .ds-cause-out { stroke-dashoffset: 1; transition: none; }\n.ds-cause[data-step]:not(${FROM(2)}) .ds-cause-trace .ds-cause-out { transition: stroke-dashoffset var(--ds-duration-glide) var(--ds-easing-in-out); }\n.ds-cause[data-step]:not(${FROM(2)}) :is(.ds-cause-found .ds-cause-pop, .ds-cause-after) { transition: opacity var(--in) 120ms, transform var(--in) 120ms; }\n.ds-cause${FROM(3)} :is(.ds-cause-first, .ds-cause-found) .ds-cause-tile { fill: var(--ds-color-fg); }\n.ds-cause${FROM(3)} :is(.ds-cause-first, .ds-cause-found) .ds-cause-bang { fill: var(--ds-color-surface-solid); opacity: 1; }\n.ds-cause${FROM(4)} .ds-cause-tick { stroke-dashoffset: 18; opacity: 0; }\n.ds-cause:is([data-step=\"4\"], [data-step=\"5\"]) :is(.ds-cause-first, .ds-cause-found) .ds-cause-tick { stroke-dashoffset: 0; opacity: 1; }\n.ds-cause[data-step=\"4\"] .ds-cause-found { --at: 0ms; }\n.ds-cause[data-step=\"4\"] .ds-cause-first { --at: 240ms; }\n.ds-cause[data-step=\"4\"] :is(.ds-cause-first, .ds-cause-found) .ds-cause-tile { transition: fill var(--ds-duration-press) var(--at); }\n.ds-cause[data-step=\"4\"] :is(.ds-cause-first, .ds-cause-found) .ds-cause-bang { transition: opacity 80ms linear var(--at); }\n.ds-cause[data-step=\"4\"] :is(.ds-cause-first, .ds-cause-found) .ds-cause-tick { transition: stroke-dashoffset var(--ds-duration-micro) var(--ds-easing-out) calc(var(--at) + 40ms), opacity 0s calc(var(--at) + 40ms); }\n.ds-cause${FROM(3)} .ds-cause-live :is(path:first-child, .ds-cause-out) { stroke-dashoffset: -1; transition: none; }\n.ds-cause:is([data-step=\"4\"], [data-step=\"5\"]) .ds-cause-live .ds-cause-out { transition: stroke-dashoffset 130ms linear; }\n.ds-cause:is([data-step=\"4\"], [data-step=\"5\"]) .ds-cause-live path:first-child { transition: stroke-dashoffset var(--ds-duration-micro) linear 100ms; }\n.ds-cause${FROM(4)} .ds-cause-threads path:not(:first-child, .ds-cause-out) { stroke-dashoffset: -1; transition: none; }\n.ds-cause[data-step=\"5\"] .ds-cause-threads path:not(:first-child, .ds-cause-out) { transition: stroke-dashoffset var(--run) linear; }\n.ds-cause[data-step=\"5\"] .ds-cause-ticket:not(.ds-cause-first) .ds-cause-tick { transition: stroke-dashoffset var(--ds-duration-micro) var(--ds-easing-out) var(--there), opacity 0s var(--there); }\n.ds-cause[data-step=\"5\"] .ds-cause-ticket:not(.ds-cause-first) .ds-cause-tile { transform-box: fill-box; transform-origin: center; animation: ds-cause-solved 220ms var(--ds-easing-out) var(--there); }\n@keyframes ds-cause-solved { 30% { transform: scale(1.08); } }\n@media (max-width: 359px) { .ds-cause { --drawn: 232px; } }\n@media (prefers-reduced-motion: reduce) { .ds-cause * { transition: none !important; animation: none !important; } }\n@media (min-width: 560px) {\n  .ds-cause-art { width: auto; padding-top: calc(24px + var(--ds-space-md) - 1.5%); }\n  .ds-cause-plot { margin: 0 0 -1.5%; }\n  .ds-cause-plot > .ds-cause-narrow { display: none; }\n  .ds-cause-plot > .ds-cause-wide { display: block; }\n  .ds-cause-word { position: absolute; }\n  .ds-cause-before { top: 0; left: 0; text-indent: -0.05em; }\n  .ds-cause-after { right: 0; bottom: calc(22.333cqw + var(--ds-space-md)); left: auto; width: auto; white-space: nowrap; }\n}\n@media (min-width: 768px) {\n  .ds-cause-word { line-height: 32px; }\n  .ds-cause-art { padding-top: calc(32px + var(--ds-space-md) - 1.5%); }\n}\n`\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "logo"
+      ],
+      "api": {
+        "components": [
+          {
+            "name": "CauseFigure",
+            "file": "react/components/site/CauseFigure.tsx",
+            "props": [
+              {
+                "name": "start",
+                "type": "string",
+                "required": false,
+                "default": "'One ticket.'",
+                "description": "The words over the first ticket."
+              },
+              {
+                "name": "end",
+                "type": "string",
+                "required": false,
+                "default": "'One expired certificate.'",
+                "description": "The words over what was found."
+              },
+              {
+                "name": "still",
+                "type": "boolean",
+                "required": false,
+                "default": "false",
+                "description": "Show the end without the animation."
+              },
+              {
+                "name": "className",
+                "type": "string",
+                "required": false
+              }
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Figure",
+          "label": "The drawing",
+          "center": false,
+          "half": false,
+          "path": "react/examples/cause-figure/Figure.tsx",
+          "content": "import { CauseFigure } from '@/react/components/site/CauseFigure'\n\nexport default function Figure() {\n  return <CauseFigure />\n}\n",
+          "registryDependencies": [
+            "logo"
+          ],
+          "dependencies": []
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/site/cause-figure.ts",
+          "content": "import { html, svg, unsafeCSS, type PropertyValues } from 'lit'\nimport { DsElement, define, HostLayoutController } from '@/elements/lib/element'\nimport { CAUSE_BANG, CAUSE_CSS, CAUSE_DRAWINGS, CAUSE_TICK, playCause, type CauseDrawing } from '@/lib/cause'\nimport { LOGO_PATHS } from '@/lib/logos'\nimport styles from 'virtual:tw'\n\nconst sign = (at: string) => svg`<g transform=${at}><path class=\"ds-cause-bang\" d=${CAUSE_BANG}></path><path class=\"ds-cause-tick\" d=${CAUSE_TICK}></path></g>`\n\nconst drawing = (d: CauseDrawing, name: string) => html`<svg class=${name} viewBox=${d.view} aria-hidden=\"true\">\n\t${['ds-cause-trace', 'ds-cause-live'].map((c) => svg`<g class=${`ds-cause-threads ${c}`}>${d.threads.map((t) => svg`<path d=${t.d} pathLength=\"1\" style=${`--far: ${t.far}`}></path>`)}<path class=\"ds-cause-out\" d=${d.out} pathLength=\"1\"></path></g>`)}\n\t${d.tickets.map((t, i) => svg`<g class=${i ? 'ds-cause-ticket' : 'ds-cause-ticket ds-cause-first'} style=${`--turn: ${t.turn}; --far: ${t.far}`}><g class=\"ds-cause-pop\"><path class=\"ds-cause-tile\" d=${t.tile}></path>${sign(t.at)}</g></g>`)}\n\t${svg`<svg x=${d.mark.x} y=${d.mark.y} width=${d.mark.size} height=${d.mark.size} viewBox=\"0 0 32 32\"><path class=\"fill-(--ds-color-blue)\" d=${LOGO_PATHS.ground}></path>${LOGO_PATHS.bars.map((b) => svg`<path class=\"fill-(--ds-color-white)\" d=${b}></path>`)}</svg>`}\n\t${svg`<g class=\"ds-cause-found\"><g class=\"ds-cause-pop\"><path class=\"ds-cause-tile\" d=${d.cause.tile}></path>${sign(d.cause.at)}</g></g>`}\n</svg>`\n\n/**\n * @summary The Root cause drawing: one ticket runs to Init, which finds the cause and settles the other 39.\n */\nexport class CauseFigure extends DsElement {\n\tstatic styles = [DsElement.styles, styles, unsafeCSS(CAUSE_CSS)]\n\tprotected readonly layout = new HostLayoutController(this, () => this.renderRoot.querySelector<HTMLElement>('[data-ds=\"cause-figure\"]'))\n\tstatic properties = { start: {}, end: {}, still: { type: Boolean } }\n\t/** The words over the first ticket. */\n\tstart = 'One ticket.'\n\t/** The words over what was found. */\n\tend = 'One expired certificate.'\n\t/** Show the end without the animation. */\n\tstill = false\n\t#stop?: () => void\n\n\tprotected updated(changed: PropertyValues<this>) {\n\t\tsuper.updated(changed)\n\t\tif (!changed.has('still')) return\n\t\tthis.#stop?.()\n\t\tconst figure = this.renderRoot.querySelector<HTMLElement>('.ds-cause')\n\t\tthis.#stop = this.still || !figure ? undefined : playCause(figure)\n\t}\n\tdisconnectedCallback() {\n\t\tsuper.disconnectedCallback()\n\t\tthis.#stop?.()\n\t}\n\n\trender() {\n\t\treturn html`<div data-ds=\"cause-figure\" role=\"img\" aria-label=${`${this.start} ${this.end}`} class=\"ds-cause\"><div class=\"ds-cause-art\">\n\t\t\t<p class=\"ds-cause-word ds-cause-before\">${this.start}</p>\n\t\t\t<div class=\"ds-cause-plot\">${drawing(CAUSE_DRAWINGS.wide, 'ds-cause-wide')}${drawing(CAUSE_DRAWINGS.narrow, 'ds-cause-narrow')}</div>\n\t\t\t<p class=\"ds-cause-word ds-cause-after\">${this.end}</p>\n\t\t</div></div>`\n\t}\n}\n\ndefine('cause-figure', CauseFigure)\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/cause-figure.js"
+      ],
+      "tag": "init-cause-figure",
+      "tags": [
+        "init-cause-figure"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "elements": [
+          {
+            "tag": "init-cause-figure",
+            "name": "CauseFigure",
+            "module": "elements/cause-figure.js",
+            "description": "The Root cause drawing: one ticket runs to Init, which finds the cause and settles the other 39.",
+            "attributes": [
+              {
+                "name": "start",
+                "field": "start",
+                "type": "string",
+                "default": "'One ticket.'",
+                "description": "The words over the first ticket."
+              },
+              {
+                "name": "end",
+                "field": "end",
+                "type": "string",
+                "default": "'One expired certificate.'",
+                "description": "The words over what was found."
+              },
+              {
+                "name": "still",
+                "field": "still",
+                "type": "boolean",
+                "default": "false",
+                "description": "Show the end without the animation."
+              }
+            ],
+            "properties": [
+              {
+                "name": "start",
+                "type": "string",
+                "default": "'One ticket.'",
+                "description": "The words over the first ticket.",
+                "attribute": "start"
+              },
+              {
+                "name": "end",
+                "type": "string",
+                "default": "'One expired certificate.'",
+                "description": "The words over what was found.",
+                "attribute": "end"
+              },
+              {
+                "name": "still",
+                "type": "boolean",
+                "default": "false",
+                "description": "Show the end without the animation.",
+                "attribute": "still"
+              }
+            ],
+            "events": [],
+            "slots": [],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Figure",
+          "label": "The drawing",
+          "center": false,
+          "half": false,
+          "path": "elements/examples/cause-figure/Figure.html",
+          "content": "<init-cause-figure></init-cause-figure>\n"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "name": "breadcrumb",
+  "title": "Breadcrumb",
+  "type": "registry:ui",
+  "group": "ui",
+  "surface": "both",
+  "description": "Shows where the current page sits, with links back to the pages above it.",
+  "use_for": "A run inside a runbook, a setting inside a section: two or more levels deep.",
+  "never": [
+    "A breadcrumb on a page one level deep",
+    "Colors for the links",
+    "Icons that move on hover"
+  ],
+  "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+  "body": "",
+  "requires": [],
+  "dependencies": [
+    "@phosphor-icons/react@^2.1.10"
+  ],
+  "files": [
+    {
+      "path": "react/components/ui/Breadcrumb.tsx",
+      "content": "'use client'\nimport { Fragment, type ElementType, type MouseEvent } from 'react'\nimport { CaretRightIcon } from '@phosphor-icons/react/ssr'\nimport { cn } from '@/react/lib/cn'\n\nexport interface Crumb {\n  label: string\n  href?: string\n}\nexport interface BreadcrumbProps {\n  /** The steps, the page last. */\n  items: Crumb[]\n  /** The trail's name for assistive tech. */\n  label?: string\n  /** A router link component for the steps back. */\n  as?: ElementType\n  onNavigate?: (crumb: Crumb, event: MouseEvent) => void\n  className?: string\n}\n\nexport function Breadcrumb({ items, label = 'Breadcrumb', as: Link = 'a', onNavigate, className }: BreadcrumbProps) {\n  return (\n    <nav data-ds=\"breadcrumb\" className={cn('flex min-w-0 items-center gap-1.5 overflow-hidden type-ui', className)} aria-label={label}>\n      {items.map((crumb, i) => (\n        <Fragment key={i}>\n          {i > 0 && <CaretRightIcon size={14} className=\"shrink-0 text-fg-faint rtl:-scale-x-100\" aria-hidden=\"true\" />}\n          {i < items.length - 1\n            ? <Link href={crumb.href ?? '#'} to={Link === 'a' ? undefined : crumb.href} className=\"shrink-0 text-fg-muted transition-[color] duration-160 ease-standard hover:text-fg\" onClick={(event: MouseEvent) => onNavigate?.(crumb, event)}>{crumb.label}</Link>\n            : <span className=\"min-w-0 truncate text-fg\" aria-current=\"page\">{crumb.label}</span>}\n        </Fragment>\n      ))}\n    </nav>\n  )\n}\n\nexport default Breadcrumb\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Project",
+      "label": "A run in a runbook",
+      "center": true,
+      "half": false,
+      "path": "react/examples/breadcrumb/Project.tsx",
+      "content": "import { Breadcrumb } from '@/react/components/ui/Breadcrumb'\n\nexport default function Runbook() {\n  return (\n    <Breadcrumb\n      className=\"max-w-full\"\n      items={[\n        { label: 'Runbooks', href: '#runbooks' },\n        { label: 'New hire setup', href: '#new-hire-setup' },\n        { label: 'Create the account' },\n      ]}\n    />\n  )\n}\n",
+      "requires": [],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/ui/Breadcrumb.tsx",
+          "content": "'use client'\nimport { Fragment, type ElementType, type MouseEvent } from 'react'\nimport { CaretRightIcon } from '@phosphor-icons/react/ssr'\nimport { cn } from '@/react/lib/cn'\n\nexport interface Crumb {\n  label: string\n  href?: string\n}\nexport interface BreadcrumbProps {\n  /** The steps, the page last. */\n  items: Crumb[]\n  /** The trail's name for assistive tech. */\n  label?: string\n  /** A router link component for the steps back. */\n  as?: ElementType\n  onNavigate?: (crumb: Crumb, event: MouseEvent) => void\n  className?: string\n}\n\nexport function Breadcrumb({ items, label = 'Breadcrumb', as: Link = 'a', onNavigate, className }: BreadcrumbProps) {\n  return (\n    <nav data-ds=\"breadcrumb\" className={cn('flex min-w-0 items-center gap-1.5 overflow-hidden type-ui', className)} aria-label={label}>\n      {items.map((crumb, i) => (\n        <Fragment key={i}>\n          {i > 0 && <CaretRightIcon size={14} className=\"shrink-0 text-fg-faint rtl:-scale-x-100\" aria-hidden=\"true\" />}\n          {i < items.length - 1\n            ? <Link href={crumb.href ?? '#'} to={Link === 'a' ? undefined : crumb.href} className=\"shrink-0 text-fg-muted transition-[color] duration-160 ease-standard hover:text-fg\" onClick={(event: MouseEvent) => onNavigate?.(crumb, event)}>{crumb.label}</Link>\n            : <span className=\"min-w-0 truncate text-fg\" aria-current=\"page\">{crumb.label}</span>}\n        </Fragment>\n      ))}\n    </nav>\n  )\n}\n\nexport default Breadcrumb\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "registryDependencies": [],
+      "api": {
+        "components": [
+          {
+            "name": "Breadcrumb",
+            "file": "react/components/ui/Breadcrumb.tsx",
+            "props": [
+              {
+                "name": "items",
+                "type": "Crumb[]",
+                "required": true,
+                "description": "The steps, the page last."
+              },
+              {
+                "name": "label",
+                "type": "string",
+                "required": false,
+                "default": "'Breadcrumb'",
+                "description": "The trail's name for assistive tech."
+              },
+              {
+                "name": "as",
+                "type": "ElementType",
+                "required": false,
+                "description": "A router link component for the steps back."
+              },
+              {
+                "name": "onNavigate",
+                "type": "(crumb: Crumb, event: MouseEvent) => void",
+                "required": false
+              },
+              {
+                "name": "className",
+                "type": "string",
+                "required": false
+              }
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Project",
+          "label": "A run in a runbook",
+          "center": true,
+          "half": false,
+          "path": "react/examples/breadcrumb/Project.tsx",
+          "content": "import { Breadcrumb } from '@/react/components/ui/Breadcrumb'\n\nexport default function Runbook() {\n  return (\n    <Breadcrumb\n      className=\"max-w-full\"\n      items={[\n        { label: 'Runbooks', href: '#runbooks' },\n        { label: 'New hire setup', href: '#new-hire-setup' },\n        { label: 'Create the account' },\n      ]}\n    />\n  )\n}\n",
+          "registryDependencies": [],
+          "dependencies": [
+            "@phosphor-icons/react@^2.1.10"
+          ]
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/ui/breadcrumb.ts",
+          "content": "import { html } from 'lit'\nimport CaretRight from 'virtual:icon/caret-right'\nimport { DsElement, define, HostLayoutController } from '@/elements/lib/element'\nimport { icon } from '@/elements/lib/icon'\nimport styles from 'virtual:tw'\n\nexport interface Crumb { label: string, href?: string }\n\n/**\n * @summary Where you are: each step back a link, the page in full color.\n * @fires navigate - A step back was clicked (detail.crumb, detail.event).\n */\nexport class Breadcrumb extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tprotected readonly layout = new HostLayoutController(this, () => this.renderRoot.querySelector<HTMLElement>('[data-ds=\"breadcrumb\"]'))\n\tstatic properties = { items: { type: Array }, label: {} }\n\n\t/** The steps, the page last: { label, href? }. */\n\titems: Crumb[] = []\n\t/** The trail's name for assistive tech. */\n\tlabel = 'Breadcrumb'\n\n\trender() {\n\t\tconst last = this.items.length - 1\n\t\treturn html`<nav data-ds=\"breadcrumb\" class=\"flex min-w-0 items-center gap-1.5 overflow-hidden type-ui\" aria-label=${this.label}>${this.items.map((crumb, i) => html`${i > 0 ? icon(CaretRight, { size: 14, class: 'shrink-0 text-fg-faint rtl:-scale-x-100', attrs: { 'aria-hidden': 'true' } }) : ''}${i < last\n\t\t\t? html`<a href=${crumb.href ?? '#'} class=\"shrink-0 text-fg-muted transition-[color] duration-160 ease-standard hover:text-fg\" @click=${(event: MouseEvent) => this.emit('navigate', { crumb, event })}>${crumb.label}</a>`\n\t\t\t: html`<span class=\"min-w-0 truncate text-fg\" aria-current=\"page\">${crumb.label}</span>`}`)}</nav>`\n\t}\n}\n\ndefine('breadcrumb', Breadcrumb)\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/breadcrumb.js"
+      ],
+      "tag": "init-breadcrumb",
+      "tags": [
+        "init-breadcrumb"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "elements": [
+          {
+            "tag": "init-breadcrumb",
+            "name": "Breadcrumb",
+            "module": "elements/breadcrumb.js",
+            "description": "Where you are: each step back a link, the page in full color.",
+            "attributes": [
+              {
+                "name": "items",
+                "field": "items",
+                "type": "Crumb[]",
+                "default": "[]",
+                "description": "The steps, the page last: { label, href? }."
+              },
+              {
+                "name": "label",
+                "field": "label",
+                "type": "string",
+                "default": "'Breadcrumb'",
+                "description": "The trail's name for assistive tech."
+              }
+            ],
+            "properties": [
+              {
+                "name": "items",
+                "type": "Crumb[]",
+                "default": "[]",
+                "description": "The steps, the page last: { label, href? }.",
+                "attribute": "items"
+              },
+              {
+                "name": "label",
+                "type": "string",
+                "default": "'Breadcrumb'",
+                "description": "The trail's name for assistive tech.",
+                "attribute": "label"
+              }
+            ],
+            "events": [
+              {
+                "name": "navigate",
+                "description": "A step back was clicked (detail.crumb, detail.event)."
+              }
+            ],
+            "slots": [],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Project",
+          "label": "A run in a runbook",
+          "center": true,
+          "half": false,
+          "path": "elements/examples/breadcrumb/Project.html",
+          "content": "<init-breadcrumb class=\"max-w-full\" items='[{\"label\":\"Runbooks\",\"href\":\"#runbooks\"},{\"label\":\"New hire setup\",\"href\":\"#new-hire-setup\"},{\"label\":\"Create the account\"}]'></init-breadcrumb>\n"
+        }
+      ]
+    }
+  }
+}

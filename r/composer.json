@@ -1,0 +1,273 @@
+{
+  "name": "composer",
+  "title": "Composer",
+  "type": "registry:ui",
+  "group": "product",
+  "surface": "product",
+  "description": "The field for writing to Init.",
+  "use_for": "A new chat, or the bottom of an open one.",
+  "never": [
+    "Two on one page",
+    "A send button that is only an icon"
+  ],
+  "source": "The Init app: the new chat page.",
+  "body": "",
+  "requires": [
+    "button",
+    "kbd"
+  ],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "react/components/product/Composer.tsx",
+      "content": "'use client'\nimport { useRef, type KeyboardEvent, type ReactNode } from 'react'\nimport { useControllable } from '@/react/hooks/useControllable'\nimport { Button } from '@/react/components/ui/Button'\nimport { Kbd } from '@/react/components/ui/Kbd'\nimport { cn } from '@/react/lib/cn'\n\nexport interface ComposerProps {\n  /** The field's name and its placeholder. */\n  label?: string\n  /** The button's words. */\n  action?: string\n  value?: string\n  defaultValue?: string\n  onValueChange?: (value: string) => void\n  /** Called with the message on the button or Enter. Shift and Enter makes a new line. */\n  onSend?: (message: string) => void\n  /** A reply is being written: nothing can be sent. */\n  busy?: boolean\n  /** Buttons under the field, on the left. */\n  children?: ReactNode\n  className?: string\n}\n\nexport function Composer({ label = 'Message Init', action = 'Ask Init', value, defaultValue = '', onValueChange, onSend, busy = false, children, className }: ComposerProps) {\n  const [text, setText] = useControllable(value, defaultValue, onValueChange)\n  const field = useRef<HTMLTextAreaElement | null>(null)\n  const empty = !text.trim()\n  function send() {\n    if (empty || busy) return\n    onSend?.(text.trim())\n    setText('')\n    field.current?.focus()\n  }\n  function onKeyDown(event: KeyboardEvent) {\n    if (event.key !== 'Enter' || event.shiftKey || event.nativeEvent.isComposing) return\n    event.preventDefault()\n    send()\n  }\n  return (\n    <div data-ds=\"composer\" className={cn('flex w-full flex-col gap-2', className)}>\n      <textarea ref={field} rows={3} aria-label={label} placeholder={label} value={text} onChange={(e) => setText(e.target.value)} onKeyDown={onKeyDown} className=\"block w-full resize-none notch-container border rim-edge-card bg-surface-raised p-3.5 type-body-lg shadow-ds-rest transition-[box-shadow] duration-160 ease-out text-fg outline-none placeholder:text-fg-muted focus-visible:rim-edge-focus focus-visible:rim-thick focus-visible:shadow-ds-field-focus max-md:text-input\" />\n      <div className=\"flex items-center justify-between gap-2\">\n        <div className=\"flex min-w-0 items-center gap-1\">{children}</div>\n        <Button size=\"sm\" disabled={empty || busy} onClick={send}>{action} <Kbd>↵</Kbd></Button>\n      </div>\n    </div>\n  )\n}\n\nexport default Composer\n"
+    },
+    {
+      "path": "react/hooks/useControllable.ts",
+      "content": "'use client'\nimport { useCallback, useRef, useState } from 'react'\n\nexport function useControllable<T>(value: T | undefined, defaultValue: T, onChange?: (value: T) => void) {\n\tconst [inner, setInner] = useState<T>(defaultValue)\n\tconst controlled = value !== undefined\n\tconst current = controlled ? value : inner\n\tconst ref = useRef(onChange)\n\tref.current = onChange\n\tconst set = useCallback((next: T) => {\n\t\tif (!controlled) setInner(next)\n\t\tref.current?.(next)\n\t}, [controlled])\n\treturn [current, set] as const\n}\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Field",
+      "label": "The field",
+      "center": true,
+      "half": false,
+      "path": "react/examples/composer/Field.tsx",
+      "content": "import { Composer } from '@/react/components/product/Composer'\nimport { Button } from '@/react/components/ui/Button'\nimport { PlusIcon } from '@phosphor-icons/react/ssr'\n\nexport default function Field() {\n  return (\n    <div className=\"w-120 max-w-full\"><Composer><Button size=\"sm\" variant=\"ghost\" icon aria-label=\"Add a file\"><PlusIcon size={14} aria-hidden=\"true\" /></Button></Composer></div>\n  )\n}\n",
+      "requires": [
+        "button",
+        "kbd"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/product/Composer.tsx",
+          "content": "'use client'\nimport { useRef, type KeyboardEvent, type ReactNode } from 'react'\nimport { useControllable } from '@/react/hooks/useControllable'\nimport { Button } from '@/react/components/ui/Button'\nimport { Kbd } from '@/react/components/ui/Kbd'\nimport { cn } from '@/react/lib/cn'\n\nexport interface ComposerProps {\n  /** The field's name and its placeholder. */\n  label?: string\n  /** The button's words. */\n  action?: string\n  value?: string\n  defaultValue?: string\n  onValueChange?: (value: string) => void\n  /** Called with the message on the button or Enter. Shift and Enter makes a new line. */\n  onSend?: (message: string) => void\n  /** A reply is being written: nothing can be sent. */\n  busy?: boolean\n  /** Buttons under the field, on the left. */\n  children?: ReactNode\n  className?: string\n}\n\nexport function Composer({ label = 'Message Init', action = 'Ask Init', value, defaultValue = '', onValueChange, onSend, busy = false, children, className }: ComposerProps) {\n  const [text, setText] = useControllable(value, defaultValue, onValueChange)\n  const field = useRef<HTMLTextAreaElement | null>(null)\n  const empty = !text.trim()\n  function send() {\n    if (empty || busy) return\n    onSend?.(text.trim())\n    setText('')\n    field.current?.focus()\n  }\n  function onKeyDown(event: KeyboardEvent) {\n    if (event.key !== 'Enter' || event.shiftKey || event.nativeEvent.isComposing) return\n    event.preventDefault()\n    send()\n  }\n  return (\n    <div data-ds=\"composer\" className={cn('flex w-full flex-col gap-2', className)}>\n      <textarea ref={field} rows={3} aria-label={label} placeholder={label} value={text} onChange={(e) => setText(e.target.value)} onKeyDown={onKeyDown} className=\"block w-full resize-none notch-container border rim-edge-card bg-surface-raised p-3.5 type-body-lg shadow-ds-rest transition-[box-shadow] duration-160 ease-out text-fg outline-none placeholder:text-fg-muted focus-visible:rim-edge-focus focus-visible:rim-thick focus-visible:shadow-ds-field-focus max-md:text-input\" />\n      <div className=\"flex items-center justify-between gap-2\">\n        <div className=\"flex min-w-0 items-center gap-1\">{children}</div>\n        <Button size=\"sm\" disabled={empty || busy} onClick={send}>{action} <Kbd>↵</Kbd></Button>\n      </div>\n    </div>\n  )\n}\n\nexport default Composer\n"
+        },
+        {
+          "path": "react/hooks/useControllable.ts",
+          "content": "'use client'\nimport { useCallback, useRef, useState } from 'react'\n\nexport function useControllable<T>(value: T | undefined, defaultValue: T, onChange?: (value: T) => void) {\n\tconst [inner, setInner] = useState<T>(defaultValue)\n\tconst controlled = value !== undefined\n\tconst current = controlled ? value : inner\n\tconst ref = useRef(onChange)\n\tref.current = onChange\n\tconst set = useCallback((next: T) => {\n\t\tif (!controlled) setInner(next)\n\t\tref.current?.(next)\n\t}, [controlled])\n\treturn [current, set] as const\n}\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "button",
+        "kbd"
+      ],
+      "api": {
+        "components": [
+          {
+            "name": "Composer",
+            "file": "react/components/product/Composer.tsx",
+            "props": [
+              {
+                "name": "label",
+                "type": "string",
+                "required": false,
+                "default": "'Message Init'",
+                "description": "The field's name and its placeholder."
+              },
+              {
+                "name": "action",
+                "type": "string",
+                "required": false,
+                "default": "'Ask Init'",
+                "description": "The button's words."
+              },
+              {
+                "name": "value",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "defaultValue",
+                "type": "string",
+                "required": false,
+                "default": "''"
+              },
+              {
+                "name": "onValueChange",
+                "type": "(value: string) => void",
+                "required": false
+              },
+              {
+                "name": "onSend",
+                "type": "(message: string) => void",
+                "required": false,
+                "description": "Called with the message on the button or Enter. Shift and Enter makes a new line."
+              },
+              {
+                "name": "busy",
+                "type": "boolean",
+                "required": false,
+                "default": "false",
+                "description": "A reply is being written: nothing can be sent."
+              },
+              {
+                "name": "children",
+                "type": "ReactNode",
+                "required": false,
+                "description": "Buttons under the field, on the left."
+              },
+              {
+                "name": "className",
+                "type": "string",
+                "required": false
+              }
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Field",
+          "label": "The field",
+          "center": true,
+          "half": false,
+          "path": "react/examples/composer/Field.tsx",
+          "content": "import { Composer } from '@/react/components/product/Composer'\nimport { Button } from '@/react/components/ui/Button'\nimport { PlusIcon } from '@phosphor-icons/react/ssr'\n\nexport default function Field() {\n  return (\n    <div className=\"w-120 max-w-full\"><Composer><Button size=\"sm\" variant=\"ghost\" icon aria-label=\"Add a file\"><PlusIcon size={14} aria-hidden=\"true\" /></Button></Composer></div>\n  )\n}\n",
+          "registryDependencies": [
+            "button",
+            "kbd"
+          ],
+          "dependencies": [
+            "@phosphor-icons/react@^2.1.10"
+          ]
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/product/composer.ts",
+          "content": "import { html } from 'lit'\nimport { live } from 'lit/directives/live.js'\nimport { DsElement, define, HostLayoutController } from '@/elements/lib/element'\nimport '@/elements/components/ui/button'\nimport '@/elements/components/ui/kbd'\nimport styles from 'virtual:tw'\n\n/**\n * @summary The field for writing to Init, with its button.\n * @slot - Buttons under the field, on the left.\n * @fires value-change - While typing, with the text in detail.\n * @fires send - With the message in detail, on the button or Enter.\n */\nexport class Composer extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tprotected readonly layout = new HostLayoutController(this, () => this.renderRoot.querySelector<HTMLElement>('[data-ds=\"composer\"]'))\n\tstatic properties = { label: {}, action: {}, value: {}, busy: { type: Boolean } }\n\t/** The field's name and its placeholder. */\n\tlabel = 'Message Init'\n\t/** The button's words. */\n\taction = 'Ask Init'\n\tvalue = ''\n\t/** A reply is being written: nothing can be sent. */\n\tbusy = false\n\n\tprivate set(value: string) {\n\t\tthis.value = value\n\t\tthis.dispatchEvent(new CustomEvent('value-change', { bubbles: true, composed: true, detail: value }))\n\t}\n\tprivate send() {\n\t\tconst message = this.value.trim()\n\t\tif (!message || this.busy) return\n\t\tthis.dispatchEvent(new CustomEvent('send', { bubbles: true, composed: true, detail: message }))\n\t\tthis.set('')\n\t\tthis.renderRoot.querySelector('textarea')?.focus()\n\t}\n\tprivate onKeyDown(event: KeyboardEvent) {\n\t\tif (event.key !== 'Enter' || event.shiftKey || event.isComposing) return\n\t\tevent.preventDefault()\n\t\tthis.send()\n\t}\n\n\trender() {\n\t\treturn html`<div data-ds=\"composer\" class=\"flex w-full flex-col gap-2\">\n\t\t\t<textarea rows=\"3\" aria-label=${this.label} placeholder=${this.label} .value=${live(this.value)} @input=${(e: Event) => this.set((e.target as HTMLTextAreaElement).value)} @keydown=${this.onKeyDown} class=\"block w-full resize-none notch-container border rim-edge-card bg-surface-raised p-3.5 type-body-lg shadow-ds-rest transition-[box-shadow] duration-160 ease-out text-fg outline-none placeholder:text-fg-muted focus-visible:rim-edge-focus focus-visible:rim-thick focus-visible:shadow-ds-field-focus max-md:text-input\"></textarea>\n\t\t\t<div class=\"flex items-center justify-between gap-2\">\n\t\t\t\t<div class=\"flex min-w-0 items-center gap-1\"><slot></slot></div>\n\t\t\t\t<init-button size=\"sm\" ?disabled=${!this.value.trim() || this.busy} @click=${() => this.send()}>${this.action} <init-kbd>↵</init-kbd></init-button>\n\t\t\t</div>\n\t\t</div>`\n\t}\n}\n\ndefine('composer', Composer)\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/composer.js",
+        "elements/button.js",
+        "elements/kbd.js"
+      ],
+      "tag": "init-composer",
+      "tags": [
+        "init-composer"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "button",
+        "kbd"
+      ],
+      "api": {
+        "elements": [
+          {
+            "tag": "init-composer",
+            "name": "Composer",
+            "module": "elements/composer.js",
+            "description": "The field for writing to Init, with its button.",
+            "attributes": [
+              {
+                "name": "label",
+                "field": "label",
+                "type": "string",
+                "default": "'Message Init'",
+                "description": "The field's name and its placeholder."
+              },
+              {
+                "name": "action",
+                "field": "action",
+                "type": "string",
+                "default": "'Ask Init'",
+                "description": "The button's words."
+              },
+              {
+                "name": "value",
+                "field": "value",
+                "type": "string",
+                "default": "''"
+              },
+              {
+                "name": "busy",
+                "field": "busy",
+                "type": "boolean",
+                "default": "false",
+                "description": "A reply is being written: nothing can be sent."
+              }
+            ],
+            "properties": [
+              {
+                "name": "label",
+                "type": "string",
+                "default": "'Message Init'",
+                "description": "The field's name and its placeholder.",
+                "attribute": "label"
+              },
+              {
+                "name": "action",
+                "type": "string",
+                "default": "'Ask Init'",
+                "description": "The button's words.",
+                "attribute": "action"
+              },
+              {
+                "name": "value",
+                "type": "string",
+                "default": "''",
+                "attribute": "value"
+              },
+              {
+                "name": "busy",
+                "type": "boolean",
+                "default": "false",
+                "description": "A reply is being written: nothing can be sent.",
+                "attribute": "busy"
+              }
+            ],
+            "events": [
+              {
+                "name": "value-change",
+                "description": "While typing, with the text in detail."
+              },
+              {
+                "name": "send",
+                "description": "With the message in detail, on the button or Enter."
+              }
+            ],
+            "slots": [
+              {
+                "name": "",
+                "description": "Buttons under the field, on the left."
+              }
+            ],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Field",
+          "label": "The field",
+          "center": true,
+          "half": false,
+          "path": "elements/examples/composer/Field.html",
+          "content": "<div class=\"w-120 max-w-full\"><init-composer><init-button size=\"sm\" variant=\"ghost\" icon aria-label=\"Add a file\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" fill=\"currentColor\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg></init-button></init-composer></div>\n"
+        }
+      ]
+    }
+  }
+}

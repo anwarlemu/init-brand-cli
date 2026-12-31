@@ -1,0 +1,264 @@
+{
+  "name": "feature",
+  "title": "Feature",
+  "type": "registry:ui",
+  "group": "site",
+  "surface": "website",
+  "description": "A headline and paragraph beside a picture of the product.",
+  "use_for": "One capability at a time, sides alternating down the page.",
+  "never": [
+    "Two on one row",
+    "A vertical list of steps that switches the picture"
+  ],
+  "source": "init.inc: the numbered product sections (the 40px blue tile, 36px headline, a window of the app beside them).",
+  "body": "",
+  "requires": [],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "react/components/site/Feature.tsx",
+      "content": "import type { ReactNode } from 'react'\nimport { cn } from '@/react/lib/cn'\n\nexport interface FeatureProps {\n  /** A number in a blue tile over the label. */\n  number?: number\n  /** A word or two over the headline, in blue. */\n  label?: string\n  title: string\n  text?: string\n  /** Short lines under the paragraph. */\n  points?: string[]\n  /** The picture on the left. */\n  flip?: boolean\n  /** The picture: a window, a stamp, a chat. */\n  children?: ReactNode\n  className?: string\n}\n\nexport function Feature({ number, label, title, text, points = [], flip = false, children, className }: FeatureProps) {\n  return (\n    <div data-ds=\"feature\" className={cn('grid w-full items-center gap-12 lg:gap-16', flip ? 'lg:grid-cols-[3fr_2fr]' : 'lg:grid-cols-[2fr_3fr]', className)}>\n      <div className={cn('flex flex-col items-start', flip && 'lg:order-last')}>\n        {number !== undefined && <span className=\"mb-6 flex size-10 items-center justify-center notch-control bg-action-primary type-ui text-action-primary-fg\">{number}</span>}\n        {label && <p className=\"mb-4 type-label text-fg-accent\">{label}</p>}\n        <h2 className=\"type-heading-2 text-fg\">{title}</h2>\n        {text && <p className=\"mt-6 max-w-115 type-body text-pretty text-fg-soft\">{text}</p>}\n        {points.length > 0 && <ul role=\"list\" className=\"mt-6 flex flex-col gap-3\">{points.map((p) => <li key={p} className=\"flex items-center gap-3 type-ui text-fg\"><span className=\"size-2 shrink-0 bg-action-primary\" aria-hidden=\"true\" />{p}</li>)}</ul>}\n      </div>\n      <div className=\"min-w-0\">{children}</div>\n    </div>\n  )\n}\n\nexport default Feature\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Window",
+      "label": "With an app window",
+      "center": false,
+      "half": false,
+      "bleed": true,
+      "path": "react/examples/feature/Window.tsx",
+      "content": "import { Feature } from '@/react/components/site/Feature'\nimport { AppWindow } from '@/react/components/product/AppWindow'\nimport { ChatMessage } from '@/react/components/product/ChatMessage'\nimport { Button } from '@/react/components/ui/Button'\n\nexport default function Window() {\n  return (\n    <div className=\"p-10\">\n      <Feature number={1} label=\"Teams and Slack\" title=\"You can close the chat now.\" text=\"Give Init a project and get back to yours. It checks in when it needs a decision.\" points={['Works in your chat', 'Asks before it changes anything']}>\n        <AppWindow title=\"Design\"><ChatMessage time=\"10:13\"><p>We’re still paying for 23 seats. Want me to use those first?</p><Button size=\"sm\">Yes, please.</Button></ChatMessage></AppWindow>\n      </Feature>\n    </div>\n  )\n}\n",
+      "requires": [
+        "app-window",
+        "button",
+        "chat-message"
+      ],
+      "packages": []
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/site/Feature.tsx",
+          "content": "import type { ReactNode } from 'react'\nimport { cn } from '@/react/lib/cn'\n\nexport interface FeatureProps {\n  /** A number in a blue tile over the label. */\n  number?: number\n  /** A word or two over the headline, in blue. */\n  label?: string\n  title: string\n  text?: string\n  /** Short lines under the paragraph. */\n  points?: string[]\n  /** The picture on the left. */\n  flip?: boolean\n  /** The picture: a window, a stamp, a chat. */\n  children?: ReactNode\n  className?: string\n}\n\nexport function Feature({ number, label, title, text, points = [], flip = false, children, className }: FeatureProps) {\n  return (\n    <div data-ds=\"feature\" className={cn('grid w-full items-center gap-12 lg:gap-16', flip ? 'lg:grid-cols-[3fr_2fr]' : 'lg:grid-cols-[2fr_3fr]', className)}>\n      <div className={cn('flex flex-col items-start', flip && 'lg:order-last')}>\n        {number !== undefined && <span className=\"mb-6 flex size-10 items-center justify-center notch-control bg-action-primary type-ui text-action-primary-fg\">{number}</span>}\n        {label && <p className=\"mb-4 type-label text-fg-accent\">{label}</p>}\n        <h2 className=\"type-heading-2 text-fg\">{title}</h2>\n        {text && <p className=\"mt-6 max-w-115 type-body text-pretty text-fg-soft\">{text}</p>}\n        {points.length > 0 && <ul role=\"list\" className=\"mt-6 flex flex-col gap-3\">{points.map((p) => <li key={p} className=\"flex items-center gap-3 type-ui text-fg\"><span className=\"size-2 shrink-0 bg-action-primary\" aria-hidden=\"true\" />{p}</li>)}</ul>}\n      </div>\n      <div className=\"min-w-0\">{children}</div>\n    </div>\n  )\n}\n\nexport default Feature\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "components": [
+          {
+            "name": "Feature",
+            "file": "react/components/site/Feature.tsx",
+            "props": [
+              {
+                "name": "number",
+                "type": "number",
+                "required": false,
+                "description": "A number in a blue tile over the label."
+              },
+              {
+                "name": "label",
+                "type": "string",
+                "required": false,
+                "description": "A word or two over the headline, in blue."
+              },
+              {
+                "name": "title",
+                "type": "string",
+                "required": true
+              },
+              {
+                "name": "text",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "points",
+                "type": "string[]",
+                "required": false,
+                "default": "[]",
+                "description": "Short lines under the paragraph."
+              },
+              {
+                "name": "flip",
+                "type": "boolean",
+                "required": false,
+                "default": "false",
+                "description": "The picture on the left."
+              },
+              {
+                "name": "children",
+                "type": "ReactNode",
+                "required": false,
+                "description": "The picture: a window, a stamp, a chat."
+              },
+              {
+                "name": "className",
+                "type": "string",
+                "required": false
+              }
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Window",
+          "label": "With an app window",
+          "center": false,
+          "half": false,
+          "bleed": true,
+          "path": "react/examples/feature/Window.tsx",
+          "content": "import { Feature } from '@/react/components/site/Feature'\nimport { AppWindow } from '@/react/components/product/AppWindow'\nimport { ChatMessage } from '@/react/components/product/ChatMessage'\nimport { Button } from '@/react/components/ui/Button'\n\nexport default function Window() {\n  return (\n    <div className=\"p-10\">\n      <Feature number={1} label=\"Teams and Slack\" title=\"You can close the chat now.\" text=\"Give Init a project and get back to yours. It checks in when it needs a decision.\" points={['Works in your chat', 'Asks before it changes anything']}>\n        <AppWindow title=\"Design\"><ChatMessage time=\"10:13\"><p>We’re still paying for 23 seats. Want me to use those first?</p><Button size=\"sm\">Yes, please.</Button></ChatMessage></AppWindow>\n      </Feature>\n    </div>\n  )\n}\n",
+          "registryDependencies": [
+            "app-window",
+            "button",
+            "chat-message"
+          ],
+          "dependencies": []
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/site/feature.ts",
+          "content": "import { html, nothing } from 'lit'\nimport { DsElement, define, HostLayoutController } from '@/elements/lib/element'\nimport styles from 'virtual:tw'\n\n/**\n * @summary A headline and paragraph beside a picture of the product.\n * @slot - The picture: a window, a stamp, a chat.\n */\nexport class Feature extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tprotected readonly layout = new HostLayoutController(this, () => this.renderRoot.querySelector<HTMLElement>('[data-ds=\"feature\"]'))\n\tstatic properties = { number: { type: Number }, label: {}, heading: {}, text: {}, points: { type: Array }, flip: { type: Boolean } }\n\t/** A number in a blue tile over the label. */\n\tnumber?: number\n\t/** A word or two over the headline, in blue. */\n\tlabel?: string\n\t/** The headline (React's `title`). */\n\theading = ''\n\ttext?: string\n\t/** Short lines under the paragraph. */\n\tpoints: string[] = []\n\t/** The picture on the left. */\n\tflip = false\n\n\trender() {\n\t\tconst points = this.points ?? []\n\t\treturn html`<div data-ds=\"feature\" class=${`grid w-full items-center gap-12 lg:gap-16 ${this.flip ? 'lg:grid-cols-[3fr_2fr]' : 'lg:grid-cols-[2fr_3fr]'}`}>\n\t\t\t<div class=${`flex flex-col items-start ${this.flip ? 'lg:order-last' : ''}`}>\n\t\t\t\t${this.number !== undefined && this.number !== null ? html`<span class=\"mb-6 flex size-10 items-center justify-center notch-control bg-action-primary type-ui text-action-primary-fg\">${this.number}</span>` : nothing}\n\t\t\t\t${this.label ? html`<p class=\"mb-4 type-label text-fg-accent\">${this.label}</p>` : nothing}\n\t\t\t\t<h2 class=\"type-heading-2 text-fg\">${this.heading}</h2>\n\t\t\t\t${this.text ? html`<p class=\"mt-6 max-w-115 type-body text-pretty text-fg-soft\">${this.text}</p>` : nothing}\n\t\t\t\t${points.length ? html`<ul role=\"list\" class=\"mt-6 flex flex-col gap-3\">${points.map((p) => html`<li class=\"flex items-center gap-3 type-ui text-fg\"><span class=\"size-2 shrink-0 bg-action-primary\" aria-hidden=\"true\"></span>${p}</li>`)}</ul>` : nothing}\n\t\t\t</div>\n\t\t\t<div class=\"min-w-0\"><slot></slot></div>\n\t\t</div>`\n\t}\n}\n\ndefine('feature', Feature)\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/feature.js",
+        "elements/app-window.js",
+        "elements/chat-message.js",
+        "elements/button.js"
+      ],
+      "tag": "init-feature",
+      "tags": [
+        "init-feature"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "elements": [
+          {
+            "tag": "init-feature",
+            "name": "Feature",
+            "module": "elements/feature.js",
+            "description": "A headline and paragraph beside a picture of the product.",
+            "attributes": [
+              {
+                "name": "number",
+                "field": "number",
+                "type": "number | undefined",
+                "description": "A number in a blue tile over the label."
+              },
+              {
+                "name": "label",
+                "field": "label",
+                "type": "string | undefined",
+                "description": "A word or two over the headline, in blue."
+              },
+              {
+                "name": "heading",
+                "field": "heading",
+                "type": "string",
+                "default": "''",
+                "description": "The headline (React's `title`)."
+              },
+              {
+                "name": "text",
+                "field": "text",
+                "type": "string | undefined"
+              },
+              {
+                "name": "points",
+                "field": "points",
+                "type": "string[]",
+                "default": "[]",
+                "description": "Short lines under the paragraph."
+              },
+              {
+                "name": "flip",
+                "field": "flip",
+                "type": "boolean",
+                "default": "false",
+                "description": "The picture on the left."
+              }
+            ],
+            "properties": [
+              {
+                "name": "number",
+                "type": "number | undefined",
+                "description": "A number in a blue tile over the label.",
+                "attribute": "number"
+              },
+              {
+                "name": "label",
+                "type": "string | undefined",
+                "description": "A word or two over the headline, in blue.",
+                "attribute": "label"
+              },
+              {
+                "name": "heading",
+                "type": "string",
+                "default": "''",
+                "description": "The headline (React's `title`).",
+                "attribute": "heading"
+              },
+              {
+                "name": "text",
+                "type": "string | undefined",
+                "attribute": "text"
+              },
+              {
+                "name": "points",
+                "type": "string[]",
+                "default": "[]",
+                "description": "Short lines under the paragraph.",
+                "attribute": "points"
+              },
+              {
+                "name": "flip",
+                "type": "boolean",
+                "default": "false",
+                "description": "The picture on the left.",
+                "attribute": "flip"
+              }
+            ],
+            "events": [],
+            "slots": [
+              {
+                "name": "",
+                "description": "The picture: a window, a stamp, a chat."
+              }
+            ],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Window",
+          "label": "With an app window",
+          "center": false,
+          "half": false,
+          "bleed": true,
+          "path": "elements/examples/feature/Window.html",
+          "content": "<div class=\"p-10\">\n  <init-feature number=\"1\" label=\"Teams and Slack\" heading=\"You can close the chat now.\" text=\"Give Init a project and get back to yours. It checks in when it needs a decision.\" points='[\"Works in your chat\",\"Asks before it changes anything\"]'>\n    <init-app-window heading=\"Design\"><init-chat-message time=\"10:13\"><p>We’re still paying for 23 seats. Want me to use those first?</p><init-button size=\"sm\">Yes, please.</init-button></init-chat-message></init-app-window>\n  </init-feature>\n</div>\n"
+        }
+      ]
+    }
+  }
+}

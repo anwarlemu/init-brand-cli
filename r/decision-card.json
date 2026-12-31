@@ -1,0 +1,276 @@
+{
+  "name": "decision-card",
+  "title": "Decision card",
+  "type": "registry:ui",
+  "group": "product",
+  "surface": "product",
+  "description": "A change that waits for someone to approve or deny it.",
+  "use_for": "Anything Init asks before it acts.",
+  "never": [
+    "A choice that changes nothing",
+    "Hiding what the change affects"
+  ],
+  "source": "The Init app: the approval card (an amber line while it waits).",
+  "body": "",
+  "requires": [
+    "button",
+    "status-badge"
+  ],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "react/components/product/DecisionCard.tsx",
+      "content": "import type { ReactNode } from 'react'\nimport { Button } from '@/react/components/ui/Button'\nimport { StatusBadge } from '@/react/components/product/StatusBadge'\nimport type { Status } from '@/lib/status'\nimport { cn } from '@/react/lib/cn'\n\nexport interface DecisionCardProps {\n  /** What will change. */\n  title: string\n  /** waiting (until someone decides), done or failed. */\n  status?: Status\n  /** The status's word, when it is not its own. */\n  statusLabel?: string\n  /** What the change affects: rows, a table, a line of text. */\n  children?: ReactNode\n  /** The words of the two buttons. */\n  approve?: string\n  deny?: string\n  onApprove?: () => void\n  onDeny?: () => void\n  className?: string\n}\n\nexport function DecisionCard({ title, status = 'waiting', statusLabel = status === 'waiting' ? 'Waiting on you' : undefined, children, approve = 'Apply', deny = 'Deny', onApprove, onDeny, className }: DecisionCardProps) {\n  const open = status === 'waiting'\n  return (\n    <section data-ds=\"decision-card\" className={cn('relative plate-container flex w-full flex-col gap-4 p-4 text-fg', open ? 'rim-edge-caution' : 'rim-edge-card', className)}>\n      <header className=\"flex flex-wrap items-center justify-between gap-2 pr-4\">\n        <h3 className=\"type-heading-4\">{title}</h3>\n        <StatusBadge status={status} label={statusLabel} />\n      </header>\n      {children}\n      {open && <footer className=\"flex justify-end gap-2\"><Button size=\"sm\" variant=\"secondary\" onClick={onDeny}>{deny}</Button><Button size=\"sm\" onClick={onApprove}>{approve}</Button></footer>}\n    </section>\n  )\n}\n\nexport default DecisionCard\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Waiting",
+      "label": "Waiting and done",
+      "center": true,
+      "half": false,
+      "path": "react/examples/decision-card/Waiting.tsx",
+      "content": "import { DecisionCard } from '@/react/components/product/DecisionCard'\n\nexport default function Waiting() {\n  return (\n    <div className=\"flex w-120 max-w-full flex-col gap-4\">\n      <DecisionCard title=\"Only company laptops can sign in\"><p className=\"type-ui text-fg-soft\">14 people on the field team would be locked out.</p></DecisionCard>\n      <DecisionCard title=\"Renew 39 certificates\" status=\"done\"><p className=\"type-ui text-fg-soft\">Renewed on 28 Aug.</p></DecisionCard>\n    </div>\n  )\n}\n",
+      "requires": [
+        "button",
+        "status-badge"
+      ],
+      "packages": []
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/product/DecisionCard.tsx",
+          "content": "import type { ReactNode } from 'react'\nimport { Button } from '@/react/components/ui/Button'\nimport { StatusBadge } from '@/react/components/product/StatusBadge'\nimport type { Status } from '@/lib/status'\nimport { cn } from '@/react/lib/cn'\n\nexport interface DecisionCardProps {\n  /** What will change. */\n  title: string\n  /** waiting (until someone decides), done or failed. */\n  status?: Status\n  /** The status's word, when it is not its own. */\n  statusLabel?: string\n  /** What the change affects: rows, a table, a line of text. */\n  children?: ReactNode\n  /** The words of the two buttons. */\n  approve?: string\n  deny?: string\n  onApprove?: () => void\n  onDeny?: () => void\n  className?: string\n}\n\nexport function DecisionCard({ title, status = 'waiting', statusLabel = status === 'waiting' ? 'Waiting on you' : undefined, children, approve = 'Apply', deny = 'Deny', onApprove, onDeny, className }: DecisionCardProps) {\n  const open = status === 'waiting'\n  return (\n    <section data-ds=\"decision-card\" className={cn('relative plate-container flex w-full flex-col gap-4 p-4 text-fg', open ? 'rim-edge-caution' : 'rim-edge-card', className)}>\n      <header className=\"flex flex-wrap items-center justify-between gap-2 pr-4\">\n        <h3 className=\"type-heading-4\">{title}</h3>\n        <StatusBadge status={status} label={statusLabel} />\n      </header>\n      {children}\n      {open && <footer className=\"flex justify-end gap-2\"><Button size=\"sm\" variant=\"secondary\" onClick={onDeny}>{deny}</Button><Button size=\"sm\" onClick={onApprove}>{approve}</Button></footer>}\n    </section>\n  )\n}\n\nexport default DecisionCard\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "button",
+        "status-badge"
+      ],
+      "api": {
+        "components": [
+          {
+            "name": "DecisionCard",
+            "file": "react/components/product/DecisionCard.tsx",
+            "props": [
+              {
+                "name": "title",
+                "type": "string",
+                "required": true,
+                "description": "What will change."
+              },
+              {
+                "name": "status",
+                "type": "Status",
+                "required": false,
+                "default": "'waiting'",
+                "description": "waiting (until someone decides), done or failed."
+              },
+              {
+                "name": "statusLabel",
+                "type": "string",
+                "required": false,
+                "default": "status === 'waiting' ? 'Waiting on you' : undefined",
+                "description": "The status's word, when it is not its own."
+              },
+              {
+                "name": "children",
+                "type": "ReactNode",
+                "required": false,
+                "description": "What the change affects: rows, a table, a line of text."
+              },
+              {
+                "name": "approve",
+                "type": "string",
+                "required": false,
+                "default": "'Apply'",
+                "description": "The words of the two buttons."
+              },
+              {
+                "name": "deny",
+                "type": "string",
+                "required": false,
+                "default": "'Deny'"
+              },
+              {
+                "name": "onApprove",
+                "type": "() => void",
+                "required": false
+              },
+              {
+                "name": "onDeny",
+                "type": "() => void",
+                "required": false
+              },
+              {
+                "name": "className",
+                "type": "string",
+                "required": false
+              }
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Waiting",
+          "label": "Waiting and done",
+          "center": true,
+          "half": false,
+          "path": "react/examples/decision-card/Waiting.tsx",
+          "content": "import { DecisionCard } from '@/react/components/product/DecisionCard'\n\nexport default function Waiting() {\n  return (\n    <div className=\"flex w-120 max-w-full flex-col gap-4\">\n      <DecisionCard title=\"Only company laptops can sign in\"><p className=\"type-ui text-fg-soft\">14 people on the field team would be locked out.</p></DecisionCard>\n      <DecisionCard title=\"Renew 39 certificates\" status=\"done\"><p className=\"type-ui text-fg-soft\">Renewed on 28 Aug.</p></DecisionCard>\n    </div>\n  )\n}\n",
+          "registryDependencies": [
+            "button",
+            "status-badge"
+          ],
+          "dependencies": []
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/product/decision-card.ts",
+          "content": "import { html, nothing } from 'lit'\nimport { DsElement, define, HostLayoutController } from '@/elements/lib/element'\nimport type { Status } from '@/lib/status'\nimport '@/elements/components/ui/button'\nimport '@/elements/components/product/status-badge'\nimport styles from 'virtual:tw'\n\n/**\n * @summary A change that waits for someone to approve or deny it.\n * @slot - What the change affects: rows, a table, a line of text.\n * @fires approve - When the first button is pressed.\n * @fires deny - When the second button is pressed.\n */\nexport class DecisionCard extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tprotected readonly layout = new HostLayoutController(this, () => this.renderRoot.querySelector<HTMLElement>('[data-ds=\"decision-card\"]'))\n\tstatic properties = { heading: {}, status: {}, statusLabel: { attribute: 'status-label' }, approve: {}, deny: {} }\n\t/** What will change (React's `title`). */\n\theading = ''\n\t/** waiting (until someone decides), done or failed. */\n\tstatus: Status = 'waiting'\n\t/** The status's word, when it is not its own. */\n\tstatusLabel?: string\n\t/** The words of the two buttons. */\n\tapprove = 'Apply'\n\tdeny = 'Deny'\n\n\tprivate tell(name: string) {\n\t\tthis.dispatchEvent(new CustomEvent(name, { bubbles: true, composed: true }))\n\t}\n\n\trender() {\n\t\tconst open = this.status === 'waiting'\n\t\treturn html`<section data-ds=\"decision-card\" class=${`relative plate-container flex w-full flex-col gap-4 p-4 text-fg ${open ? 'rim-edge-caution' : 'rim-edge-card'}`}>\n\t\t\t<header class=\"flex flex-wrap items-center justify-between gap-2 pr-4\"><h3 class=\"type-heading-4\">${this.heading}</h3><init-status-badge status=${this.status} .label=${this.statusLabel ?? (open ? 'Waiting on you' : undefined)}></init-status-badge></header>\n\t\t\t<slot></slot>\n\t\t\t${open ? html`<footer class=\"flex justify-end gap-2\"><init-button size=\"sm\" variant=\"secondary\" @click=${() => this.tell('deny')}>${this.deny}</init-button><init-button size=\"sm\" @click=${() => this.tell('approve')}>${this.approve}</init-button></footer>` : nothing}\n\t\t</section>`\n\t}\n}\n\ndefine('decision-card', DecisionCard)\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/decision-card.js",
+        "elements/button.js",
+        "elements/status-badge.js"
+      ],
+      "tag": "init-decision-card",
+      "tags": [
+        "init-decision-card"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "button",
+        "status-badge"
+      ],
+      "api": {
+        "elements": [
+          {
+            "tag": "init-decision-card",
+            "name": "DecisionCard",
+            "module": "elements/decision-card.js",
+            "description": "A change that waits for someone to approve or deny it.",
+            "attributes": [
+              {
+                "name": "heading",
+                "field": "heading",
+                "type": "string",
+                "default": "''",
+                "description": "What will change (React's `title`)."
+              },
+              {
+                "name": "status",
+                "field": "status",
+                "type": "Status",
+                "default": "'waiting'",
+                "description": "waiting (until someone decides), done or failed."
+              },
+              {
+                "name": "status-label",
+                "field": "statusLabel",
+                "type": "string | undefined",
+                "description": "The status's word, when it is not its own."
+              },
+              {
+                "name": "approve",
+                "field": "approve",
+                "type": "string",
+                "default": "'Apply'",
+                "description": "The words of the two buttons."
+              },
+              {
+                "name": "deny",
+                "field": "deny",
+                "type": "string",
+                "default": "'Deny'"
+              }
+            ],
+            "properties": [
+              {
+                "name": "heading",
+                "type": "string",
+                "default": "''",
+                "description": "What will change (React's `title`).",
+                "attribute": "heading"
+              },
+              {
+                "name": "status",
+                "type": "Status",
+                "default": "'waiting'",
+                "description": "waiting (until someone decides), done or failed.",
+                "attribute": "status"
+              },
+              {
+                "name": "statusLabel",
+                "type": "string | undefined",
+                "description": "The status's word, when it is not its own.",
+                "attribute": "status-label"
+              },
+              {
+                "name": "approve",
+                "type": "string",
+                "default": "'Apply'",
+                "description": "The words of the two buttons.",
+                "attribute": "approve"
+              },
+              {
+                "name": "deny",
+                "type": "string",
+                "default": "'Deny'",
+                "attribute": "deny"
+              }
+            ],
+            "events": [
+              {
+                "name": "name"
+              },
+              {
+                "name": "approve",
+                "description": "When the first button is pressed."
+              },
+              {
+                "name": "deny",
+                "description": "When the second button is pressed."
+              }
+            ],
+            "slots": [
+              {
+                "name": "",
+                "description": "What the change affects: rows, a table, a line of text."
+              }
+            ],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Waiting",
+          "label": "Waiting and done",
+          "center": true,
+          "half": false,
+          "path": "elements/examples/decision-card/Waiting.html",
+          "content": "<div class=\"flex w-120 max-w-full flex-col gap-4\">\n  <init-decision-card heading=\"Only company laptops can sign in\"><p class=\"type-ui text-fg-soft\">14 people on the field team would be locked out.</p></init-decision-card>\n  <init-decision-card heading=\"Renew 39 certificates\" status=\"done\"><p class=\"type-ui text-fg-soft\">Renewed on 28 Aug.</p></init-decision-card>\n</div>\n"
+        }
+      ]
+    }
+  }
+}

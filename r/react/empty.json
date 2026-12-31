@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "empty",
+  "type": "registry:ui",
+  "title": "Empty",
+  "description": "What to show when a list has nothing in it yet.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/ui/Empty.tsx",
+      "type": "registry:ui",
+      "content": "import type { HTMLAttributes, ReactNode } from 'react'\nimport { cn } from '@/lib/cn'\n\nexport interface EmptyProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {\n  /** What is missing. */\n  title: string\n  /** One muted line on how to fill it. */\n  description?: string\n  /** A 20px Phosphor icon. */\n  icon?: ReactNode\n}\n\nexport function Empty({ title, description, icon, className, children, ...rest }: EmptyProps) {\n  return (\n    <div data-ds=\"empty\" className={cn('flex w-full flex-col items-center gap-2 relative plate-container rim-edge px-6 py-12 text-center', className)} {...rest}>\n      {icon && <span className=\"mb-2 flex size-10 items-center justify-center notch-control bg-surface-subtle text-fg-accent\" aria-hidden=\"true\">{icon}</span>}\n      <p className=\"type-heading-4 text-fg\">{title}</p>\n      {description && <p className=\"max-w-sm type-ui text-fg-muted\">{description}</p>}\n      {children && <div className=\"mt-4 flex flex-wrap justify-center gap-3\">{children}</div>}\n    </div>\n  )\n}\n\nexport default Empty\n"
+    },
+    {
+      "path": "lib/cn.ts",
+      "type": "registry:lib",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button-group",
+  "type": "registry:ui",
+  "title": "Button group",
+  "description": "Related buttons joined into one block.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/ui/ButtonGroup.tsx",
+      "type": "registry:ui",
+      "content": "import type { ReactNode } from 'react'\nimport { cn } from '@/lib/cn'\n\nexport interface ButtonGroupProps {\n  /** The group's name for assistive tech. */\n  label?: string\n  /** Stacked. */\n  vertical?: boolean\n  className?: string\n  children?: ReactNode\n}\n\nexport function ButtonGroup({ label, vertical, className, children }: ButtonGroupProps) {\n  return (\n    <div data-ds=\"button-group\" className={cn('ds-btngroup', className)} role=\"group\" aria-label={label} data-vertical={vertical || undefined}>\n      <style href=\"ds-button-group\" precedence=\"ds\">{css}</style>\n      {children}\n    </div>\n  )\n}\n\nexport default ButtonGroup\n\nconst css = `\n.ds-btngroup { display: inline-flex; align-items: stretch; }\n.ds-btngroup[data-vertical] { flex-direction: column; }\n.ds-btngroup > * { position: relative; }\n.ds-btngroup > :is(:hover, :focus-visible, :focus-within) { z-index: 1; }\n.ds-btngroup:not([data-vertical]) > :not(:last-child) { --notch: 0px !important; border-start-end-radius: 0 !important; border-end-end-radius: 0 !important; margin-inline-end: -1px; }\n.ds-btngroup:not([data-vertical]) > :not(:first-child) { border-start-start-radius: 0 !important; border-end-start-radius: 0 !important; }\n.ds-btngroup[data-vertical] > :not(:first-child) { --notch: 0px !important; border-start-start-radius: 0 !important; border-start-end-radius: 0 !important; margin-block-start: -1px; }\n.ds-btngroup[data-vertical] > :not(:last-child) { border-end-start-radius: 0 !important; border-end-end-radius: 0 !important; }\n`\n"
+    },
+    {
+      "path": "lib/cn.ts",
+      "type": "registry:lib",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ]
+}

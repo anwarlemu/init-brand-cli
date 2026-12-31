@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-area",
+  "type": "registry:ui",
+  "title": "Scroll Area",
+  "description": "A scrollable region with thin scrollbars.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/ui/ScrollArea.tsx",
+      "type": "registry:ui",
+      "content": "import type { ReactNode } from 'react'\nimport { cn } from '@/lib/cn'\n\nexport interface ScrollAreaProps {\n  /** Names the region and lets a keyboard reach it. */\n  label?: string\n  /** A cap on its height, such as 288px. */\n  maxHeight?: string\n  /** y (down), x (across) or both. */\n  axis?: 'y' | 'x' | 'both'\n  className?: string\n  children?: ReactNode\n}\n\nconst AXIS = { y: 'overflow-x-hidden overflow-y-auto fade-y', x: 'overflow-x-auto overflow-y-hidden fade-x', both: 'overflow-auto fade-xy' } as const\n\nexport function ScrollArea({ label, maxHeight, axis = 'y', className, children }: ScrollAreaProps) {\n  return (\n    <>\n      <style href=\"ds-scroll-area\" precedence=\"ds\">{css}</style>\n      <div\n        data-ds=\"scroll-area\"\n        className={cn('ds-scroll relative overscroll-contain', AXIS[axis] ?? AXIS.y, className)}\n        style={maxHeight ? { maxHeight } : undefined}\n        role={label ? 'region' : undefined}\n        aria-label={label}\n        tabIndex={label ? 0 : undefined}\n      >\n        {children}\n      </div>\n    </>\n  )\n}\n\nexport default ScrollArea\n\nconst css = `\n.ds-scroll { scrollbar-width: thin; scrollbar-color: var(--ds-color-neutral-5) transparent; }\n.ds-scroll:focus-visible { outline-offset: calc(var(--ds-border-focus) * -1); }\n`\n"
+    },
+    {
+      "path": "lib/cn.ts",
+      "type": "registry:lib",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ]
+}

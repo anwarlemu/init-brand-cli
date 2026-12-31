@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "textarea",
+  "type": "registry:ui",
+  "title": "Textarea",
+  "description": "A multi-line text field.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/ui/Textarea.tsx",
+      "type": "registry:ui",
+      "content": "import type { Ref, TextareaHTMLAttributes } from 'react'\nimport { cn } from '@/lib/cn'\n\nexport interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {\n  /** A red line (with the message under it). */\n  invalid?: boolean\n  /** Visible lines before it scrolls (4). */\n  rows?: number\n  ref?: Ref<HTMLTextAreaElement>\n}\n\nexport function Textarea({ invalid, rows = 4, className, ...rest }: TextareaProps) {\n  return (\n    <textarea\n      data-ds=\"textarea\"\n      {...rest}\n      rows={rows}\n      aria-invalid={invalid || undefined}\n      className={cn('block w-full min-w-0 resize-y notch-field border rim-edge-field bg-surface-field px-3 py-2.5 type-ui text-fg outline-none transition-[background-color,box-shadow] duration-160 ease-out placeholder:text-fg-muted hover:not-disabled:not-focus-visible:bg-surface-hover focus-visible:rim-edge-focus focus-visible:rim-thick focus-visible:shadow-ds-field-focus aria-invalid:rim-edge-danger aria-invalid:bg-surface-danger disabled:cursor-not-allowed disabled:text-fg-faint max-md:text-input pointer-coarse:text-input', className)}\n    />\n  )\n}\n\nexport default Textarea\n"
+    },
+    {
+      "path": "lib/cn.ts",
+      "type": "registry:lib",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ]
+}

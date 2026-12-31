@@ -1,0 +1,323 @@
+{
+  "name": "dialog",
+  "title": "Dialog",
+  "type": "registry:ui",
+  "group": "ui",
+  "surface": "both",
+  "description": "A modal window with a title, content and actions.",
+  "use_for": "A short task that needs the whole attention for a moment: naming a new runbook, inviting a teammate, a setting with a few fields. Escape, the close button and the scrim close it.",
+  "never": [
+    "A long flow or a whole page in a window",
+    "Two primary buttons in the foot",
+    "A shadow or a glow of its own: the thin line and the ground set it apart",
+    "Opening one with the page"
+  ],
+  "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+  "body": "",
+  "requires": [
+    "button"
+  ],
+  "dependencies": [
+    "@phosphor-icons/react@^2.1.10"
+  ],
+  "files": [
+    {
+      "path": "react/components/ui/Dialog.tsx",
+      "content": "'use client'\nimport { useEffect, useRef, type ReactNode } from 'react'\nimport { XIcon } from '@phosphor-icons/react/ssr'\nimport { Button } from '@/react/components/ui/Button'\nimport { useControllable } from '@/react/hooks/useControllable'\n\nexport interface DialogProps {\n  /** The title, and the window's name. */\n  title: string\n  /** A line under the title. */\n  description?: string\n  /** 640px instead of 480px. */\n  wide?: boolean\n  /** The scrim does nothing (the window holds what can't be shown again). */\n  locked?: boolean\n  open?: boolean\n  defaultOpen?: boolean\n  onOpenChange?: (open: boolean) => void\n  /** Buttons at the end, under the body. */\n  foot?: ReactNode\n  children?: ReactNode\n}\n\nexport function Dialog({ title, description, wide, locked, open: openProp, defaultOpen = false, onOpenChange, foot, children }: DialogProps) {\n  const [open, setOpen] = useControllable(openProp, defaultOpen, onOpenChange)\n  const dialog = useRef<HTMLDialogElement | null>(null)\n\n  useEffect(() => {\n    const d = dialog.current\n    if (!d) return\n    if (open && !d.open) {\n      d.showModal()\n      const field = d.querySelector<HTMLElement>('.ds-dialog-body :is(input:not([type=\"hidden\"], [type=\"file\"]), textarea, select):not(:disabled)')\n      ;(field && field.getBoundingClientRect().bottom <= d.getBoundingClientRect().bottom ? field : d).focus()\n    }\n    else if (!open && d.open) d.close()\n  }, [open])\n\n  return (\n    <>\n      <style href=\"ds-dialog\" precedence=\"ds\">{css}</style>\n      <dialog\n        data-ds=\"dialog\"\n        ref={dialog}\n        className=\"ds-dialog plate-dialog rim-edge-float paper-surface-dialog\"\n        data-wide={wide || undefined}\n        tabIndex={-1}\n        aria-label={title}\n        onClose={() => setOpen(false)}\n        onClick={(event) => { if (event.target === dialog.current && !locked) setOpen(false) }}\n      >\n        <div className=\"flex shrink-0 items-start justify-between gap-4 pt-5 pr-4 pl-6\">\n          <div className=\"flex min-w-0 flex-1 flex-col gap-2 pt-1.5\">\n            <h2 className=\"type-heading-3\">{title}</h2>\n            {description && <p className=\"type-ui text-fg-muted\">{description}</p>}\n          </div>\n          <Button variant=\"ghost\" size=\"sm\" icon aria-label=\"Close\" onClick={() => setOpen(false)}><XIcon size={16} aria-hidden=\"true\" /></Button>\n        </div>\n        <div className=\"ds-dialog-body min-h-0 overflow-y-auto overscroll-contain px-6 pt-5 pb-6 fade-y\">\n          {children}\n        </div>\n        {foot && <div className=\"flex shrink-0 flex-wrap justify-end gap-2 px-6 pb-6\">{foot}</div>}\n      </dialog>\n    </>\n  )\n}\n\nexport default Dialog\n\nconst css = `\n.ds-dialog { flex-direction: column; width: min(480px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: visible; margin: auto; padding: 0; border: 0; background: transparent; filter: var(--ds-lift, drop-shadow(0 24px 32px var(--ds-color-scrim))); color: var(--ds-color-fg); font-family: var(--ds-font-text); font-size: var(--ds-text-ui); line-height: var(--ds-text-ui-leading); }\n.ds-dialog[data-wide] { width: min(640px, calc(100vw - 32px)); }\n.ds-dialog:focus { outline: none; }\n.ds-dialog::backdrop { background: var(--ds-color-scrim); }\n.ds-dialog[open] { display: flex; animation: ds-dialog-in var(--ds-duration-entrance) var(--ds-easing-out); }\n.ds-dialog[open]::backdrop { animation: ds-dialog-fade var(--ds-duration-entrance) var(--ds-easing-out); }\n@keyframes ds-dialog-in { from { opacity: 0; transform: scale(0.96); } }\n@keyframes ds-dialog-fade { from { opacity: 0; } }\n@media (prefers-reduced-motion: reduce) { .ds-dialog[open] { display: flex; animation-name: ds-dialog-fade; } }\n`\n"
+    },
+    {
+      "path": "react/hooks/useControllable.ts",
+      "content": "'use client'\nimport { useCallback, useRef, useState } from 'react'\n\nexport function useControllable<T>(value: T | undefined, defaultValue: T, onChange?: (value: T) => void) {\n\tconst [inner, setInner] = useState<T>(defaultValue)\n\tconst controlled = value !== undefined\n\tconst current = controlled ? value : inner\n\tconst ref = useRef(onChange)\n\tref.current = onChange\n\tconst set = useCallback((next: T) => {\n\t\tif (!controlled) setInner(next)\n\t\tref.current?.(next)\n\t}, [controlled])\n\treturn [current, set] as const\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "NewProject",
+      "label": "A short form",
+      "center": true,
+      "half": false,
+      "path": "react/examples/dialog/NewProject.tsx",
+      "content": "'use client'\nimport { useState } from 'react'\nimport { Button } from '@/react/components/ui/Button'\nimport { Dialog } from '@/react/components/ui/Dialog'\nimport { Input } from '@/react/components/ui/Input'\n\nexport default function NewProject() {\n  const [open, setOpen] = useState(false)\n  const [note, setNote] = useState('A runbook holds the steps for one job.')\n  return (\n    <div className=\"flex min-h-96 flex-col items-center justify-center gap-3\">\n      <Button onClick={() => setOpen(true)}>New runbook</Button>\n      <p className=\"type-caption text-fg-muted\" aria-live=\"polite\">{note}</p>\n      <Dialog open={open} onOpenChange={setOpen} title=\"New runbook\" description=\"Name it after the job.\">\n        <form\n          className=\"flex flex-col gap-6\"\n          onSubmit={(e) => {\n            e.preventDefault()\n            const name = new FormData(e.currentTarget).get('name') || 'Untitled runbook'\n            setNote(`Created ${name}.`)\n            setOpen(false)\n          }}\n        >\n          <div className=\"flex flex-col gap-2\">\n            <label htmlFor=\"new-project-name\" className=\"type-label text-fg-soft\">Name</label>\n            <Input id=\"new-project-name\" name=\"name\" placeholder=\"New hire setup\" />\n          </div>\n          <div className=\"flex flex-wrap justify-end gap-2\">\n            <Button variant=\"secondary\" onClick={() => setOpen(false)}>Cancel</Button>\n            <Button type=\"submit\">Create runbook</Button>\n          </div>\n        </form>\n      </Dialog>\n    </div>\n  )\n}\n",
+      "requires": [
+        "button",
+        "input"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "Partnership",
+      "label": "Buttons at the foot",
+      "center": true,
+      "half": false,
+      "path": "react/examples/dialog/Partnership.tsx",
+      "content": "'use client'\nimport { useState } from 'react'\nimport { Button } from '@/react/components/ui/Button'\nimport { Dialog } from '@/react/components/ui/Dialog'\n\nexport default function Plan() {\n  const [open, setOpen] = useState(false)\n  return (\n    <div className=\"flex min-h-96 items-center justify-center\">\n      <Button variant=\"secondary\" onClick={() => setOpen(true)}>How a run works</Button>\n      <Dialog\n        open={open}\n        onOpenChange={setOpen}\n        title=\"Access review\"\n        description=\"Every quarter, on the first Monday.\"\n        foot={<><Button variant=\"secondary\" onClick={() => setOpen(false)}>Not now</Button><Button onClick={() => setOpen(false)}>Start with one runbook</Button></>}\n      >\n        <ul className=\"flex list-disc flex-col gap-2 pl-5 type-ui text-fg-soft\">\n          <li>Every step, tried on a copy first.</li>\n          <li>Accounts, groups and laptops.</li>\n          <li>One coworker from first ticket to closed.</li>\n        </ul>\n      </Dialog>\n    </div>\n  )\n}\n",
+      "requires": [
+        "button"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/ui/Dialog.tsx",
+          "content": "'use client'\nimport { useEffect, useRef, type ReactNode } from 'react'\nimport { XIcon } from '@phosphor-icons/react/ssr'\nimport { Button } from '@/react/components/ui/Button'\nimport { useControllable } from '@/react/hooks/useControllable'\n\nexport interface DialogProps {\n  /** The title, and the window's name. */\n  title: string\n  /** A line under the title. */\n  description?: string\n  /** 640px instead of 480px. */\n  wide?: boolean\n  /** The scrim does nothing (the window holds what can't be shown again). */\n  locked?: boolean\n  open?: boolean\n  defaultOpen?: boolean\n  onOpenChange?: (open: boolean) => void\n  /** Buttons at the end, under the body. */\n  foot?: ReactNode\n  children?: ReactNode\n}\n\nexport function Dialog({ title, description, wide, locked, open: openProp, defaultOpen = false, onOpenChange, foot, children }: DialogProps) {\n  const [open, setOpen] = useControllable(openProp, defaultOpen, onOpenChange)\n  const dialog = useRef<HTMLDialogElement | null>(null)\n\n  useEffect(() => {\n    const d = dialog.current\n    if (!d) return\n    if (open && !d.open) {\n      d.showModal()\n      const field = d.querySelector<HTMLElement>('.ds-dialog-body :is(input:not([type=\"hidden\"], [type=\"file\"]), textarea, select):not(:disabled)')\n      ;(field && field.getBoundingClientRect().bottom <= d.getBoundingClientRect().bottom ? field : d).focus()\n    }\n    else if (!open && d.open) d.close()\n  }, [open])\n\n  return (\n    <>\n      <style href=\"ds-dialog\" precedence=\"ds\">{css}</style>\n      <dialog\n        data-ds=\"dialog\"\n        ref={dialog}\n        className=\"ds-dialog plate-dialog rim-edge-float paper-surface-dialog\"\n        data-wide={wide || undefined}\n        tabIndex={-1}\n        aria-label={title}\n        onClose={() => setOpen(false)}\n        onClick={(event) => { if (event.target === dialog.current && !locked) setOpen(false) }}\n      >\n        <div className=\"flex shrink-0 items-start justify-between gap-4 pt-5 pr-4 pl-6\">\n          <div className=\"flex min-w-0 flex-1 flex-col gap-2 pt-1.5\">\n            <h2 className=\"type-heading-3\">{title}</h2>\n            {description && <p className=\"type-ui text-fg-muted\">{description}</p>}\n          </div>\n          <Button variant=\"ghost\" size=\"sm\" icon aria-label=\"Close\" onClick={() => setOpen(false)}><XIcon size={16} aria-hidden=\"true\" /></Button>\n        </div>\n        <div className=\"ds-dialog-body min-h-0 overflow-y-auto overscroll-contain px-6 pt-5 pb-6 fade-y\">\n          {children}\n        </div>\n        {foot && <div className=\"flex shrink-0 flex-wrap justify-end gap-2 px-6 pb-6\">{foot}</div>}\n      </dialog>\n    </>\n  )\n}\n\nexport default Dialog\n\nconst css = `\n.ds-dialog { flex-direction: column; width: min(480px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: visible; margin: auto; padding: 0; border: 0; background: transparent; filter: var(--ds-lift, drop-shadow(0 24px 32px var(--ds-color-scrim))); color: var(--ds-color-fg); font-family: var(--ds-font-text); font-size: var(--ds-text-ui); line-height: var(--ds-text-ui-leading); }\n.ds-dialog[data-wide] { width: min(640px, calc(100vw - 32px)); }\n.ds-dialog:focus { outline: none; }\n.ds-dialog::backdrop { background: var(--ds-color-scrim); }\n.ds-dialog[open] { display: flex; animation: ds-dialog-in var(--ds-duration-entrance) var(--ds-easing-out); }\n.ds-dialog[open]::backdrop { animation: ds-dialog-fade var(--ds-duration-entrance) var(--ds-easing-out); }\n@keyframes ds-dialog-in { from { opacity: 0; transform: scale(0.96); } }\n@keyframes ds-dialog-fade { from { opacity: 0; } }\n@media (prefers-reduced-motion: reduce) { .ds-dialog[open] { display: flex; animation-name: ds-dialog-fade; } }\n`\n"
+        },
+        {
+          "path": "react/hooks/useControllable.ts",
+          "content": "'use client'\nimport { useCallback, useRef, useState } from 'react'\n\nexport function useControllable<T>(value: T | undefined, defaultValue: T, onChange?: (value: T) => void) {\n\tconst [inner, setInner] = useState<T>(defaultValue)\n\tconst controlled = value !== undefined\n\tconst current = controlled ? value : inner\n\tconst ref = useRef(onChange)\n\tref.current = onChange\n\tconst set = useCallback((next: T) => {\n\t\tif (!controlled) setInner(next)\n\t\tref.current?.(next)\n\t}, [controlled])\n\treturn [current, set] as const\n}\n"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "api": {
+        "components": [
+          {
+            "name": "Dialog",
+            "file": "react/components/ui/Dialog.tsx",
+            "props": [
+              {
+                "name": "title",
+                "type": "string",
+                "required": true,
+                "description": "The title, and the window's name."
+              },
+              {
+                "name": "description",
+                "type": "string",
+                "required": false,
+                "description": "A line under the title."
+              },
+              {
+                "name": "wide",
+                "type": "boolean",
+                "required": false,
+                "description": "640px instead of 480px."
+              },
+              {
+                "name": "locked",
+                "type": "boolean",
+                "required": false,
+                "description": "The scrim does nothing (the window holds what can't be shown again)."
+              },
+              {
+                "name": "open",
+                "type": "boolean",
+                "required": false
+              },
+              {
+                "name": "defaultOpen",
+                "type": "boolean",
+                "required": false,
+                "default": "false"
+              },
+              {
+                "name": "onOpenChange",
+                "type": "(open: boolean) => void",
+                "required": false
+              },
+              {
+                "name": "foot",
+                "type": "ReactNode",
+                "required": false,
+                "description": "Buttons at the end, under the body."
+              },
+              {
+                "name": "children",
+                "type": "ReactNode",
+                "required": false
+              }
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "NewProject",
+          "label": "A short form",
+          "center": true,
+          "half": false,
+          "path": "react/examples/dialog/NewProject.tsx",
+          "content": "'use client'\nimport { useState } from 'react'\nimport { Button } from '@/react/components/ui/Button'\nimport { Dialog } from '@/react/components/ui/Dialog'\nimport { Input } from '@/react/components/ui/Input'\n\nexport default function NewProject() {\n  const [open, setOpen] = useState(false)\n  const [note, setNote] = useState('A runbook holds the steps for one job.')\n  return (\n    <div className=\"flex min-h-96 flex-col items-center justify-center gap-3\">\n      <Button onClick={() => setOpen(true)}>New runbook</Button>\n      <p className=\"type-caption text-fg-muted\" aria-live=\"polite\">{note}</p>\n      <Dialog open={open} onOpenChange={setOpen} title=\"New runbook\" description=\"Name it after the job.\">\n        <form\n          className=\"flex flex-col gap-6\"\n          onSubmit={(e) => {\n            e.preventDefault()\n            const name = new FormData(e.currentTarget).get('name') || 'Untitled runbook'\n            setNote(`Created ${name}.`)\n            setOpen(false)\n          }}\n        >\n          <div className=\"flex flex-col gap-2\">\n            <label htmlFor=\"new-project-name\" className=\"type-label text-fg-soft\">Name</label>\n            <Input id=\"new-project-name\" name=\"name\" placeholder=\"New hire setup\" />\n          </div>\n          <div className=\"flex flex-wrap justify-end gap-2\">\n            <Button variant=\"secondary\" onClick={() => setOpen(false)}>Cancel</Button>\n            <Button type=\"submit\">Create runbook</Button>\n          </div>\n        </form>\n      </Dialog>\n    </div>\n  )\n}\n",
+          "registryDependencies": [
+            "button",
+            "input"
+          ],
+          "dependencies": [
+            "@phosphor-icons/react@^2.1.10"
+          ]
+        },
+        {
+          "name": "Partnership",
+          "label": "Buttons at the foot",
+          "center": true,
+          "half": false,
+          "path": "react/examples/dialog/Partnership.tsx",
+          "content": "'use client'\nimport { useState } from 'react'\nimport { Button } from '@/react/components/ui/Button'\nimport { Dialog } from '@/react/components/ui/Dialog'\n\nexport default function Plan() {\n  const [open, setOpen] = useState(false)\n  return (\n    <div className=\"flex min-h-96 items-center justify-center\">\n      <Button variant=\"secondary\" onClick={() => setOpen(true)}>How a run works</Button>\n      <Dialog\n        open={open}\n        onOpenChange={setOpen}\n        title=\"Access review\"\n        description=\"Every quarter, on the first Monday.\"\n        foot={<><Button variant=\"secondary\" onClick={() => setOpen(false)}>Not now</Button><Button onClick={() => setOpen(false)}>Start with one runbook</Button></>}\n      >\n        <ul className=\"flex list-disc flex-col gap-2 pl-5 type-ui text-fg-soft\">\n          <li>Every step, tried on a copy first.</li>\n          <li>Accounts, groups and laptops.</li>\n          <li>One coworker from first ticket to closed.</li>\n        </ul>\n      </Dialog>\n    </div>\n  )\n}\n",
+          "registryDependencies": [
+            "button"
+          ],
+          "dependencies": [
+            "@phosphor-icons/react@^2.1.10"
+          ]
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/ui/dialog.ts",
+          "content": "import { html, nothing, type PropertyValues } from 'lit'\nimport X from 'virtual:icon/x'\nimport { DsElement, define } from '@/elements/lib/element'\nimport { icon } from '@/elements/lib/icon'\nimport '@/elements/components/ui/button'\nimport styles from 'virtual:tw'\n\n/**\n * @summary A modal dialog for a short form.\n * @slot - The body (a form).\n * @slot foot - Buttons at the end, under the body.\n * @fires open-change - It opened or closed (detail.value; read `open`).\n * @fires close - It closed (Escape, the scrim, the close button, or open set to false).\n */\nexport class Dialog extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tstatic properties = { heading: {}, description: {}, wide: { type: Boolean }, locked: { type: Boolean }, open: { type: Boolean, reflect: true } }\n\n\t/** The title, and the window's name (React's `title`). */\n\theading = ''\n\t/** A line under the heading. */\n\tdescription?: string\n\t/** 640px instead of 480px. */\n\twide = false\n\t/** The scrim does nothing (the window holds what can't be shown again). */\n\tlocked = false\n\t/** Whether it is showing. */\n\topen = false\n\n\tprivate get dialog() {\n\t\treturn this.renderRoot.querySelector('dialog')\n\t}\n\n\tprivate show() {\n\t\tconst d = this.dialog\n\t\tif (!d || d.open) return\n\t\td.showModal()\n\t\tconst field = [...this.querySelectorAll<HTMLElement>('*')].find((el) => (el.matches('input:not([type=\"hidden\"], [type=\"file\"]), textarea, select') || (el.constructor as { dsField?: boolean }).dsField) && !(el as HTMLInputElement).disabled && !el.closest('[slot=\"foot\"]'))\n\t\tconst box = field?.shadowRoot?.querySelector('input, textarea, select, button') ?? field\n\t\t;(field && box && box.getBoundingClientRect().bottom <= d.getBoundingClientRect().bottom ? field : d).focus()\n\t}\n\n\tprotected updated(changed: PropertyValues<this>) {\n\t\tsuper.updated(changed)\n\t\tif (!changed.has('open')) return\n\t\tif (this.open) this.show()\n\t\telse if (this.dialog?.open) this.dialog.close()\n\t}\n\n\tprivate setOpen(open: boolean) {\n\t\tif (this.open === open) return\n\t\tthis.open = open\n\t\tthis.emit('open-change', { value: open })\n\t\tif (!open) this.emit('close')\n\t}\n\n\tprivate backdrop(event: MouseEvent) {\n\t\tif (event.target === this.dialog && !this.locked) this.setOpen(false)\n\t}\n\n\trender() {\n\t\treturn html`<dialog data-ds=\"dialog\" class=\"ds-dialog plate-dialog rim-edge-float paper-surface-dialog\" ?data-wide=${this.wide} tabindex=\"-1\" aria-label=${this.heading} @close=${() => this.setOpen(false)} @click=${this.backdrop}>\n\t\t\t<div class=\"flex shrink-0 items-start justify-between gap-4 pt-5 pr-4 pl-6\">\n\t\t\t\t<div class=\"flex min-w-0 flex-1 flex-col gap-2 pt-1.5\">\n\t\t\t\t\t<h2 class=\"type-heading-3\">${this.heading}</h2>\n\t\t\t\t\t${this.description ? html`<p class=\"type-ui text-fg-muted\">${this.description}</p>` : nothing}\n\t\t\t\t</div>\n\t\t\t\t<init-button variant=\"ghost\" size=\"sm\" icon aria-label=\"Close\" @click=${() => this.setOpen(false)}>${icon(X, { size: 16, attrs: { 'aria-hidden': 'true' } })}</init-button>\n\t\t\t</div>\n\t\t\t<div class=\"ds-dialog-body min-h-0 overflow-y-auto overscroll-contain px-6 pt-5 pb-6 fade-y\"><slot></slot></div>\n\t\t\t${this.hasSlot('foot') ? html`<div class=\"flex shrink-0 flex-wrap justify-end gap-2 px-6 pb-6\"><slot name=\"foot\"></slot></div>` : nothing}\n\t\t</dialog>`\n\t}\n}\n\ndefine('dialog', Dialog)\n"
+        },
+        {
+          "path": "elements/components/ui/dialog.css",
+          "content": ".ds-dialog { flex-direction: column; width: min(480px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: visible; margin: auto; padding: 0; border: 0; background: transparent; filter: var(--ds-lift, drop-shadow(0 24px 32px var(--ds-color-scrim))); color: var(--ds-color-fg); font-family: var(--ds-font-text); font-size: var(--ds-text-ui); line-height: var(--ds-text-ui-leading); }\n.ds-dialog[data-wide] { width: min(640px, calc(100vw - 32px)); }\n.ds-dialog:focus { outline: none; }\n.ds-dialog::backdrop { background: var(--ds-color-scrim); }\n.ds-dialog[open] { display: flex; animation: ds-dialog-in var(--ds-duration-entrance) var(--ds-easing-out); }\n.ds-dialog[open]::backdrop { animation: ds-dialog-fade var(--ds-duration-entrance) var(--ds-easing-out); }\n@keyframes ds-dialog-in { from { opacity: 0; transform: scale(0.96); } }\n@keyframes ds-dialog-fade { from { opacity: 0; } }\n@media (prefers-reduced-motion: reduce) { .ds-dialog[open] { display: flex; animation-name: ds-dialog-fade; } }\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/dialog.js",
+        "elements/button.js",
+        "elements/input.js"
+      ],
+      "tag": "init-dialog",
+      "tags": [
+        "init-dialog"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "button"
+      ],
+      "api": {
+        "elements": [
+          {
+            "tag": "init-dialog",
+            "name": "Dialog",
+            "module": "elements/dialog.js",
+            "description": "A modal dialog for a short form.",
+            "attributes": [
+              {
+                "name": "heading",
+                "field": "heading",
+                "type": "string",
+                "default": "''",
+                "description": "The title, and the window's name (React's `title`)."
+              },
+              {
+                "name": "description",
+                "field": "description",
+                "type": "string | undefined",
+                "description": "A line under the heading."
+              },
+              {
+                "name": "wide",
+                "field": "wide",
+                "type": "boolean",
+                "default": "false",
+                "description": "640px instead of 480px."
+              },
+              {
+                "name": "locked",
+                "field": "locked",
+                "type": "boolean",
+                "default": "false",
+                "description": "The scrim does nothing (the window holds what can't be shown again)."
+              },
+              {
+                "name": "open",
+                "field": "open",
+                "type": "boolean",
+                "default": "false",
+                "description": "Whether it is showing."
+              }
+            ],
+            "properties": [
+              {
+                "name": "heading",
+                "type": "string",
+                "default": "''",
+                "description": "The title, and the window's name (React's `title`).",
+                "attribute": "heading"
+              },
+              {
+                "name": "description",
+                "type": "string | undefined",
+                "description": "A line under the heading.",
+                "attribute": "description"
+              },
+              {
+                "name": "wide",
+                "type": "boolean",
+                "default": "false",
+                "description": "640px instead of 480px.",
+                "attribute": "wide"
+              },
+              {
+                "name": "locked",
+                "type": "boolean",
+                "default": "false",
+                "description": "The scrim does nothing (the window holds what can't be shown again).",
+                "attribute": "locked"
+              },
+              {
+                "name": "open",
+                "type": "boolean",
+                "default": "false",
+                "description": "Whether it is showing.",
+                "attribute": "open"
+              }
+            ],
+            "events": [
+              {
+                "name": "open-change",
+                "description": "It opened or closed (detail.value; read `open`)."
+              },
+              {
+                "name": "close",
+                "description": "It closed (Escape, the scrim, the close button, or open set to false)."
+              }
+            ],
+            "slots": [
+              {
+                "name": "",
+                "description": "The body (a form)."
+              },
+              {
+                "name": "foot",
+                "description": "Buttons at the end, under the body."
+              }
+            ],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "NewProject",
+          "label": "A short form",
+          "center": true,
+          "half": false,
+          "path": "elements/examples/dialog/NewProject.html",
+          "content": "<div class=\"flex min-h-96 flex-col items-center justify-center gap-3\">\n  <init-button id=\"new-project\">New runbook</init-button>\n  <p id=\"new-project-note\" class=\"type-caption text-fg-muted\" aria-live=\"polite\">A runbook holds the steps for one job.</p>\n  <init-dialog id=\"new-project-dialog\" heading=\"New runbook\" description=\"Name it after the job.\">\n    <form class=\"flex flex-col gap-6\">\n      <div class=\"flex flex-col gap-2\">\n        <label for=\"new-project-name\" class=\"type-label text-fg-soft\">Name</label>\n        <init-input id=\"new-project-name\" name=\"name\" placeholder=\"New hire setup\" aria-label=\"Name\"></init-input>\n      </div>\n      <div class=\"flex flex-wrap justify-end gap-2\">\n        <init-button variant=\"secondary\" data-close>Cancel</init-button>\n        <init-button type=\"submit\">Create runbook</init-button>\n      </div>\n    </form>\n  </init-dialog>\n</div>\n<script type=\"module\">\n  const dialog = document.getElementById('new-project-dialog')\n  document.getElementById('new-project').addEventListener('click', () => { dialog.open = true })\n  dialog.querySelector('[data-close]').addEventListener('click', () => { dialog.open = false })\n  dialog.querySelector('form').addEventListener('submit', (event) => {\n    event.preventDefault()\n    const name = new FormData(event.currentTarget).get('name') || 'Untitled runbook'\n    document.getElementById('new-project-note').textContent = `Created ${name}.`\n    dialog.open = false\n  })\n</script>\n"
+        },
+        {
+          "name": "Partnership",
+          "label": "Buttons at the foot",
+          "center": true,
+          "half": false,
+          "path": "elements/examples/dialog/Partnership.html",
+          "content": "<div class=\"flex min-h-96 items-center justify-center\">\n  <init-button id=\"plan-open\" variant=\"secondary\">How a run works</init-button>\n  <init-dialog id=\"plan-dialog\" heading=\"Access review\" description=\"Every quarter, on the first Monday.\">\n    <ul class=\"flex list-disc flex-col gap-2 pl-5 type-ui text-fg-soft\">\n      <li>Every step, tried on a copy first.</li>\n      <li>Accounts, groups and laptops.</li>\n      <li>One coworker from first ticket to closed.</li>\n    </ul>\n    <init-button slot=\"foot\" variant=\"secondary\" data-close>Not now</init-button>\n    <init-button slot=\"foot\" data-close>Start with one runbook</init-button>\n  </init-dialog>\n</div>\n<script type=\"module\">\n  const dialog = document.getElementById('plan-dialog')\n  document.getElementById('plan-open').addEventListener('click', () => { dialog.open = true })\n  for (const b of dialog.querySelectorAll('[data-close]')) b.addEventListener('click', () => { dialog.open = false })\n</script>\n"
+        }
+      ]
+    }
+  }
+}

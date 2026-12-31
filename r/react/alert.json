@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert",
+  "type": "registry:ui",
+  "title": "Alert",
+  "description": "A message box for a note, a warning or an error, with an icon and an optional action.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/ui/Alert.tsx",
+      "type": "registry:ui",
+      "content": "import type { ReactNode } from 'react'\nimport { cn } from '@/lib/cn'\n\nexport type AlertVariant = 'default' | 'destructive'\n\nconst VARIANTS: Record<AlertVariant, string> = {\n  default: 'text-fg',\n  destructive: 'text-fg-danger',\n}\n\nconst EDGES: Record<AlertVariant, string> = { default: 'rim-edge-card', destructive: 'tint-fg-danger' }\n\nexport interface AlertProps {\n  /** The subject, in DM Sans. */\n  title: ReactNode\n  /** default, or destructive (red) for what broke. */\n  variant?: AlertVariant\n  /** A 16px Phosphor icon before it. */\n  icon?: ReactNode\n  /** A button at the end. */\n  action?: ReactNode\n  /** alert (read out at once) or status (polite). */\n  role?: 'alert' | 'status'\n  className?: string\n  /** The line under the subject. */\n  children?: ReactNode\n}\n\nexport function Alert({ title, variant = 'default', icon, action, role = 'alert', className, children }: AlertProps) {\n  return (\n    <div data-ds=\"alert\" role={role} className={cn('flex w-full items-start gap-3 relative plate-container p-4 max-sm:flex-wrap', EDGES[variant] ?? EDGES.default, className)}>\n      {icon && <span className={cn('mt-0.5 flex shrink-0', VARIANTS[variant] ?? VARIANTS.default)} aria-hidden=\"true\">{icon}</span>}\n      <div className=\"flex min-w-0 flex-1 flex-col gap-1\">\n        <p className={cn('type-ui-strong', VARIANTS[variant] ?? VARIANTS.default)}>{title}</p>\n        {children && <div className=\"type-ui text-fg-muted\">{children}</div>}\n      </div>\n      {action && <div className=\"shrink-0 self-center max-sm:basis-full max-sm:pl-7\">{action}</div>}\n    </div>\n  )\n}\n\nexport default Alert\n"
+    },
+    {
+      "path": "lib/cn.ts",
+      "type": "registry:lib",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ]
+}

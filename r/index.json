@@ -1,0 +1,2900 @@
+{
+  "name": "Init",
+  "registryUrl": "https://init-ds.vercel.app",
+  "registryHost": "https://init-ds.vercel.app",
+  "elementPrefix": "init",
+  "coverage": {
+    "total": 91,
+    "react": 91,
+    "elements": 91
+  },
+  "items": [
+    {
+      "name": "accordion",
+      "title": "Accordion",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "Rows of questions that open to show their answers.",
+      "use_for": "Questions on a contact or help page, filters a person opens one by one, settings that would crowd a view.",
+      "never": [
+        "Hiding the one thing a person came for: put it on the page",
+        "A card per row: rows are hairlines",
+        "A chevron that moves on hover"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [],
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "files": [
+        "react/components/ui/Accordion.tsx",
+        "react/components/ui/AccordionItem.tsx",
+        "react/hooks/useAccordion.ts",
+        "react/hooks/useControllable.ts",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Faq",
+        "Multiple"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "title": "Alert dialog",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "A dialog that asks someone to confirm or cancel before continuing.",
+      "use_for": "Confirming what can't be undone: archiving a runbook, removing a teammate, ending a plan. Say exactly what goes away.",
+      "never": [
+        "Confirming what can be undone: do it and offer undo",
+        "A scrim that closes it: only a choice does",
+        "A vague action label (\"OK\", \"Yes\"): name the action (\"Archive runbook\")",
+        "A shadow or a glow of its own: the thin line and the ground set it apart"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [
+        "button"
+      ],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/AlertDialog.tsx",
+        "react/hooks/useControllable.ts"
+      ],
+      "examples": [
+        "Delete"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "alert",
+      "title": "Alert",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "A message box for a note, a warning or an error, with an icon and an optional action.",
+      "use_for": "A run that needs approval, a failed sign-in, a certificate about to lapse: one box per message, with the action that settles it.",
+      "never": [
+        "A shadow or a glow of its own: the thin line and the ground set it apart",
+        "Red for anything that did not break",
+        "Several messages in one box"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Alert.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Variants"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "app-rail",
+      "title": "App rail",
+      "type": "registry:ui",
+      "group": "product",
+      "surface": "product",
+      "description": "The narrow bar of pages down the left of the app.",
+      "use_for": "The app's main pages, up to eight.",
+      "never": [
+        "A page that belongs under another: use Sidebar",
+        "Without labels under the icons"
+      ],
+      "source": "The Init app: the 72px bar on the wash (a line under the lettering, 40px tiles, glass under the open page, a count on the corner).",
+      "body": "",
+      "requires": [
+        "logo"
+      ],
+      "dependencies": [],
+      "files": [
+        "react/components/product/AppRail.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Rail"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "app-shell",
+      "title": "App shell",
+      "type": "registry:ui",
+      "group": "product",
+      "surface": "product",
+      "description": "The app's frame: the rail on a soft wash and the page on a glass pane.",
+      "use_for": "Every page of the app. Put the rail in `rail` and the page inside.",
+      "never": [
+        "On the website",
+        "A second pane inside the pane: use Card or a line",
+        "A solid fill over the pane"
+      ],
+      "source": "The Init app: an 8px inset, a 20px corner, blurred glass over a pale blue, lilac and peach wash with fine grain.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/product/AppShell.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Shell"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "app-window",
+      "title": "App window",
+      "type": "registry:ui",
+      "group": "product",
+      "surface": "website",
+      "description": "A window of the app, for showing the product on the site.",
+      "use_for": "The picture beside a Feature, or in a post.",
+      "never": [
+        "A browser bar or colored dots",
+        "A screenshot in place of live components"
+      ],
+      "source": "init.inc: the app windows beside the numbered sections (a 24px cut corner and a soft shadow).",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/product/AppWindow.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Run"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "aspect-ratio",
+      "title": "Aspect ratio",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "Keeps its content at a fixed shape, such as 1:1, 4:5 or 16:9.",
+      "use_for": "Images in a grid, a screenshot of the app, a video or a slide that must not reflow while it loads.",
+      "never": [
+        "Stretching or cropping a logo to fit the box",
+        "Grading or filtering the picture inside"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/AspectRatio.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Formats"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "avatar",
+      "title": "Avatar",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "A profile picture, or initials when there is no picture. Square on the site, round in the product.",
+      "use_for": "A runbook's team, the account in a header, who left a comment.",
+      "never": [
+        "A real person's photo or name in examples: use Acme",
+        "A color behind the initials",
+        "The logomark as an avatar for anything but the brand itself"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Avatar.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Sizes"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "badge",
+      "title": "Badge",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "A short label in blue, green, amber, red or a neutral fill, with an optional dot.",
+      "use_for": "The state of a run or a ticket, a filter's chosen option, a team beside a name.",
+      "never": [
+        "A corner of its own: the surface sets it, square on the site and round in the product",
+        "Color alone for the meaning: the word says it",
+        "Sentences in a badge"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Badge.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Variants"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "title": "Breadcrumb",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "Shows where the current page sits, with links back to the pages above it.",
+      "use_for": "A run inside a runbook, a setting inside a section: two or more levels deep.",
+      "never": [
+        "A breadcrumb on a page one level deep",
+        "Colors for the links",
+        "Icons that move on hover"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [],
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "files": [
+        "react/components/ui/Breadcrumb.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Project"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "button-group",
+      "title": "Button group",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "Related buttons joined into one block.",
+      "use_for": "Paging, a pair of views, share with its options, an email field with its Invite button.",
+      "never": [
+        "Unrelated actions in one group",
+        "Two primary buttons in one group",
+        "A cut corner on every button: only the group has one"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/ButtonGroup.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Toolbar",
+        "Field"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "button",
+      "title": "Button",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "Buttons in five styles (primary, secondary, ghost, danger, inverse) and five sizes, with one cut corner on the site and round corners in the product.",
+      "use_for": "Any action: get early access, approve a run, invite a teammate. One blue button per view or asset; the rest secondary or ghost. 48px tall on the site and 32px in the product by default.",
+      "never": [
+        "Two primary buttons in one view",
+        "A corner of its own: the surface sets it",
+        "A gradient or a glow on a button, or a shadow the surface does not give it",
+        "An icon that moves on hover, or a size change on hover"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Button.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Variants",
+        "Sizes",
+        "States"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "calendar",
+      "title": "Calendar",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "A month view for picking a date or a range.",
+      "use_for": "Picking when a runbook starts or a review is due, on a page with room for the month. In a field, use the date picker.",
+      "never": [
+        "A second color for the picked day: it takes the blue fill",
+        "Animating the change of month: it is pressed many times in a row",
+        "A calendar where a typed date would do (a birthday)"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [
+        "button"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "files": [
+        "react/components/ui/Calendar.tsx",
+        "react/lib/cn.ts",
+        "react/hooks/useControllable.ts"
+      ],
+      "examples": [
+        "Single",
+        "Window"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "card",
+      "title": "Card",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "A panel with a title, a description, content and actions.",
+      "use_for": "A summary, a figure or a group of settings set apart from the page.",
+      "never": [
+        "A shadow: the thin line and the fill set it apart",
+        "A corner of its own: the surface sets it, cut on the site and round in the product",
+        "A card on a card"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Card.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Partnership",
+        "Stats"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "carousel",
+      "title": "Carousel",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "A row of slides with previous and next buttons.",
+      "use_for": "A row of recent runs or stamps that would crowd the page side by side. One slide in view on phones.",
+      "never": [
+        "Autoplay",
+        "Icons that move when the arrows are hovered",
+        "Dots in colors: the place reads in figures",
+        "Hiding the only copy of something important on a later slide"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [
+        "button"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "files": [
+        "react/components/ui/Carousel.tsx"
+      ],
+      "examples": [
+        "Work",
+        "Quotes"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "cause-figure",
+      "title": "Cause figure",
+      "type": "registry:ui",
+      "group": "site",
+      "surface": "website",
+      "description": "One ticket runs to Init, which finds the cause and settles the other 39.",
+      "use_for": "The Root cause section of the home page, or a page about finding causes.",
+      "never": [
+        "Other words that do not match what the drawing shows",
+        "Two on one page"
+      ],
+      "source": "init.inc: the Root cause drawing (forty tickets, 1.5px threads, 1.9 seconds, once, when it comes into view).",
+      "body": "",
+      "requires": [
+        "logo"
+      ],
+      "dependencies": [],
+      "files": [
+        "react/components/site/CauseFigure.tsx",
+        "lib/cause.ts",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Figure"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "chart",
+      "title": "Chart",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "Bar and line charts in the brand colors.",
+      "use_for": "Runs per day, tickets closed per week, hours saved over a quarter. Every chart has a caption; every series is named in the legend.",
+      "never": [
+        "Series out of order, or colors outside the series",
+        "Color alone to tell series apart: every other series is dashed and every series is in the legend",
+        "An axis that starts above 0",
+        "Bars that regrow on every hover: they rise once"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "`lib/chart.ts` holds the series colors (`CHART_COLORS`, five in order) and the axis helpers both flavors use; draw your\nown charts with them so the order stays the brand's.",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/BarChart.tsx",
+        "react/components/ui/LineChart.tsx",
+        "lib/chart.ts",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Runs",
+        "Categories"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "chat-message",
+      "title": "Chat message",
+      "type": "registry:ui",
+      "group": "product",
+      "surface": "product",
+      "description": "One message in a chat with Init.",
+      "use_for": "A chat in the app, or a picture of one on the site.",
+      "never": [
+        "Bubbles with tails",
+        "Init's mark on a person's message"
+      ],
+      "source": "The Init app: the open chat.",
+      "body": "",
+      "requires": [
+        "avatar",
+        "logo"
+      ],
+      "dependencies": [],
+      "files": [
+        "react/components/product/ChatMessage.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Chat"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "chat-page",
+      "title": "Chat page",
+      "type": "registry:ui",
+      "group": "pages",
+      "surface": "website",
+      "description": "The app's first page template.",
+      "use_for": "A page that starts with one question.",
+      "never": [
+        "Placeholder names or figures on a real page"
+      ],
+      "source": "The Init app: the new chat page.",
+      "body": "",
+      "requires": [
+        "app-rail",
+        "app-shell",
+        "button",
+        "composer",
+        "input-group",
+        "kbd",
+        "logo",
+        "page-header",
+        "ribbon",
+        "status-badge"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "files": [
+        "react/components/pages/ChatPage.tsx",
+        "lib/pages/app.ts"
+      ],
+      "examples": [
+        "Page"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "checkbox",
+      "title": "Checkbox",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "A checkbox with a label and an optional hint.",
+      "use_for": "Filters a person combines, consent in a form, picking rows. A setting that takes effect at once is a switch.",
+      "never": [
+        "A second color for the checked box: it takes the blue fill",
+        "A checkbox that acts at once without a form or an apply step",
+        "Faded labels for disabled: they go to the faint text color"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Checkbox.tsx",
+        "react/hooks/useControllable.ts"
+      ],
+      "examples": [
+        "States",
+        "Group"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "code-block",
+      "title": "Code block",
+      "type": "registry:ui",
+      "group": "site",
+      "surface": "website",
+      "description": "Code in tabs with a copy button.",
+      "use_for": "Requests and setup steps on product, docs and resource pages (`tabs` of { id, label, code, language }); `Code` alone inside a response panel or a card; `CopyButton` beside a URL or a key.",
+      "never": [
+        "Colored syntax highlighting: only the muted gray and White",
+        "Code that wraps: it scrolls across and fades at its edges",
+        "A filled copy button: it is quiet"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/site/CodeBlock.tsx",
+        "react/components/site/Code.tsx",
+        "react/components/site/CopyButton.tsx",
+        "lib/code.ts",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Tabs",
+        "Single",
+        "Copy"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "collapsible",
+      "title": "Collapsible",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "A section that opens and closes in place.",
+      "use_for": "More filters under a search, the rest of a list, details a person asks for. Several questions in a stack are an accordion.",
+      "never": [
+        "Hiding what most people need",
+        "A chevron that moves on hover",
+        "Animating it when it is toggled from the keyboard"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [],
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "files": [
+        "react/components/ui/Collapsible.tsx",
+        "react/hooks/useControllable.ts"
+      ],
+      "examples": [
+        "Filters",
+        "Projects"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "combobox",
+      "title": "Combobox",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "A dropdown with a search box for picking one option.",
+      "use_for": "One choice from a list long enough to filter: a team, a person, a runbook. With the filter off it is a plain listbox for a handful of options.",
+      "never": [
+        "Many picks at once: it holds one value",
+        "Writing your own arrow, Escape or outside-press handling",
+        "A shadow or a glow of its own: the thin line and the ground set it apart"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "The value is `value` with `onValueChange` (React) or the `value` property with `change` (web component). `pinned`\noptions stay above a hairline and are never filtered (\"All formats\").",
+      "requires": [
+        "popover"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "files": [
+        "react/components/ui/Combobox.tsx",
+        "react/hooks/useControllable.ts"
+      ],
+      "examples": [
+        "Category",
+        "Format"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "command",
+      "title": "Command",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "A search box over a list of actions and pages, like a command palette.",
+      "use_for": "Jumping anywhere and running anything from the keyboard: runbooks, people, settings. CommandDialog for the app-wide Cmd+K menu.",
+      "never": [
+        "Motion on opening or closing: it opens many times a day",
+        "Tab between rows: the field keeps focus and the arrows move",
+        "The blue fill on the highlighted row: it takes the quiet hover fill",
+        "The only way to an action: keep it in the interface too"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "Rows are data: `groups` of `{ heading, items: [{ id, label, keywords, shortcut, icon, disabled }] }`. In the web\ncomponent, a row's icon is page content with `slot=\"icon-<id>\"`.",
+      "requires": [],
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "files": [
+        "react/components/ui/Command.tsx",
+        "react/components/ui/CommandDialog.tsx",
+        "react/hooks/useControllable.ts"
+      ],
+      "examples": [
+        "Menu",
+        "Palette"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "composer",
+      "title": "Composer",
+      "type": "registry:ui",
+      "group": "product",
+      "surface": "product",
+      "description": "The field for writing to Init.",
+      "use_for": "A new chat, or the bottom of an open one.",
+      "never": [
+        "Two on one page",
+        "A send button that is only an icon"
+      ],
+      "source": "The Init app: the new chat page.",
+      "body": "",
+      "requires": [
+        "button",
+        "kbd"
+      ],
+      "dependencies": [],
+      "files": [
+        "react/components/product/Composer.tsx",
+        "react/hooks/useControllable.ts",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Field"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "context-menu",
+      "title": "Context menu",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "A menu that opens on right-click.",
+      "use_for": "Shortcuts for a row in a dense list (open, copy a link, move, remove), alongside a visible way to do the same.",
+      "never": [
+        "The only way to an action: right-clicks are hidden; keep a dropdown menu or a button in the row",
+        "Destructive actions that don't confirm: confirm with an alert dialog",
+        "A shadow or a glow of its own: the thin line and the ground set it apart"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "Put `data-context=\"<id>\"` on each row; `onOpen` (React) or the `open` event (web component) gets the id of the row\nthat was clicked, so one menu serves the list. `PopoverPanel` is the floating panel every overlay here draws (the\ncontext menu, the combobox, the date picker): portalled, placed beside its anchor or the pointer, flipped to the side\nwith room.",
+      "requires": [
+        "dropdown-menu",
+        "popover"
+      ],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/ContextMenu.tsx"
+      ],
+      "examples": [
+        "Project"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "cover-stamp",
+      "title": "Cover stamp",
+      "type": "registry:ui",
+      "group": "site",
+      "surface": "website",
+      "description": "A wide stamp with one line and a curl of threads.",
+      "use_for": "The last thing on a page, before the footer.",
+      "never": [
+        "More than one line of copy under it",
+        "Twice on a page"
+      ],
+      "source": "init.inc: the closing stamp (white paper with blue threads in light, ink paper with pale ones in dark, in a see-through frame with a soft shadow).",
+      "body": "",
+      "requires": [
+        "button",
+        "logo",
+        "thread-art"
+      ],
+      "dependencies": [],
+      "files": [
+        "react/components/site/CoverStamp.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Cover"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "data-table",
+      "title": "Data table",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "A table with filters, sorting and pages.",
+      "use_for": "Tickets, runs, devices, accounts: rows of one kind of thing that people narrow and order.",
+      "never": [
+        "Heads in capitals",
+        "A color for a sorted column or a picked filter",
+        "A table wider than the page without its own scroll"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [
+        "button",
+        "dropdown-menu"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "files": [
+        "react/components/ui/DataTable.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Projects"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "date-picker",
+      "title": "Date picker",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "A date field that opens a calendar.",
+      "use_for": "A single date in a form: when a runbook starts, when a review is due. The field reads the day in words.",
+      "never": [
+        "A shadow or a glow of its own: the thin line and the ground set it apart",
+        "Typing a date into the button: it is picked from the calendar",
+        "A red edge for anything but an error"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "The web component is form-associated: give it a `name` and the form sends the day as an ISO date (2026-11-03).",
+      "requires": [
+        "calendar",
+        "popover"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "files": [
+        "react/components/ui/DatePicker.tsx",
+        "react/lib/cn.ts",
+        "react/hooks/useControllable.ts"
+      ],
+      "examples": [
+        "Field",
+        "Picked"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "decision-card",
+      "title": "Decision card",
+      "type": "registry:ui",
+      "group": "product",
+      "surface": "product",
+      "description": "A change that waits for someone to approve or deny it.",
+      "use_for": "Anything Init asks before it acts.",
+      "never": [
+        "A choice that changes nothing",
+        "Hiding what the change affects"
+      ],
+      "source": "The Init app: the approval card (an amber line while it waits).",
+      "body": "",
+      "requires": [
+        "button",
+        "status-badge"
+      ],
+      "dependencies": [],
+      "files": [
+        "react/components/product/DecisionCard.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Waiting"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "dialog",
+      "title": "Dialog",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "A modal window with a title, content and actions.",
+      "use_for": "A short task that needs the whole attention for a moment: naming a new runbook, inviting a teammate, a setting with a few fields. Escape, the close button and the scrim close it.",
+      "never": [
+        "A long flow or a whole page in a window",
+        "Two primary buttons in the foot",
+        "A shadow or a glow of its own: the thin line and the ground set it apart",
+        "Opening one with the page"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [
+        "button"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "files": [
+        "react/components/ui/Dialog.tsx",
+        "react/hooks/useControllable.ts"
+      ],
+      "examples": [
+        "NewProject",
+        "Partnership"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "direction",
+      "title": "Direction",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "Sets left-to-right or right-to-left text direction for its content.",
+      "use_for": "An interface in Arabic or Hebrew, or one block of right-to-left text inside a left-to-right page.",
+      "never": [
+        "Mirroring the logo",
+        "Flipping code, IDs or numbers"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Direction.tsx",
+        "react/hooks/useDirection.ts"
+      ],
+      "examples": [
+        "Rtl"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "drawer",
+      "title": "Drawer",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "A panel that slides in from the edge of the screen.",
+      "use_for": "A choice or a short list on a phone (a team, a sort, the pages), where a dropdown would be cramped. The scrim, Escape and the close button close it.",
+      "never": [
+        "A long form: use a page",
+        "A shadow: the scrim and the thin line set it apart",
+        "A cut corner on the edge it slides from"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [
+        "button",
+        "popover"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "files": [
+        "react/components/ui/Drawer.tsx",
+        "react/hooks/useControllable.ts",
+        "react/hooks/useSheet.ts"
+      ],
+      "examples": [
+        "Format",
+        "Navigation"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "title": "Dropdown menu",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "A button that opens a list of actions or options.",
+      "use_for": "A runbook's actions, a sort order, account actions: a handful of choices that don't need to stay on screen. Radio rows for one choice from a few.",
+      "never": [
+        "Writing your own outside-click or arrow handling",
+        "A shadow or a glow of its own: the thin line and the ground set it apart",
+        "A color for a row or its marker",
+        "Two or three views of one thing (use tabs)"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "`MenuItem`, `MenuLabel` and `MenuSeparator` are the rows of every menu here (the context menu uses them too); they are\nalso exported under shadcn's names (`DropdownMenuItem`, `DropdownMenuLabel`, `DropdownMenuSeparator`).",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/DropdownMenu.tsx",
+        "react/components/ui/MenuItem.tsx",
+        "react/components/ui/MenuLabel.tsx",
+        "react/components/ui/MenuSeparator.tsx",
+        "react/hooks/useMenu.ts",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Actions",
+        "Sort"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "empty",
+      "title": "Empty",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "What to show when a list has nothing in it yet.",
+      "use_for": "A new runbook, a search with no results, a list before the first item.",
+      "never": [
+        "Big drawings inside it: a small one in the panel's art space at most",
+        "An empty state with no way forward",
+        "A color for the icon"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Empty.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Project",
+        "Search"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "feature",
+      "title": "Feature",
+      "type": "registry:ui",
+      "group": "site",
+      "surface": "website",
+      "description": "A headline and paragraph beside a picture of the product.",
+      "use_for": "One capability at a time, sides alternating down the page.",
+      "never": [
+        "Two on one row",
+        "A vertical list of steps that switches the picture"
+      ],
+      "source": "init.inc: the numbered product sections (the 40px blue tile, 36px headline, a window of the app beside them).",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/site/Feature.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Window"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "field",
+      "title": "Field",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "A form field: label, control, and help or error text.",
+      "use_for": "Every labeled control in a form: an email, a runbook name, a note, a pick from a list. One Field per control.",
+      "never": [
+        "A placeholder in place of the label",
+        "A red field before anything is wrong: errors show once a field is left or the form is sent",
+        "Fields under 16px on phones (the input switches to 16px there)"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Field.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Fields"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "form",
+      "title": "Form",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "Form layout with fields, an error message and actions.",
+      "use_for": "Any form with more than one field: a message, inviting a teammate, account settings. useForm holds the values, the rules and the send.",
+      "never": [
+        "Errors while the first value is still being typed",
+        "The browser's own error bubbles",
+        "A red line at rest",
+        "Two primary buttons: one, the rest secondary or ghost"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Form.tsx",
+        "react/hooks/useForm.ts"
+      ],
+      "examples": [
+        "Enquiry"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "hero",
+      "title": "Hero",
+      "type": "registry:ui",
+      "group": "site",
+      "surface": "website",
+      "description": "A page's first screen: the ribbon, a headline, a paragraph and buttons.",
+      "use_for": "The top of the home page and of a landing page.",
+      "never": [
+        "More than two buttons",
+        "Centered words",
+        "A photo or a video in place of the ribbon"
+      ],
+      "source": "init.inc: the first screen (92px headline on wide screens, 64 and 44 below; words at the bottom left, the ribbon past them).",
+      "body": "",
+      "requires": [
+        "button",
+        "logo",
+        "ribbon"
+      ],
+      "dependencies": [],
+      "files": [
+        "react/components/site/Hero.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Lead"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "home-page",
+      "title": "Home page",
+      "type": "registry:ui",
+      "group": "pages",
+      "surface": "website",
+      "description": "The home page template.",
+      "use_for": "A complete home page to start from: change lib/pages/home.ts to your words.",
+      "never": [
+        "Placeholder names or figures on a real page"
+      ],
+      "source": "init.inc, section by section. Other companies' logos and names are left out.",
+      "body": "",
+      "requires": [
+        "app-window",
+        "button",
+        "cause-figure",
+        "chat-message",
+        "checkbox",
+        "cover-stamp",
+        "decision-card",
+        "feature",
+        "hero",
+        "logo",
+        "ribbon",
+        "section-head",
+        "signup-form",
+        "site-footer",
+        "stamp-row",
+        "status-badge",
+        "thread-art",
+        "trust-panel"
+      ],
+      "dependencies": [],
+      "files": [
+        "react/components/pages/HomePage.tsx",
+        "lib/pages/home.ts"
+      ],
+      "examples": [
+        "Page"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "hover-card",
+      "title": "Hover Card",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "A card that appears when hovering over a link.",
+      "use_for": "A preview of a teammate or a runbook named in text, with a few numbers. The link must lead to the same thing on its own.",
+      "never": [
+        "The only way to reach what it shows: the link must work on its own",
+        "Actions someone has to take: use Popover or Dropdown Menu",
+        "A shadow or a glow of its own: the thin line and the ground set it apart"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [
+        "popover"
+      ],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/HoverCard.tsx"
+      ],
+      "examples": [
+        "Client"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "input-group",
+      "title": "Input Group",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "A text field with an icon, prefix, unit or button inside it.",
+      "use_for": "Fields that read better with their context attached: a search icon, a link's fixed start, a unit, an invite button beside an email.",
+      "never": [
+        "A field that needs no context: use Input",
+        "Icons that do nothing at the end of a field",
+        "More than one button inside a field"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/InputGroup.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Addons",
+        "Sizes"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "input-otp",
+      "title": "Input OTP",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "A field for one-time codes, one box per character.",
+      "use_for": "Sign-in and verification codes sent by email or text. Say under it where the code went.",
+      "never": [
+        "Passwords or keys",
+        "Cells that move focus on their own: it is one field",
+        "A glowing cell for the one being typed: it takes the blue line"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/InputOtp.tsx",
+        "react/hooks/useControllable.ts"
+      ],
+      "examples": [
+        "Verify",
+        "States"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "input",
+      "title": "Input",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "A text field.",
+      "use_for": "Free text in forms and filters: an email, a company, a runbook name. Label every field (a visible label, or aria-label).",
+      "never": [
+        "A placeholder as the only label",
+        "A glowing focus ring: focus is a solid 2px blue outline",
+        "A gray field: fields take the field fill and a thin line"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Input.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Field",
+        "Sizes",
+        "Invalid"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "item",
+      "title": "Item",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "A list row with media, a title, a description and actions.",
+      "use_for": "A runbook, a teammate, a setting or a notification as one row; a list of them in a card. With href the whole row is a link.",
+      "never": [
+        "Buttons inside a row that is a link",
+        "A chevron or arrow that moves on hover",
+        "A row of rows for many columns: use Table",
+        "A shadow or a glow of its own: the thin line and the ground set it apart"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [],
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "files": [
+        "react/components/ui/Item.tsx",
+        "react/components/ui/ItemGroup.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Variants",
+        "Projects"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "kbd",
+      "title": "Kbd",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "Shows a keyboard key or shortcut.",
+      "use_for": "Keyboard shortcuts beside the action they run (in a menu, a tooltip, a help list) and a key named in a sentence.",
+      "never": [
+        "The only way to learn an action: the action must be visible on its own",
+        "Shortcuts shown on touch screens with no keyboard"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Kbd.tsx",
+        "react/components/ui/KbdGroup.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Shortcuts"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "label",
+      "title": "Label",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "A label for a form control.",
+      "use_for": "Naming a field or a control when Field's layout does not fit: a label beside a switch, over a slider, over a group of radios.",
+      "never": [
+        "A placeholder in place of a label",
+        "Bold, capitals or a color accent on a label",
+        "Long text in a label: say it in two or three words, and put the rest in a hint under the field"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Label.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Fields"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "logo",
+      "title": "Logo",
+      "type": "registry:ui",
+      "group": "visuals",
+      "surface": "website",
+      "description": "The logo: the lettering, or the mark alone.",
+      "use_for": "The lettering in the site header, the footer and a post's corner. The mark for the favicon, an avatar and Init in a chat.",
+      "never": [
+        "Recoloring, outlining, stretching or rotating it",
+        "The mark and the lettering side by side",
+        "Rounding or cutting the mark's corners",
+        "Text or pictures inside its clear space"
+      ],
+      "source": "init.inc: the lettering (28px high in the header). The Init app: the mark, and its scan and typing loops.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/visuals/Logo.tsx",
+        "lib/logos.ts",
+        "lib/site.ts",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Lockups",
+        "Tones",
+        "Loops"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "menubar",
+      "title": "Menubar",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "A row of menus, like an app menu bar.",
+      "use_for": "A tool's commands grouped under a few words, as in an editor: a runbook's actions, its view, its sharing. Three to five menus.",
+      "never": [
+        "Site or app navigation: use the app rail, the sidebar or the navigation menu",
+        "One menu alone: use Dropdown Menu",
+        "The blue fill on the open trigger: it takes the quiet hover fill"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [
+        "popover"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "files": [
+        "react/components/ui/Menubar.tsx",
+        "react/components/ui/MenubarMenu.tsx",
+        "react/components/ui/MenubarItem.tsx",
+        "react/components/ui/MenubarLabel.tsx",
+        "react/components/ui/MenubarSeparator.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Project"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "native-select",
+      "title": "Native Select",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "The browser's own dropdown, styled to match the fields.",
+      "use_for": "A pick of one from a short, plain list in a form or a filter row, where the phone's own picker helps. Everywhere else use Select.",
+      "never": [
+        "A list that needs search or custom rows: use Select",
+        "Options that do something at once: use Dropdown Menu",
+        "A gray field: fields take the field fill and a thin line"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [],
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "files": [
+        "react/components/ui/NativeSelect.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Filters",
+        "Sizes"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "title": "Navigation Menu",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "Top navigation with dropdown panels of links.",
+      "use_for": "A site header with more than a handful of links: product, customers, company. A few entries, each panel a handful of links with a line each.",
+      "never": [
+        "App navigation: use the Sidebar",
+        "Actions: use Dropdown Menu or Menubar",
+        "A chevron that turns or moves on hover"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [
+        "popover"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "files": [
+        "react/components/ui/NavigationMenu.tsx",
+        "react/components/ui/NavigationMenuItem.tsx",
+        "react/components/ui/NavigationMenuLink.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Site"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "page-header",
+      "title": "Page header",
+      "type": "registry:ui",
+      "group": "product",
+      "surface": "product",
+      "description": "The bar over an app page.",
+      "use_for": "The page's name, its main button and the tab that asks Init about it.",
+      "never": [
+        "More than one filled button",
+        "A second heading of the same size on the page"
+      ],
+      "source": "The Init app: the 48px bar over every page.",
+      "body": "",
+      "requires": [
+        "logo"
+      ],
+      "dependencies": [],
+      "files": [
+        "react/components/product/PageHeader.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Header",
+        "Parent"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "pagination",
+      "title": "Pagination",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "Previous, next and page number links.",
+      "use_for": "Pages of a long list people come back to by place: a runbook's runs, an archive of tickets.",
+      "never": [
+        "A filled current page: one primary per view, and this is not it",
+        "Infinite scroll for a list people need to come back to",
+        "Pages for a short list that fits on one screen"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [],
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "files": [
+        "react/components/ui/Pagination.tsx",
+        "lib/page-range.ts",
+        "react/hooks/useControllable.ts",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Results"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "popover",
+      "title": "Popover",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "A small panel that opens from a button.",
+      "use_for": "A short form or a few settings beside the button that opens them: share a runbook, a filter with two fields. Focus moves into it; Escape closes it and returns focus.",
+      "never": [
+        "A list of actions: use Dropdown Menu",
+        "Content someone must read to go on: put it on the page",
+        "A shadow or a glow of its own: the thin line and the ground set it apart"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [
+        "button"
+      ],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Popover.tsx",
+        "react/components/ui/PopoverPanel.tsx",
+        "react/hooks/usePopover.ts",
+        "lib/placement.ts",
+        "react/lib/transition.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Project"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "progress",
+      "title": "Progress",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "A progress bar.",
+      "use_for": "An import, a scan or a run that can be counted, with the number in text beside it; a long job with no known end.",
+      "never": [
+        "Percentages with no label or number beside the bar",
+        "A striped or glowing bar",
+        "Work that ends in under a second: show nothing"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Progress.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Import"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "radio-group",
+      "title": "Radio Group",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "A set of options where only one can be picked.",
+      "use_for": "A pick of one from two to five choices that each need a word of explanation: who can see a runbook, when Init asks first.",
+      "never": [
+        "More than five options: use Select",
+        "Views of one thing: use Tabs",
+        "A second color for the picked mark: it takes the blue fill"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/RadioGroup.tsx",
+        "react/hooks/useControllable.ts"
+      ],
+      "examples": [
+        "Visibility",
+        "Inline"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "resizable",
+      "title": "Resizable",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "Two panes with a draggable divider.",
+      "use_for": "A list beside the thing that is open (runbooks and a run), or a log over notes, where people want to choose how much room each gets.",
+      "never": [
+        "A thick or colored divider: the line is the handle",
+        "Panes that can close to nothing: set a minimum",
+        "Easing on the drag: the split follows the hand"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Resizable.tsx",
+        "react/hooks/useControllable.ts",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Panes",
+        "Vertical"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "ribbon",
+      "title": "Ribbon",
+      "type": "registry:ui",
+      "group": "visuals",
+      "surface": "website",
+      "description": "The band of colored threads that runs behind a page.",
+      "use_for": "A page's first screen, a closing section, or a whole page with route=\"page\" and data-ribbon points on its sections.",
+      "never": [
+        "Two ribbons on one screen",
+        "Behind long text without a clear side: route it past the words",
+        "Without grain on the site, or at full strength in the app"
+      ],
+      "source": "init.inc: the ribbon in colors 6 (dark) and 6B (light), grain effect 2 and pointer effect 6.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/visuals/Ribbon.tsx",
+        "lib/ribbon.ts",
+        "lib/pulse.ts",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Lead",
+        "Day",
+        "Points"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "run-bars",
+      "title": "Run bars",
+      "type": "registry:ui",
+      "group": "product",
+      "surface": "product",
+      "description": "A row of small bars, one a day.",
+      "use_for": "How often something ran, in a table row.",
+      "never": [
+        "A chart with an axis: use Chart",
+        "More than 60 bars"
+      ],
+      "source": "The Init app: the runs column of the runbook list.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/product/RunBars.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Bars"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "title": "Scroll Area",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "A scrollable region with thin scrollbars.",
+      "use_for": "A long list in a short box (runbooks in a side panel) or a row that scrolls across. Its edges fade while there is more to see. Give it a label so a keyboard can reach it.",
+      "never": [
+        "Custom drawn scrollbars that break native scrolling",
+        "A scroll box a keyboard can't reach: give it a label",
+        "Hiding the scrollbar on content people need to find",
+        "A scroll box inside a scroll box going the same way"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/ScrollArea.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Lists"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "seal",
+      "title": "Seal",
+      "type": "registry:ui",
+      "group": "visuals",
+      "surface": "website",
+      "description": "A round line drawing with a name in the middle.",
+      "use_for": "A report or a standard the company holds.",
+      "never": [
+        "A standard the company does not hold",
+        "As decoration without a name"
+      ],
+      "source": "init.inc: the three seals in the security panel.",
+      "body": "",
+      "requires": [
+        "thread-art"
+      ],
+      "dependencies": [],
+      "files": [
+        "react/components/visuals/Seal.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Kinds"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "section-head",
+      "title": "Section head",
+      "type": "registry:ui",
+      "group": "site",
+      "surface": "website",
+      "description": "A label, a headline and a paragraph.",
+      "use_for": "The start of a section.",
+      "never": [
+        "A headline of more than three lines",
+        "The label in capitals"
+      ],
+      "source": "init.inc: section labels (16px, medium, blue) and headlines (56px, regular, tracking -0.045em).",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/site/SectionHead.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Stack",
+        "Split"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "select",
+      "title": "Select",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "A dropdown for picking one option.",
+      "use_for": "Picking one of a few known values in a form or a filter: a team, an order, a stage. Label it as any field.",
+      "never": [
+        "A list that needs a filter: use Combobox",
+        "Options that do something at once: use Dropdown Menu",
+        "A glowing focus ring: focus is a solid 2px blue outline"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [
+        "popover"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "files": [
+        "react/components/ui/Select.tsx",
+        "react/hooks/useControllable.ts",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Filters"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "selection-bar",
+      "title": "Selection bar",
+      "type": "registry:ui",
+      "group": "product",
+      "surface": "product",
+      "description": "The bar that floats over the bottom of a list while rows are selected.",
+      "use_for": "Acting on several rows at once: change, assign, clear. Place it last in a relative box around the list.",
+      "never": [
+        "A bar that pushes the list down: rows stay where they are",
+        "More than four buttons"
+      ],
+      "source": "The Init app: the bar over the ticket list (44px high, raised glass, 12px from the bottom).",
+      "body": "",
+      "requires": [
+        "button"
+      ],
+      "dependencies": [],
+      "files": [
+        "react/components/product/SelectionBar.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Tickets"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "separator",
+      "title": "Separator",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "A dividing line, horizontal or vertical.",
+      "use_for": "Splitting a card's head from its body, or links in a row. Decorative by default; mark it semantic when it splits content a screen reader should hear as split.",
+      "never": [
+        "A rule where spacing already separates",
+        "A thick, colored or glowing line: lines are 1px"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Separator.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Profile"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "settings-group",
+      "title": "Settings group",
+      "type": "registry:ui",
+      "group": "product",
+      "surface": "product",
+      "description": "Settings that belong together, in one card.",
+      "use_for": "A settings page: one group per subject.",
+      "never": [
+        "A group with one row that needs no title",
+        "Two controls for one setting"
+      ],
+      "source": "The Init app: the settings pages.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/product/SettingsGroup.tsx",
+        "react/components/product/SettingsRow.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Team"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "sheet",
+      "title": "Sheet",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "A side panel that opens over the page.",
+      "use_for": "Details, filters or settings beside what someone is doing: a list's filters, a person's details. Right is the default; left, top and bottom when the layout asks for it.",
+      "never": [
+        "A short question or a confirmation: use Dialog or Alert Dialog",
+        "A shadow or a glow of its own: the thin line and the ground set it apart",
+        "Two sheets open at once"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [
+        "popover"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "files": [
+        "react/components/ui/Sheet.tsx",
+        "react/hooks/useControllable.ts",
+        "react/hooks/useSheet.ts"
+      ],
+      "examples": [
+        "Filters",
+        "Sides"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "sidebar",
+      "title": "Sidebar",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "App navigation down the side of the screen.",
+      "use_for": "A second navigation with words, beside or in place of the app rail: runbooks, tickets, people and settings.",
+      "never": [
+        "A second level of rows: a page's own sections go in Tabs",
+        "Two current pages: one row takes the fill",
+        "Animating the fold: it is pressed many times a day"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [],
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "files": [
+        "react/components/ui/Sidebar.tsx",
+        "react/components/ui/SidebarLabel.tsx",
+        "react/components/ui/SidebarLink.tsx",
+        "react/hooks/useControllable.ts",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "App"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "signup-form",
+      "title": "Sign-up form",
+      "type": "registry:ui",
+      "group": "site",
+      "surface": "website",
+      "description": "One email field and a button.",
+      "use_for": "Early access, a demo request, a newsletter.",
+      "never": [
+        "More than one field: use Form",
+        "A checkbox that is on by default"
+      ],
+      "source": "init.inc: the early access form (a 56px field with a 12px cut corner, a 48px button under it).",
+      "body": "",
+      "requires": [
+        "button",
+        "input"
+      ],
+      "dependencies": [],
+      "files": [
+        "react/components/site/SignupForm.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Email"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "site-footer",
+      "title": "Site footer",
+      "type": "registry:ui",
+      "group": "site",
+      "surface": "website",
+      "description": "The copyright line, links and the name drawn in lines.",
+      "use_for": "The bottom of every page on the site.",
+      "never": [
+        "A second logo above the lined name",
+        "Columns of links"
+      ],
+      "source": "init.inc: the footer (a hairline, 14px links, the name in eleven thin lines a stroke, faded at the bottom, and the light and dark button after the links).",
+      "body": "",
+      "requires": [
+        "logo",
+        "theme-toggle"
+      ],
+      "dependencies": [],
+      "files": [
+        "react/components/site/SiteFooter.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Footer"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "site-header",
+      "title": "Site header",
+      "type": "registry:ui",
+      "group": "site",
+      "surface": "website",
+      "description": "The logo, links and one or two buttons across the top.",
+      "use_for": "The top of every page on the site.",
+      "never": [
+        "A floating or rounded bar",
+        "More than five links"
+      ],
+      "source": "init.inc: the bar over the first screen (the 28px logo on the page's left edge). Links and buttons are added for pages that need them.",
+      "body": "",
+      "requires": [
+        "button",
+        "logo"
+      ],
+      "dependencies": [],
+      "files": [
+        "react/components/site/SiteHeader.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Solid"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "skeleton",
+      "title": "Skeleton",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "Placeholder shapes shown while content loads.",
+      "use_for": "Holding the place of a runbook card, a row or a chart while it loads, sized to the part it stands for so nothing moves when it lands.",
+      "never": [
+        "A shimmer or a gradient sweep",
+        "A layout that jumps when the content lands: size each block to its part",
+        "A skeleton for something that loads in under 300ms"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "When the picture it holds the place of arrives, pass it as `src` (with `alt`, `fit` and `position`): the block shows it, still,\nin the same shape and corner. Without `src` the block carries `data-ds-placeholder`, so a page can be checked for\npictures still to fill.",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Skeleton.tsx",
+        "lib/image.ts",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Work"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "slider",
+      "title": "Slider",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "A slider for picking a value in a range.",
+      "use_for": "A rough value where the range matters more than the digit: how long to keep logs, a share, hours per week. Show the value beside it.",
+      "never": [
+        "Exact values a person would rather type: use Input",
+        "A round, glowing or growing thumb",
+        "Animating the thumb: it follows the hand"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Slider.tsx",
+        "react/hooks/useControllable.ts"
+      ],
+      "examples": [
+        "Filter",
+        "States"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "sonner",
+      "title": "Sonner",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "Where toast notifications stack up.",
+      "use_for": "Saying something just happened, for a moment: a runbook shared, a message sent, a link copied. Mount one Toaster per app and call toast(title, { description, action }) from anywhere.",
+      "never": [
+        "Errors that need an answer: keep them where they happened",
+        "What the page already shows",
+        "Notes that leave while someone is reading them: the time holds while the stack is pointed at"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [
+        "toast"
+      ],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Sonner.tsx",
+        "lib/sonner.ts"
+      ],
+      "examples": [
+        "Project"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "spinner",
+      "title": "Spinner",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "A loading spinner.",
+      "use_for": "A search, a save or a load that takes more than a moment, beside the words that say what is happening or inside the busy button.",
+      "never": [
+        "A spinner where the shape of the content is known: use Skeleton",
+        "Progress that can be counted: use Progress",
+        "A glowing spinner",
+        "A blank screen with only a spinner"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Spinner.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "States"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "stamp-row",
+      "title": "Stamp row",
+      "type": "registry:ui",
+      "group": "visuals",
+      "surface": "website",
+      "description": "Three to five stamps side by side, or three in a pile.",
+      "use_for": "A set of use cases (row), or the picture beside a form (pile).",
+      "never": [
+        "More than five in a row",
+        "Two rows of stamps"
+      ],
+      "source": "init.inc: the use case row and the pile beside the sign-up form.",
+      "body": "",
+      "requires": [
+        "stamp"
+      ],
+      "dependencies": [],
+      "files": [
+        "react/components/visuals/StampRow.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Row",
+        "Pile"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "stamp",
+      "title": "Stamp",
+      "type": "registry:ui",
+      "group": "visuals",
+      "surface": "website",
+      "description": "A perforated stamp with a title, a drawing and a sentence.",
+      "use_for": "One use case, one feature, or a picture in a post.",
+      "never": [
+        "Long text: a title of one or two words and one short sentence",
+        "A photo or a logo in place of the drawing",
+        "Rounded corners or a border"
+      ],
+      "source": "init.inc: the use case stamps (428 by 548, 16px perforation, leaning up to 2.4 degrees, lifting 12px under the pointer).",
+      "body": "",
+      "requires": [
+        "thread-art"
+      ],
+      "dependencies": [],
+      "files": [
+        "react/components/visuals/Stamp.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Tones"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "status-badge",
+      "title": "Status badge",
+      "type": "registry:ui",
+      "group": "product",
+      "surface": "product",
+      "description": "A state as a small sign and a word.",
+      "use_for": "The state of a ticket, a run or a request.",
+      "never": [
+        "Color alone, without the word",
+        "A new color for a state"
+      ],
+      "source": "The Init app: ticket and run states.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/product/StatusBadge.tsx",
+        "lib/status.ts",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "All"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "switch",
+      "title": "Switch",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "An on/off switch.",
+      "use_for": "A setting that takes effect at once: a digest, an alert, asking before each change. The row beside it says what it turns.",
+      "never": [
+        "On and Off written beside it",
+        "A switch with no line saying what it does",
+        "A second color for the on state: it takes the blue fill",
+        "A choice that waits for a Save button: use a checkbox"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Switch.tsx",
+        "react/hooks/useControllable.ts"
+      ],
+      "examples": [
+        "Settings"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "table",
+      "title": "Table",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "A table for rows of data.",
+      "use_for": "Runs, devices, accounts with a few columns to compare. Numbers right-aligned in tabular figures; a total in the footer; a caption under it.",
+      "never": [
+        "A table for one record: use Item or a card",
+        "Zebra stripes, colored rows or shadows: the thin line separates",
+        "A scroll box a keyboard can't reach: give a framed table a label",
+        "Heads in capitals: heads are small DM Sans in sentence case"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Table.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Projects",
+        "Clients"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "tabs",
+      "title": "Tabs",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "Tabs for switching between views.",
+      "use_for": "Two to six views of the same thing: kinds of ticket, a runbook's sections. Arrow keys move between tabs; the panel follows.",
+      "never": [
+        "Actions: use Button",
+        "More than six views: use a Select or a menu",
+        "Bold on the current tab: the fill or the blue line marks it",
+        "A sliding or bouncing indicator"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Tabs.tsx",
+        "react/hooks/useControllable.ts",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Segmented",
+        "Line"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "textarea",
+      "title": "Textarea",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "A multi-line text field.",
+      "use_for": "Text longer than a line: a runbook brief, a note on a run, feedback. Label it, and say under it what the text is for.",
+      "never": [
+        "A one-line answer: use Input",
+        "A red line before anything is wrong",
+        "Under 16px on phones (it switches to 16px there)"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Textarea.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Brief",
+        "Invalid"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "theme-toggle",
+      "title": "Theme toggle",
+      "type": "registry:ui",
+      "group": "site",
+      "surface": "website",
+      "description": "The button that switches the site between light and dark.",
+      "use_for": "The end of the footer's links. Run THEME_SCRIPT in the head so the first paint is right.",
+      "never": [
+        "A menu with light, dark and system: the site follows the system until someone presses this",
+        "A second one on the page"
+      ],
+      "source": "init.inc: the footer button (a 24px square with a 4px cut corner in a 44px target, a sun in dark and a moon in light).",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/site/ThemeToggle.tsx",
+        "lib/theme-mode.ts",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Toggle"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "thread-art",
+      "title": "Thread art",
+      "type": "registry:ui",
+      "group": "visuals",
+      "surface": "website",
+      "description": "Objects and waves drawn in fine lines.",
+      "use_for": "The picture on a stamp, or a drawing on its own beside a heading.",
+      "never": [
+        "A filled or shaded version",
+        "As a small icon: use a Phosphor icon",
+        "A new object drawn outside the parts it takes (slab, ring, bar, line)"
+      ],
+      "source": "init.inc: the drawings on the use case stamps, the sign-up stamps and the closing stamp.",
+      "body": "",
+      "requires": [
+        "ribbon"
+      ],
+      "dependencies": [],
+      "files": [
+        "react/components/visuals/ThreadArt.tsx",
+        "lib/thread-art.ts",
+        "lib/threads.ts",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Objects",
+        "Parts"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "tickets-page",
+      "title": "Tickets page",
+      "type": "registry:ui",
+      "group": "pages",
+      "surface": "website",
+      "description": "A list page template.",
+      "use_for": "Any long list in the app: tickets, runbooks, people.",
+      "never": [
+        "Placeholder names or figures on a real page"
+      ],
+      "source": "The Init app: the ticket list, with the bar that floats over it while rows are selected.",
+      "body": "",
+      "requires": [
+        "app-rail",
+        "app-shell",
+        "avatar",
+        "button",
+        "chat-page",
+        "checkbox",
+        "input-group",
+        "kbd",
+        "page-header",
+        "selection-bar",
+        "status-badge",
+        "table"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "files": [
+        "react/components/pages/TicketsPage.tsx"
+      ],
+      "examples": [
+        "Page",
+        "Selected"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "toast",
+      "title": "Toast",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "A short notification that appears and goes away.",
+      "use_for": "The surface of a note: Sonner stacks and times these in a corner. On its own, a note that stays where it is.",
+      "never": [
+        "Errors that need an answer: keep them where they happened",
+        "More than one button in a note",
+        "A colored fill or an icon in a color for success"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [
+        "button"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "files": [
+        "react/components/ui/Toast.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Notes"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "title": "Toggle Group",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "A set of buttons where one or more stay pressed.",
+      "use_for": "Options that are on or off together in a filter row: which teams to show, a grid size. `multiple` for several at once.",
+      "never": [
+        "Views of one thing: use Tabs",
+        "Actions: use Button",
+        "A shadow or a glow of its own: the thin line and the ground set it apart"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/ToggleGroup.tsx",
+        "react/lib/cn.ts",
+        "react/hooks/useControllable.ts"
+      ],
+      "examples": [
+        "Teams"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "toggle",
+      "title": "Toggle",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "A button that stays pressed when on.",
+      "use_for": "One option that is on or off in a row of filters or tools: product only, saved only, show comments.",
+      "never": [
+        "A setting saved at once: use Switch",
+        "A pick of one from several: use Toggle Group or Tabs",
+        "A color for the pressed state"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Toggle.tsx",
+        "react/lib/cn.ts",
+        "react/hooks/useControllable.ts"
+      ],
+      "examples": [
+        "Toolbar",
+        "Sizes"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "tooltip",
+      "title": "Tooltip",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "A short label that appears on hover, for icon buttons.",
+      "use_for": "Naming icon buttons in a row of tools: share, copy link, download. The button still carries its aria-label.",
+      "never": [
+        "Anything someone needs to read or act on: put it on the page",
+        "A tooltip on a button that already shows its label",
+        "Showing on touch: a tap presses the button"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [
+        "popover"
+      ],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Tooltip.tsx"
+      ],
+      "examples": [
+        "Tools"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "trust-panel",
+      "title": "Trust panel",
+      "type": "registry:ui",
+      "group": "site",
+      "surface": "website",
+      "description": "A panel about security, with up to three seals.",
+      "use_for": "Once on a page, near the end.",
+      "never": [
+        "A report the company does not have",
+        "More than three seals"
+      ],
+      "source": "init.inc: the security panel (a white panel with a 24px cut corner).",
+      "body": "",
+      "requires": [
+        "button",
+        "logo",
+        "seal"
+      ],
+      "dependencies": [],
+      "files": [
+        "react/components/site/TrustPanel.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Panel"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    },
+    {
+      "name": "typography",
+      "title": "Typography",
+      "type": "registry:ui",
+      "group": "ui",
+      "surface": "both",
+      "description": "The text styles: headings, body, labels and code.",
+      "use_for": "Any text: page and card titles, a lead under a hero, body copy, captions, the label over a field or a list, inline code. Pick the step by role, not by look.",
+      "never": [
+        "A size, weight or line height outside the scale: every step comes from tokens.css",
+        "Weights above 500: Init sets regular and medium only",
+        "Capitals: Init writes in sentence case",
+        "DM Mono for running copy: it is for code, commands and IDs",
+        "Gradients or glows on text"
+      ],
+      "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+      "body": "",
+      "requires": [],
+      "dependencies": [],
+      "files": [
+        "react/components/ui/Text.tsx",
+        "react/lib/cn.ts"
+      ],
+      "examples": [
+        "Scale",
+        "Article"
+      ],
+      "flavors": [
+        "react",
+        "elements"
+      ]
+    }
+  ]
+}

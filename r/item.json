@@ -1,0 +1,360 @@
+{
+  "name": "item",
+  "title": "Item",
+  "type": "registry:ui",
+  "group": "ui",
+  "surface": "both",
+  "description": "A list row with media, a title, a description and actions.",
+  "use_for": "A runbook, a teammate, a setting or a notification as one row; a list of them in a card. With href the whole row is a link.",
+  "never": [
+    "Buttons inside a row that is a link",
+    "A chevron or arrow that moves on hover",
+    "A row of rows for many columns: use Table",
+    "A shadow or a glow of its own: the thin line and the ground set it apart"
+  ],
+  "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+  "body": "",
+  "requires": [],
+  "dependencies": [
+    "@phosphor-icons/react@^2.1.10"
+  ],
+  "files": [
+    {
+      "path": "react/components/ui/Item.tsx",
+      "content": "import { CaretRightIcon } from '@phosphor-icons/react/ssr'\nimport type { ReactNode } from 'react'\nimport { cn } from '@/react/lib/cn'\n\nexport type ItemVariant = 'default' | 'outline' | 'muted'\nexport type ItemSize = 'default' | 'sm'\n\nconst VARIANTS: Record<ItemVariant, string> = {\n  default: 'rounded-container bg-transparent',\n  outline: 'rounded-container border border-edge',\n  muted: 'relative rounded-container plate-container rim-edge-card',\n}\nconst SIZES: Record<ItemSize, string> = { default: 'gap-4 p-4', sm: 'gap-3 px-4 py-3' }\n\nexport interface ItemProps {\n  /** The title. */\n  title?: string\n  /** A muted line under the title (two lines at most). */\n  description?: string\n  /** default (no fill), outline (a thin line box) or muted (the card's fill). */\n  variant?: ItemVariant\n  /** default or sm (tighter). */\n  size?: ItemSize\n  /** The whole row opens this. */\n  href?: string\n  /** A chevron at the end of a link row. */\n  arrow?: boolean\n  /** Before the title: an icon, a logo, a thumbnail. */\n  media?: ReactNode\n  /** At the end, on a row without href: buttons, a tag, a time. */\n  actions?: ReactNode\n  className?: string\n  /** The title, in place of `title`. */\n  children?: ReactNode\n}\n\nexport function Item({ title, description, variant = 'default', size = 'default', href, arrow, media, actions, className, children }: ItemProps) {\n  const classes = cn('group/item flex min-w-0 items-center', VARIANTS[variant] ?? VARIANTS.default, SIZES[size] ?? SIZES.default)\n  const body = (\n    <>\n      {media && <span className=\"flex shrink-0 items-center justify-center text-fg-soft\">{media}</span>}\n      <span className=\"flex min-w-0 flex-1 flex-col gap-1\">\n        <span className=\"truncate type-ui-strong text-fg\">{children ?? title}</span>\n        {description && <span className=\"line-clamp-2 type-ui text-fg-muted\">{description}</span>}\n      </span>\n    </>\n  )\n  if (href) {\n    return (\n      <a data-ds=\"item\" href={href} className={cn(classes, 'cursor-pointer transition-[background-color] duration-160 ease-standard hover:bg-action-ghost-hover', className)}>\n        {body}\n        {arrow && <CaretRightIcon size={16} className=\"shrink-0 text-fg-muted transition-[color] duration-160 ease-standard group-hover/item:text-fg\" aria-hidden=\"true\" />}\n      </a>\n    )\n  }\n  return (\n    <div data-ds=\"item\" className={cn(classes, className)}>\n      {body}\n      {actions && <span className=\"flex shrink-0 items-center gap-2\">{actions}</span>}\n    </div>\n  )\n}\n\nexport default Item\n"
+    },
+    {
+      "path": "react/components/ui/ItemGroup.tsx",
+      "content": "import type { HTMLAttributes } from 'react'\nimport { cn } from '@/react/lib/cn'\n\nexport type ItemGroupProps = HTMLAttributes<HTMLUListElement>\n\nexport function ItemGroup({ className, children, ...rest }: ItemGroupProps) {\n  return <ul data-ds=\"item-group\" className={cn('flex flex-col [&>*+*]:border-t [&>*+*]:border-edge', className)} {...rest}>{children}</ul>\n}\n\nexport default ItemGroup\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Variants",
+      "label": "Variants",
+      "center": true,
+      "half": false,
+      "path": "react/examples/item/Variants.tsx",
+      "content": "import { BookmarkSimpleIcon, SparkleIcon } from '@phosphor-icons/react/ssr'\nimport { Button } from '@/react/components/ui/Button'\nimport { Item } from '@/react/components/ui/Item'\n\nexport default function Variants() {\n  return (\n    <div className=\"flex w-full max-w-md flex-col gap-4\">\n      <Item variant=\"outline\" title=\"New hire setup\" description=\"48 runs in 6 days, updated today.\" media={<BookmarkSimpleIcon size={20} aria-hidden=\"true\" />} actions={<Button variant=\"secondary\" size=\"sm\">Open</Button>} />\n      <Item variant=\"muted\" size=\"sm\" title=\"New runs\" description=\"12 since your last visit.\" media={<SparkleIcon size={16} aria-hidden=\"true\" />} actions={<Button variant=\"ghost\" size=\"sm\">Review</Button>} />\n      <Item title=\"Weekly digest\" description=\"Every Monday, what ran and what is next.\" actions={<Button variant=\"secondary\" size=\"sm\">Turn on</Button>} />\n    </div>\n  )\n}\n",
+      "requires": [
+        "button"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "Projects",
+      "label": "Rows in a card",
+      "center": true,
+      "half": false,
+      "path": "react/examples/item/Projects.tsx",
+      "content": "import { Item } from '@/react/components/ui/Item'\nimport { ItemGroup } from '@/react/components/ui/ItemGroup'\n\nconst PROJECTS = [\n  { name: 'New hire setup', count: '48 runs' },\n  { name: 'Laptop checks', count: '112 runs' },\n  { name: 'License cleanup', count: '36 runs' },\n]\n\nexport default function Runbooks() {\n  return (\n    <div className=\"w-full max-w-md rounded-container bg-surface-raised p-2\">\n      <ItemGroup>\n        {PROJECTS.map((b) => (\n          <li key={b.name}><Item href=\"#runbooks\" arrow size=\"sm\" title={b.name} description={b.count} /></li>\n        ))}\n      </ItemGroup>\n    </div>\n  )\n}\n",
+      "requires": [],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/ui/Item.tsx",
+          "content": "import { CaretRightIcon } from '@phosphor-icons/react/ssr'\nimport type { ReactNode } from 'react'\nimport { cn } from '@/react/lib/cn'\n\nexport type ItemVariant = 'default' | 'outline' | 'muted'\nexport type ItemSize = 'default' | 'sm'\n\nconst VARIANTS: Record<ItemVariant, string> = {\n  default: 'rounded-container bg-transparent',\n  outline: 'rounded-container border border-edge',\n  muted: 'relative rounded-container plate-container rim-edge-card',\n}\nconst SIZES: Record<ItemSize, string> = { default: 'gap-4 p-4', sm: 'gap-3 px-4 py-3' }\n\nexport interface ItemProps {\n  /** The title. */\n  title?: string\n  /** A muted line under the title (two lines at most). */\n  description?: string\n  /** default (no fill), outline (a thin line box) or muted (the card's fill). */\n  variant?: ItemVariant\n  /** default or sm (tighter). */\n  size?: ItemSize\n  /** The whole row opens this. */\n  href?: string\n  /** A chevron at the end of a link row. */\n  arrow?: boolean\n  /** Before the title: an icon, a logo, a thumbnail. */\n  media?: ReactNode\n  /** At the end, on a row without href: buttons, a tag, a time. */\n  actions?: ReactNode\n  className?: string\n  /** The title, in place of `title`. */\n  children?: ReactNode\n}\n\nexport function Item({ title, description, variant = 'default', size = 'default', href, arrow, media, actions, className, children }: ItemProps) {\n  const classes = cn('group/item flex min-w-0 items-center', VARIANTS[variant] ?? VARIANTS.default, SIZES[size] ?? SIZES.default)\n  const body = (\n    <>\n      {media && <span className=\"flex shrink-0 items-center justify-center text-fg-soft\">{media}</span>}\n      <span className=\"flex min-w-0 flex-1 flex-col gap-1\">\n        <span className=\"truncate type-ui-strong text-fg\">{children ?? title}</span>\n        {description && <span className=\"line-clamp-2 type-ui text-fg-muted\">{description}</span>}\n      </span>\n    </>\n  )\n  if (href) {\n    return (\n      <a data-ds=\"item\" href={href} className={cn(classes, 'cursor-pointer transition-[background-color] duration-160 ease-standard hover:bg-action-ghost-hover', className)}>\n        {body}\n        {arrow && <CaretRightIcon size={16} className=\"shrink-0 text-fg-muted transition-[color] duration-160 ease-standard group-hover/item:text-fg\" aria-hidden=\"true\" />}\n      </a>\n    )\n  }\n  return (\n    <div data-ds=\"item\" className={cn(classes, className)}>\n      {body}\n      {actions && <span className=\"flex shrink-0 items-center gap-2\">{actions}</span>}\n    </div>\n  )\n}\n\nexport default Item\n"
+        },
+        {
+          "path": "react/components/ui/ItemGroup.tsx",
+          "content": "import type { HTMLAttributes } from 'react'\nimport { cn } from '@/react/lib/cn'\n\nexport type ItemGroupProps = HTMLAttributes<HTMLUListElement>\n\nexport function ItemGroup({ className, children, ...rest }: ItemGroupProps) {\n  return <ul data-ds=\"item-group\" className={cn('flex flex-col [&>*+*]:border-t [&>*+*]:border-edge', className)} {...rest}>{children}</ul>\n}\n\nexport default ItemGroup\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "registryDependencies": [],
+      "api": {
+        "components": [
+          {
+            "name": "Item",
+            "file": "react/components/ui/Item.tsx",
+            "props": [
+              {
+                "name": "title",
+                "type": "string",
+                "required": false,
+                "description": "The title."
+              },
+              {
+                "name": "description",
+                "type": "string",
+                "required": false,
+                "description": "A muted line under the title (two lines at most)."
+              },
+              {
+                "name": "variant",
+                "type": "ItemVariant",
+                "required": false,
+                "default": "'default'",
+                "description": "default (no fill), outline (a thin line box) or muted (the card's fill)."
+              },
+              {
+                "name": "size",
+                "type": "ItemSize",
+                "required": false,
+                "default": "'default'",
+                "description": "default or sm (tighter)."
+              },
+              {
+                "name": "href",
+                "type": "string",
+                "required": false,
+                "description": "The whole row opens this."
+              },
+              {
+                "name": "arrow",
+                "type": "boolean",
+                "required": false,
+                "description": "A chevron at the end of a link row."
+              },
+              {
+                "name": "media",
+                "type": "ReactNode",
+                "required": false,
+                "description": "Before the title: an icon, a logo, a thumbnail."
+              },
+              {
+                "name": "actions",
+                "type": "ReactNode",
+                "required": false,
+                "description": "At the end, on a row without href: buttons, a tag, a time."
+              },
+              {
+                "name": "className",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "children",
+                "type": "ReactNode",
+                "required": false,
+                "description": "The title, in place of `title`."
+              }
+            ]
+          },
+          {
+            "name": "ItemGroup",
+            "file": "react/components/ui/ItemGroup.tsx",
+            "props": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Variants",
+          "label": "Variants",
+          "center": true,
+          "half": false,
+          "path": "react/examples/item/Variants.tsx",
+          "content": "import { BookmarkSimpleIcon, SparkleIcon } from '@phosphor-icons/react/ssr'\nimport { Button } from '@/react/components/ui/Button'\nimport { Item } from '@/react/components/ui/Item'\n\nexport default function Variants() {\n  return (\n    <div className=\"flex w-full max-w-md flex-col gap-4\">\n      <Item variant=\"outline\" title=\"New hire setup\" description=\"48 runs in 6 days, updated today.\" media={<BookmarkSimpleIcon size={20} aria-hidden=\"true\" />} actions={<Button variant=\"secondary\" size=\"sm\">Open</Button>} />\n      <Item variant=\"muted\" size=\"sm\" title=\"New runs\" description=\"12 since your last visit.\" media={<SparkleIcon size={16} aria-hidden=\"true\" />} actions={<Button variant=\"ghost\" size=\"sm\">Review</Button>} />\n      <Item title=\"Weekly digest\" description=\"Every Monday, what ran and what is next.\" actions={<Button variant=\"secondary\" size=\"sm\">Turn on</Button>} />\n    </div>\n  )\n}\n",
+          "registryDependencies": [
+            "button"
+          ],
+          "dependencies": [
+            "@phosphor-icons/react@^2.1.10"
+          ]
+        },
+        {
+          "name": "Projects",
+          "label": "Rows in a card",
+          "center": true,
+          "half": false,
+          "path": "react/examples/item/Projects.tsx",
+          "content": "import { Item } from '@/react/components/ui/Item'\nimport { ItemGroup } from '@/react/components/ui/ItemGroup'\n\nconst PROJECTS = [\n  { name: 'New hire setup', count: '48 runs' },\n  { name: 'Laptop checks', count: '112 runs' },\n  { name: 'License cleanup', count: '36 runs' },\n]\n\nexport default function Runbooks() {\n  return (\n    <div className=\"w-full max-w-md rounded-container bg-surface-raised p-2\">\n      <ItemGroup>\n        {PROJECTS.map((b) => (\n          <li key={b.name}><Item href=\"#runbooks\" arrow size=\"sm\" title={b.name} description={b.count} /></li>\n        ))}\n      </ItemGroup>\n    </div>\n  )\n}\n",
+          "registryDependencies": [],
+          "dependencies": [
+            "@phosphor-icons/react@^2.1.10"
+          ]
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/ui/item.ts",
+          "content": "import { html, nothing } from 'lit'\nimport CaretRight from 'virtual:icon/caret-right'\nimport { DsElement, define, HostLayoutController } from '@/elements/lib/element'\nimport { icon } from '@/elements/lib/icon'\nimport styles from 'virtual:tw'\n\nconst VARIANTS = {\n\tdefault: 'rounded-container bg-transparent',\n\toutline: 'rounded-container border border-edge',\n\tmuted: 'relative rounded-container plate-container rim-edge-card',\n} as const\nconst SIZES = { default: 'gap-4 p-4', sm: 'gap-3 px-4 py-3' } as const\n\n/**\n * @summary A row: media, a title and a muted line, and actions; with href, the whole row is a link.\n * @slot - The title, in place of `heading`.\n * @slot media - Before the title: an icon, a logo, a thumbnail.\n * @slot actions - At the end, on a row without href only.\n */\nexport class Item extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tprotected readonly layout = new HostLayoutController(this, () => this.renderRoot.querySelector<HTMLElement>('[data-ds=\"item\"]'))\n\tstatic properties = { heading: {}, description: {}, variant: { reflect: true }, size: { reflect: true }, href: {}, arrow: { type: Boolean } }\n\n\t/** The title (React's `title`; `title` is HTML's tooltip attribute). */\n\theading?: string\n\t/** A muted line under the title. */\n\tdescription?: string\n\t/** default, outline or muted. */\n\tvariant: keyof typeof VARIANTS = 'default'\n\t/** default or sm. */\n\tsize: keyof typeof SIZES = 'default'\n\t/** The whole row opens this. */\n\thref?: string\n\t/** A chevron at the end of a link row. */\n\tarrow = false\n\n\trender() {\n\t\tconst classes = ['group/item flex min-w-0 items-center', VARIANTS[this.variant] ?? VARIANTS.default, SIZES[this.size] ?? SIZES.default].join(' ')\n\t\tconst body = html`${this.hasSlot('media') ? html`<span class=\"flex shrink-0 items-center justify-center text-fg-soft\"><slot name=\"media\"></slot></span>` : nothing}<span class=\"flex min-w-0 flex-1 flex-col gap-1\"><span class=\"truncate type-ui-strong text-fg\"><slot></slot>${this.hasSlot() ? nothing : this.heading}</span>${this.description ? html`<span class=\"line-clamp-2 type-ui text-fg-muted\">${this.description}</span>` : nothing}</span>`\n\t\tif (this.href) {\n\t\t\treturn html`<a data-ds=\"item\" href=${this.href} class=${`${classes} cursor-pointer transition-[background-color] duration-160 ease-standard hover:bg-action-ghost-hover`}>${body}${this.arrow ? icon(CaretRight, { size: 16, class: 'shrink-0 text-fg-muted transition-[color] duration-160 ease-standard group-hover/item:text-fg', attrs: { 'aria-hidden': 'true' } }) : nothing}</a>`\n\t\t}\n\t\treturn html`<div data-ds=\"item\" class=${classes}>${body}${this.hasSlot('actions') ? html`<span class=\"flex shrink-0 items-center gap-2\"><slot name=\"actions\"></slot></span>` : nothing}</div>`\n\t}\n}\n\ndefine('item', Item)\n"
+        },
+        {
+          "path": "elements/components/ui/item-group.ts",
+          "content": "import { html } from 'lit'\nimport { DsElement, define } from '@/elements/lib/element'\nimport styles from 'virtual:tw'\n\n/**\n * @summary Rows of one list, a thin line between each.\n * @slot - <li> elements, each holding a <init-item>.\n */\nexport class ItemGroup extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\n\trender() {\n\t\treturn html`<ul class=\"contents\"><slot></slot></ul>`\n\t}\n}\n\ndefine('item-group', ItemGroup)\n"
+        },
+        {
+          "path": "elements/components/ui/item-group.css",
+          "content": ":host { display: flex; flex-direction: column; }\n::slotted(:not(:first-child)) { border-top: var(--ds-border-hairline) solid var(--ds-color-edge) !important; }\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/item.js",
+        "elements/item-group.js",
+        "elements/button.js"
+      ],
+      "tag": "init-item",
+      "tags": [
+        "init-item",
+        "init-item-group"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "elements": [
+          {
+            "tag": "init-item",
+            "name": "Item",
+            "module": "elements/item.js",
+            "description": "A row: media, a title and a muted line, and actions; with href, the whole row is a link.",
+            "attributes": [
+              {
+                "name": "heading",
+                "field": "heading",
+                "type": "string | undefined",
+                "description": "The title (React's `title`; `title` is HTML's tooltip attribute)."
+              },
+              {
+                "name": "description",
+                "field": "description",
+                "type": "string | undefined",
+                "description": "A muted line under the title."
+              },
+              {
+                "name": "variant",
+                "field": "variant",
+                "type": "\"default\" | \"outline\" | \"muted\"",
+                "default": "'default'",
+                "description": "default, outline or muted."
+              },
+              {
+                "name": "size",
+                "field": "size",
+                "type": "\"default\" | \"sm\"",
+                "default": "'default'",
+                "description": "default or sm."
+              },
+              {
+                "name": "href",
+                "field": "href",
+                "type": "string | undefined",
+                "description": "The whole row opens this."
+              },
+              {
+                "name": "arrow",
+                "field": "arrow",
+                "type": "boolean",
+                "default": "false",
+                "description": "A chevron at the end of a link row."
+              }
+            ],
+            "properties": [
+              {
+                "name": "heading",
+                "type": "string | undefined",
+                "description": "The title (React's `title`; `title` is HTML's tooltip attribute).",
+                "attribute": "heading"
+              },
+              {
+                "name": "description",
+                "type": "string | undefined",
+                "description": "A muted line under the title.",
+                "attribute": "description"
+              },
+              {
+                "name": "variant",
+                "type": "\"default\" | \"outline\" | \"muted\"",
+                "default": "'default'",
+                "description": "default, outline or muted.",
+                "attribute": "variant"
+              },
+              {
+                "name": "size",
+                "type": "\"default\" | \"sm\"",
+                "default": "'default'",
+                "description": "default or sm.",
+                "attribute": "size"
+              },
+              {
+                "name": "href",
+                "type": "string | undefined",
+                "description": "The whole row opens this.",
+                "attribute": "href"
+              },
+              {
+                "name": "arrow",
+                "type": "boolean",
+                "default": "false",
+                "description": "A chevron at the end of a link row.",
+                "attribute": "arrow"
+              }
+            ],
+            "events": [],
+            "slots": [
+              {
+                "name": "",
+                "description": "The title, in place of `heading`."
+              },
+              {
+                "name": "media",
+                "description": "Before the title: an icon, a logo, a thumbnail."
+              },
+              {
+                "name": "actions",
+                "description": "At the end, on a row without href only."
+              }
+            ],
+            "methods": []
+          },
+          {
+            "tag": "init-item-group",
+            "name": "ItemGroup",
+            "module": "elements/item-group.js",
+            "description": "Rows of one list, a thin line between each.",
+            "attributes": [],
+            "properties": [],
+            "events": [],
+            "slots": [
+              {
+                "name": "",
+                "description": "<li> elements, each holding a <init-item>."
+              }
+            ],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Variants",
+          "label": "Variants",
+          "center": true,
+          "half": false,
+          "path": "elements/examples/item/Variants.html",
+          "content": "<div class=\"flex w-full max-w-md flex-col gap-4\">\n  <init-item variant=\"outline\" heading=\"New hire setup\" description=\"48 runs in 6 days, updated today.\">\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" fill=\"currentColor\" viewBox=\"0 0 256 256\" slot=\"media\" aria-hidden=\"true\"><path d=\"M184,32H72A16,16,0,0,0,56,48V224a8,8,0,0,0,12.24,6.78L128,193.43l59.77,37.35A8,8,0,0,0,200,224V48A16,16,0,0,0,184,32Zm0,177.57-51.77-32.35a8,8,0,0,0-8.48,0L72,209.57V48H184Z\"/></svg>\n    <init-button slot=\"actions\" variant=\"secondary\" size=\"sm\">Open</init-button>\n  </init-item>\n  <init-item variant=\"muted\" size=\"sm\" heading=\"New runs\" description=\"12 since your last visit.\">\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 256 256\" slot=\"media\" aria-hidden=\"true\"><path d=\"M197.58,129.06,146,110l-19-51.62a15.92,15.92,0,0,0-29.88,0L78,110l-51.62,19a15.92,15.92,0,0,0,0,29.88L78,178l19,51.62a15.92,15.92,0,0,0,29.88,0L146,178l51.62-19a15.92,15.92,0,0,0,0-29.88ZM137,164.22a8,8,0,0,0-4.74,4.74L112,223.85,91.78,169A8,8,0,0,0,87,164.22L32.15,144,87,123.78A8,8,0,0,0,91.78,119L112,64.15,132.22,119a8,8,0,0,0,4.74,4.74L191.85,144ZM144,40a8,8,0,0,1,8-8h16V16a8,8,0,0,1,16,0V32h16a8,8,0,0,1,0,16H184V64a8,8,0,0,1-16,0V48H152A8,8,0,0,1,144,40ZM248,88a8,8,0,0,1-8,8h-8v8a8,8,0,0,1-16,0V96h-8a8,8,0,0,1,0-16h8V72a8,8,0,0,1,16,0v8h8A8,8,0,0,1,248,88Z\"/></svg>\n    <init-button slot=\"actions\" variant=\"ghost\" size=\"sm\">Review</init-button>\n  </init-item>\n  <init-item heading=\"Weekly digest\" description=\"Every Monday, what ran and what is next.\">\n    <init-button slot=\"actions\" variant=\"secondary\" size=\"sm\">Turn on</init-button>\n  </init-item>\n</div>\n"
+        },
+        {
+          "name": "Projects",
+          "label": "Rows in a card",
+          "center": true,
+          "half": false,
+          "path": "elements/examples/item/Projects.html",
+          "content": "<div class=\"w-full max-w-md rounded-container bg-surface-raised p-2\">\n  <init-item-group>\n    <li><init-item href=\"#runbooks\" arrow size=\"sm\" heading=\"New hire setup\" description=\"48 runs\"></init-item></li>\n    <li><init-item href=\"#runbooks\" arrow size=\"sm\" heading=\"Laptop checks\" description=\"112 runs\"></init-item></li>\n    <li><init-item href=\"#runbooks\" arrow size=\"sm\" heading=\"License cleanup\" description=\"36 runs\"></init-item></li>\n  </init-item-group>\n</div>\n"
+        }
+      ]
+    }
+  }
+}

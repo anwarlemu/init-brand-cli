@@ -1,0 +1,255 @@
+{
+  "name": "page-header",
+  "title": "Page header",
+  "type": "registry:ui",
+  "group": "product",
+  "surface": "product",
+  "description": "The bar over an app page.",
+  "use_for": "The page's name, its main button and the tab that asks Init about it.",
+  "never": [
+    "More than one filled button",
+    "A second heading of the same size on the page"
+  ],
+  "source": "The Init app: the 48px bar over every page.",
+  "body": "",
+  "requires": [
+    "logo"
+  ],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "react/components/product/PageHeader.tsx",
+      "content": "import type { ReactNode } from 'react'\nimport { Logo } from '@/react/components/visuals/Logo'\nimport { cn } from '@/react/lib/cn'\n\nexport interface PageHeaderProps {\n  title: string\n  /** The page this one is under. */\n  parent?: { label: string, href: string }\n  /** The words of the button on the right that opens a chat about the page. */\n  ask?: string\n  onAsk?: () => void\n  /** Buttons before it. */\n  children?: ReactNode\n  className?: string\n}\n\nexport function PageHeader({ title, parent, ask, onAsk, children, className }: PageHeaderProps) {\n  return (\n    <header data-ds=\"page-header\" className={cn('flex h-header w-full shrink-0 items-stretch justify-between gap-4 border-b border-edge pr-3.5 pl-5 text-fg max-md:pl-4', className)}>\n      <div className=\"flex min-w-0 items-center gap-2 type-ui\">\n        {parent && <><a href={parent.href} className=\"shrink-0 text-fg-muted transition-[color] duration-160 ease-out hover:text-fg\">{parent.label}</a><span className=\"text-fg-faint\" aria-hidden=\"true\">/</span></>}\n        <h1 className=\"min-w-0 truncate type-ui-strong\">{title}</h1>\n      </div>\n      <div className=\"flex shrink-0 items-center gap-2\">\n        {children}\n        {ask ? <button type=\"button\" onClick={onAsk} className=\"flex h-7.5 cursor-pointer items-center gap-2 notch-control border rim-action-secondary-edge bg-action-secondary px-3 type-ui-strong text-action-secondary-fg shadow-ds-control transition-[background-color] duration-160 ease-out hover:bg-action-secondary-hover max-md:size-control-touch max-md:justify-center max-md:px-0\"><Logo variant=\"mark\" height={16} label=\"\" /><span className=\"max-md:sr-only\">{ask}</span></button> : null}\n      </div>\n    </header>\n  )\n}\n\nexport default PageHeader\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Header",
+      "label": "The bar",
+      "center": false,
+      "half": false,
+      "bleed": true,
+      "path": "react/examples/page-header/Header.tsx",
+      "content": "import { PageHeader } from '@/react/components/product/PageHeader'\nimport { Button } from '@/react/components/ui/Button'\n\nexport default function Header() {\n  return (\n    <PageHeader title=\"Tickets\" ask=\"Ask about Tickets\"><Button size=\"sm\">New ticket</Button></PageHeader>\n  )\n}\n",
+      "requires": [
+        "button",
+        "logo"
+      ],
+      "packages": []
+    },
+    {
+      "name": "Parent",
+      "label": "Under another page",
+      "center": false,
+      "half": false,
+      "bleed": true,
+      "path": "react/examples/page-header/Parent.tsx",
+      "content": "import { PageHeader } from '@/react/components/product/PageHeader'\n\nexport default function Parent() {\n  return (\n    <PageHeader title=\"New hire setup\" parent={{ label: 'Runbooks', href: '#' }} />\n  )\n}\n",
+      "requires": [
+        "logo"
+      ],
+      "packages": []
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/product/PageHeader.tsx",
+          "content": "import type { ReactNode } from 'react'\nimport { Logo } from '@/react/components/visuals/Logo'\nimport { cn } from '@/react/lib/cn'\n\nexport interface PageHeaderProps {\n  title: string\n  /** The page this one is under. */\n  parent?: { label: string, href: string }\n  /** The words of the button on the right that opens a chat about the page. */\n  ask?: string\n  onAsk?: () => void\n  /** Buttons before it. */\n  children?: ReactNode\n  className?: string\n}\n\nexport function PageHeader({ title, parent, ask, onAsk, children, className }: PageHeaderProps) {\n  return (\n    <header data-ds=\"page-header\" className={cn('flex h-header w-full shrink-0 items-stretch justify-between gap-4 border-b border-edge pr-3.5 pl-5 text-fg max-md:pl-4', className)}>\n      <div className=\"flex min-w-0 items-center gap-2 type-ui\">\n        {parent && <><a href={parent.href} className=\"shrink-0 text-fg-muted transition-[color] duration-160 ease-out hover:text-fg\">{parent.label}</a><span className=\"text-fg-faint\" aria-hidden=\"true\">/</span></>}\n        <h1 className=\"min-w-0 truncate type-ui-strong\">{title}</h1>\n      </div>\n      <div className=\"flex shrink-0 items-center gap-2\">\n        {children}\n        {ask ? <button type=\"button\" onClick={onAsk} className=\"flex h-7.5 cursor-pointer items-center gap-2 notch-control border rim-action-secondary-edge bg-action-secondary px-3 type-ui-strong text-action-secondary-fg shadow-ds-control transition-[background-color] duration-160 ease-out hover:bg-action-secondary-hover max-md:size-control-touch max-md:justify-center max-md:px-0\"><Logo variant=\"mark\" height={16} label=\"\" /><span className=\"max-md:sr-only\">{ask}</span></button> : null}\n      </div>\n    </header>\n  )\n}\n\nexport default PageHeader\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "logo"
+      ],
+      "api": {
+        "components": [
+          {
+            "name": "PageHeader",
+            "file": "react/components/product/PageHeader.tsx",
+            "props": [
+              {
+                "name": "title",
+                "type": "string",
+                "required": true
+              },
+              {
+                "name": "parent",
+                "type": "{ label: string, href: string }",
+                "required": false,
+                "description": "The page this one is under."
+              },
+              {
+                "name": "ask",
+                "type": "string",
+                "required": false,
+                "description": "The words of the button on the right that opens a chat about the page."
+              },
+              {
+                "name": "onAsk",
+                "type": "() => void",
+                "required": false
+              },
+              {
+                "name": "children",
+                "type": "ReactNode",
+                "required": false,
+                "description": "Buttons before it."
+              },
+              {
+                "name": "className",
+                "type": "string",
+                "required": false
+              }
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Header",
+          "label": "The bar",
+          "center": false,
+          "half": false,
+          "bleed": true,
+          "path": "react/examples/page-header/Header.tsx",
+          "content": "import { PageHeader } from '@/react/components/product/PageHeader'\nimport { Button } from '@/react/components/ui/Button'\n\nexport default function Header() {\n  return (\n    <PageHeader title=\"Tickets\" ask=\"Ask about Tickets\"><Button size=\"sm\">New ticket</Button></PageHeader>\n  )\n}\n",
+          "registryDependencies": [
+            "button",
+            "logo"
+          ],
+          "dependencies": []
+        },
+        {
+          "name": "Parent",
+          "label": "Under another page",
+          "center": false,
+          "half": false,
+          "bleed": true,
+          "path": "react/examples/page-header/Parent.tsx",
+          "content": "import { PageHeader } from '@/react/components/product/PageHeader'\n\nexport default function Parent() {\n  return (\n    <PageHeader title=\"New hire setup\" parent={{ label: 'Runbooks', href: '#' }} />\n  )\n}\n",
+          "registryDependencies": [
+            "logo"
+          ],
+          "dependencies": []
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/product/page-header.ts",
+          "content": "import { html, nothing } from 'lit'\nimport { DsElement, define, HostLayoutController } from '@/elements/lib/element'\nimport '@/elements/components/visuals/logo'\nimport styles from 'virtual:tw'\n\n/**\n * @summary The bar over an app page: its name, buttons and the one that asks Init about it.\n * @slot - Buttons before it.\n * @fires ask - When that button is pressed.\n */\nexport class PageHeader extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tprotected readonly layout = new HostLayoutController(this, () => this.renderRoot.querySelector<HTMLElement>('[data-ds=\"page-header\"]'))\n\tstatic properties = { heading: {}, parent: { type: Object }, ask: {} }\n\t/** The page's name (React's `title`). */\n\theading = ''\n\t/** The page this one is under: { label, href }. */\n\tparent?: { label: string; href: string }\n\t/** The words of the button on the right that opens a chat about the page. */\n\task?: string\n\n\trender() {\n\t\tconst p = this.parent\n\t\treturn html`<header data-ds=\"page-header\" class=\"flex h-header w-full shrink-0 items-stretch justify-between gap-4 border-b border-edge pr-3.5 pl-5 text-fg max-md:pl-4\">\n\t\t\t<div class=\"flex min-w-0 items-center gap-2 type-ui\">\n\t\t\t\t${p ? html`<a href=${p.href} class=\"shrink-0 text-fg-muted transition-[color] duration-160 ease-out hover:text-fg\">${p.label}</a><span class=\"text-fg-faint\" aria-hidden=\"true\">/</span>` : nothing}\n\t\t\t\t<h1 class=\"min-w-0 truncate type-ui-strong\">${this.heading}</h1>\n\t\t\t</div>\n\t\t\t<div class=\"flex shrink-0 items-center gap-2\">\n\t\t\t\t<slot></slot>\n\t\t\t\t${this.ask ? html`<button type=\"button\" @click=${() => this.dispatchEvent(new CustomEvent('ask', { bubbles: true, composed: true }))} class=\"flex h-7.5 cursor-pointer items-center gap-2 notch-control border rim-action-secondary-edge bg-action-secondary px-3 type-ui-strong text-action-secondary-fg shadow-ds-control transition-[background-color] duration-160 ease-out hover:bg-action-secondary-hover max-md:size-control-touch max-md:justify-center max-md:px-0\"><init-logo variant=\"mark\" height=\"16\" aria-label=\"\"></init-logo><span class=\"max-md:sr-only\">${this.ask}</span></button>` : nothing}\n\t\t\t</div>\n\t\t</header>`\n\t}\n}\n\ndefine('page-header', PageHeader)\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/page-header.js",
+        "elements/logo.js",
+        "elements/button.js"
+      ],
+      "tag": "init-page-header",
+      "tags": [
+        "init-page-header"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "logo"
+      ],
+      "api": {
+        "elements": [
+          {
+            "tag": "init-page-header",
+            "name": "PageHeader",
+            "module": "elements/page-header.js",
+            "description": "The bar over an app page: its name, buttons and the one that asks Init about it.",
+            "attributes": [
+              {
+                "name": "heading",
+                "field": "heading",
+                "type": "string",
+                "default": "''",
+                "description": "The page's name (React's `title`)."
+              },
+              {
+                "name": "parent",
+                "field": "parent",
+                "type": "{ label: string; href: string; } | undefined",
+                "description": "The page this one is under: { label, href }."
+              },
+              {
+                "name": "ask",
+                "field": "ask",
+                "type": "string | undefined",
+                "description": "The words of the button on the right that opens a chat about the page."
+              }
+            ],
+            "properties": [
+              {
+                "name": "heading",
+                "type": "string",
+                "default": "''",
+                "description": "The page's name (React's `title`).",
+                "attribute": "heading"
+              },
+              {
+                "name": "parent",
+                "type": "{ label: string; href: string; } | undefined",
+                "description": "The page this one is under: { label, href }.",
+                "attribute": "parent"
+              },
+              {
+                "name": "ask",
+                "type": "string | undefined",
+                "description": "The words of the button on the right that opens a chat about the page.",
+                "attribute": "ask"
+              }
+            ],
+            "events": [
+              {
+                "name": "ask",
+                "description": "When that button is pressed."
+              }
+            ],
+            "slots": [
+              {
+                "name": "",
+                "description": "Buttons before it."
+              }
+            ],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Header",
+          "label": "The bar",
+          "center": false,
+          "half": false,
+          "bleed": true,
+          "path": "elements/examples/page-header/Header.html",
+          "content": "<init-page-header heading=\"Tickets\" ask=\"Ask about Tickets\"><init-button size=\"sm\">New ticket</init-button></init-page-header>\n"
+        },
+        {
+          "name": "Parent",
+          "label": "Under another page",
+          "center": false,
+          "half": false,
+          "bleed": true,
+          "path": "elements/examples/page-header/Parent.html",
+          "content": "<init-page-header heading=\"New hire setup\" parent='{\"label\":\"Runbooks\",\"href\":\"#\"}'></init-page-header>\n"
+        }
+      ]
+    }
+  }
+}

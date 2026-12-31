@@ -1,0 +1,52 @@
+import { createRequire } from 'node:module';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { brand, packageRoot } from '../lib/brand.js';
+const require = createRequire(import.meta.url);
+const opentype = require('opentype.js');
+const decompress = require('wawoff2').decompress;
+let pending;
+export function faces() {
+    pending ??= load().catch((err) => {
+        pending = undefined;
+        throw err;
+    });
+    return pending;
+}
+async function load() {
+    const files = brand().fonts.files.filter((f) => f.use !== 'web');
+    const text = files.find((f) => f.role === 'text' && f.weight === 400) ?? files.find((f) => f.role === 'text');
+    const heading = files.find((f) => f.role === 'heading') ?? text;
+    const medium = files.find((f) => f.weight === 500 && (f.role === 'text-strong' || f.role === 'text')) ?? text;
+    if (!heading || !text || !medium)
+        throw new Error('The brand font list needs a text face.');
+    const t = await loadFace(text);
+    const h = heading.file === text.file ? t : await loadFace(heading);
+    const m = medium.file === text.file ? t : await loadFace(medium);
+    return { heading: h, text: t, medium: m };
+}
+async function loadFace(entry) {
+    const woff2 = readFileSync(join(packageRoot, 'brand', 'fonts', entry.file));
+    const decoded = Buffer.from(await decompress(woff2));
+    const font = opentype.parse(decoded.buffer.slice(decoded.byteOffset, decoded.byteOffset + decoded.byteLength));
+    const dir = join(tmpdir(), 'ds-image-fonts');
+    mkdirSync(dir, { recursive: true });
+    const ttfPath = join(dir, entry.file.replace(/\.woff2$/i, '.ttf'));
+    writeFileSync(ttfPath, decoded);
+    return { family: entry.family, weight: entry.weight, file: entry.file, ttf: decoded, woff2, ttfPath, font };
+}
+let codePending;
+export function codeFace() {
+    codePending ??= (async () => {
+        const files = brand().fonts.files.filter((f) => f.use !== 'web');
+        const entry = files.find((f) => f.role === 'code') ?? files.find((f) => f.role === 'text' && f.weight === 400) ?? files.find((f) => f.role === 'text');
+        if (!entry)
+            throw new Error('The brand font list has no code or text face.');
+        return loadFace(entry);
+    })().catch((err) => {
+        codePending = undefined;
+        throw err;
+    });
+    return codePending;
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cover-stamp",
+  "type": "registry:ui",
+  "title": "Cover stamp",
+  "description": "A wide stamp with one line and a curl of threads.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://init-ds.vercel.app/r/react/button.json",
+    "https://init-ds.vercel.app/r/react/logo.json",
+    "https://init-ds.vercel.app/r/react/thread-art.json"
+  ],
+  "files": [
+    {
+      "path": "components/site/CoverStamp.tsx",
+      "type": "registry:ui",
+      "content": "import type { SiteAction } from '@/lib/site'\nimport { Button } from '@/components/ui/Button'\nimport { Logo } from '@/components/visuals/Logo'\nimport { ThreadArt } from '@/components/visuals/ThreadArt'\nimport { cn } from '@/lib/cn'\n\nexport interface CoverStampProps {\n  /** The last line of the page. A line break in it is kept. */\n  title: string\n  action?: SiteAction\n  /** Hold the threads still. */\n  still?: boolean\n  className?: string\n}\n\nexport function CoverStamp({ title, action, still, className }: CoverStampProps) {\n  return (\n    <section data-ds=\"cover-stamp\" data-thread-area=\"\" className={cn('@container relative aspect-[4/5] w-full bg-cover-frame p-4 text-cover-fg shadow-ds-cover md:aspect-video lg:aspect-[36/13] md:p-8', className)}>\n      <div className=\"relative size-full\">\n        <div className=\"absolute inset-0 stamp-edge bg-cover-paper [--pitch:4cqw] md:[--pitch:2.5cqw]\" aria-hidden=\"true\">\n          <div className=\"absolute inset-[calc(var(--edge)*-1)] text-cover-thread\"><ThreadArt art=\"curl\" still={still} /></div>\n        </div>\n        <div className=\"absolute inset-0 flex flex-col items-start p-8 pb-7 md:p-12 md:pb-10 lg:px-16\">\n          <Logo tone=\"text\" height={26} />\n          <h2 className=\"mt-auto type-heading-1 leading-10 whitespace-pre-line md:leading-16\">{title}</h2>\n          {action && <div className=\"mt-8\"><Button href={action.href} variant={action.variant ?? 'primary'}>{action.label}</Button></div>}\n        </div>\n      </div>\n    </section>\n  )\n}\n\nexport default CoverStamp\n"
+    },
+    {
+      "path": "lib/cn.ts",
+      "type": "registry:lib",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hero",
+  "type": "registry:ui",
+  "title": "Hero",
+  "description": "A page's first screen: the ribbon, a headline, a paragraph and buttons.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://init-ds.vercel.app/r/react/button.json",
+    "https://init-ds.vercel.app/r/react/logo.json",
+    "https://init-ds.vercel.app/r/react/ribbon.json"
+  ],
+  "files": [
+    {
+      "path": "components/site/Hero.tsx",
+      "type": "registry:ui",
+      "content": "import type { ReactNode } from 'react'\nimport type { SiteAction } from '@/lib/site'\nimport type { RibbonRoute } from '@/lib/ribbon'\nimport { Button } from '@/components/ui/Button'\nimport { Logo } from '@/components/visuals/Logo'\nimport { Ribbon } from '@/components/visuals/Ribbon'\nimport { cn } from '@/lib/cn'\n\nexport interface HeroProps {\n  /** The headline. A line break in it is kept. */\n  title: string\n  /** The paragraph. */\n  text?: string\n  /** One or two buttons: the first is filled, the second a thin line. */\n  actions?: SiteAction[]\n  /** The lettering above the headline, in place of a header. */\n  logo?: boolean\n  /** Where the ribbon runs, or false for none. */\n  ribbon?: RibbonRoute | false\n  /** No ground of its own, when a page's ribbon runs behind it. */\n  clear?: boolean\n  /** Above the words, at the top of the section (a header). */\n  children?: ReactNode\n  className?: string\n}\n\nexport function Hero({ title, text, actions = [], logo = false, ribbon = 'lead', clear = false, children, className }: HeroProps) {\n  return (\n    <section data-ds=\"hero\" className={cn('relative isolate flex min-h-160 w-full flex-col overflow-hidden text-fg md:min-h-225', clear ? 'z-1' : 'bg-surface bg-lead', className)}>\n      {ribbon && <Ribbon route={ribbon} className=\"-z-1\" />}\n      {children}\n      <div className=\"mx-auto mt-auto flex w-full max-w-(--ds-layout-page) flex-col items-start px-(--ds-layout-gutter) pt-64 pb-16\">\n        {logo && <div className=\"mb-6 md:hidden\"><Logo height={32} /></div>}\n        {logo && <div className=\"mb-8 max-md:hidden\"><Logo height={40} /></div>}\n        <h1 className=\"type-hero whitespace-pre-line\">{title}</h1>\n        {text && <p className=\"mt-8 max-w-(--ds-layout-measure) type-body-lg text-pretty text-fg-soft\">{text}</p>}\n        {actions.length > 0 && <div className=\"mt-8 flex flex-wrap gap-3\">{actions.map((a, i) => <Button key={a.label} href={a.href} variant={a.variant ?? (i ? 'secondary' : 'primary')}>{a.label}</Button>)}</div>}\n      </div>\n    </section>\n  )\n}\n\nexport default Hero\n"
+    },
+    {
+      "path": "lib/cn.ts",
+      "type": "registry:lib",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ]
+}

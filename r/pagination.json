@@ -1,0 +1,250 @@
+{
+  "name": "pagination",
+  "title": "Pagination",
+  "type": "registry:ui",
+  "group": "ui",
+  "surface": "both",
+  "description": "Previous, next and page number links.",
+  "use_for": "Pages of a long list people come back to by place: a runbook's runs, an archive of tickets.",
+  "never": [
+    "A filled current page: one primary per view, and this is not it",
+    "Infinite scroll for a list people need to come back to",
+    "Pages for a short list that fits on one screen"
+  ],
+  "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+  "body": "",
+  "requires": [],
+  "dependencies": [
+    "@phosphor-icons/react@^2.1.10"
+  ],
+  "files": [
+    {
+      "path": "react/components/ui/Pagination.tsx",
+      "content": "'use client'\nimport { CaretLeftIcon, CaretRightIcon, DotsThreeIcon } from '@phosphor-icons/react/ssr'\nimport { useControllable } from '@/react/hooks/useControllable'\nimport { cn } from '@/react/lib/cn'\nimport { pageRange } from '@/lib/page-range'\n\nexport interface PaginationProps {\n  /** The page shown, from 1. */\n  page?: number\n  defaultPage?: number\n  onPageChange?: (page: number) => void\n  /** How many pages. */\n  pages: number\n  /** Pages shown either side of the current one. */\n  siblings?: number\n  /** The nav's name for assistive tech. */\n  label?: string\n  className?: string\n}\n\nconst BASE = 'inline-flex h-control-sm min-w-control-sm cursor-pointer items-center justify-center gap-1.5 px-2 type-ui whitespace-nowrap select-none transition-[background-color,color] duration-160 ease-out disabled:cursor-not-allowed disabled:text-fg-faint'\nconst IDLE = 'rounded-control text-fg-muted hover:not-disabled:bg-action-ghost-hover hover:not-disabled:text-fg'\nconst CURRENT = 'notch-control border rim-edge-strong text-fg'\n\nexport function Pagination({ page: given, defaultPage = 1, onPageChange, pages, siblings = 1, label = 'Pages', className }: PaginationProps) {\n  const [page, setPage] = useControllable(given, defaultPage, onPageChange)\n  const go = (p: number) => setPage(Math.min(pages, Math.max(1, p)))\n  return (\n    <nav data-ds=\"pagination\" aria-label={label} className={cn('flex justify-center', className)}>\n      <ul className=\"flex items-center gap-1\">\n        <li>\n          <button type=\"button\" className={cn(BASE, IDLE)} aria-label=\"Go to previous page\" disabled={page <= 1} onClick={() => go(page - 1)}>\n            <CaretLeftIcon size={16} aria-hidden=\"true\" />\n            <span className=\"max-sm:hidden\">Previous</span>\n          </button>\n        </li>\n        {pageRange(page, pages, siblings).map((p, i) => (\n          <li key={p === 'gap' ? `gap-${i}` : p}>\n            {p === 'gap'\n              ? <span className=\"flex size-control-sm items-center justify-center text-fg-muted\" aria-hidden=\"true\"><DotsThreeIcon size={16} /></span>\n              : <button type=\"button\" className={cn(BASE, p === page ? CURRENT : IDLE)} aria-current={p === page ? 'page' : undefined} aria-label={`Page ${p}`} onClick={() => go(p)}>{p}</button>}\n          </li>\n        ))}\n        <li>\n          <button type=\"button\" className={cn(BASE, IDLE)} aria-label=\"Go to next page\" disabled={page >= pages} onClick={() => go(page + 1)}>\n            <span className=\"max-sm:hidden\">Next</span>\n            <CaretRightIcon size={16} aria-hidden=\"true\" />\n          </button>\n        </li>\n      </ul>\n    </nav>\n  )\n}\n\nexport default Pagination\n"
+    },
+    {
+      "path": "lib/page-range.ts",
+      "content": "export function pageRange(page: number, pages: number, siblings = 1): (number | 'gap')[] {\n\tconst out: (number | 'gap')[] = []\n\tconst from = Math.max(2, page - siblings)\n\tconst to = Math.min(pages - 1, page + siblings)\n\tout.push(1)\n\tif (from > 2) out.push(from === 3 ? 2 : 'gap')\n\tfor (let p = from; p <= to; p++) out.push(p)\n\tif (to < pages - 1) out.push(to === pages - 2 ? pages - 1 : 'gap')\n\tif (pages > 1) out.push(pages)\n\treturn out\n}\n"
+    },
+    {
+      "path": "react/hooks/useControllable.ts",
+      "content": "'use client'\nimport { useCallback, useRef, useState } from 'react'\n\nexport function useControllable<T>(value: T | undefined, defaultValue: T, onChange?: (value: T) => void) {\n\tconst [inner, setInner] = useState<T>(defaultValue)\n\tconst controlled = value !== undefined\n\tconst current = controlled ? value : inner\n\tconst ref = useRef(onChange)\n\tref.current = onChange\n\tconst set = useCallback((next: T) => {\n\t\tif (!controlled) setInner(next)\n\t\tref.current?.(next)\n\t}, [controlled])\n\treturn [current, set] as const\n}\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Results",
+      "label": "Pages",
+      "center": true,
+      "half": false,
+      "path": "react/examples/pagination/Results.tsx",
+      "content": "import { Pagination } from '@/react/components/ui/Pagination'\n\nexport default function Results() {\n  return <Pagination pages={12} defaultPage={2} label=\"Runbook pages\" />\n}\n",
+      "requires": [],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/ui/Pagination.tsx",
+          "content": "'use client'\nimport { CaretLeftIcon, CaretRightIcon, DotsThreeIcon } from '@phosphor-icons/react/ssr'\nimport { useControllable } from '@/react/hooks/useControllable'\nimport { cn } from '@/react/lib/cn'\nimport { pageRange } from '@/lib/page-range'\n\nexport interface PaginationProps {\n  /** The page shown, from 1. */\n  page?: number\n  defaultPage?: number\n  onPageChange?: (page: number) => void\n  /** How many pages. */\n  pages: number\n  /** Pages shown either side of the current one. */\n  siblings?: number\n  /** The nav's name for assistive tech. */\n  label?: string\n  className?: string\n}\n\nconst BASE = 'inline-flex h-control-sm min-w-control-sm cursor-pointer items-center justify-center gap-1.5 px-2 type-ui whitespace-nowrap select-none transition-[background-color,color] duration-160 ease-out disabled:cursor-not-allowed disabled:text-fg-faint'\nconst IDLE = 'rounded-control text-fg-muted hover:not-disabled:bg-action-ghost-hover hover:not-disabled:text-fg'\nconst CURRENT = 'notch-control border rim-edge-strong text-fg'\n\nexport function Pagination({ page: given, defaultPage = 1, onPageChange, pages, siblings = 1, label = 'Pages', className }: PaginationProps) {\n  const [page, setPage] = useControllable(given, defaultPage, onPageChange)\n  const go = (p: number) => setPage(Math.min(pages, Math.max(1, p)))\n  return (\n    <nav data-ds=\"pagination\" aria-label={label} className={cn('flex justify-center', className)}>\n      <ul className=\"flex items-center gap-1\">\n        <li>\n          <button type=\"button\" className={cn(BASE, IDLE)} aria-label=\"Go to previous page\" disabled={page <= 1} onClick={() => go(page - 1)}>\n            <CaretLeftIcon size={16} aria-hidden=\"true\" />\n            <span className=\"max-sm:hidden\">Previous</span>\n          </button>\n        </li>\n        {pageRange(page, pages, siblings).map((p, i) => (\n          <li key={p === 'gap' ? `gap-${i}` : p}>\n            {p === 'gap'\n              ? <span className=\"flex size-control-sm items-center justify-center text-fg-muted\" aria-hidden=\"true\"><DotsThreeIcon size={16} /></span>\n              : <button type=\"button\" className={cn(BASE, p === page ? CURRENT : IDLE)} aria-current={p === page ? 'page' : undefined} aria-label={`Page ${p}`} onClick={() => go(p)}>{p}</button>}\n          </li>\n        ))}\n        <li>\n          <button type=\"button\" className={cn(BASE, IDLE)} aria-label=\"Go to next page\" disabled={page >= pages} onClick={() => go(page + 1)}>\n            <span className=\"max-sm:hidden\">Next</span>\n            <CaretRightIcon size={16} aria-hidden=\"true\" />\n          </button>\n        </li>\n      </ul>\n    </nav>\n  )\n}\n\nexport default Pagination\n"
+        },
+        {
+          "path": "lib/page-range.ts",
+          "content": "export function pageRange(page: number, pages: number, siblings = 1): (number | 'gap')[] {\n\tconst out: (number | 'gap')[] = []\n\tconst from = Math.max(2, page - siblings)\n\tconst to = Math.min(pages - 1, page + siblings)\n\tout.push(1)\n\tif (from > 2) out.push(from === 3 ? 2 : 'gap')\n\tfor (let p = from; p <= to; p++) out.push(p)\n\tif (to < pages - 1) out.push(to === pages - 2 ? pages - 1 : 'gap')\n\tif (pages > 1) out.push(pages)\n\treturn out\n}\n"
+        },
+        {
+          "path": "react/hooks/useControllable.ts",
+          "content": "'use client'\nimport { useCallback, useRef, useState } from 'react'\n\nexport function useControllable<T>(value: T | undefined, defaultValue: T, onChange?: (value: T) => void) {\n\tconst [inner, setInner] = useState<T>(defaultValue)\n\tconst controlled = value !== undefined\n\tconst current = controlled ? value : inner\n\tconst ref = useRef(onChange)\n\tref.current = onChange\n\tconst set = useCallback((next: T) => {\n\t\tif (!controlled) setInner(next)\n\t\tref.current?.(next)\n\t}, [controlled])\n\treturn [current, set] as const\n}\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "registryDependencies": [],
+      "api": {
+        "components": [
+          {
+            "name": "Pagination",
+            "file": "react/components/ui/Pagination.tsx",
+            "props": [
+              {
+                "name": "page",
+                "type": "number",
+                "required": false,
+                "description": "The page shown, from 1."
+              },
+              {
+                "name": "defaultPage",
+                "type": "number",
+                "required": false,
+                "default": "1"
+              },
+              {
+                "name": "onPageChange",
+                "type": "(page: number) => void",
+                "required": false
+              },
+              {
+                "name": "pages",
+                "type": "number",
+                "required": true,
+                "description": "How many pages."
+              },
+              {
+                "name": "siblings",
+                "type": "number",
+                "required": false,
+                "default": "1",
+                "description": "Pages shown either side of the current one."
+              },
+              {
+                "name": "label",
+                "type": "string",
+                "required": false,
+                "default": "'Pages'",
+                "description": "The nav's name for assistive tech."
+              },
+              {
+                "name": "className",
+                "type": "string",
+                "required": false
+              }
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Results",
+          "label": "Pages",
+          "center": true,
+          "half": false,
+          "path": "react/examples/pagination/Results.tsx",
+          "content": "import { Pagination } from '@/react/components/ui/Pagination'\n\nexport default function Results() {\n  return <Pagination pages={12} defaultPage={2} label=\"Runbook pages\" />\n}\n",
+          "registryDependencies": [],
+          "dependencies": [
+            "@phosphor-icons/react@^2.1.10"
+          ]
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/ui/pagination.ts",
+          "content": "import { html } from 'lit'\nimport { ifDefined } from 'lit/directives/if-defined.js'\nimport CaretLeft from 'virtual:icon/caret-left'\nimport CaretRight from 'virtual:icon/caret-right'\nimport DotsThree from 'virtual:icon/dots-three'\nimport { DsElement, define, HostLayoutController } from '@/elements/lib/element'\nimport { icon } from '@/elements/lib/icon'\nimport { pageRange } from '@/lib/page-range'\nimport styles from 'virtual:tw'\n\nconst BASE = 'inline-flex h-control-sm min-w-control-sm cursor-pointer items-center justify-center gap-1.5 px-2 type-ui whitespace-nowrap select-none transition-[background-color,color] duration-160 ease-out disabled:cursor-not-allowed disabled:text-fg-faint'\nconst IDLE = 'rounded-control text-fg-muted hover:not-disabled:bg-action-ghost-hover hover:not-disabled:text-fg'\nconst CURRENT = 'notch-control border rim-edge-strong text-fg'\n\n/**\n * @summary Previous and next around the page numbers.\n * @fires page-change - The page changed (detail.value; read `page`).\n */\nexport class Pagination extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tprotected readonly layout = new HostLayoutController(this, () => this.renderRoot.querySelector<HTMLElement>('nav'))\n\tstatic properties = { page: { type: Number, reflect: true }, pages: { type: Number }, siblings: { type: Number }, label: {} }\n\n\t/** The page shown, from 1. */\n\tpage = 1\n\t/** How many pages. */\n\tpages = 1\n\t/** Pages shown either side of the current one. */\n\tsiblings = 1\n\t/** The nav's name for assistive tech. */\n\tlabel = 'Pages'\n\n\tprivate go(p: number) {\n\t\tthis.commit(Math.min(this.pages, Math.max(1, p)), 'page')\n\t}\n\n\trender() {\n\t\tconst page = this.page\n\t\treturn html`<nav data-ds=\"pagination\" aria-label=${this.label} class=\"flex justify-center\"><ul class=\"flex items-center gap-1\">\n\t\t\t<li><button type=\"button\" class=${`${BASE} ${IDLE}`} aria-label=\"Go to previous page\" ?disabled=${page <= 1} @click=${() => this.go(page - 1)}>${icon(CaretLeft, { size: 16, attrs: { 'aria-hidden': 'true' } })}<span class=\"max-sm:hidden\">Previous</span></button></li>\n\t\t\t${pageRange(page, this.pages, this.siblings).map((p) => html`<li>${p === 'gap'\n\t\t\t\t? html`<span class=\"flex size-control-sm items-center justify-center text-fg-muted\" aria-hidden=\"true\">${icon(DotsThree, { size: 16 })}</span>`\n\t\t\t\t: html`<button type=\"button\" class=${`${BASE} ${p === page ? CURRENT : IDLE}`} aria-current=${ifDefined(p === page ? 'page' : undefined)} aria-label=${`Page ${p}`} @click=${() => this.go(p)}>${p}</button>`}</li>`)}\n\t\t\t<li><button type=\"button\" class=${`${BASE} ${IDLE}`} aria-label=\"Go to next page\" ?disabled=${page >= this.pages} @click=${() => this.go(page + 1)}><span class=\"max-sm:hidden\">Next</span>${icon(CaretRight, { size: 16, attrs: { 'aria-hidden': 'true' } })}</button></li>\n\t\t</ul></nav>`\n\t}\n}\n\ndefine('pagination', Pagination)\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/pagination.js"
+      ],
+      "tag": "init-pagination",
+      "tags": [
+        "init-pagination"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "elements": [
+          {
+            "tag": "init-pagination",
+            "name": "Pagination",
+            "module": "elements/pagination.js",
+            "description": "Previous and next around the page numbers.",
+            "attributes": [
+              {
+                "name": "page",
+                "field": "page",
+                "type": "number",
+                "default": "1",
+                "description": "The page shown, from 1."
+              },
+              {
+                "name": "pages",
+                "field": "pages",
+                "type": "number",
+                "default": "1",
+                "description": "How many pages."
+              },
+              {
+                "name": "siblings",
+                "field": "siblings",
+                "type": "number",
+                "default": "1",
+                "description": "Pages shown either side of the current one."
+              },
+              {
+                "name": "label",
+                "field": "label",
+                "type": "string",
+                "default": "'Pages'",
+                "description": "The nav's name for assistive tech."
+              }
+            ],
+            "properties": [
+              {
+                "name": "page",
+                "type": "number",
+                "default": "1",
+                "description": "The page shown, from 1.",
+                "attribute": "page"
+              },
+              {
+                "name": "pages",
+                "type": "number",
+                "default": "1",
+                "description": "How many pages.",
+                "attribute": "pages"
+              },
+              {
+                "name": "siblings",
+                "type": "number",
+                "default": "1",
+                "description": "Pages shown either side of the current one.",
+                "attribute": "siblings"
+              },
+              {
+                "name": "label",
+                "type": "string",
+                "default": "'Pages'",
+                "description": "The nav's name for assistive tech.",
+                "attribute": "label"
+              }
+            ],
+            "events": [
+              {
+                "name": "page-change",
+                "description": "The page changed (detail.value; read `page`)."
+              }
+            ],
+            "slots": [],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Results",
+          "label": "Pages",
+          "center": true,
+          "half": false,
+          "path": "elements/examples/pagination/Results.html",
+          "content": "<init-pagination pages=\"12\" page=\"2\" label=\"Runbook pages\"></init-pagination>\n"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chat-message",
+  "type": "registry:ui",
+  "title": "Chat message",
+  "description": "One message in a chat with Init.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://init-ds.vercel.app/r/react/avatar.json",
+    "https://init-ds.vercel.app/r/react/logo.json"
+  ],
+  "files": [
+    {
+      "path": "components/product/ChatMessage.tsx",
+      "type": "registry:ui",
+      "content": "import type { ReactNode } from 'react'\nimport { Avatar } from '@/components/ui/Avatar'\nimport { Logo } from '@/components/visuals/Logo'\nimport { cn } from '@/lib/cn'\n\nexport interface ChatMessageProps {\n  /** init or person. A person's message sits on a soft fill. */\n  from?: 'init' | 'person'\n  /** Who wrote it. */\n  name?: string\n  time?: string\n  /** Init is still writing: its mark moves. */\n  writing?: boolean\n  /** The message, and buttons or a card under it. */\n  children?: ReactNode\n  className?: string\n}\n\nexport function ChatMessage({ from = 'init', name, time, writing = false, children, className }: ChatMessageProps) {\n  const init = from === 'init'\n  return (\n    <article data-ds=\"chat-message\" className={cn('flex w-full items-start gap-3 text-fg', className)}>\n      {init ? <Logo variant=\"mark\" height={24} label=\"\" loop={writing ? 'typing' : undefined} /> : <Avatar name={name} size=\"sm\" />}\n      <div className=\"flex min-w-0 flex-1 flex-col gap-1\">\n        <p className=\"flex h-6 items-center gap-2\"><span className=\"type-ui-strong\">{name ?? 'Init'}</span>{time && <time className=\"type-caption text-fg-muted\">{time}</time>}</p>\n        <div className={cn('flex flex-col items-start gap-3 type-body text-fg', !init && 'rounded-container rounded-tl-check bg-surface-subtle px-3 py-2')}>{writing && !children ? <span role=\"status\" className=\"text-fg-muted\">Writing…</span> : children}</div>\n      </div>\n    </article>\n  )\n}\n\nexport default ChatMessage\n"
+    },
+    {
+      "path": "lib/cn.ts",
+      "type": "registry:lib",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ]
+}

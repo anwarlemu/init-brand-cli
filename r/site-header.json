@@ -1,0 +1,227 @@
+{
+  "name": "site-header",
+  "title": "Site header",
+  "type": "registry:ui",
+  "group": "site",
+  "surface": "website",
+  "description": "The logo, links and one or two buttons across the top.",
+  "use_for": "The top of every page on the site.",
+  "never": [
+    "A floating or rounded bar",
+    "More than five links"
+  ],
+  "source": "init.inc: the bar over the first screen (the 28px logo on the page's left edge). Links and buttons are added for pages that need them.",
+  "body": "",
+  "requires": [
+    "button",
+    "logo"
+  ],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "react/components/site/SiteHeader.tsx",
+      "content": "import type { SiteAction, SiteLink } from '@/lib/site'\nimport { Button } from '@/react/components/ui/Button'\nimport { Logo } from '@/react/components/visuals/Logo'\nimport { cn } from '@/react/lib/cn'\n\nexport interface SiteHeaderProps {\n  links?: SiteLink[]\n  /** One or two buttons on the right. */\n  actions?: SiteAction[]\n  homeHref?: string\n  /** solid (sticks to the top of the page) or clear (over the ribbon). */\n  ground?: 'solid' | 'clear'\n  className?: string\n}\n\nexport function SiteHeader({ links = [], actions = [], homeHref = '/', ground = 'solid', className }: SiteHeaderProps) {\n  return (\n    <header data-ds=\"site-header\" className={cn('w-full', ground === 'solid' ? 'sticky top-0 z-30 border-b border-edge bg-surface' : 'relative z-1', className)}>\n      <div className=\"mx-auto flex h-header w-full max-w-(--ds-layout-page) items-center justify-between gap-6 px-(--ds-layout-gutter)\">\n        <a href={homeHref} aria-label=\"Init, home\" className=\"flex h-control-touch items-center\"><Logo height={28} /></a>\n        <div className=\"flex items-center gap-8\">\n          {links.length > 0 && <nav aria-label=\"Main\" className=\"hidden items-center gap-8 md:flex\">{links.map((l) => <a key={l.label} href={l.href} className=\"type-ui text-fg-soft transition-[color] duration-160 ease-out hover:text-fg\">{l.label}</a>)}</nav>}\n          {actions.length > 0 && <div className=\"flex gap-2\">{actions.map((a, i) => <Button key={a.label} href={a.href} size=\"sm\" variant={a.variant ?? (i === actions.length - 1 ? 'primary' : 'secondary')} className={i < actions.length - 1 ? 'max-md:hidden' : undefined}>{a.label}</Button>)}</div>}\n        </div>\n      </div>\n    </header>\n  )\n}\n\nexport default SiteHeader\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Solid",
+      "label": "With links",
+      "center": false,
+      "half": false,
+      "bleed": true,
+      "path": "react/examples/site-header/Solid.tsx",
+      "content": "import { SiteHeader } from '@/react/components/site/SiteHeader'\n\nexport default function Solid() {\n  return (\n    <SiteHeader links={[{ label: 'Product', href: '#' }, { label: 'Security', href: '#' }, { label: 'Support', href: '#' }]} actions={[{ label: 'Book a demo', href: '#' }]} />\n  )\n}\n",
+      "requires": [
+        "button",
+        "logo"
+      ],
+      "packages": []
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/site/SiteHeader.tsx",
+          "content": "import type { SiteAction, SiteLink } from '@/lib/site'\nimport { Button } from '@/react/components/ui/Button'\nimport { Logo } from '@/react/components/visuals/Logo'\nimport { cn } from '@/react/lib/cn'\n\nexport interface SiteHeaderProps {\n  links?: SiteLink[]\n  /** One or two buttons on the right. */\n  actions?: SiteAction[]\n  homeHref?: string\n  /** solid (sticks to the top of the page) or clear (over the ribbon). */\n  ground?: 'solid' | 'clear'\n  className?: string\n}\n\nexport function SiteHeader({ links = [], actions = [], homeHref = '/', ground = 'solid', className }: SiteHeaderProps) {\n  return (\n    <header data-ds=\"site-header\" className={cn('w-full', ground === 'solid' ? 'sticky top-0 z-30 border-b border-edge bg-surface' : 'relative z-1', className)}>\n      <div className=\"mx-auto flex h-header w-full max-w-(--ds-layout-page) items-center justify-between gap-6 px-(--ds-layout-gutter)\">\n        <a href={homeHref} aria-label=\"Init, home\" className=\"flex h-control-touch items-center\"><Logo height={28} /></a>\n        <div className=\"flex items-center gap-8\">\n          {links.length > 0 && <nav aria-label=\"Main\" className=\"hidden items-center gap-8 md:flex\">{links.map((l) => <a key={l.label} href={l.href} className=\"type-ui text-fg-soft transition-[color] duration-160 ease-out hover:text-fg\">{l.label}</a>)}</nav>}\n          {actions.length > 0 && <div className=\"flex gap-2\">{actions.map((a, i) => <Button key={a.label} href={a.href} size=\"sm\" variant={a.variant ?? (i === actions.length - 1 ? 'primary' : 'secondary')} className={i < actions.length - 1 ? 'max-md:hidden' : undefined}>{a.label}</Button>)}</div>}\n        </div>\n      </div>\n    </header>\n  )\n}\n\nexport default SiteHeader\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "button",
+        "logo"
+      ],
+      "api": {
+        "components": [
+          {
+            "name": "SiteHeader",
+            "file": "react/components/site/SiteHeader.tsx",
+            "props": [
+              {
+                "name": "links",
+                "type": "SiteLink[]",
+                "required": false,
+                "default": "[]"
+              },
+              {
+                "name": "actions",
+                "type": "SiteAction[]",
+                "required": false,
+                "default": "[]",
+                "description": "One or two buttons on the right."
+              },
+              {
+                "name": "homeHref",
+                "type": "string",
+                "required": false,
+                "default": "'/'"
+              },
+              {
+                "name": "ground",
+                "type": "'solid' | 'clear'",
+                "required": false,
+                "default": "'solid'",
+                "description": "solid (sticks to the top of the page) or clear (over the ribbon)."
+              },
+              {
+                "name": "className",
+                "type": "string",
+                "required": false
+              }
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Solid",
+          "label": "With links",
+          "center": false,
+          "half": false,
+          "bleed": true,
+          "path": "react/examples/site-header/Solid.tsx",
+          "content": "import { SiteHeader } from '@/react/components/site/SiteHeader'\n\nexport default function Solid() {\n  return (\n    <SiteHeader links={[{ label: 'Product', href: '#' }, { label: 'Security', href: '#' }, { label: 'Support', href: '#' }]} actions={[{ label: 'Book a demo', href: '#' }]} />\n  )\n}\n",
+          "registryDependencies": [
+            "button",
+            "logo"
+          ],
+          "dependencies": []
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/site/site-header.ts",
+          "content": "import { html, nothing } from 'lit'\nimport { DsElement, define, HostLayoutController } from '@/elements/lib/element'\nimport type { SiteAction, SiteLink } from '@/lib/site'\nimport '@/elements/components/ui/button'\nimport '@/elements/components/visuals/logo'\nimport styles from 'virtual:tw'\n\n/**\n * @summary The site's header: the logo, links and one or two buttons.\n */\nexport class SiteHeader extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tprotected readonly layout = new HostLayoutController(this, () => this.renderRoot.querySelector<HTMLElement>('[data-ds=\"site-header\"]'))\n\tstatic properties = { links: { type: Array }, actions: { type: Array }, homeHref: { attribute: 'home-href' }, ground: {} }\n\t/** [{ label, href }]. */\n\tlinks: SiteLink[] = []\n\t/** One or two buttons on the right: [{ label, href, variant }]. */\n\tactions: SiteAction[] = []\n\thomeHref = '/'\n\t/** solid (sticks to the top of the page) or clear (over the ribbon). */\n\tground: 'solid' | 'clear' = 'solid'\n\n\trender() {\n\t\tconst links = this.links ?? [], actions = this.actions ?? []\n\t\treturn html`<header data-ds=\"site-header\" class=${`w-full ${this.ground === 'solid' ? 'sticky top-0 z-30 border-b border-edge bg-surface' : 'relative z-1'}`}>\n\t\t\t<div class=\"mx-auto flex h-header w-full max-w-(--ds-layout-page) items-center justify-between gap-6 px-(--ds-layout-gutter)\">\n\t\t\t\t<a href=${this.homeHref} aria-label=\"Init, home\" class=\"flex h-control-touch items-center\"><init-logo height=\"28\"></init-logo></a>\n\t\t\t\t<div class=\"flex items-center gap-8\">\n\t\t\t\t\t${links.length ? html`<nav aria-label=\"Main\" class=\"hidden items-center gap-8 md:flex\">${links.map((l) => html`<a href=${l.href} class=\"type-ui text-fg-soft transition-[color] duration-160 ease-out hover:text-fg\">${l.label}</a>`)}</nav>` : nothing}\n\t\t\t\t\t${actions.length ? html`<div class=\"flex gap-2\">${actions.map((a, i) => { const last = i === actions.length - 1; return html`<init-button href=${a.href} size=\"sm\" variant=${a.variant ?? (last ? 'primary' : 'secondary')} class=${last ? '' : 'max-md:hidden'}>${a.label}</init-button>` })}</div>` : nothing}\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t</header>`\n\t}\n}\n\ndefine('site-header', SiteHeader)\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/site-header.js",
+        "elements/button.js",
+        "elements/logo.js"
+      ],
+      "tag": "init-site-header",
+      "tags": [
+        "init-site-header"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "button",
+        "logo"
+      ],
+      "api": {
+        "elements": [
+          {
+            "tag": "init-site-header",
+            "name": "SiteHeader",
+            "module": "elements/site-header.js",
+            "description": "The site's header: the logo, links and one or two buttons.",
+            "attributes": [
+              {
+                "name": "links",
+                "field": "links",
+                "type": "SiteLink[]",
+                "default": "[]",
+                "description": "[{ label, href }]."
+              },
+              {
+                "name": "actions",
+                "field": "actions",
+                "type": "SiteAction[]",
+                "default": "[]",
+                "description": "One or two buttons on the right: [{ label, href, variant }]."
+              },
+              {
+                "name": "home-href",
+                "field": "homeHref",
+                "type": "string",
+                "default": "'/'"
+              },
+              {
+                "name": "ground",
+                "field": "ground",
+                "type": "\"solid\" | \"clear\"",
+                "default": "'solid'",
+                "description": "solid (sticks to the top of the page) or clear (over the ribbon)."
+              }
+            ],
+            "properties": [
+              {
+                "name": "links",
+                "type": "SiteLink[]",
+                "default": "[]",
+                "description": "[{ label, href }].",
+                "attribute": "links"
+              },
+              {
+                "name": "actions",
+                "type": "SiteAction[]",
+                "default": "[]",
+                "description": "One or two buttons on the right: [{ label, href, variant }].",
+                "attribute": "actions"
+              },
+              {
+                "name": "homeHref",
+                "type": "string",
+                "default": "'/'",
+                "attribute": "home-href"
+              },
+              {
+                "name": "ground",
+                "type": "\"solid\" | \"clear\"",
+                "default": "'solid'",
+                "description": "solid (sticks to the top of the page) or clear (over the ribbon).",
+                "attribute": "ground"
+              }
+            ],
+            "events": [],
+            "slots": [],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Solid",
+          "label": "With links",
+          "center": false,
+          "half": false,
+          "bleed": true,
+          "path": "elements/examples/site-header/Solid.html",
+          "content": "<init-site-header links='[{\"label\":\"Product\",\"href\":\"#\"},{\"label\":\"Security\",\"href\":\"#\"},{\"label\":\"Support\",\"href\":\"#\"}]' actions='[{\"label\":\"Book a demo\",\"href\":\"#\"}]'></init-site-header>\n"
+        }
+      ]
+    }
+  }
+}

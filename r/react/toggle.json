@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggle",
+  "type": "registry:ui",
+  "title": "Toggle",
+  "description": "A button that stays pressed when on.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/ui/Toggle.tsx",
+      "type": "registry:ui",
+      "content": "'use client'\nimport type { ButtonHTMLAttributes, ReactNode } from 'react'\nimport { cn } from '@/lib/cn'\nimport { useControllable } from '@/hooks/useControllable'\n\nexport type ToggleVariant = 'default' | 'outline'\nexport type ToggleSize = 'sm' | 'md' | 'lg'\n\nconst VARIANTS: Record<ToggleVariant, string> = {\n  default: 'bg-transparent',\n  outline: 'border rim-action-secondary-edge bg-action-secondary aria-pressed:rim-edge-accent not-aria-pressed:hover:not-disabled:rim-action-secondary-edge-hover',\n}\nconst SIZES: Record<ToggleSize, string> = { sm: 'h-control-sm gap-1.5 type-ui-strong', md: 'h-control-md gap-2 type-ui-strong', lg: 'h-control-lg gap-2 type-body font-medium' }\nconst PADDING: Record<ToggleSize, string> = { sm: 'px-2.5', md: 'px-3', lg: 'px-4' }\nconst SQUARE: Record<ToggleSize, string> = { sm: 'w-control-sm px-0', md: 'w-control-md px-0', lg: 'w-control-lg px-0' }\n\nexport interface ToggleProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'type' | 'onClick'> {\n  /** default (no fill at rest) or outline (a thin line). */\n  variant?: ToggleVariant\n  /** sm (40px), md (48px) or lg (56px); 28, 32 and 36px in a product surface. */\n  size?: ToggleSize\n  /** A square icon toggle: put its name in aria-label. */\n  icon?: boolean\n  pressed?: boolean\n  defaultPressed?: boolean\n  onPressedChange?: (pressed: boolean) => void\n  children?: ReactNode\n}\n\nexport function toggleClasses({ variant = 'default', size = 'md', icon }: Pick<ToggleProps, 'variant' | 'size' | 'icon'> = {}) {\n  return cn(\n    'inline-flex shrink-0 cursor-pointer items-center justify-center notch-control whitespace-nowrap select-none text-fg-soft',\n    'transition-[background-color,color,border-color] duration-160 ease-out',\n    'not-aria-pressed:hover:not-disabled:bg-action-ghost-hover not-aria-pressed:hover:not-disabled:text-fg aria-pressed:bg-surface-subtle aria-pressed:text-fg-accent-text',\n    'disabled:cursor-not-allowed disabled:text-action-disabled-fg disabled:aria-pressed:bg-action-disabled',\n    SIZES[size],\n    icon ? SQUARE[size] : PADDING[size],\n    VARIANTS[variant],\n  )\n}\n\nexport function Toggle({ variant = 'default', size = 'md', icon, pressed, defaultPressed = false, onPressedChange, className, children, ...rest }: ToggleProps) {\n  const [on, setOn] = useControllable(pressed, defaultPressed, onPressedChange)\n  return <button data-ds=\"toggle\" type=\"button\" {...rest} className={cn(toggleClasses({ variant, size, icon }), className)} aria-pressed={on} onClick={() => setOn(!on)}>{children}</button>\n}\n\nexport default Toggle\n"
+    },
+    {
+      "path": "lib/cn.ts",
+      "type": "registry:lib",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    },
+    {
+      "path": "hooks/useControllable.ts",
+      "type": "registry:hook",
+      "content": "'use client'\nimport { useCallback, useRef, useState } from 'react'\n\nexport function useControllable<T>(value: T | undefined, defaultValue: T, onChange?: (value: T) => void) {\n\tconst [inner, setInner] = useState<T>(defaultValue)\n\tconst controlled = value !== undefined\n\tconst current = controlled ? value : inner\n\tconst ref = useRef(onChange)\n\tref.current = onChange\n\tconst set = useCallback((next: T) => {\n\t\tif (!controlled) setInner(next)\n\t\tref.current?.(next)\n\t}, [controlled])\n\treturn [current, set] as const\n}\n"
+    }
+  ]
+}

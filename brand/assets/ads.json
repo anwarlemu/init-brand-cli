@@ -1,0 +1,1002 @@
+{
+ "$comment": "`always` lists must-haves every ad keeps whatever the brief says (the logo: an ad without the brand mark is not an ad of the brand). How `ad` turns a brief into ads: which layouts (image templates and compose recipes) can carry which brief fields, what each suits, and how they rank. The layouts themselves live in image.json, layouts.mjs and recipes.json; restyle those and these entries keep working. `alternates` are other arrangements of a recipe (block options, and cells with `at`), tried after its themes. `fields` maps a brief field to the template's slot or the recipe's block.slot; `pictures` names the picture kinds a layout takes (template: kinds, min, max; recipe: block id to kinds); `needs` are brief fields it cannot draw without; `sizes` limits a layout to those sizes (templates default to their own, recipes to their size list). Every candidate is drawn and checked; one that breaks a rule or stops reading at a size is skipped for the next. Sample copy is the site's own words and Acme only.",
+ "goals": {
+  "launch": [
+   "launch",
+   "launches",
+   "launching",
+   "announce",
+   "announcing",
+   "announcement",
+   "introduce",
+   "introducing",
+   "release",
+   "ship",
+   "ships",
+   "shipping",
+   "available",
+   "new"
+  ],
+  "offer": [
+   "offer",
+   "price",
+   "pricing",
+   "discount",
+   "sale",
+   "plan",
+   "plans",
+   "trial",
+   "deal",
+   "upgrade",
+   "promo",
+   "promotion",
+   "off",
+   "save"
+  ],
+  "feature": [
+   "feature",
+   "features",
+   "show",
+   "showcase",
+   "capability",
+   "explain",
+   "demo",
+   "workflow",
+   "how"
+  ],
+  "story": [
+   "customer",
+   "customers",
+   "story",
+   "stories",
+   "case",
+   "testimonial",
+   "quote",
+   "review",
+   "proof"
+  ],
+  "hiring": [
+   "hiring",
+   "hire",
+   "job",
+   "jobs",
+   "career",
+   "careers",
+   "recruit",
+   "recruiting",
+   "join",
+   "team",
+   "roles",
+   "role",
+   "engineer",
+   "designer"
+  ],
+  "event": [
+   "event",
+   "webinar",
+   "meetup",
+   "conference",
+   "livestream",
+   "summit",
+   "workshop"
+  ],
+  "awareness": [
+   "awareness",
+   "brand",
+   "reach",
+   "remind"
+  ]
+ },
+ "required": {
+  "all": [
+   "headline",
+   "cta"
+  ],
+  "story": [
+   "quote",
+   "cta"
+  ],
+  "offer": [
+   "headline",
+   "cta",
+   "offer"
+  ],
+  "pricing-card": [
+   "offer"
+  ]
+ },
+ "always": [
+  "logo"
+ ],
+ "score": {
+  "goal": 6,
+  "offGoal": -3,
+  "look": 2,
+  "field": 1,
+  "leftOut": -2,
+  "lead": -3,
+  "noLogo": -4
+ },
+ "themes": {
+  "dark": [
+   "dark"
+  ],
+  "light": [
+   "light"
+  ],
+  "any": [
+   "dark",
+   "light"
+  ],
+  "bold-dark": [
+   "blue"
+  ],
+  "bold-light": [
+   "blue"
+  ]
+ },
+ "sample": {
+  "headline": "Your next IT hire is AI.",
+  "supporting": "Init takes on complex IT work and finds problems before they reach your team.",
+  "cta": "Get early access",
+  "offer": "$0 to start",
+  "plan": "Early access",
+  "features": "Works in Teams and Slack | Asks before it changes anything | Keeps a record of every step",
+  "label": "New",
+  "quote": "The queue is empty by Monday noon.",
+  "name": "Sam Lee",
+  "role": "IT manager, Acme",
+  "stat": "39 | certificates renewed before they expired"
+ },
+ "musts": [
+  {
+   "words": [
+    "price",
+    "pricing",
+    "offer",
+    "the offer",
+    "the price"
+   ],
+   "field": "offer"
+  },
+  {
+   "words": [
+    "cta",
+    "button",
+    "call to action",
+    "the cta",
+    "the button"
+   ],
+   "field": "cta"
+  },
+  {
+   "words": [
+    "supporting line",
+    "supporting",
+    "subhead",
+    "the supporting line"
+   ],
+   "field": "supporting"
+  },
+  {
+   "words": [
+    "plan",
+    "plan name",
+    "the plan"
+   ],
+   "field": "plan"
+  },
+  {
+   "words": [
+    "features",
+    "the features"
+   ],
+   "field": "features"
+  },
+  {
+   "words": [
+    "label",
+    "eyebrow",
+    "badge",
+    "the label"
+   ],
+   "field": "label"
+  },
+  {
+   "words": [
+    "stat",
+    "the stat",
+    "figure",
+    "the figure",
+    "number"
+   ],
+   "field": "stat"
+  },
+  {
+   "words": [
+    "logo",
+    "the logo",
+    "lockup"
+   ],
+   "layer": "logo"
+  },
+  {
+   "words": [
+    "picture",
+    "pictures",
+    "image",
+    "images",
+    "photo",
+    "the picture",
+    "screenshot",
+    "the screenshot",
+    "product ui",
+    "the product"
+   ],
+   "kind": "picture"
+  },
+  {
+   "words": [
+    "pricing card",
+    "plan card",
+    "the pricing card"
+   ],
+   "kind": "panel"
+  },
+  {
+   "words": [
+    "ribbon",
+    "the ribbon",
+    "threads",
+    "the threads"
+   ],
+   "layer": "ribbon"
+  }
+ ],
+ "donts": [
+  {
+   "words": [
+    "light theme",
+    "light mode",
+    "white",
+    "white ground",
+    "white theme",
+    "white background"
+   ],
+   "no": "light"
+  },
+  {
+   "words": [
+    "dark theme",
+    "dark mode",
+    "black ground",
+    "black background",
+    "dark ground",
+    "dark background"
+   ],
+   "no": "dark"
+  },
+  {
+   "words": [
+    "pictures",
+    "picture",
+    "photos",
+    "photo",
+    "images",
+    "image",
+    "screenshots"
+   ],
+   "no": "picture"
+  },
+  {
+   "words": [
+    "pricing card",
+    "plan card",
+    "cards"
+   ],
+   "no": "panel"
+  },
+  {
+   "words": [
+    "ribbon",
+    "the ribbon",
+    "threads",
+    "the threads"
+   ],
+   "hide": "ribbon"
+  },
+  {
+   "words": [
+    "blue",
+    "blue theme",
+    "blue ground",
+    "blue background",
+    "color",
+    "colors",
+    "colored grounds"
+   ],
+   "no": "blue"
+  }
+ ],
+ "layouts": [
+  {
+   "id": "ad-statement",
+   "from": "template",
+   "fields": {
+    "headline": "headline",
+    "supporting": "body",
+    "cta": "cta",
+    "label": "label"
+   },
+   "goals": [
+    "launch",
+    "offer",
+    "awareness",
+    "hiring",
+    "event",
+    "feature"
+   ],
+   "look": [
+    "type",
+    "minimal",
+    "statement",
+    "ribbon",
+    "bold"
+   ]
+  },
+  {
+   "id": "ad-window",
+   "from": "template",
+   "fields": {
+    "headline": "headline",
+    "supporting": "body",
+    "cta": "cta"
+   },
+   "pictures": {
+    "kinds": [
+     "screenshot",
+     "creative",
+     "photo"
+    ],
+    "min": 1,
+    "max": 1
+   },
+   "goals": [
+    "feature",
+    "launch",
+    "awareness"
+   ],
+   "look": [
+    "picture",
+    "product-ui",
+    "ribbon",
+    "photo-grid"
+   ]
+  },
+  {
+   "id": "ad-offer",
+   "from": "template",
+   "fields": {
+    "headline": "headline",
+    "plan": "plan",
+    "offer": "price",
+    "supporting": "body",
+    "cta": "cta"
+   },
+   "needs": [
+    "offer"
+   ],
+   "goals": [
+    "offer"
+   ],
+   "look": [
+    "type",
+    "pricing-card",
+    "ribbon"
+   ]
+  },
+  {
+   "id": "post-statement",
+   "from": "template",
+   "fields": {
+    "headline": "headline",
+    "supporting": "body",
+    "label": "label"
+   },
+   "goals": [
+    "awareness",
+    "launch",
+    "feature"
+   ],
+   "look": [
+    "type",
+    "minimal",
+    "statement",
+    "ribbon"
+   ]
+  },
+  {
+   "id": "post-cover",
+   "from": "template",
+   "fields": {
+    "headline": "headline",
+    "supporting": "body"
+   },
+   "goals": [
+    "awareness",
+    "launch"
+   ],
+   "look": [
+    "type",
+    "bold",
+    "stamps",
+    "statement"
+   ]
+  },
+  {
+   "id": "post-window",
+   "from": "template",
+   "fields": {
+    "headline": "headline",
+    "supporting": "body"
+   },
+   "pictures": {
+    "kinds": [
+     "screenshot",
+     "creative",
+     "photo"
+    ],
+    "min": 1,
+    "max": 1
+   },
+   "goals": [
+    "feature",
+    "awareness"
+   ],
+   "look": [
+    "picture",
+    "product-ui",
+    "ribbon"
+   ]
+  },
+  {
+   "id": "post-quote",
+   "from": "template",
+   "fields": {
+    "quote": "quote",
+    "name": "name",
+    "role": "role"
+   },
+   "needs": [
+    "quote"
+   ],
+   "goals": [
+    "story"
+   ],
+   "look": [
+    "type",
+    "minimal"
+   ]
+  },
+  {
+   "id": "story",
+   "from": "template",
+   "fields": {
+    "headline": "headline",
+    "supporting": "body",
+    "cta": "cta",
+    "label": "label"
+   },
+   "goals": [
+    "launch",
+    "feature",
+    "hiring",
+    "event",
+    "awareness"
+   ],
+   "look": [
+    "type",
+    "statement",
+    "ribbon"
+   ]
+  },
+  {
+   "id": "og",
+   "from": "template",
+   "fields": {
+    "headline": "headline",
+    "supporting": "body"
+   },
+   "goals": [
+    "launch",
+    "awareness",
+    "feature",
+    "hiring",
+    "event"
+   ],
+   "look": [
+    "type",
+    "minimal",
+    "statement",
+    "ribbon"
+   ]
+  },
+  {
+   "id": "banner-statement",
+   "from": "template",
+   "fields": {
+    "headline": "headline",
+    "supporting": "body"
+   },
+   "goals": [
+    "awareness",
+    "launch",
+    "hiring",
+    "event"
+   ],
+   "look": [
+    "type",
+    "minimal",
+    "statement",
+    "ribbon"
+   ]
+  },
+  {
+   "id": "meta-feed",
+   "from": "recipe",
+   "fields": {
+    "headline": "headline.text",
+    "supporting": "body.text",
+    "cta": "button.text"
+   },
+   "sizes": [
+    "square",
+    "portrait",
+    "story",
+    "facebook",
+    "linkedin",
+    "landscape"
+   ],
+   "goals": [
+    "launch",
+    "offer",
+    "feature",
+    "hiring",
+    "event",
+    "awareness"
+   ],
+   "look": [
+    "type",
+    "minimal",
+    "ribbon"
+   ]
+  },
+  {
+   "id": "launch-card",
+   "from": "recipe",
+   "fields": {
+    "label": "badge.text",
+    "headline": "headline.text",
+    "supporting": "body.text",
+    "cta": "button.text"
+   },
+   "sizes": [
+    "square",
+    "portrait",
+    "story",
+    "facebook",
+    "linkedin",
+    "landscape"
+   ],
+   "goals": [
+    "launch",
+    "event"
+   ],
+   "look": [
+    "type",
+    "bold",
+    "ribbon"
+   ]
+  },
+  {
+   "id": "feature-card",
+   "from": "recipe",
+   "fields": {
+    "headline": "headline.text",
+    "supporting": "body.text"
+   },
+   "sizes": [
+    "square",
+    "portrait",
+    "story",
+    "facebook",
+    "linkedin",
+    "landscape"
+   ],
+   "goals": [
+    "feature"
+   ],
+   "look": [
+    "type",
+    "minimal"
+   ]
+  },
+  {
+   "id": "screenshot-card",
+   "from": "recipe",
+   "fields": {
+    "headline": "headline.text"
+   },
+   "pictures": {
+    "picture": [
+     "screenshot"
+    ]
+   },
+   "sizes": [
+    "landscape",
+    "linkedin",
+    "square",
+    "facebook",
+    "portrait"
+   ],
+   "goals": [
+    "feature",
+    "launch"
+   ],
+   "look": [
+    "picture",
+    "product-ui",
+    "minimal"
+   ]
+  },
+  {
+   "id": "hiring-card",
+   "from": "recipe",
+   "fields": {
+    "label": "eyebrow.text",
+    "headline": "headline.text",
+    "cta": "button.text"
+   },
+   "sizes": [
+    "square",
+    "portrait",
+    "story",
+    "facebook",
+    "linkedin",
+    "landscape"
+   ],
+   "goals": [
+    "hiring"
+   ],
+   "look": [
+    "type",
+    "bold",
+    "ribbon"
+   ]
+  },
+  {
+   "id": "event-card",
+   "from": "recipe",
+   "fields": {
+    "label": "eyebrow.text",
+    "headline": "headline.text",
+    "supporting": "body.text",
+    "cta": "button.text"
+   },
+   "sizes": [
+    "square",
+    "portrait",
+    "story",
+    "facebook",
+    "linkedin",
+    "landscape"
+   ],
+   "goals": [
+    "event"
+   ],
+   "look": [
+    "type",
+    "ribbon"
+   ]
+  },
+  {
+   "id": "quote-card",
+   "from": "recipe",
+   "fields": {
+    "quote": "quote.text",
+    "name": "quote.name",
+    "role": "quote.role"
+   },
+   "needs": [
+    "quote"
+   ],
+   "sizes": [
+    "square",
+    "portrait",
+    "story",
+    "facebook",
+    "linkedin",
+    "landscape"
+   ],
+   "goals": [
+    "story"
+   ],
+   "look": [
+    "type",
+    "minimal",
+    "ribbon"
+   ]
+  },
+  {
+   "id": "customer-story",
+   "from": "recipe",
+   "fields": {
+    "quote": "quote.text",
+    "name": "quote.name",
+    "role": "quote.role",
+    "stat": "stat"
+   },
+   "needs": [
+    "quote",
+    "stat"
+   ],
+   "sizes": [
+    "landscape",
+    "linkedin",
+    "square",
+    "facebook",
+    "portrait"
+   ],
+   "goals": [
+    "story"
+   ],
+   "look": [
+    "type",
+    "bold"
+   ]
+  },
+  {
+   "id": "ad-300x250",
+   "from": "recipe",
+   "alternates": [
+    {
+     "name": "centered",
+     "options": {
+      "logo.align": "center",
+      "headline.align": "center",
+      "button.align": "center"
+     },
+     "at": {
+      "logo": {
+       "col": 2,
+       "row": 0,
+       "cols": 8,
+       "rows": 2
+      }
+     }
+    }
+   ],
+   "fields": {
+    "headline": "headline.text",
+    "cta": "button.text"
+   },
+   "goals": [
+    "launch",
+    "offer",
+    "feature",
+    "hiring",
+    "event",
+    "awareness",
+    "story"
+   ],
+   "look": [
+    "type",
+    "minimal"
+   ]
+  },
+  {
+   "id": "ad-336x280",
+   "from": "recipe",
+   "alternates": [
+    {
+     "name": "centered",
+     "options": {
+      "logo.align": "center",
+      "headline.align": "center",
+      "button.align": "center"
+     },
+     "at": {
+      "logo": {
+       "col": 2,
+       "row": 0,
+       "cols": 8,
+       "rows": 2
+      }
+     }
+    }
+   ],
+   "fields": {
+    "headline": "headline.text",
+    "cta": "button.text"
+   },
+   "goals": [
+    "launch",
+    "offer",
+    "feature",
+    "hiring",
+    "event",
+    "awareness",
+    "story"
+   ],
+   "look": [
+    "type",
+    "minimal"
+   ]
+  },
+  {
+   "id": "ad-728x90",
+   "from": "recipe",
+   "alternates": [
+    {
+     "name": "logomark",
+     "options": {
+      "logo.lockup": "mark"
+     }
+    }
+   ],
+   "fields": {
+    "headline": "headline.text",
+    "cta": "button.text"
+   },
+   "goals": [
+    "launch",
+    "offer",
+    "feature",
+    "hiring",
+    "event",
+    "awareness",
+    "story"
+   ],
+   "look": [
+    "type",
+    "minimal"
+   ]
+  },
+  {
+   "id": "ad-970x250",
+   "from": "recipe",
+   "alternates": [
+    {
+     "name": "centered",
+     "options": {
+      "headline.align": "center"
+     }
+    }
+   ],
+   "fields": {
+    "headline": "headline.text",
+    "cta": "button.text"
+   },
+   "goals": [
+    "launch",
+    "offer",
+    "feature",
+    "hiring",
+    "event",
+    "awareness",
+    "story"
+   ],
+   "look": [
+    "type",
+    "minimal"
+   ]
+  },
+  {
+   "id": "ad-300x600",
+   "from": "recipe",
+   "alternates": [
+    {
+     "name": "centered",
+     "options": {
+      "logo.align": "center",
+      "headline.align": "center",
+      "button.align": "center"
+     },
+     "at": {
+      "logo": {
+       "col": 2,
+       "row": 0,
+       "cols": 8,
+       "rows": 1
+      }
+     }
+    }
+   ],
+   "fields": {
+    "headline": "headline.text",
+    "cta": "button.text"
+   },
+   "goals": [
+    "launch",
+    "offer",
+    "feature",
+    "hiring",
+    "event",
+    "awareness",
+    "story"
+   ],
+   "look": [
+    "type",
+    "ribbon"
+   ]
+  },
+  {
+   "id": "ad-160x600",
+   "from": "recipe",
+   "alternates": [
+    {
+     "name": "centered",
+     "options": {
+      "logo.align": "center",
+      "headline.align": "center",
+      "button.align": "center"
+     },
+     "at": {
+      "logo": {
+       "col": 1,
+       "row": 0,
+       "cols": 10,
+       "rows": 1
+      }
+     }
+    }
+   ],
+   "fields": {
+    "headline": "headline.text",
+    "cta": "button.text"
+   },
+   "goals": [
+    "launch",
+    "offer",
+    "feature",
+    "hiring",
+    "event",
+    "awareness",
+    "story"
+   ],
+   "look": [
+    "type",
+    "ribbon"
+   ]
+  },
+  {
+   "id": "ad-320x50",
+   "from": "recipe",
+   "alternates": [
+    {
+     "name": "centered",
+     "options": {
+      "headline.align": "center"
+     }
+    }
+   ],
+   "fields": {
+    "headline": "headline.text",
+    "cta": "button.text"
+   },
+   "goals": [
+    "launch",
+    "offer",
+    "feature",
+    "hiring",
+    "event",
+    "awareness",
+    "story"
+   ],
+   "look": [
+    "type",
+    "minimal"
+   ]
+  }
+ ]
+}

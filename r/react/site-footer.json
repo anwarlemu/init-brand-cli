@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "site-footer",
+  "type": "registry:ui",
+  "title": "Site footer",
+  "description": "The copyright line, links and the name drawn in lines.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://init-ds.vercel.app/r/react/logo.json",
+    "https://init-ds.vercel.app/r/react/theme-toggle.json"
+  ],
+  "files": [
+    {
+      "path": "components/site/SiteFooter.tsx",
+      "type": "registry:ui",
+      "content": "import { LINED_WORDMARK as W, type SiteLink } from '@/lib/site'\nimport { ThemeToggle } from '@/components/site/ThemeToggle'\nimport { cn } from '@/lib/cn'\n\nexport interface SiteFooterProps {\n  links?: SiteLink[]\n  /** The copyright line. */\n  legal?: string\n  /** The button that switches between light and dark. */\n  theme?: boolean\n  /** The name drawn in lines across the bottom. */\n  wordmark?: boolean\n  className?: string\n}\n\nfunction Lettering({ lines, className }: { lines: string, className: string }) {\n  return (\n    <svg aria-hidden=\"true\" viewBox={`0 0 ${W.width} ${W.height}`} preserveAspectRatio=\"xMidYMin slice\" className={className}>\n      <path d={lines} fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1\" strokeLinejoin=\"round\" vectorEffect=\"non-scaling-stroke\" />\n    </svg>\n  )\n}\n\nexport function SiteFooter({ links = [], legal, theme = false, wordmark = true, className }: SiteFooterProps) {\n  return (\n    <footer data-ds=\"site-footer\" className={cn('w-full overflow-hidden text-fg', className)}>\n      <div className=\"mx-auto w-full max-w-(--ds-layout-page) px-(--ds-layout-gutter)\">\n        <div className=\"flex flex-wrap items-center gap-x-8 border-t border-edge-strong pt-4\">\n          {legal && <p className=\"mr-auto flex h-11 items-center type-caption text-fg-soft\">{legal}</p>}\n          <ul role=\"list\" className=\"flex flex-wrap gap-x-5 max-lg:order-last max-lg:w-full max-md:grid max-md:grid-cols-[repeat(3,auto)] max-md:justify-start max-md:gap-x-10 lg:gap-x-8\">{links.map((l) => <li key={l.label}><a href={l.href} className=\"inline-flex h-11 items-center type-caption text-fg underline-offset-4 hover:underline\">{l.label}</a></li>)}</ul>\n          {theme && <ThemeToggle className=\"-mx-2.5\" />}\n        </div>\n        {wordmark && <Lettering lines={W.phone} className=\"mx-auto block w-full text-lettering mt-10 aspect-[359/140] [mask-image:linear-gradient(var(--ds-color-night)_48%,transparent_96%)] md:hidden\" />}\n        {wordmark && <Lettering lines={W.lines} className=\"mx-auto block w-full text-lettering mt-16 hidden aspect-[359/140] [mask-image:linear-gradient(var(--ds-color-night)_48%,transparent_96%)] md:block lg:mt-8 lg:aspect-[359/100] lg:w-[81%] lg:[mask-image:linear-gradient(var(--ds-color-night)_76%,transparent)]\" />}\n      </div>\n    </footer>\n  )\n}\n\nexport default SiteFooter\n"
+    },
+    {
+      "path": "lib/cn.ts",
+      "type": "registry:lib",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ]
+}

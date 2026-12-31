@@ -1,0 +1,173 @@
+{
+  "name": "status-badge",
+  "title": "Status badge",
+  "type": "registry:ui",
+  "group": "product",
+  "surface": "product",
+  "description": "A state as a small sign and a word.",
+  "use_for": "The state of a ticket, a run or a request.",
+  "never": [
+    "Color alone, without the word",
+    "A new color for a state"
+  ],
+  "source": "The Init app: ticket and run states.",
+  "body": "",
+  "requires": [],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "react/components/product/StatusBadge.tsx",
+      "content": "import { STATUS, type Status } from '@/lib/status'\nimport { cn } from '@/react/lib/cn'\n\nexport interface StatusBadgeProps {\n  /** open, progress, waiting, done, failed or off. */\n  status: Status\n  /** The word, when it is not the status's own. */\n  label?: string\n  className?: string\n}\n\nexport function StatusBadge({ status, label, className }: StatusBadgeProps) {\n  const s = STATUS[status] ?? STATUS.open\n  return (\n    <span data-ds=\"status-badge\" className={cn('inline-flex items-center gap-1.5 align-middle type-ui whitespace-nowrap text-fg-soft', className)}>\n      <svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" aria-hidden=\"true\" className={cn('shrink-0', s.tone)}>\n        {s.ring && <path d={s.ring} stroke=\"currentColor\" strokeWidth=\"1.5\" />}\n        {s.fill && <path d={s.fill} fill=\"currentColor\" />}\n        {s.cut && <path d={s.cut} strokeWidth=\"1.5\" className=\"stroke-surface-solid\" />}\n      </svg>\n      {label ?? s.word}\n    </span>\n  )\n}\n\nexport default StatusBadge\n"
+    },
+    {
+      "path": "lib/status.ts",
+      "content": "export type Status = 'open' | 'progress' | 'waiting' | 'done' | 'failed' | 'off'\nexport const STATUSES: Status[] = ['open', 'progress', 'waiting', 'done', 'failed', 'off']\nexport const STATUS: Record<Status, { word: string; tone: string; ring?: string; fill?: string; cut?: string }> = {\n\topen: { word: 'Open', tone: 'text-fg-muted', ring: 'M8 2.75a5.25 5.25 0 1 1 0 10.5a5.25 5.25 0 0 1 0-10.5Z' },\n\tprogress: { word: 'In progress', tone: 'text-fg-info', ring: 'M8 2.75a5.25 5.25 0 1 1 0 10.5a5.25 5.25 0 0 1 0-10.5Z', fill: 'M8 5a3 3 0 0 1 0 6Z' },\n\twaiting: { word: 'Waiting', tone: 'text-fg-caution', ring: 'M8 2.75a5.25 5.25 0 1 1 0 10.5a5.25 5.25 0 0 1 0-10.5ZM6.75 6v4M9.25 6v4' },\n\tdone: { word: 'Resolved', tone: 'text-fg-success', fill: 'M8 2a6 6 0 1 1 0 12a6 6 0 0 1 0-12Z', cut: 'M5.25 8.25 7.1 10l3.65-4' },\n\tfailed: { word: 'Failed', tone: 'text-fg-danger', fill: 'M8 2a6 6 0 1 1 0 12a6 6 0 0 1 0-12Z', cut: 'm6 6 4 4m0-4-4 4' },\n\toff: { word: 'Off', tone: 'text-fg-faint', fill: 'M8 5.5a2.5 2.5 0 1 1 0 5a2.5 2.5 0 0 1 0-5Z' },\n}\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "All",
+      "label": "Every state",
+      "center": true,
+      "half": false,
+      "path": "react/examples/status-badge/All.tsx",
+      "content": "import { StatusBadge } from '@/react/components/product/StatusBadge'\nimport { STATUSES } from '@/lib/status'\n\nexport default function All() {\n  return (\n    <div className=\"flex flex-col items-start gap-3\">{STATUSES.map((s) => <StatusBadge key={s} status={s} />)}</div>\n  )\n}\n",
+      "requires": [],
+      "packages": []
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/product/StatusBadge.tsx",
+          "content": "import { STATUS, type Status } from '@/lib/status'\nimport { cn } from '@/react/lib/cn'\n\nexport interface StatusBadgeProps {\n  /** open, progress, waiting, done, failed or off. */\n  status: Status\n  /** The word, when it is not the status's own. */\n  label?: string\n  className?: string\n}\n\nexport function StatusBadge({ status, label, className }: StatusBadgeProps) {\n  const s = STATUS[status] ?? STATUS.open\n  return (\n    <span data-ds=\"status-badge\" className={cn('inline-flex items-center gap-1.5 align-middle type-ui whitespace-nowrap text-fg-soft', className)}>\n      <svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" aria-hidden=\"true\" className={cn('shrink-0', s.tone)}>\n        {s.ring && <path d={s.ring} stroke=\"currentColor\" strokeWidth=\"1.5\" />}\n        {s.fill && <path d={s.fill} fill=\"currentColor\" />}\n        {s.cut && <path d={s.cut} strokeWidth=\"1.5\" className=\"stroke-surface-solid\" />}\n      </svg>\n      {label ?? s.word}\n    </span>\n  )\n}\n\nexport default StatusBadge\n"
+        },
+        {
+          "path": "lib/status.ts",
+          "content": "export type Status = 'open' | 'progress' | 'waiting' | 'done' | 'failed' | 'off'\nexport const STATUSES: Status[] = ['open', 'progress', 'waiting', 'done', 'failed', 'off']\nexport const STATUS: Record<Status, { word: string; tone: string; ring?: string; fill?: string; cut?: string }> = {\n\topen: { word: 'Open', tone: 'text-fg-muted', ring: 'M8 2.75a5.25 5.25 0 1 1 0 10.5a5.25 5.25 0 0 1 0-10.5Z' },\n\tprogress: { word: 'In progress', tone: 'text-fg-info', ring: 'M8 2.75a5.25 5.25 0 1 1 0 10.5a5.25 5.25 0 0 1 0-10.5Z', fill: 'M8 5a3 3 0 0 1 0 6Z' },\n\twaiting: { word: 'Waiting', tone: 'text-fg-caution', ring: 'M8 2.75a5.25 5.25 0 1 1 0 10.5a5.25 5.25 0 0 1 0-10.5ZM6.75 6v4M9.25 6v4' },\n\tdone: { word: 'Resolved', tone: 'text-fg-success', fill: 'M8 2a6 6 0 1 1 0 12a6 6 0 0 1 0-12Z', cut: 'M5.25 8.25 7.1 10l3.65-4' },\n\tfailed: { word: 'Failed', tone: 'text-fg-danger', fill: 'M8 2a6 6 0 1 1 0 12a6 6 0 0 1 0-12Z', cut: 'm6 6 4 4m0-4-4 4' },\n\toff: { word: 'Off', tone: 'text-fg-faint', fill: 'M8 5.5a2.5 2.5 0 1 1 0 5a2.5 2.5 0 0 1 0-5Z' },\n}\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "components": [
+          {
+            "name": "StatusBadge",
+            "file": "react/components/product/StatusBadge.tsx",
+            "props": [
+              {
+                "name": "status",
+                "type": "Status",
+                "required": true,
+                "description": "open, progress, waiting, done, failed or off."
+              },
+              {
+                "name": "label",
+                "type": "string",
+                "required": false,
+                "description": "The word, when it is not the status's own."
+              },
+              {
+                "name": "className",
+                "type": "string",
+                "required": false
+              }
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "All",
+          "label": "Every state",
+          "center": true,
+          "half": false,
+          "path": "react/examples/status-badge/All.tsx",
+          "content": "import { StatusBadge } from '@/react/components/product/StatusBadge'\nimport { STATUSES } from '@/lib/status'\n\nexport default function All() {\n  return (\n    <div className=\"flex flex-col items-start gap-3\">{STATUSES.map((s) => <StatusBadge key={s} status={s} />)}</div>\n  )\n}\n",
+          "registryDependencies": [],
+          "dependencies": []
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/product/status-badge.ts",
+          "content": "import { html, nothing, svg } from 'lit'\nimport { DsElement, define, HostLayoutController } from '@/elements/lib/element'\nimport { STATUS, type Status } from '@/lib/status'\nimport styles from 'virtual:tw'\n\n/**\n * @summary A state as a small sign and a word.\n */\nexport class StatusBadge extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tprotected readonly layout = new HostLayoutController(this, () => this.renderRoot.querySelector<HTMLElement>('[data-ds=\"status-badge\"]'))\n\tstatic properties = { status: { reflect: true }, label: {} }\n\t/** open, progress, waiting, done, failed or off. */\n\tstatus: Status = 'open'\n\t/** The word, when it is not the status's own. */\n\tlabel?: string\n\n\trender() {\n\t\tconst s = STATUS[this.status] ?? STATUS.open\n\t\treturn html`<span data-ds=\"status-badge\" class=\"inline-flex items-center gap-1.5 align-middle type-ui whitespace-nowrap text-fg-soft\"><svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" aria-hidden=\"true\" class=${`shrink-0 ${s.tone}`}>${s.ring ? svg`<path d=${s.ring} stroke=\"currentColor\" stroke-width=\"1.5\"></path>` : nothing}${s.fill ? svg`<path d=${s.fill} fill=\"currentColor\"></path>` : nothing}${s.cut ? svg`<path d=${s.cut} stroke-width=\"1.5\" class=\"stroke-surface-solid\"></path>` : nothing}</svg>${this.label ?? s.word}</span>`\n\t}\n}\n\ndefine('status-badge', StatusBadge)\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/status-badge.js"
+      ],
+      "tag": "init-status-badge",
+      "tags": [
+        "init-status-badge"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "elements": [
+          {
+            "tag": "init-status-badge",
+            "name": "StatusBadge",
+            "module": "elements/status-badge.js",
+            "description": "A state as a small sign and a word.",
+            "attributes": [
+              {
+                "name": "status",
+                "field": "status",
+                "type": "Status",
+                "default": "'open'",
+                "description": "open, progress, waiting, done, failed or off."
+              },
+              {
+                "name": "label",
+                "field": "label",
+                "type": "string | undefined",
+                "description": "The word, when it is not the status's own."
+              }
+            ],
+            "properties": [
+              {
+                "name": "status",
+                "type": "Status",
+                "default": "'open'",
+                "description": "open, progress, waiting, done, failed or off.",
+                "attribute": "status"
+              },
+              {
+                "name": "label",
+                "type": "string | undefined",
+                "description": "The word, when it is not the status's own.",
+                "attribute": "label"
+              }
+            ],
+            "events": [],
+            "slots": [],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "All",
+          "label": "Every state",
+          "center": true,
+          "half": false,
+          "path": "elements/examples/status-badge/All.html",
+          "content": "<div class=\"flex flex-col items-start gap-3\"><init-status-badge status=\"open\"></init-status-badge><init-status-badge status=\"progress\"></init-status-badge><init-status-badge status=\"waiting\"></init-status-badge><init-status-badge status=\"done\"></init-status-badge><init-status-badge status=\"failed\"></init-status-badge><init-status-badge status=\"off\"></init-status-badge></div>\n"
+        }
+      ]
+    }
+  }
+}

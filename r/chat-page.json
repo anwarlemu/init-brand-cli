@@ -1,0 +1,192 @@
+{
+  "name": "chat-page",
+  "title": "Chat page",
+  "type": "registry:ui",
+  "group": "pages",
+  "surface": "website",
+  "description": "The app's first page template.",
+  "use_for": "A page that starts with one question.",
+  "never": [
+    "Placeholder names or figures on a real page"
+  ],
+  "source": "The Init app: the new chat page.",
+  "body": "",
+  "requires": [
+    "app-rail",
+    "app-shell",
+    "button",
+    "composer",
+    "input-group",
+    "kbd",
+    "logo",
+    "page-header",
+    "ribbon",
+    "status-badge"
+  ],
+  "dependencies": [
+    "@phosphor-icons/react@^2.1.10"
+  ],
+  "files": [
+    {
+      "path": "react/components/pages/ChatPage.tsx",
+      "content": "import { ChartLineIcon, ChatsIcon, GearSixIcon, ListChecksIcon, MagnifyingGlassIcon, NotePencilIcon, PlusIcon, TicketIcon, TrayIcon } from '@phosphor-icons/react/ssr'\nimport { CHAT as C, CHAT_RIBBON, RAIL } from '@/lib/pages/app'\nimport { AppRail } from '@/react/components/product/AppRail'\nimport { AppShell } from '@/react/components/product/AppShell'\nimport { Composer } from '@/react/components/product/Composer'\nimport { PageHeader } from '@/react/components/product/PageHeader'\nimport { Button } from '@/react/components/ui/Button'\nimport { InputGroup } from '@/react/components/ui/InputGroup'\nimport { Kbd } from '@/react/components/ui/Kbd'\nimport { Logo } from '@/react/components/visuals/Logo'\nimport { Ribbon } from '@/react/components/visuals/Ribbon'\n\nconst ICONS = { chat: ChatsIcon, inbox: TrayIcon, tickets: TicketIcon, runbooks: ListChecksIcon, dashboards: ChartLineIcon, settings: GearSixIcon }\n\nexport function ChatPage() {\n  return (\n    <div data-ds=\"chat-page\" className=\"h-200 w-full\">\n      <AppShell rail={<AppRail items={RAIL.map((i) => ({ ...i, icon: ICONS[i.id as keyof typeof ICONS] }))} current=\"chat\" />}>\n        <aside className=\"flex w-75 shrink-0 flex-col border-r border-edge max-lg:hidden\">\n          <div className=\"flex h-header shrink-0 items-center gap-2.5 border-b border-edge px-5.5 type-ui-strong\"><NotePencilIcon size={16} aria-hidden=\"true\" />{C.title}</div>\n          <div className=\"flex min-h-0 flex-1 flex-col gap-2 p-3 pt-4\">\n            <InputGroup aria-label={C.find} placeholder={C.find} start={<MagnifyingGlassIcon size={16} aria-hidden=\"true\" />} end={<Kbd>/</Kbd>} />\n            <ul role=\"list\" className=\"flex min-h-0 flex-1 flex-col gap-px overflow-y-auto fade-y\">{C.recent.map((r) => <li key={r}><a href=\"#chat\" className=\"flex h-9 items-center rounded-control px-2.5 type-ui text-fg -outline-offset-2 transition-[background-color] duration-160 ease-out hover:bg-action-ghost-hover\"><span className=\"truncate\">{r}</span></a></li>)}</ul>\n          </div>\n        </aside>\n        <div className=\"relative isolate flex min-w-0 flex-1 flex-col\">\n          <Ribbon route={CHAT_RIBBON} grain={false} className=\"-z-1 opacity-(--ds-ribbon-strength)\" />\n          <PageHeader title={C.title} />\n          <main className=\"mx-auto flex min-h-0 w-full max-w-177 flex-1 flex-col items-center justify-center gap-6 overflow-y-auto p-5 text-center\">\n            <Logo variant=\"mark\" height={36} label=\"\" />\n            <div className=\"-mt-3 flex flex-col gap-2\"><h2 className=\"type-heading-1\">{C.head}</h2><p className=\"type-body-lg text-fg-soft\">{C.text}</p></div>\n            <Composer><Button size=\"sm\" variant=\"ghost\" icon aria-label=\"Add a file\"><PlusIcon size={16} aria-hidden=\"true\" /></Button></Composer>\n            <div className=\"flex flex-wrap justify-center gap-2\">{C.starters.map((s) => <a key={s} href=\"#chat\" className=\"flex h-7.5 items-center rounded-pill border border-edge-strong px-3.5 type-ui text-fg-soft transition-[background-color,color] duration-160 ease-out hover:bg-action-ghost-hover hover:text-fg max-md:h-control-touch\">{s}</a>)}</div>\n          </main>\n        </div>\n      </AppShell>\n    </div>\n  )\n}\n\nexport default ChatPage\n"
+    },
+    {
+      "path": "lib/pages/app.ts",
+      "content": "import type { Status } from '@/lib/status'\n\nexport const RAIL = [\n\t{ id: 'chat', label: 'Chat', href: '#chat' },\n\t{ id: 'inbox', label: 'Inbox', href: '#inbox', badge: 12 },\n\t{ id: 'tickets', label: 'Tickets', href: '#tickets', badge: 2 },\n\t{ id: 'runbooks', label: 'Runbooks', href: '#runbooks' },\n\t{ id: 'dashboards', label: 'Dashboards', href: '#dashboards' },\n\t{ id: 'settings', label: 'Settings', href: '#settings' },\n]\n\nexport interface TicketRow { id: string; title: string; from: string; status: Status; priority: string; created: string; assignee: string }\nexport const TICKETS: TicketRow[] = [\n\t{ id: 'IT-1042', title: 'VPN access for a new laptop', from: 'Chat', status: 'progress', priority: 'High', created: '28 Aug', assignee: 'You' },\n\t{ id: 'IT-1041', title: 'Sales team can’t open the shared drive', from: 'Chat', status: 'waiting', priority: 'High', created: '28 Aug', assignee: 'Sam Lee' },\n\t{ id: 'IT-1040', title: 'Set up the design tools for a new designer', from: 'Web', status: 'open', priority: 'Normal', created: '28 Aug', assignee: '' },\n\t{ id: 'IT-1038', title: 'Meeting room controller is offline', from: 'Chat', status: 'progress', priority: 'Normal', created: '27 Aug', assignee: 'Alex Kim' },\n\t{ id: 'IT-1037', title: 'Remove a contractor’s access', from: 'Email', status: 'done', priority: 'Low', created: '27 Aug', assignee: 'Sam Lee' },\n\t{ id: 'IT-1036', title: 'Send a weekly inventory to a vendor mailbox', from: 'Email', status: 'done', priority: 'Normal', created: '26 Aug', assignee: 'You' },\n\t{ id: 'IT-1032', title: 'USB headset cuts out at the dispatch desk', from: 'Web', status: 'open', priority: 'Low', created: '26 Aug', assignee: '' },\n]\n\nexport const CHAT_RIBBON = [{ x: 0.35, y: -0.12, w: 0.7 }, { x: 0.7, y: 0.14, w: 0.75 }, { x: 0.98, y: 0.5, w: 0.7 }, { x: 1.08, y: 1.05, w: 0.6 }]\n\nexport const CHAT = {\n\ttitle: 'New chat',\n\tfind: 'Find a chat',\n\trecent: ['VPN group change', 'Morning shift handoff', 'Urgent contractor offboarding', 'Quarterly privileged access review'],\n\thead: 'Ask Init',\n\ttext: 'It reads your team’s runbooks, runs them, and drafts new ones. You publish.',\n\tstarters: ['Write a runbook', 'What can my team do here?', 'Run one'],\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Page",
+      "label": "The page",
+      "center": false,
+      "half": false,
+      "bleed": true,
+      "path": "react/examples/chat-page/Page.tsx",
+      "content": "import { ChatPage } from '@/react/components/pages/ChatPage'\n\nexport default function Page() {\n  return (\n    <ChatPage />\n  )\n}\n",
+      "requires": [
+        "app-rail",
+        "app-shell",
+        "button",
+        "composer",
+        "input-group",
+        "kbd",
+        "logo",
+        "page-header",
+        "ribbon",
+        "status-badge"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/pages/ChatPage.tsx",
+          "content": "import { ChartLineIcon, ChatsIcon, GearSixIcon, ListChecksIcon, MagnifyingGlassIcon, NotePencilIcon, PlusIcon, TicketIcon, TrayIcon } from '@phosphor-icons/react/ssr'\nimport { CHAT as C, CHAT_RIBBON, RAIL } from '@/lib/pages/app'\nimport { AppRail } from '@/react/components/product/AppRail'\nimport { AppShell } from '@/react/components/product/AppShell'\nimport { Composer } from '@/react/components/product/Composer'\nimport { PageHeader } from '@/react/components/product/PageHeader'\nimport { Button } from '@/react/components/ui/Button'\nimport { InputGroup } from '@/react/components/ui/InputGroup'\nimport { Kbd } from '@/react/components/ui/Kbd'\nimport { Logo } from '@/react/components/visuals/Logo'\nimport { Ribbon } from '@/react/components/visuals/Ribbon'\n\nconst ICONS = { chat: ChatsIcon, inbox: TrayIcon, tickets: TicketIcon, runbooks: ListChecksIcon, dashboards: ChartLineIcon, settings: GearSixIcon }\n\nexport function ChatPage() {\n  return (\n    <div data-ds=\"chat-page\" className=\"h-200 w-full\">\n      <AppShell rail={<AppRail items={RAIL.map((i) => ({ ...i, icon: ICONS[i.id as keyof typeof ICONS] }))} current=\"chat\" />}>\n        <aside className=\"flex w-75 shrink-0 flex-col border-r border-edge max-lg:hidden\">\n          <div className=\"flex h-header shrink-0 items-center gap-2.5 border-b border-edge px-5.5 type-ui-strong\"><NotePencilIcon size={16} aria-hidden=\"true\" />{C.title}</div>\n          <div className=\"flex min-h-0 flex-1 flex-col gap-2 p-3 pt-4\">\n            <InputGroup aria-label={C.find} placeholder={C.find} start={<MagnifyingGlassIcon size={16} aria-hidden=\"true\" />} end={<Kbd>/</Kbd>} />\n            <ul role=\"list\" className=\"flex min-h-0 flex-1 flex-col gap-px overflow-y-auto fade-y\">{C.recent.map((r) => <li key={r}><a href=\"#chat\" className=\"flex h-9 items-center rounded-control px-2.5 type-ui text-fg -outline-offset-2 transition-[background-color] duration-160 ease-out hover:bg-action-ghost-hover\"><span className=\"truncate\">{r}</span></a></li>)}</ul>\n          </div>\n        </aside>\n        <div className=\"relative isolate flex min-w-0 flex-1 flex-col\">\n          <Ribbon route={CHAT_RIBBON} grain={false} className=\"-z-1 opacity-(--ds-ribbon-strength)\" />\n          <PageHeader title={C.title} />\n          <main className=\"mx-auto flex min-h-0 w-full max-w-177 flex-1 flex-col items-center justify-center gap-6 overflow-y-auto p-5 text-center\">\n            <Logo variant=\"mark\" height={36} label=\"\" />\n            <div className=\"-mt-3 flex flex-col gap-2\"><h2 className=\"type-heading-1\">{C.head}</h2><p className=\"type-body-lg text-fg-soft\">{C.text}</p></div>\n            <Composer><Button size=\"sm\" variant=\"ghost\" icon aria-label=\"Add a file\"><PlusIcon size={16} aria-hidden=\"true\" /></Button></Composer>\n            <div className=\"flex flex-wrap justify-center gap-2\">{C.starters.map((s) => <a key={s} href=\"#chat\" className=\"flex h-7.5 items-center rounded-pill border border-edge-strong px-3.5 type-ui text-fg-soft transition-[background-color,color] duration-160 ease-out hover:bg-action-ghost-hover hover:text-fg max-md:h-control-touch\">{s}</a>)}</div>\n          </main>\n        </div>\n      </AppShell>\n    </div>\n  )\n}\n\nexport default ChatPage\n"
+        },
+        {
+          "path": "lib/pages/app.ts",
+          "content": "import type { Status } from '@/lib/status'\n\nexport const RAIL = [\n\t{ id: 'chat', label: 'Chat', href: '#chat' },\n\t{ id: 'inbox', label: 'Inbox', href: '#inbox', badge: 12 },\n\t{ id: 'tickets', label: 'Tickets', href: '#tickets', badge: 2 },\n\t{ id: 'runbooks', label: 'Runbooks', href: '#runbooks' },\n\t{ id: 'dashboards', label: 'Dashboards', href: '#dashboards' },\n\t{ id: 'settings', label: 'Settings', href: '#settings' },\n]\n\nexport interface TicketRow { id: string; title: string; from: string; status: Status; priority: string; created: string; assignee: string }\nexport const TICKETS: TicketRow[] = [\n\t{ id: 'IT-1042', title: 'VPN access for a new laptop', from: 'Chat', status: 'progress', priority: 'High', created: '28 Aug', assignee: 'You' },\n\t{ id: 'IT-1041', title: 'Sales team can’t open the shared drive', from: 'Chat', status: 'waiting', priority: 'High', created: '28 Aug', assignee: 'Sam Lee' },\n\t{ id: 'IT-1040', title: 'Set up the design tools for a new designer', from: 'Web', status: 'open', priority: 'Normal', created: '28 Aug', assignee: '' },\n\t{ id: 'IT-1038', title: 'Meeting room controller is offline', from: 'Chat', status: 'progress', priority: 'Normal', created: '27 Aug', assignee: 'Alex Kim' },\n\t{ id: 'IT-1037', title: 'Remove a contractor’s access', from: 'Email', status: 'done', priority: 'Low', created: '27 Aug', assignee: 'Sam Lee' },\n\t{ id: 'IT-1036', title: 'Send a weekly inventory to a vendor mailbox', from: 'Email', status: 'done', priority: 'Normal', created: '26 Aug', assignee: 'You' },\n\t{ id: 'IT-1032', title: 'USB headset cuts out at the dispatch desk', from: 'Web', status: 'open', priority: 'Low', created: '26 Aug', assignee: '' },\n]\n\nexport const CHAT_RIBBON = [{ x: 0.35, y: -0.12, w: 0.7 }, { x: 0.7, y: 0.14, w: 0.75 }, { x: 0.98, y: 0.5, w: 0.7 }, { x: 1.08, y: 1.05, w: 0.6 }]\n\nexport const CHAT = {\n\ttitle: 'New chat',\n\tfind: 'Find a chat',\n\trecent: ['VPN group change', 'Morning shift handoff', 'Urgent contractor offboarding', 'Quarterly privileged access review'],\n\thead: 'Ask Init',\n\ttext: 'It reads your team’s runbooks, runs them, and drafts new ones. You publish.',\n\tstarters: ['Write a runbook', 'What can my team do here?', 'Run one'],\n}\n"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "registryDependencies": [
+        "app-rail",
+        "app-shell",
+        "button",
+        "composer",
+        "input-group",
+        "kbd",
+        "logo",
+        "page-header",
+        "ribbon",
+        "status-badge"
+      ],
+      "api": {
+        "components": [
+          {
+            "name": "ChatPage",
+            "file": "react/components/pages/ChatPage.tsx",
+            "props": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Page",
+          "label": "The page",
+          "center": false,
+          "half": false,
+          "bleed": true,
+          "path": "react/examples/chat-page/Page.tsx",
+          "content": "import { ChatPage } from '@/react/components/pages/ChatPage'\n\nexport default function Page() {\n  return (\n    <ChatPage />\n  )\n}\n",
+          "registryDependencies": [
+            "app-rail",
+            "app-shell",
+            "button",
+            "composer",
+            "input-group",
+            "kbd",
+            "logo",
+            "page-header",
+            "ribbon",
+            "status-badge"
+          ],
+          "dependencies": [
+            "@phosphor-icons/react@^2.1.10"
+          ]
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/pages/chat-page.ts",
+          "content": "import { html } from 'lit'\nimport { DsElement, define, HostLayoutController } from '@/elements/lib/element'\nimport { icon } from '@/elements/lib/icon'\nimport { CHAT as C, CHAT_RIBBON, RAIL } from '@/lib/pages/app'\nimport '@/elements/components/product/app-rail'\nimport '@/elements/components/product/app-shell'\nimport '@/elements/components/product/composer'\nimport '@/elements/components/product/page-header'\nimport '@/elements/components/ui/button'\nimport '@/elements/components/ui/input-group'\nimport '@/elements/components/ui/kbd'\nimport '@/elements/components/visuals/logo'\nimport '@/elements/components/visuals/ribbon'\nimport ChartLine from 'virtual:icon/chart-line'\nimport Chats from 'virtual:icon/chats'\nimport GearSix from 'virtual:icon/gear-six'\nimport ListChecks from 'virtual:icon/list-checks'\nimport MagnifyingGlass from 'virtual:icon/magnifying-glass'\nimport NotePencil from 'virtual:icon/note-pencil'\nimport Plus from 'virtual:icon/plus'\nimport Ticket from 'virtual:icon/ticket'\nimport Tray from 'virtual:icon/tray'\nimport styles from 'virtual:tw'\n\nconst ICONS: Record<string, string> = { chat: Chats, inbox: Tray, tickets: Ticket, runbooks: ListChecks, dashboards: ChartLine, settings: GearSix }\nconst HIDDEN = { 'aria-hidden': 'true' }\n\n/**\n * @summary The app's first page: start a chat with Init.\n */\nexport class ChatPage extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tprotected readonly layout = new HostLayoutController(this, () => this.renderRoot.querySelector<HTMLElement>('[data-ds=\"chat-page\"]'))\n\n\trender() {\n\t\treturn html`<div data-ds=\"chat-page\" class=\"h-200 w-full\"><init-app-shell>\n\t\t\t<init-app-rail slot=\"rail\" .items=${RAIL} current=\"chat\">${RAIL.map((i) => html`<span slot=${`icon-${i.id}`} class=\"flex\">${icon(ICONS[i.id]!, { size: 20, attrs: HIDDEN })}</span>`)}</init-app-rail>\n\t\t\t<aside class=\"flex w-75 shrink-0 flex-col border-r border-edge max-lg:hidden\">\n\t\t\t\t<div class=\"flex h-header shrink-0 items-center gap-2.5 border-b border-edge px-5.5 type-ui-strong\">${icon(NotePencil, { size: 16, attrs: HIDDEN })}${C.title}</div>\n\t\t\t\t<div class=\"flex min-h-0 flex-1 flex-col gap-2 p-3 pt-4\">\n\t\t\t\t\t<init-input-group aria-label=${C.find} placeholder=${C.find}><span slot=\"start\" class=\"flex\">${icon(MagnifyingGlass, { size: 16, attrs: HIDDEN })}</span><init-kbd slot=\"end\">/</init-kbd></init-input-group>\n\t\t\t\t\t<ul role=\"list\" class=\"flex min-h-0 flex-1 flex-col gap-px overflow-y-auto fade-y\">${C.recent.map((r) => html`<li><a href=\"#chat\" class=\"flex h-9 items-center rounded-control px-2.5 type-ui text-fg -outline-offset-2 transition-[background-color] duration-160 ease-out hover:bg-action-ghost-hover\"><span class=\"truncate\">${r}</span></a></li>`)}</ul>\n\t\t\t\t</div>\n\t\t\t</aside>\n\t\t\t<div class=\"relative isolate flex min-w-0 flex-1 flex-col\">\n\t\t\t\t<init-ribbon .points=${CHAT_RIBBON} grain=\"false\" class=\"-z-1 opacity-(--ds-ribbon-strength)\"></init-ribbon>\n\t\t\t\t<init-page-header heading=${C.title}></init-page-header>\n\t\t\t\t<main class=\"mx-auto flex min-h-0 w-full max-w-177 flex-1 flex-col items-center justify-center gap-6 overflow-y-auto p-5 text-center\">\n\t\t\t\t\t<init-logo variant=\"mark\" height=\"36\" aria-label=\"\"></init-logo>\n\t\t\t\t\t<div class=\"-mt-3 flex flex-col gap-2\"><h2 class=\"type-heading-1\">${C.head}</h2><p class=\"type-body-lg text-fg-soft\">${C.text}</p></div>\n\t\t\t\t\t<init-composer><init-button size=\"sm\" variant=\"ghost\" icon aria-label=\"Add a file\">${icon(Plus, { size: 16, attrs: HIDDEN })}</init-button></init-composer>\n\t\t\t\t\t<div class=\"flex flex-wrap justify-center gap-2\">${C.starters.map((s) => html`<a href=\"#chat\" class=\"flex h-7.5 items-center rounded-pill border border-edge-strong px-3.5 type-ui text-fg-soft transition-[background-color,color] duration-160 ease-out hover:bg-action-ghost-hover hover:text-fg max-md:h-control-touch\">${s}</a>`)}</div>\n\t\t\t\t</main>\n\t\t\t</div>\n\t\t</init-app-shell></div>`\n\t}\n}\n\ndefine('chat-page', ChatPage)\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/chat-page.js",
+        "elements/app-rail.js",
+        "elements/app-shell.js",
+        "elements/composer.js",
+        "elements/page-header.js",
+        "elements/button.js",
+        "elements/input-group.js",
+        "elements/kbd.js",
+        "elements/logo.js",
+        "elements/ribbon.js"
+      ],
+      "tag": "init-chat-page",
+      "tags": [
+        "init-chat-page"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "app-rail",
+        "app-shell",
+        "button",
+        "composer",
+        "input-group",
+        "kbd",
+        "logo",
+        "page-header",
+        "ribbon"
+      ],
+      "api": {
+        "elements": [
+          {
+            "tag": "init-chat-page",
+            "name": "ChatPage",
+            "module": "elements/chat-page.js",
+            "description": "The app's first page: start a chat with Init.",
+            "attributes": [],
+            "properties": [],
+            "events": [],
+            "slots": [],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Page",
+          "label": "The page",
+          "center": false,
+          "half": false,
+          "bleed": true,
+          "path": "elements/examples/chat-page/Page.html",
+          "content": "<init-chat-page></init-chat-page>\n"
+        }
+      ]
+    }
+  }
+}

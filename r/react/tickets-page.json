@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tickets-page",
+  "type": "registry:ui",
+  "title": "Tickets page",
+  "description": "A list page template.",
+  "dependencies": [
+    "@phosphor-icons/react@^2.1.10"
+  ],
+  "registryDependencies": [
+    "https://init-ds.vercel.app/r/react/app-rail.json",
+    "https://init-ds.vercel.app/r/react/app-shell.json",
+    "https://init-ds.vercel.app/r/react/avatar.json",
+    "https://init-ds.vercel.app/r/react/button.json",
+    "https://init-ds.vercel.app/r/react/chat-page.json",
+    "https://init-ds.vercel.app/r/react/checkbox.json",
+    "https://init-ds.vercel.app/r/react/input-group.json",
+    "https://init-ds.vercel.app/r/react/kbd.json",
+    "https://init-ds.vercel.app/r/react/page-header.json",
+    "https://init-ds.vercel.app/r/react/selection-bar.json",
+    "https://init-ds.vercel.app/r/react/status-badge.json",
+    "https://init-ds.vercel.app/r/react/table.json"
+  ],
+  "files": [
+    {
+      "path": "components/pages/TicketsPage.tsx",
+      "type": "registry:ui",
+      "content": "'use client'\nimport { useState } from 'react'\nimport { CaretDownIcon, ChartLineIcon, ChatsIcon, GearSixIcon, ListChecksIcon, MagnifyingGlassIcon, PlusIcon, TicketIcon, TrayIcon } from '@phosphor-icons/react/ssr'\nimport { RAIL, TICKETS } from '@/lib/pages/app'\nimport { AppRail } from '@/components/product/AppRail'\nimport { AppShell } from '@/components/product/AppShell'\nimport { PageHeader } from '@/components/product/PageHeader'\nimport { SelectionBar } from '@/components/product/SelectionBar'\nimport { StatusBadge } from '@/components/product/StatusBadge'\nimport { Avatar } from '@/components/ui/Avatar'\nimport { Button } from '@/components/ui/Button'\nimport { Checkbox } from '@/components/ui/Checkbox'\nimport { InputGroup } from '@/components/ui/InputGroup'\nimport { Kbd } from '@/components/ui/Kbd'\nimport { Table } from '@/components/ui/Table'\n\nconst RAIL_ICONS = { chat: ChatsIcon, inbox: TrayIcon, tickets: TicketIcon, runbooks: ListChecksIcon, dashboards: ChartLineIcon, settings: GearSixIcon }\nconst ACTIONS = ['Change status', 'Assign', 'Change priority']\nconst HEAD = ['Ticket', 'Status', 'Priority', 'Created', 'Assignee']\n\nexport interface TicketsPageProps {\n  /** The ids of the tickets selected at first. */\n  defaultSelected?: string[]\n}\n\nexport interface TicketsPageProps {\n  /** The ids of the tickets selected at first. */\n  defaultSelected?: string[]\n}\n\nexport function TicketsPage({ defaultSelected = [] }: TicketsPageProps) {\n  const [selected, setSelected] = useState(defaultSelected)\n  const some = selected.length > 0\n  const all = selected.length === TICKETS.length\n  return (\n    <div data-ds=\"tickets-page\" className=\"h-200 w-full\">\n      <AppShell rail={<AppRail items={RAIL.map((i) => ({ ...i, icon: RAIL_ICONS[i.id as keyof typeof RAIL_ICONS] }))} current=\"tickets\" />}>\n        <div className=\"flex min-w-0 flex-1 flex-col\">\n          <PageHeader title=\"Tickets\" ask=\"Ask about Tickets\"><Button size=\"sm\"><PlusIcon size={14} aria-hidden=\"true\" />New ticket</Button></PageHeader>\n          <main className=\"flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-7 pt-5 pb-16 fade-y max-md:px-4\">\n            <div className=\"flex flex-wrap items-center gap-2\">\n              <div className=\"w-64\"><InputGroup aria-label=\"Find a ticket\" placeholder=\"Find a ticket\" start={<MagnifyingGlassIcon size={16} aria-hidden=\"true\" />} end={<Kbd>/</Kbd>} /></div>\n              <Button size=\"sm\" variant=\"secondary\"><PlusIcon size={14} aria-hidden=\"true\" />Filter</Button>\n            </div>\n            <Table label=\"Tickets\">\n              <thead><tr><th className=\"w-10\"><Checkbox checked={all} indeterminate={some && !all} onCheckedChange={() => setSelected(all ? [] : TICKETS.map((t) => t.id))}><span className=\"sr-only\">Select all tickets</span></Checkbox></th>{HEAD.map((h) => <th key={h}>{h}</th>)}</tr></thead>\n              <tbody>\n                {TICKETS.map((t) => (\n                  <tr key={t.id}>\n                    <td className=\"w-10\"><Checkbox checked={selected.includes(t.id)} onCheckedChange={(on) => setSelected((s) => (on ? [...s, t.id] : s.filter((id) => id !== t.id)))}><span className=\"sr-only\">{`Select ${t.id}`}</span></Checkbox></td>\n                    <td><div className=\"flex items-center gap-6\"><span className=\"w-14 shrink-0 font-code type-code text-fg-muted\">{t.id}</span><span className=\"flex flex-col\"><span className=\"type-ui-strong\">{t.title}</span><span className=\"type-caption text-fg-muted\">{t.from}</span></span></div></td>\n                    <td><StatusBadge status={t.status} /></td>\n                    <td className=\"text-fg-soft\">{t.priority}</td>\n                    <td className=\"text-fg-soft\">{t.created}</td>\n                    <td>{t.assignee ? <span className=\"inline-flex items-center gap-2\"><Avatar name={t.assignee} size=\"sm\" />{t.assignee}</span> : <span className=\"text-fg-muted\">Unassigned</span>}</td>\n                  </tr>\n                ))}\n              </tbody>\n            </Table>\n          </main>\n          <SelectionBar count={selected.length} label=\"Actions for the selected tickets\" onClear={() => setSelected([])}>\n            {ACTIONS.map((a) => <Button key={a} size=\"sm\" variant=\"secondary\">{a}<CaretDownIcon size={12} aria-hidden=\"true\" /></Button>)}\n          </SelectionBar>\n        </div>\n      </AppShell>\n    </div>\n  )\n}\n\nexport default TicketsPage\n"
+    }
+  ]
+}

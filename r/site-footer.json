@@ -1,0 +1,227 @@
+{
+  "name": "site-footer",
+  "title": "Site footer",
+  "type": "registry:ui",
+  "group": "site",
+  "surface": "website",
+  "description": "The copyright line, links and the name drawn in lines.",
+  "use_for": "The bottom of every page on the site.",
+  "never": [
+    "A second logo above the lined name",
+    "Columns of links"
+  ],
+  "source": "init.inc: the footer (a hairline, 14px links, the name in eleven thin lines a stroke, faded at the bottom, and the light and dark button after the links).",
+  "body": "",
+  "requires": [
+    "logo",
+    "theme-toggle"
+  ],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "react/components/site/SiteFooter.tsx",
+      "content": "import { LINED_WORDMARK as W, type SiteLink } from '@/lib/site'\nimport { ThemeToggle } from '@/react/components/site/ThemeToggle'\nimport { cn } from '@/react/lib/cn'\n\nexport interface SiteFooterProps {\n  links?: SiteLink[]\n  /** The copyright line. */\n  legal?: string\n  /** The button that switches between light and dark. */\n  theme?: boolean\n  /** The name drawn in lines across the bottom. */\n  wordmark?: boolean\n  className?: string\n}\n\nfunction Lettering({ lines, className }: { lines: string, className: string }) {\n  return (\n    <svg aria-hidden=\"true\" viewBox={`0 0 ${W.width} ${W.height}`} preserveAspectRatio=\"xMidYMin slice\" className={className}>\n      <path d={lines} fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1\" strokeLinejoin=\"round\" vectorEffect=\"non-scaling-stroke\" />\n    </svg>\n  )\n}\n\nexport function SiteFooter({ links = [], legal, theme = false, wordmark = true, className }: SiteFooterProps) {\n  return (\n    <footer data-ds=\"site-footer\" className={cn('w-full overflow-hidden text-fg', className)}>\n      <div className=\"mx-auto w-full max-w-(--ds-layout-page) px-(--ds-layout-gutter)\">\n        <div className=\"flex flex-wrap items-center gap-x-8 border-t border-edge-strong pt-4\">\n          {legal && <p className=\"mr-auto flex h-11 items-center type-caption text-fg-soft\">{legal}</p>}\n          <ul role=\"list\" className=\"flex flex-wrap gap-x-5 max-lg:order-last max-lg:w-full max-md:grid max-md:grid-cols-[repeat(3,auto)] max-md:justify-start max-md:gap-x-10 lg:gap-x-8\">{links.map((l) => <li key={l.label}><a href={l.href} className=\"inline-flex h-11 items-center type-caption text-fg underline-offset-4 hover:underline\">{l.label}</a></li>)}</ul>\n          {theme && <ThemeToggle className=\"-mx-2.5\" />}\n        </div>\n        {wordmark && <Lettering lines={W.phone} className=\"mx-auto block w-full text-lettering mt-10 aspect-[359/140] [mask-image:linear-gradient(var(--ds-color-night)_48%,transparent_96%)] md:hidden\" />}\n        {wordmark && <Lettering lines={W.lines} className=\"mx-auto block w-full text-lettering mt-16 hidden aspect-[359/140] [mask-image:linear-gradient(var(--ds-color-night)_48%,transparent_96%)] md:block lg:mt-8 lg:aspect-[359/100] lg:w-[81%] lg:[mask-image:linear-gradient(var(--ds-color-night)_76%,transparent)]\" />}\n      </div>\n    </footer>\n  )\n}\n\nexport default SiteFooter\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Footer",
+      "label": "The footer",
+      "center": false,
+      "half": false,
+      "bleed": true,
+      "path": "react/examples/site-footer/Footer.tsx",
+      "content": "import { SiteFooter } from '@/react/components/site/SiteFooter'\nimport { HOME } from '@/lib/pages/home'\n\nexport default function Footer() {\n  return (\n    <div className=\"bg-foot pt-10\"><SiteFooter legal={HOME.footer.legal} links={HOME.footer.links} /></div>\n  )\n}\n",
+      "requires": [
+        "home-page",
+        "logo",
+        "theme-toggle"
+      ],
+      "packages": []
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/site/SiteFooter.tsx",
+          "content": "import { LINED_WORDMARK as W, type SiteLink } from '@/lib/site'\nimport { ThemeToggle } from '@/react/components/site/ThemeToggle'\nimport { cn } from '@/react/lib/cn'\n\nexport interface SiteFooterProps {\n  links?: SiteLink[]\n  /** The copyright line. */\n  legal?: string\n  /** The button that switches between light and dark. */\n  theme?: boolean\n  /** The name drawn in lines across the bottom. */\n  wordmark?: boolean\n  className?: string\n}\n\nfunction Lettering({ lines, className }: { lines: string, className: string }) {\n  return (\n    <svg aria-hidden=\"true\" viewBox={`0 0 ${W.width} ${W.height}`} preserveAspectRatio=\"xMidYMin slice\" className={className}>\n      <path d={lines} fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1\" strokeLinejoin=\"round\" vectorEffect=\"non-scaling-stroke\" />\n    </svg>\n  )\n}\n\nexport function SiteFooter({ links = [], legal, theme = false, wordmark = true, className }: SiteFooterProps) {\n  return (\n    <footer data-ds=\"site-footer\" className={cn('w-full overflow-hidden text-fg', className)}>\n      <div className=\"mx-auto w-full max-w-(--ds-layout-page) px-(--ds-layout-gutter)\">\n        <div className=\"flex flex-wrap items-center gap-x-8 border-t border-edge-strong pt-4\">\n          {legal && <p className=\"mr-auto flex h-11 items-center type-caption text-fg-soft\">{legal}</p>}\n          <ul role=\"list\" className=\"flex flex-wrap gap-x-5 max-lg:order-last max-lg:w-full max-md:grid max-md:grid-cols-[repeat(3,auto)] max-md:justify-start max-md:gap-x-10 lg:gap-x-8\">{links.map((l) => <li key={l.label}><a href={l.href} className=\"inline-flex h-11 items-center type-caption text-fg underline-offset-4 hover:underline\">{l.label}</a></li>)}</ul>\n          {theme && <ThemeToggle className=\"-mx-2.5\" />}\n        </div>\n        {wordmark && <Lettering lines={W.phone} className=\"mx-auto block w-full text-lettering mt-10 aspect-[359/140] [mask-image:linear-gradient(var(--ds-color-night)_48%,transparent_96%)] md:hidden\" />}\n        {wordmark && <Lettering lines={W.lines} className=\"mx-auto block w-full text-lettering mt-16 hidden aspect-[359/140] [mask-image:linear-gradient(var(--ds-color-night)_48%,transparent_96%)] md:block lg:mt-8 lg:aspect-[359/100] lg:w-[81%] lg:[mask-image:linear-gradient(var(--ds-color-night)_76%,transparent)]\" />}\n      </div>\n    </footer>\n  )\n}\n\nexport default SiteFooter\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "logo",
+        "theme-toggle"
+      ],
+      "api": {
+        "components": [
+          {
+            "name": "SiteFooter",
+            "file": "react/components/site/SiteFooter.tsx",
+            "props": [
+              {
+                "name": "links",
+                "type": "SiteLink[]",
+                "required": false,
+                "default": "[]"
+              },
+              {
+                "name": "legal",
+                "type": "string",
+                "required": false,
+                "description": "The copyright line."
+              },
+              {
+                "name": "theme",
+                "type": "boolean",
+                "required": false,
+                "default": "false",
+                "description": "The button that switches between light and dark."
+              },
+              {
+                "name": "wordmark",
+                "type": "boolean",
+                "required": false,
+                "default": "true",
+                "description": "The name drawn in lines across the bottom."
+              },
+              {
+                "name": "className",
+                "type": "string",
+                "required": false
+              }
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Footer",
+          "label": "The footer",
+          "center": false,
+          "half": false,
+          "bleed": true,
+          "path": "react/examples/site-footer/Footer.tsx",
+          "content": "import { SiteFooter } from '@/react/components/site/SiteFooter'\nimport { HOME } from '@/lib/pages/home'\n\nexport default function Footer() {\n  return (\n    <div className=\"bg-foot pt-10\"><SiteFooter legal={HOME.footer.legal} links={HOME.footer.links} /></div>\n  )\n}\n",
+          "registryDependencies": [
+            "home-page",
+            "logo",
+            "theme-toggle"
+          ],
+          "dependencies": []
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/site/site-footer.ts",
+          "content": "import { html, nothing } from 'lit'\nimport { DsElement, define, HostLayoutController } from '@/elements/lib/element'\nimport { LINED_WORDMARK as W, type SiteLink } from '@/lib/site'\nimport '@/elements/components/site/theme-toggle'\nimport styles from 'virtual:tw'\n\nconst lettering = (lines: string, look: string) => html`<svg aria-hidden=\"true\" viewBox=${`0 0 ${W.width} ${W.height}`} preserveAspectRatio=\"xMidYMin slice\" class=${look}><path d=${lines} fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" stroke-linejoin=\"round\" vector-effect=\"non-scaling-stroke\"></path></svg>`\n\n/**\n * @summary The site's footer: the copyright line, links and the name drawn in lines.\n */\nexport class SiteFooter extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tprotected readonly layout = new HostLayoutController(this, () => this.renderRoot.querySelector<HTMLElement>('[data-ds=\"site-footer\"]'))\n\tstatic properties = { links: { type: Array }, legal: {}, theme: { type: Boolean }, wordmark: { converter: { fromAttribute: (v: string | null) => v !== 'false' } } }\n\t/** [{ label, href }]. */\n\tlinks: SiteLink[] = []\n\t/** The copyright line. */\n\tlegal?: string\n\t/** The button that switches between light and dark. */\n\ttheme = false\n\t/** The name drawn in lines across the bottom. */\n\twordmark = true\n\n\trender() {\n\t\treturn html`<footer data-ds=\"site-footer\" class=\"w-full overflow-hidden text-fg\">\n\t\t\t<div class=\"mx-auto w-full max-w-(--ds-layout-page) px-(--ds-layout-gutter)\">\n\t\t\t\t<div class=\"flex flex-wrap items-center gap-x-8 border-t border-edge-strong pt-4\">\n\t\t\t\t\t${this.legal ? html`<p class=\"mr-auto flex h-11 items-center type-caption text-fg-soft\">${this.legal}</p>` : nothing}\n\t\t\t\t\t<ul role=\"list\" class=\"flex flex-wrap gap-x-5 max-lg:order-last max-lg:w-full max-md:grid max-md:grid-cols-[repeat(3,auto)] max-md:justify-start max-md:gap-x-10 lg:gap-x-8\">${(this.links ?? []).map((l) => html`<li><a href=${l.href} class=\"inline-flex h-11 items-center type-caption text-fg underline-offset-4 hover:underline\">${l.label}</a></li>`)}</ul>\n\t\t\t\t\t${this.theme ? html`<init-theme-toggle class=\"-mx-2.5\"></init-theme-toggle>` : nothing}\n\t\t\t\t</div>\n\t\t\t\t${this.wordmark ? html`${lettering(W.phone, 'mx-auto block w-full text-lettering mt-10 aspect-[359/140] [mask-image:linear-gradient(var(--ds-color-night)_48%,transparent_96%)] md:hidden')}${lettering(W.lines, 'mx-auto block w-full text-lettering mt-16 hidden aspect-[359/140] [mask-image:linear-gradient(var(--ds-color-night)_48%,transparent_96%)] md:block lg:mt-8 lg:aspect-[359/100] lg:w-[81%] lg:[mask-image:linear-gradient(var(--ds-color-night)_76%,transparent)]')}` : nothing}\n\t\t\t</div>\n\t\t</footer>`\n\t}\n}\n\ndefine('site-footer', SiteFooter)\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/site-footer.js",
+        "elements/theme-toggle.js"
+      ],
+      "tag": "init-site-footer",
+      "tags": [
+        "init-site-footer"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "theme-toggle"
+      ],
+      "api": {
+        "elements": [
+          {
+            "tag": "init-site-footer",
+            "name": "SiteFooter",
+            "module": "elements/site-footer.js",
+            "description": "The site's footer: the copyright line, links and the name drawn in lines.",
+            "attributes": [
+              {
+                "name": "links",
+                "field": "links",
+                "type": "SiteLink[]",
+                "default": "[]",
+                "description": "[{ label, href }]."
+              },
+              {
+                "name": "legal",
+                "field": "legal",
+                "type": "string | undefined",
+                "description": "The copyright line."
+              },
+              {
+                "name": "theme",
+                "field": "theme",
+                "type": "boolean",
+                "default": "false",
+                "description": "The button that switches between light and dark."
+              },
+              {
+                "name": "wordmark",
+                "field": "wordmark",
+                "type": "boolean",
+                "default": "true",
+                "description": "The name drawn in lines across the bottom."
+              }
+            ],
+            "properties": [
+              {
+                "name": "links",
+                "type": "SiteLink[]",
+                "default": "[]",
+                "description": "[{ label, href }].",
+                "attribute": "links"
+              },
+              {
+                "name": "legal",
+                "type": "string | undefined",
+                "description": "The copyright line.",
+                "attribute": "legal"
+              },
+              {
+                "name": "theme",
+                "type": "boolean",
+                "default": "false",
+                "description": "The button that switches between light and dark.",
+                "attribute": "theme"
+              },
+              {
+                "name": "wordmark",
+                "type": "boolean",
+                "default": "true",
+                "description": "The name drawn in lines across the bottom.",
+                "attribute": "wordmark"
+              }
+            ],
+            "events": [],
+            "slots": [],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Footer",
+          "label": "The footer",
+          "center": false,
+          "half": false,
+          "bleed": true,
+          "path": "elements/examples/site-footer/Footer.html",
+          "content": "<div class=\"bg-foot pt-10\"><init-site-footer legal=\"© 2026 Init\" links='[{\"label\": \"Careers\", \"href\": \"#\"}, {\"label\": \"Investors\", \"href\": \"#\"}, {\"label\": \"Terms\", \"href\": \"#\"}, {\"label\": \"Privacy\", \"href\": \"#\"}, {\"label\": \"Security\", \"href\": \"#\"}, {\"label\": \"Trust Center\", \"href\": \"#\"}, {\"label\": \"Support\", \"href\": \"#\"}]'></init-site-footer></div>\n"
+        }
+      ]
+    }
+  }
+}

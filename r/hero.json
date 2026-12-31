@@ -1,0 +1,292 @@
+{
+  "name": "hero",
+  "title": "Hero",
+  "type": "registry:ui",
+  "group": "site",
+  "surface": "website",
+  "description": "A page's first screen: the ribbon, a headline, a paragraph and buttons.",
+  "use_for": "The top of the home page and of a landing page.",
+  "never": [
+    "More than two buttons",
+    "Centered words",
+    "A photo or a video in place of the ribbon"
+  ],
+  "source": "init.inc: the first screen (92px headline on wide screens, 64 and 44 below; words at the bottom left, the ribbon past them).",
+  "body": "",
+  "requires": [
+    "button",
+    "logo",
+    "ribbon"
+  ],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "react/components/site/Hero.tsx",
+      "content": "import type { ReactNode } from 'react'\nimport type { SiteAction } from '@/lib/site'\nimport type { RibbonRoute } from '@/lib/ribbon'\nimport { Button } from '@/react/components/ui/Button'\nimport { Logo } from '@/react/components/visuals/Logo'\nimport { Ribbon } from '@/react/components/visuals/Ribbon'\nimport { cn } from '@/react/lib/cn'\n\nexport interface HeroProps {\n  /** The headline. A line break in it is kept. */\n  title: string\n  /** The paragraph. */\n  text?: string\n  /** One or two buttons: the first is filled, the second a thin line. */\n  actions?: SiteAction[]\n  /** The lettering above the headline, in place of a header. */\n  logo?: boolean\n  /** Where the ribbon runs, or false for none. */\n  ribbon?: RibbonRoute | false\n  /** No ground of its own, when a page's ribbon runs behind it. */\n  clear?: boolean\n  /** Above the words, at the top of the section (a header). */\n  children?: ReactNode\n  className?: string\n}\n\nexport function Hero({ title, text, actions = [], logo = false, ribbon = 'lead', clear = false, children, className }: HeroProps) {\n  return (\n    <section data-ds=\"hero\" className={cn('relative isolate flex min-h-160 w-full flex-col overflow-hidden text-fg md:min-h-225', clear ? 'z-1' : 'bg-surface bg-lead', className)}>\n      {ribbon && <Ribbon route={ribbon} className=\"-z-1\" />}\n      {children}\n      <div className=\"mx-auto mt-auto flex w-full max-w-(--ds-layout-page) flex-col items-start px-(--ds-layout-gutter) pt-64 pb-16\">\n        {logo && <div className=\"mb-6 md:hidden\"><Logo height={32} /></div>}\n        {logo && <div className=\"mb-8 max-md:hidden\"><Logo height={40} /></div>}\n        <h1 className=\"type-hero whitespace-pre-line\">{title}</h1>\n        {text && <p className=\"mt-8 max-w-(--ds-layout-measure) type-body-lg text-pretty text-fg-soft\">{text}</p>}\n        {actions.length > 0 && <div className=\"mt-8 flex flex-wrap gap-3\">{actions.map((a, i) => <Button key={a.label} href={a.href} variant={a.variant ?? (i ? 'secondary' : 'primary')}>{a.label}</Button>)}</div>}\n      </div>\n    </section>\n  )\n}\n\nexport default Hero\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Lead",
+      "label": "A first screen",
+      "center": false,
+      "half": false,
+      "bleed": true,
+      "path": "react/examples/hero/Lead.tsx",
+      "content": "import { Hero } from '@/react/components/site/Hero'\nimport { SiteHeader } from '@/react/components/site/SiteHeader'\nimport { HOME } from '@/lib/pages/home'\n\nexport default function Lead() {\n  return (\n    <Hero title={HOME.hero.title} text={HOME.hero.text} actions={HOME.hero.actions}><SiteHeader ground=\"clear\" /></Hero>\n  )\n}\n",
+      "requires": [
+        "button",
+        "home-page",
+        "logo",
+        "ribbon",
+        "site-header"
+      ],
+      "packages": []
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/site/Hero.tsx",
+          "content": "import type { ReactNode } from 'react'\nimport type { SiteAction } from '@/lib/site'\nimport type { RibbonRoute } from '@/lib/ribbon'\nimport { Button } from '@/react/components/ui/Button'\nimport { Logo } from '@/react/components/visuals/Logo'\nimport { Ribbon } from '@/react/components/visuals/Ribbon'\nimport { cn } from '@/react/lib/cn'\n\nexport interface HeroProps {\n  /** The headline. A line break in it is kept. */\n  title: string\n  /** The paragraph. */\n  text?: string\n  /** One or two buttons: the first is filled, the second a thin line. */\n  actions?: SiteAction[]\n  /** The lettering above the headline, in place of a header. */\n  logo?: boolean\n  /** Where the ribbon runs, or false for none. */\n  ribbon?: RibbonRoute | false\n  /** No ground of its own, when a page's ribbon runs behind it. */\n  clear?: boolean\n  /** Above the words, at the top of the section (a header). */\n  children?: ReactNode\n  className?: string\n}\n\nexport function Hero({ title, text, actions = [], logo = false, ribbon = 'lead', clear = false, children, className }: HeroProps) {\n  return (\n    <section data-ds=\"hero\" className={cn('relative isolate flex min-h-160 w-full flex-col overflow-hidden text-fg md:min-h-225', clear ? 'z-1' : 'bg-surface bg-lead', className)}>\n      {ribbon && <Ribbon route={ribbon} className=\"-z-1\" />}\n      {children}\n      <div className=\"mx-auto mt-auto flex w-full max-w-(--ds-layout-page) flex-col items-start px-(--ds-layout-gutter) pt-64 pb-16\">\n        {logo && <div className=\"mb-6 md:hidden\"><Logo height={32} /></div>}\n        {logo && <div className=\"mb-8 max-md:hidden\"><Logo height={40} /></div>}\n        <h1 className=\"type-hero whitespace-pre-line\">{title}</h1>\n        {text && <p className=\"mt-8 max-w-(--ds-layout-measure) type-body-lg text-pretty text-fg-soft\">{text}</p>}\n        {actions.length > 0 && <div className=\"mt-8 flex flex-wrap gap-3\">{actions.map((a, i) => <Button key={a.label} href={a.href} variant={a.variant ?? (i ? 'secondary' : 'primary')}>{a.label}</Button>)}</div>}\n      </div>\n    </section>\n  )\n}\n\nexport default Hero\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "button",
+        "logo",
+        "ribbon"
+      ],
+      "api": {
+        "components": [
+          {
+            "name": "Hero",
+            "file": "react/components/site/Hero.tsx",
+            "props": [
+              {
+                "name": "title",
+                "type": "string",
+                "required": true,
+                "description": "The headline. A line break in it is kept."
+              },
+              {
+                "name": "text",
+                "type": "string",
+                "required": false,
+                "description": "The paragraph."
+              },
+              {
+                "name": "actions",
+                "type": "SiteAction[]",
+                "required": false,
+                "default": "[]",
+                "description": "One or two buttons: the first is filled, the second a thin line."
+              },
+              {
+                "name": "logo",
+                "type": "boolean",
+                "required": false,
+                "default": "false",
+                "description": "The lettering above the headline, in place of a header."
+              },
+              {
+                "name": "ribbon",
+                "type": "RibbonRoute | false",
+                "required": false,
+                "default": "'lead'",
+                "description": "Where the ribbon runs, or false for none."
+              },
+              {
+                "name": "clear",
+                "type": "boolean",
+                "required": false,
+                "default": "false",
+                "description": "No ground of its own, when a page's ribbon runs behind it."
+              },
+              {
+                "name": "children",
+                "type": "ReactNode",
+                "required": false,
+                "description": "Above the words, at the top of the section (a header)."
+              },
+              {
+                "name": "className",
+                "type": "string",
+                "required": false
+              }
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Lead",
+          "label": "A first screen",
+          "center": false,
+          "half": false,
+          "bleed": true,
+          "path": "react/examples/hero/Lead.tsx",
+          "content": "import { Hero } from '@/react/components/site/Hero'\nimport { SiteHeader } from '@/react/components/site/SiteHeader'\nimport { HOME } from '@/lib/pages/home'\n\nexport default function Lead() {\n  return (\n    <Hero title={HOME.hero.title} text={HOME.hero.text} actions={HOME.hero.actions}><SiteHeader ground=\"clear\" /></Hero>\n  )\n}\n",
+          "registryDependencies": [
+            "button",
+            "home-page",
+            "logo",
+            "ribbon",
+            "site-header"
+          ],
+          "dependencies": []
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/site/hero.ts",
+          "content": "import { html, nothing } from 'lit'\nimport { DsElement, define, HostLayoutController } from '@/elements/lib/element'\nimport type { SiteAction } from '@/lib/site'\nimport type { RibbonRoute } from '@/lib/ribbon'\nimport '@/elements/components/ui/button'\nimport '@/elements/components/visuals/logo'\nimport '@/elements/components/visuals/ribbon'\nimport styles from 'virtual:tw'\n\n/**\n * @summary A page's first screen: the ribbon, a headline, a paragraph and buttons.\n * @slot - Above the words, at the top of the section (a header).\n */\nexport class Hero extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tprotected readonly layout = new HostLayoutController(this, () => this.renderRoot.querySelector<HTMLElement>('[data-ds=\"hero\"]'))\n\tstatic properties = { heading: {}, text: {}, actions: { type: Array }, logo: { type: Boolean }, ribbon: {}, clear: { type: Boolean } }\n\t/** The headline (React's `title`). A line break in it is kept. */\n\theading = ''\n\t/** The paragraph. */\n\ttext?: string\n\t/** One or two buttons: [{ label, href, variant }]. The first is filled, the second a thin line. */\n\tactions: SiteAction[] = []\n\t/** The lettering above the headline, in place of a header. */\n\tlogo = false\n\t/** Where the ribbon runs, or none. */\n\tribbon: RibbonRoute | 'none' = 'lead'\n\t/** No ground of its own, when a page's ribbon runs behind it. */\n\tclear = false\n\n\trender() {\n\t\tconst actions = this.actions ?? []\n\t\treturn html`<section data-ds=\"hero\" class=${`relative isolate flex min-h-160 w-full flex-col overflow-hidden text-fg md:min-h-225 ${this.clear ? 'z-1' : 'bg-surface bg-lead'}`}>\n\t\t\t${this.ribbon === 'none' ? nothing : html`<init-ribbon route=${this.ribbon} class=\"-z-1\"></init-ribbon>`}\n\t\t\t<slot></slot>\n\t\t\t<div class=\"mx-auto mt-auto flex w-full max-w-(--ds-layout-page) flex-col items-start px-(--ds-layout-gutter) pt-64 pb-16\">\n\t\t\t\t${this.logo ? html`<div class=\"mb-6 md:hidden\"><init-logo height=\"32\"></init-logo></div><div class=\"mb-8 max-md:hidden\"><init-logo height=\"40\"></init-logo></div>` : nothing}\n\t\t\t\t<h1 class=\"type-hero whitespace-pre-line\">${this.heading}</h1>\n\t\t\t\t${this.text ? html`<p class=\"mt-8 max-w-(--ds-layout-measure) type-body-lg text-pretty text-fg-soft\">${this.text}</p>` : nothing}\n\t\t\t\t${actions.length ? html`<div class=\"mt-8 flex flex-wrap gap-3\">${actions.map((a, i) => html`<init-button href=${a.href} variant=${a.variant ?? (i ? 'secondary' : 'primary')}>${a.label}</init-button>`)}</div>` : nothing}\n\t\t\t</div>\n\t\t</section>`\n\t}\n}\n\ndefine('hero', Hero)\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/hero.js",
+        "elements/button.js",
+        "elements/logo.js",
+        "elements/ribbon.js",
+        "elements/site-header.js"
+      ],
+      "tag": "init-hero",
+      "tags": [
+        "init-hero"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "button",
+        "logo",
+        "ribbon"
+      ],
+      "api": {
+        "elements": [
+          {
+            "tag": "init-hero",
+            "name": "Hero",
+            "module": "elements/hero.js",
+            "description": "A page's first screen: the ribbon, a headline, a paragraph and buttons.",
+            "attributes": [
+              {
+                "name": "heading",
+                "field": "heading",
+                "type": "string",
+                "default": "''",
+                "description": "The headline (React's `title`). A line break in it is kept."
+              },
+              {
+                "name": "text",
+                "field": "text",
+                "type": "string | undefined",
+                "description": "The paragraph."
+              },
+              {
+                "name": "actions",
+                "field": "actions",
+                "type": "SiteAction[]",
+                "default": "[]",
+                "description": "One or two buttons: [{ label, href, variant }]. The first is filled, the second a thin line."
+              },
+              {
+                "name": "logo",
+                "field": "logo",
+                "type": "boolean",
+                "default": "false",
+                "description": "The lettering above the headline, in place of a header."
+              },
+              {
+                "name": "ribbon",
+                "field": "ribbon",
+                "type": "\"none\" | RibbonRoute",
+                "default": "'lead'",
+                "description": "Where the ribbon runs, or none."
+              },
+              {
+                "name": "clear",
+                "field": "clear",
+                "type": "boolean",
+                "default": "false",
+                "description": "No ground of its own, when a page's ribbon runs behind it."
+              }
+            ],
+            "properties": [
+              {
+                "name": "heading",
+                "type": "string",
+                "default": "''",
+                "description": "The headline (React's `title`). A line break in it is kept.",
+                "attribute": "heading"
+              },
+              {
+                "name": "text",
+                "type": "string | undefined",
+                "description": "The paragraph.",
+                "attribute": "text"
+              },
+              {
+                "name": "actions",
+                "type": "SiteAction[]",
+                "default": "[]",
+                "description": "One or two buttons: [{ label, href, variant }]. The first is filled, the second a thin line.",
+                "attribute": "actions"
+              },
+              {
+                "name": "logo",
+                "type": "boolean",
+                "default": "false",
+                "description": "The lettering above the headline, in place of a header.",
+                "attribute": "logo"
+              },
+              {
+                "name": "ribbon",
+                "type": "\"none\" | RibbonRoute",
+                "default": "'lead'",
+                "description": "Where the ribbon runs, or none.",
+                "attribute": "ribbon"
+              },
+              {
+                "name": "clear",
+                "type": "boolean",
+                "default": "false",
+                "description": "No ground of its own, when a page's ribbon runs behind it.",
+                "attribute": "clear"
+              }
+            ],
+            "events": [],
+            "slots": [
+              {
+                "name": "",
+                "description": "Above the words, at the top of the section (a header)."
+              }
+            ],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Lead",
+          "label": "A first screen",
+          "center": false,
+          "half": false,
+          "bleed": true,
+          "path": "elements/examples/hero/Lead.html",
+          "content": "<init-hero heading=\"Your next&#10;IT hire is AI.\" text=\"Meet Init, an AI coworker that understands your company’s systems, takes on complex IT work, and finds problems before they reach your team.\" actions='[{\"label\":\"Book a demo\",\"href\":\"#join\"},{\"label\":\"Get early access\",\"href\":\"#join\"}]'><init-site-header ground=\"clear\"></init-site-header></init-hero>\n"
+        }
+      ]
+    }
+  }
+}

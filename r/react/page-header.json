@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "page-header",
+  "type": "registry:ui",
+  "title": "Page header",
+  "description": "The bar over an app page.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://init-ds.vercel.app/r/react/logo.json"
+  ],
+  "files": [
+    {
+      "path": "components/product/PageHeader.tsx",
+      "type": "registry:ui",
+      "content": "import type { ReactNode } from 'react'\nimport { Logo } from '@/components/visuals/Logo'\nimport { cn } from '@/lib/cn'\n\nexport interface PageHeaderProps {\n  title: string\n  /** The page this one is under. */\n  parent?: { label: string, href: string }\n  /** The words of the button on the right that opens a chat about the page. */\n  ask?: string\n  onAsk?: () => void\n  /** Buttons before it. */\n  children?: ReactNode\n  className?: string\n}\n\nexport function PageHeader({ title, parent, ask, onAsk, children, className }: PageHeaderProps) {\n  return (\n    <header data-ds=\"page-header\" className={cn('flex h-header w-full shrink-0 items-stretch justify-between gap-4 border-b border-edge pr-3.5 pl-5 text-fg max-md:pl-4', className)}>\n      <div className=\"flex min-w-0 items-center gap-2 type-ui\">\n        {parent && <><a href={parent.href} className=\"shrink-0 text-fg-muted transition-[color] duration-160 ease-out hover:text-fg\">{parent.label}</a><span className=\"text-fg-faint\" aria-hidden=\"true\">/</span></>}\n        <h1 className=\"min-w-0 truncate type-ui-strong\">{title}</h1>\n      </div>\n      <div className=\"flex shrink-0 items-center gap-2\">\n        {children}\n        {ask ? <button type=\"button\" onClick={onAsk} className=\"flex h-7.5 cursor-pointer items-center gap-2 notch-control border rim-action-secondary-edge bg-action-secondary px-3 type-ui-strong text-action-secondary-fg shadow-ds-control transition-[background-color] duration-160 ease-out hover:bg-action-secondary-hover max-md:size-control-touch max-md:justify-center max-md:px-0\"><Logo variant=\"mark\" height={16} label=\"\" /><span className=\"max-md:sr-only\">{ask}</span></button> : null}\n      </div>\n    </header>\n  )\n}\n\nexport default PageHeader\n"
+    },
+    {
+      "path": "lib/cn.ts",
+      "type": "registry:lib",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ]
+}

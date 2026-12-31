@@ -1,0 +1,185 @@
+{
+  "name": "app-window",
+  "title": "App window",
+  "type": "registry:ui",
+  "group": "product",
+  "surface": "website",
+  "description": "A window of the app, for showing the product on the site.",
+  "use_for": "The picture beside a Feature, or in a post.",
+  "never": [
+    "A browser bar or colored dots",
+    "A screenshot in place of live components"
+  ],
+  "source": "init.inc: the app windows beside the numbered sections (a 24px cut corner and a soft shadow).",
+  "body": "",
+  "requires": [],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "react/components/product/AppWindow.tsx",
+      "content": "import type { ReactNode } from 'react'\nimport { cn } from '@/react/lib/cn'\n\nexport interface AppWindowProps {\n  /** The bar's words, on the left. */\n  title: string\n  /** A status or a button at the bar's end. */\n  end?: ReactNode\n  /** Down the left side (an AppRail). */\n  rail?: ReactNode\n  children?: ReactNode\n  className?: string\n}\n\nexport function AppWindow({ title, end, rail, children, className }: AppWindowProps) {\n  return (\n    <div data-ds=\"app-window\" data-surface=\"window\" className={cn('w-full lift-float text-fg', className)}>\n      <div className=\"flex w-full overflow-hidden notch-panel border rim-edge-strong bg-surface-raised\">\n        {rail && <div className=\"shrink-0 border-r border-edge bg-surface-sunken max-md:hidden\">{rail}</div>}\n        <div className=\"flex min-w-0 flex-1 flex-col\">\n          <div className=\"flex h-header shrink-0 items-center justify-between gap-4 border-b border-edge pr-8 pl-4\"><span className=\"min-w-0 truncate type-ui-strong\">{title}</span>{end}</div>\n          <div className=\"flex min-h-0 flex-1 flex-col gap-4 p-6 max-md:p-4\">{children}</div>\n        </div>\n      </div>\n    </div>\n  )\n}\n\nexport default AppWindow\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Run",
+      "label": "A running runbook",
+      "center": true,
+      "half": false,
+      "path": "react/examples/app-window/Run.tsx",
+      "content": "import { AppWindow } from '@/react/components/product/AppWindow'\nimport { StatusBadge } from '@/react/components/product/StatusBadge'\nimport { Checkbox } from '@/react/components/ui/Checkbox'\n\nexport default function Run() {\n  return (\n    <div className=\"w-160 max-w-full\">\n      <AppWindow title=\"New hire setup\" end={<StatusBadge status=\"progress\" label=\"Running\" />}>\n        <Checkbox defaultChecked>Look up the new hire in the people directory</Checkbox>\n        <Checkbox>Assign the baseline groups</Checkbox>\n      </AppWindow>\n    </div>\n  )\n}\n",
+      "requires": [
+        "checkbox",
+        "status-badge"
+      ],
+      "packages": []
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/product/AppWindow.tsx",
+          "content": "import type { ReactNode } from 'react'\nimport { cn } from '@/react/lib/cn'\n\nexport interface AppWindowProps {\n  /** The bar's words, on the left. */\n  title: string\n  /** A status or a button at the bar's end. */\n  end?: ReactNode\n  /** Down the left side (an AppRail). */\n  rail?: ReactNode\n  children?: ReactNode\n  className?: string\n}\n\nexport function AppWindow({ title, end, rail, children, className }: AppWindowProps) {\n  return (\n    <div data-ds=\"app-window\" data-surface=\"window\" className={cn('w-full lift-float text-fg', className)}>\n      <div className=\"flex w-full overflow-hidden notch-panel border rim-edge-strong bg-surface-raised\">\n        {rail && <div className=\"shrink-0 border-r border-edge bg-surface-sunken max-md:hidden\">{rail}</div>}\n        <div className=\"flex min-w-0 flex-1 flex-col\">\n          <div className=\"flex h-header shrink-0 items-center justify-between gap-4 border-b border-edge pr-8 pl-4\"><span className=\"min-w-0 truncate type-ui-strong\">{title}</span>{end}</div>\n          <div className=\"flex min-h-0 flex-1 flex-col gap-4 p-6 max-md:p-4\">{children}</div>\n        </div>\n      </div>\n    </div>\n  )\n}\n\nexport default AppWindow\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "components": [
+          {
+            "name": "AppWindow",
+            "file": "react/components/product/AppWindow.tsx",
+            "props": [
+              {
+                "name": "title",
+                "type": "string",
+                "required": true,
+                "description": "The bar's words, on the left."
+              },
+              {
+                "name": "end",
+                "type": "ReactNode",
+                "required": false,
+                "description": "A status or a button at the bar's end."
+              },
+              {
+                "name": "rail",
+                "type": "ReactNode",
+                "required": false,
+                "description": "Down the left side (an AppRail)."
+              },
+              {
+                "name": "children",
+                "type": "ReactNode",
+                "required": false
+              },
+              {
+                "name": "className",
+                "type": "string",
+                "required": false
+              }
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Run",
+          "label": "A running runbook",
+          "center": true,
+          "half": false,
+          "path": "react/examples/app-window/Run.tsx",
+          "content": "import { AppWindow } from '@/react/components/product/AppWindow'\nimport { StatusBadge } from '@/react/components/product/StatusBadge'\nimport { Checkbox } from '@/react/components/ui/Checkbox'\n\nexport default function Run() {\n  return (\n    <div className=\"w-160 max-w-full\">\n      <AppWindow title=\"New hire setup\" end={<StatusBadge status=\"progress\" label=\"Running\" />}>\n        <Checkbox defaultChecked>Look up the new hire in the people directory</Checkbox>\n        <Checkbox>Assign the baseline groups</Checkbox>\n      </AppWindow>\n    </div>\n  )\n}\n",
+          "registryDependencies": [
+            "checkbox",
+            "status-badge"
+          ],
+          "dependencies": []
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/product/app-window.ts",
+          "content": "import { html, nothing } from 'lit'\nimport { DsElement, define, HostLayoutController } from '@/elements/lib/element'\nimport styles from 'virtual:tw'\n\n/**\n * @summary A window of the app, for showing the product on the site.\n * @slot - What the window shows.\n * @slot end - A status or a button at the bar's end.\n * @slot rail - Down the left side (an <init-app-rail>).\n */\nexport class AppWindow extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tprotected readonly layout = new HostLayoutController(this, () => this.renderRoot.querySelector<HTMLElement>('[data-ds=\"app-window\"]'))\n\tstatic properties = { heading: {} }\n\t/** The bar's words, on the left (React's `title`). */\n\theading = ''\n\n\trender() {\n\t\treturn html`<div data-ds=\"app-window\" class=\"w-full lift-float text-fg\">\n\t\t\t<div class=\"flex w-full overflow-hidden notch-panel border rim-edge-strong bg-surface-raised\">\n\t\t\t\t${this.hasSlot('rail') ? html`<div class=\"shrink-0 border-r border-edge bg-surface-sunken max-md:hidden\"><slot name=\"rail\"></slot></div>` : nothing}\n\t\t\t\t<div class=\"flex min-w-0 flex-1 flex-col\">\n\t\t\t\t\t<div class=\"flex h-header shrink-0 items-center justify-between gap-4 border-b border-edge pr-8 pl-4\"><span class=\"min-w-0 truncate type-ui-strong\">${this.heading}</span><slot name=\"end\"></slot></div>\n\t\t\t\t\t<div class=\"flex min-h-0 flex-1 flex-col gap-4 p-6 max-md:p-4\"><slot></slot></div>\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t</div>`\n\t}\n\n\tconnectedCallback() {\n\t\tsuper.connectedCallback()\n\t\tif (!this.dataset.surface) this.dataset.surface = 'window'\n\t}\n}\n\ndefine('app-window', AppWindow)\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/app-window.js",
+        "elements/status-badge.js",
+        "elements/checkbox.js"
+      ],
+      "tag": "init-app-window",
+      "tags": [
+        "init-app-window"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "elements": [
+          {
+            "tag": "init-app-window",
+            "name": "AppWindow",
+            "module": "elements/app-window.js",
+            "description": "A window of the app, for showing the product on the site.",
+            "attributes": [
+              {
+                "name": "heading",
+                "field": "heading",
+                "type": "string",
+                "default": "''",
+                "description": "The bar's words, on the left (React's `title`)."
+              }
+            ],
+            "properties": [
+              {
+                "name": "heading",
+                "type": "string",
+                "default": "''",
+                "description": "The bar's words, on the left (React's `title`).",
+                "attribute": "heading"
+              }
+            ],
+            "events": [],
+            "slots": [
+              {
+                "name": "",
+                "description": "What the window shows."
+              },
+              {
+                "name": "end",
+                "description": "A status or a button at the bar's end."
+              },
+              {
+                "name": "rail",
+                "description": "Down the left side (an <init-app-rail>)."
+              }
+            ],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Run",
+          "label": "A running runbook",
+          "center": true,
+          "half": false,
+          "path": "elements/examples/app-window/Run.html",
+          "content": "<div class=\"w-160 max-w-full\">\n  <init-app-window heading=\"New hire setup\"><init-status-badge slot=\"end\" status=\"progress\" label=\"Running\"></init-status-badge>\n    <init-checkbox checked>Look up the new hire in the people directory</init-checkbox>\n    <init-checkbox>Assign the baseline groups</init-checkbox>\n  </init-app-window>\n</div>\n"
+        }
+      ]
+    }
+  }
+}

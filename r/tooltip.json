@@ -1,0 +1,198 @@
+{
+  "name": "tooltip",
+  "title": "Tooltip",
+  "type": "registry:ui",
+  "group": "ui",
+  "surface": "both",
+  "description": "A short label that appears on hover, for icon buttons.",
+  "use_for": "Naming icon buttons in a row of tools: share, copy link, download. The button still carries its aria-label.",
+  "never": [
+    "Anything someone needs to read or act on: put it on the page",
+    "A tooltip on a button that already shows its label",
+    "Showing on touch: a tap presses the button"
+  ],
+  "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+  "body": "",
+  "requires": [
+    "popover"
+  ],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "react/components/ui/Tooltip.tsx",
+      "content": "'use client'\nimport { useEffect, useId, useRef, type FocusEvent, type PointerEvent, type ReactNode } from 'react'\nimport { PopoverPanel } from '@/react/components/ui/PopoverPanel'\nimport { usePopover, type Align, type Side } from '@/react/hooks/usePopover'\n\nlet lastClosed = 0\n\nexport interface TooltipProps {\n  /** The control's name. */\n  text: string\n  /** The side it shows on (it flips when there is no room). */\n  side?: Side\n  align?: Align\n  /** One focusable trigger. */\n  children?: ReactNode\n}\n\nconst WAIT = 300\n\nexport function Tooltip({ text, side = 'bottom', align = 'center', children }: TooltipProps) {\n  const pop = usePopover({ side, align, gap: 4, sticky: true })\n  const id = `tip-${useId()}`\n  const root = useRef<HTMLSpanElement | null>(null)\n  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)\n\n  useEffect(() => {\n    const trigger = root.current?.firstElementChild as HTMLElement | null\n    pop.anchor.current = trigger\n    trigger?.setAttribute('aria-describedby', id)\n  }, [id]) // eslint-disable-line react-hooks/exhaustive-deps\n  const was = useRef(false)\n  useEffect(() => {\n    if (was.current && !pop.open) lastClosed = Date.now()\n    was.current = pop.open\n  }, [pop.open])\n  useEffect(() => () => clearTimeout(timer.current), [])\n\n  function enter(event: PointerEvent) {\n    if (event.pointerType !== 'mouse' || pop.open) return\n    clearTimeout(timer.current)\n    if (Date.now() - lastClosed < WAIT) return void pop.show({ keyboard: true })\n    timer.current = setTimeout(() => void pop.show(), WAIT)\n  }\n  function leave() {\n    clearTimeout(timer.current)\n    if (pop.open) lastClosed = Date.now()\n    pop.hide()\n  }\n  function focus(event: FocusEvent) {\n    if ((event.target as HTMLElement).matches(':focus-visible')) void pop.show({ keyboard: true })\n  }\n  return (\n    <>\n      <span data-ds=\"tooltip\" ref={root} className=\"inline-flex\" onPointerEnter={enter} onPointerLeave={leave} onPointerDown={leave} onFocus={focus} onBlur={leave}>\n        {children}\n      </span>\n      <PopoverPanel data-ds=\"tooltip\" id={id} pop={pop} tip role=\"tooltip\">{text}</PopoverPanel>\n    </>\n  )\n}\n\nexport default Tooltip\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Tools",
+      "label": "Icon buttons in a row",
+      "center": true,
+      "half": false,
+      "path": "react/examples/tooltip/Tools.tsx",
+      "content": "import { BookmarkSimpleIcon, DownloadSimpleIcon, EyeSlashIcon, LinkIcon } from '@phosphor-icons/react/ssr'\nimport { Button } from '@/react/components/ui/Button'\nimport { Tooltip } from '@/react/components/ui/Tooltip'\nconst tools = [\n  { label: 'Share', icon: BookmarkSimpleIcon },\n  { label: 'Copy link', icon: LinkIcon },\n  { label: 'Download', icon: DownloadSimpleIcon },\n  { label: 'Hide', icon: EyeSlashIcon },\n]\n\nexport default function Tools() {\n  return (\n    <div className=\"flex min-h-24 items-start justify-center gap-1\">\n      {tools.map((t) => (\n        <Tooltip key={t.label} text={t.label}>\n          <Button variant=\"ghost\" icon aria-label={t.label}><t.icon size={16} /></Button>\n        </Tooltip>\n      ))}\n    </div>\n  )\n}\n",
+      "requires": [
+        "button",
+        "popover"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/ui/Tooltip.tsx",
+          "content": "'use client'\nimport { useEffect, useId, useRef, type FocusEvent, type PointerEvent, type ReactNode } from 'react'\nimport { PopoverPanel } from '@/react/components/ui/PopoverPanel'\nimport { usePopover, type Align, type Side } from '@/react/hooks/usePopover'\n\nlet lastClosed = 0\n\nexport interface TooltipProps {\n  /** The control's name. */\n  text: string\n  /** The side it shows on (it flips when there is no room). */\n  side?: Side\n  align?: Align\n  /** One focusable trigger. */\n  children?: ReactNode\n}\n\nconst WAIT = 300\n\nexport function Tooltip({ text, side = 'bottom', align = 'center', children }: TooltipProps) {\n  const pop = usePopover({ side, align, gap: 4, sticky: true })\n  const id = `tip-${useId()}`\n  const root = useRef<HTMLSpanElement | null>(null)\n  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)\n\n  useEffect(() => {\n    const trigger = root.current?.firstElementChild as HTMLElement | null\n    pop.anchor.current = trigger\n    trigger?.setAttribute('aria-describedby', id)\n  }, [id]) // eslint-disable-line react-hooks/exhaustive-deps\n  const was = useRef(false)\n  useEffect(() => {\n    if (was.current && !pop.open) lastClosed = Date.now()\n    was.current = pop.open\n  }, [pop.open])\n  useEffect(() => () => clearTimeout(timer.current), [])\n\n  function enter(event: PointerEvent) {\n    if (event.pointerType !== 'mouse' || pop.open) return\n    clearTimeout(timer.current)\n    if (Date.now() - lastClosed < WAIT) return void pop.show({ keyboard: true })\n    timer.current = setTimeout(() => void pop.show(), WAIT)\n  }\n  function leave() {\n    clearTimeout(timer.current)\n    if (pop.open) lastClosed = Date.now()\n    pop.hide()\n  }\n  function focus(event: FocusEvent) {\n    if ((event.target as HTMLElement).matches(':focus-visible')) void pop.show({ keyboard: true })\n  }\n  return (\n    <>\n      <span data-ds=\"tooltip\" ref={root} className=\"inline-flex\" onPointerEnter={enter} onPointerLeave={leave} onPointerDown={leave} onFocus={focus} onBlur={leave}>\n        {children}\n      </span>\n      <PopoverPanel data-ds=\"tooltip\" id={id} pop={pop} tip role=\"tooltip\">{text}</PopoverPanel>\n    </>\n  )\n}\n\nexport default Tooltip\n"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "popover"
+      ],
+      "api": {
+        "components": [
+          {
+            "name": "Tooltip",
+            "file": "react/components/ui/Tooltip.tsx",
+            "props": [
+              {
+                "name": "text",
+                "type": "string",
+                "required": true,
+                "description": "The control's name."
+              },
+              {
+                "name": "side",
+                "type": "Side",
+                "required": false,
+                "default": "'bottom'",
+                "description": "The side it shows on (it flips when there is no room)."
+              },
+              {
+                "name": "align",
+                "type": "Align",
+                "required": false,
+                "default": "'center'"
+              },
+              {
+                "name": "children",
+                "type": "ReactNode",
+                "required": false,
+                "description": "One focusable trigger."
+              }
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Tools",
+          "label": "Icon buttons in a row",
+          "center": true,
+          "half": false,
+          "path": "react/examples/tooltip/Tools.tsx",
+          "content": "import { BookmarkSimpleIcon, DownloadSimpleIcon, EyeSlashIcon, LinkIcon } from '@phosphor-icons/react/ssr'\nimport { Button } from '@/react/components/ui/Button'\nimport { Tooltip } from '@/react/components/ui/Tooltip'\nconst tools = [\n  { label: 'Share', icon: BookmarkSimpleIcon },\n  { label: 'Copy link', icon: LinkIcon },\n  { label: 'Download', icon: DownloadSimpleIcon },\n  { label: 'Hide', icon: EyeSlashIcon },\n]\n\nexport default function Tools() {\n  return (\n    <div className=\"flex min-h-24 items-start justify-center gap-1\">\n      {tools.map((t) => (\n        <Tooltip key={t.label} text={t.label}>\n          <Button variant=\"ghost\" icon aria-label={t.label}><t.icon size={16} /></Button>\n        </Tooltip>\n      ))}\n    </div>\n  )\n}\n",
+          "registryDependencies": [
+            "button",
+            "popover"
+          ],
+          "dependencies": [
+            "@phosphor-icons/react@^2.1.10"
+          ]
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/ui/tooltip.ts",
+          "content": "import { html, nothing, type PropertyValues } from 'lit'\nimport { DsElement, define } from '@/elements/lib/element'\nimport { boxOf, PopoverController, popoverStyles, type Align, type Side } from '@/elements/lib/popover'\nimport styles from 'virtual:tw'\n\nlet lastClosed = 0\nconst WAIT = 300\n\n/**\n * @summary A control's name, shown under it after a short wait.\n * @slot - One focusable trigger.\n */\nexport class Tooltip extends DsElement {\n\tstatic styles = [DsElement.styles, popoverStyles, styles]\n\tstatic properties = { text: {}, side: {}, align: {} }\n\n\t/** The control's name. */\n\ttext = ''\n\tside: Side = 'bottom'\n\talign: Align = 'center'\n\tprivate timer?: ReturnType<typeof setTimeout>\n\tprivate wasOpen = false\n\tprivate pop = new PopoverController(this, {\n\t\tgap: 4,\n\t\tsticky: true,\n\t\tanchor: () => boxOf(this.firstElementChild),\n\t\tpanel: () => this.renderRoot.querySelector<HTMLElement>('.ds-pop'),\n\t})\n\n\tprivate enter = (event: PointerEvent) => {\n\t\tif (event.pointerType !== 'mouse' || this.pop.open) return\n\t\tclearTimeout(this.timer)\n\t\tif (Date.now() - lastClosed < WAIT) return void this.pop.show({ keyboard: true })\n\t\tthis.timer = setTimeout(() => void this.pop.show(), WAIT)\n\t}\n\tprivate leave = () => {\n\t\tclearTimeout(this.timer)\n\t\tthis.pop.hide()\n\t}\n\tprivate onFocusIn = (event: FocusEvent) => {\n\t\tif ((event.composedPath()[0] as Element).matches(':focus-visible')) void this.pop.show({ keyboard: true })\n\t}\n\n\tdisconnectedCallback() {\n\t\tsuper.disconnectedCallback()\n\t\tclearTimeout(this.timer)\n\t}\n\tprotected willUpdate() {\n\t\tthis.pop.configure({ side: this.side, align: this.align })\n\t}\n\tprotected updated(changed: PropertyValues<this>) {\n\t\tsuper.updated(changed)\n\t\tif (this.wasOpen && !this.pop.open) lastClosed = Date.now()\n\t\tthis.wasOpen = this.pop.open\n\t\tthis.firstElementChild?.setAttribute('aria-description', this.text)\n\t}\n\n\trender() {\n\t\tconst panel = this.pop.rendered\n\t\t\t? html`<div data-ds=\"tooltip\" popover=\"manual\" class=\"ds-pop\" data-tip role=\"tooltip\" data-side=${this.pop.pos.side} ?data-instant=${this.pop.instant} ?data-placed=${this.pop.pos.placed} style=${this.pop.style()}>${this.text}</div>`\n\t\t\t: nothing\n\t\treturn html`<span data-ds=\"tooltip\" class=\"inline-flex\" @pointerenter=${this.enter} @pointerleave=${this.leave} @pointerdown=${this.leave} @focusin=${this.onFocusIn} @focusout=${this.leave}><slot></slot></span>${panel}`\n\t}\n}\n\ndefine('tooltip', Tooltip)\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/tooltip.js",
+        "elements/button.js"
+      ],
+      "tag": "init-tooltip",
+      "tags": [
+        "init-tooltip"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "elements": [
+          {
+            "tag": "init-tooltip",
+            "name": "Tooltip",
+            "module": "elements/tooltip.js",
+            "description": "A control's name, shown under it after a short wait.",
+            "attributes": [
+              {
+                "name": "text",
+                "field": "text",
+                "type": "string",
+                "default": "''",
+                "description": "The control's name."
+              },
+              {
+                "name": "side",
+                "field": "side",
+                "type": "Side",
+                "default": "'bottom'"
+              },
+              {
+                "name": "align",
+                "field": "align",
+                "type": "Align",
+                "default": "'center'"
+              }
+            ],
+            "properties": [
+              {
+                "name": "text",
+                "type": "string",
+                "default": "''",
+                "description": "The control's name.",
+                "attribute": "text"
+              },
+              {
+                "name": "side",
+                "type": "Side",
+                "default": "'bottom'",
+                "attribute": "side"
+              },
+              {
+                "name": "align",
+                "type": "Align",
+                "default": "'center'",
+                "attribute": "align"
+              }
+            ],
+            "events": [],
+            "slots": [
+              {
+                "name": "",
+                "description": "One focusable trigger."
+              }
+            ],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Tools",
+          "label": "Icon buttons in a row",
+          "center": true,
+          "half": false,
+          "path": "elements/examples/tooltip/Tools.html",
+          "content": "<div class=\"flex min-h-24 items-start justify-center gap-1\">\n  <init-tooltip text=\"Share\"><init-button variant=\"ghost\" icon aria-label=\"Share\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 256 256\"><path d=\"M184,32H72A16,16,0,0,0,56,48V224a8,8,0,0,0,12.24,6.78L128,193.43l59.77,37.35A8,8,0,0,0,200,224V48A16,16,0,0,0,184,32Zm0,177.57-51.77-32.35a8,8,0,0,0-8.48,0L72,209.57V48H184Z\"/></svg></init-button></init-tooltip>\n  <init-tooltip text=\"Copy link\"><init-button variant=\"ghost\" icon aria-label=\"Copy link\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 256 256\"><path d=\"M240,88.23a54.43,54.43,0,0,1-16,37L189.25,160a54.27,54.27,0,0,1-38.63,16h-.05A54.63,54.63,0,0,1,96,119.84a8,8,0,0,1,16,.45A38.62,38.62,0,0,0,150.58,160h0a38.39,38.39,0,0,0,27.31-11.31l34.75-34.75a38.63,38.63,0,0,0-54.63-54.63l-11,11A8,8,0,0,1,135.7,59l11-11A54.65,54.65,0,0,1,224,48,54.86,54.86,0,0,1,240,88.23ZM109,185.66l-11,11A38.41,38.41,0,0,1,70.6,208h0a38.63,38.63,0,0,1-27.29-65.94L78,107.31A38.63,38.63,0,0,1,144,135.71a8,8,0,0,0,16,.45A54.86,54.86,0,0,0,144,96a54.65,54.65,0,0,0-77.27,0L32,130.75A54.62,54.62,0,0,0,70.56,224h0a54.28,54.28,0,0,0,38.64-16l11-11A8,8,0,0,0,109,185.66Z\"/></svg></init-button></init-tooltip>\n  <init-tooltip text=\"Download\"><init-button variant=\"ghost\" icon aria-label=\"Download\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 256 256\"><path d=\"M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z\"/></svg></init-button></init-tooltip>\n  <init-tooltip text=\"Hide\"><init-button variant=\"ghost\" icon aria-label=\"Hide\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 256 256\"><path d=\"M53.92,34.62A8,8,0,1,0,42.08,45.38L61.32,66.55C25,88.84,9.38,123.2,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208a127.11,127.11,0,0,0,52.07-10.83l22,24.21a8,8,0,1,0,11.84-10.76Zm47.33,75.84,41.67,45.85a32,32,0,0,1-41.67-45.85ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.16,133.16,0,0,1,25,128c4.69-8.79,19.66-33.39,47.35-49.38l18,19.75a48,48,0,0,0,63.66,70l14.73,16.2A112,112,0,0,1,128,192Zm6-95.43a8,8,0,0,1,3-15.72,48.16,48.16,0,0,1,38.77,42.64,8,8,0,0,1-7.22,8.71,6.39,6.39,0,0,1-.75,0,8,8,0,0,1-8-7.26A32.09,32.09,0,0,0,134,96.57Zm113.28,34.69c-.42.94-10.55,23.37-33.36,43.8a8,8,0,1,1-10.67-11.92A132.77,132.77,0,0,0,231.05,128a133.15,133.15,0,0,0-23.12-30.77C185.67,75.19,158.78,64,128,64a118.37,118.37,0,0,0-19.36,1.57A8,8,0,1,1,106,49.79,134,134,0,0,1,128,48c34.88,0,66.57,13.26,91.66,38.35,18.83,18.83,27.3,37.62,27.65,38.41A8,8,0,0,1,247.31,131.26Z\"/></svg></init-button></init-tooltip>\n</div>\n"
+        }
+      ]
+    }
+  }
+}

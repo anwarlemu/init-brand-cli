@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "trust-panel",
+  "type": "registry:ui",
+  "title": "Trust panel",
+  "description": "A panel about security, with up to three seals.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://init-ds.vercel.app/r/react/button.json",
+    "https://init-ds.vercel.app/r/react/logo.json",
+    "https://init-ds.vercel.app/r/react/seal.json"
+  ],
+  "files": [
+    {
+      "path": "components/site/TrustPanel.tsx",
+      "type": "registry:ui",
+      "content": "import type { SiteAction } from '@/lib/site'\nimport { Button } from '@/components/ui/Button'\nimport { Seal, type SealProps } from '@/components/visuals/Seal'\nimport { cn } from '@/lib/cn'\n\nconst KINDS = ['swirl', 'net', 'rays'] as const\n\nexport interface TrustPanelProps {\n  title: string\n  text?: string\n  action?: SiteAction\n  /** Up to three seals. Their drawings are picked by place when left out. */\n  seals?: Omit<SealProps, 'className'>[]\n  className?: string\n}\n\nexport function TrustPanel({ title, text, action, seals = [], className }: TrustPanelProps) {\n  return (\n    <section data-ds=\"trust-panel\" className={cn('relative plate-panel flex w-full flex-col gap-10 p-8 text-fg md:p-10 lg:flex-row lg:items-center lg:justify-between lg:gap-16', className)}>\n      <div className=\"flex max-w-140 flex-col items-start\">\n        <h2 className=\"type-heading-3\">{title}</h2>\n        {text && <p className=\"mt-3 type-ui text-pretty text-fg-soft\">{text}</p>}\n        {action && <div className=\"mt-6\"><Button href={action.href} variant={action.variant ?? 'secondary'}>{action.label}</Button></div>}\n      </div>\n      {seals.length > 0 && <div className=\"flex flex-wrap gap-4 md:gap-6\">{seals.map((s, i) => <Seal key={s.title} kind={KINDS[i % 3]} {...s} />)}</div>}\n    </section>\n  )\n}\n\nexport default TrustPanel\n"
+    },
+    {
+      "path": "lib/cn.ts",
+      "type": "registry:lib",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ]
+}

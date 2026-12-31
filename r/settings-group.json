@@ -1,0 +1,267 @@
+{
+  "name": "settings-group",
+  "title": "Settings group",
+  "type": "registry:ui",
+  "group": "product",
+  "surface": "product",
+  "description": "Settings that belong together, in one card.",
+  "use_for": "A settings page: one group per subject.",
+  "never": [
+    "A group with one row that needs no title",
+    "Two controls for one setting"
+  ],
+  "source": "The Init app: the settings pages.",
+  "body": "",
+  "requires": [],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "react/components/product/SettingsGroup.tsx",
+      "content": "import type { ReactNode } from 'react'\nimport { cn } from '@/react/lib/cn'\n\nexport interface SettingsGroupProps {\n  title: string\n  /** A button beside the title. */\n  action?: ReactNode\n  /** SettingsRow items. */\n  children?: ReactNode\n  className?: string\n}\n\nexport function SettingsGroup({ title, action, children, className }: SettingsGroupProps) {\n  return (\n    <section data-ds=\"settings-group\" className={cn('flex w-full flex-col gap-2 text-fg', className)}>\n      <header className=\"flex min-h-control-sm items-center justify-between gap-4\"><h2 className=\"type-heading-4\">{title}</h2>{action}</header>\n      <div className=\"relative plate-container rim-edge-card [&>*+*]:border-t [&>*+*]:border-edge\">{children}</div>\n    </section>\n  )\n}\n\nexport default SettingsGroup\n"
+    },
+    {
+      "path": "react/components/product/SettingsRow.tsx",
+      "content": "import type { ReactNode } from 'react'\nimport { cn } from '@/react/lib/cn'\n\nexport interface SettingsRowProps {\n  label: string\n  /** What the setting does. */\n  text?: string\n  /** The control: a button, a switch, a select, a value. */\n  children?: ReactNode\n  className?: string\n}\n\nexport function SettingsRow({ label, text, children, className }: SettingsRowProps) {\n  return (\n    <div data-ds=\"settings-row\" className={cn('flex min-h-14 w-full items-center justify-between gap-6 px-4 py-3 text-fg max-sm:flex-wrap', className)}>\n      <div className=\"flex min-w-0 flex-col\"><span className=\"type-ui-strong\">{label}</span>{text && <span className=\"type-caption text-fg-muted\">{text}</span>}</div>\n      <div className=\"flex shrink-0 items-center gap-3 type-ui text-fg-soft\">{children}</div>\n    </div>\n  )\n}\n\nexport default SettingsRow\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Team",
+      "label": "A team's settings",
+      "center": true,
+      "half": false,
+      "path": "react/examples/settings-group/Team.tsx",
+      "content": "import { SettingsGroup } from '@/react/components/product/SettingsGroup'\nimport { SettingsRow } from '@/react/components/product/SettingsRow'\nimport { Button } from '@/react/components/ui/Button'\nimport { Switch } from '@/react/components/ui/Switch'\n\nexport default function Team() {\n  return (\n    <div className=\"w-160 max-w-full\">\n      <SettingsGroup title=\"Team\" action={<Button size=\"sm\" variant=\"secondary\">Add people</Button>}>\n        <SettingsRow label=\"Name\">IT Operations <Button size=\"sm\" variant=\"secondary\">Rename</Button></SettingsRow>\n        <SettingsRow label=\"Dry runs\" text=\"Try every change on a copy first\"><Switch label=\"Dry runs\" defaultChecked /></SettingsRow>\n      </SettingsGroup>\n    </div>\n  )\n}\n",
+      "requires": [
+        "button",
+        "switch"
+      ],
+      "packages": []
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/product/SettingsGroup.tsx",
+          "content": "import type { ReactNode } from 'react'\nimport { cn } from '@/react/lib/cn'\n\nexport interface SettingsGroupProps {\n  title: string\n  /** A button beside the title. */\n  action?: ReactNode\n  /** SettingsRow items. */\n  children?: ReactNode\n  className?: string\n}\n\nexport function SettingsGroup({ title, action, children, className }: SettingsGroupProps) {\n  return (\n    <section data-ds=\"settings-group\" className={cn('flex w-full flex-col gap-2 text-fg', className)}>\n      <header className=\"flex min-h-control-sm items-center justify-between gap-4\"><h2 className=\"type-heading-4\">{title}</h2>{action}</header>\n      <div className=\"relative plate-container rim-edge-card [&>*+*]:border-t [&>*+*]:border-edge\">{children}</div>\n    </section>\n  )\n}\n\nexport default SettingsGroup\n"
+        },
+        {
+          "path": "react/components/product/SettingsRow.tsx",
+          "content": "import type { ReactNode } from 'react'\nimport { cn } from '@/react/lib/cn'\n\nexport interface SettingsRowProps {\n  label: string\n  /** What the setting does. */\n  text?: string\n  /** The control: a button, a switch, a select, a value. */\n  children?: ReactNode\n  className?: string\n}\n\nexport function SettingsRow({ label, text, children, className }: SettingsRowProps) {\n  return (\n    <div data-ds=\"settings-row\" className={cn('flex min-h-14 w-full items-center justify-between gap-6 px-4 py-3 text-fg max-sm:flex-wrap', className)}>\n      <div className=\"flex min-w-0 flex-col\"><span className=\"type-ui-strong\">{label}</span>{text && <span className=\"type-caption text-fg-muted\">{text}</span>}</div>\n      <div className=\"flex shrink-0 items-center gap-3 type-ui text-fg-soft\">{children}</div>\n    </div>\n  )\n}\n\nexport default SettingsRow\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "components": [
+          {
+            "name": "SettingsGroup",
+            "file": "react/components/product/SettingsGroup.tsx",
+            "props": [
+              {
+                "name": "title",
+                "type": "string",
+                "required": true
+              },
+              {
+                "name": "action",
+                "type": "ReactNode",
+                "required": false,
+                "description": "A button beside the title."
+              },
+              {
+                "name": "children",
+                "type": "ReactNode",
+                "required": false,
+                "description": "SettingsRow items."
+              },
+              {
+                "name": "className",
+                "type": "string",
+                "required": false
+              }
+            ]
+          },
+          {
+            "name": "SettingsRow",
+            "file": "react/components/product/SettingsRow.tsx",
+            "props": [
+              {
+                "name": "label",
+                "type": "string",
+                "required": true
+              },
+              {
+                "name": "text",
+                "type": "string",
+                "required": false,
+                "description": "What the setting does."
+              },
+              {
+                "name": "children",
+                "type": "ReactNode",
+                "required": false,
+                "description": "The control: a button, a switch, a select, a value."
+              },
+              {
+                "name": "className",
+                "type": "string",
+                "required": false
+              }
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Team",
+          "label": "A team's settings",
+          "center": true,
+          "half": false,
+          "path": "react/examples/settings-group/Team.tsx",
+          "content": "import { SettingsGroup } from '@/react/components/product/SettingsGroup'\nimport { SettingsRow } from '@/react/components/product/SettingsRow'\nimport { Button } from '@/react/components/ui/Button'\nimport { Switch } from '@/react/components/ui/Switch'\n\nexport default function Team() {\n  return (\n    <div className=\"w-160 max-w-full\">\n      <SettingsGroup title=\"Team\" action={<Button size=\"sm\" variant=\"secondary\">Add people</Button>}>\n        <SettingsRow label=\"Name\">IT Operations <Button size=\"sm\" variant=\"secondary\">Rename</Button></SettingsRow>\n        <SettingsRow label=\"Dry runs\" text=\"Try every change on a copy first\"><Switch label=\"Dry runs\" defaultChecked /></SettingsRow>\n      </SettingsGroup>\n    </div>\n  )\n}\n",
+          "registryDependencies": [
+            "button",
+            "switch"
+          ],
+          "dependencies": []
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/product/settings-group.ts",
+          "content": "import { html } from 'lit'\nimport { DsElement, define, HostLayoutController } from '@/elements/lib/element'\nimport styles from 'virtual:tw'\n\n/**\n * @summary Settings that belong together, in one card.\n * @slot - <init-settings-row> items.\n * @slot action - A button beside the title.\n */\nexport class SettingsGroup extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tprotected readonly layout = new HostLayoutController(this, () => this.renderRoot.querySelector<HTMLElement>('[data-ds=\"settings-group\"]'))\n\tstatic properties = { heading: {} }\n\t/** The group's name (React's `title`). */\n\theading = ''\n\n\trender() {\n\t\treturn html`<section data-ds=\"settings-group\" class=\"flex w-full flex-col gap-2 text-fg\">\n\t\t\t<header class=\"flex min-h-control-sm items-center justify-between gap-4\"><h2 class=\"type-heading-4\">${this.heading}</h2><slot name=\"action\"></slot></header>\n\t\t\t<div class=\"relative plate-container rim-edge-card\"><slot></slot></div>\n\t\t</section>`\n\t}\n}\n\ndefine('settings-group', SettingsGroup)\n"
+        },
+        {
+          "path": "elements/components/product/settings-group.css",
+          "content": "::slotted(:not(:nth-child(1 of :not([slot])))) { --settings-line: var(--ds-border-hairline); }\n"
+        },
+        {
+          "path": "elements/components/product/settings-row.ts",
+          "content": "import { html, nothing } from 'lit'\nimport { DsElement, define, HostLayoutController } from '@/elements/lib/element'\nimport styles from 'virtual:tw'\n\n/**\n * @summary One setting: its name, what it does and its control.\n * @slot - The control: a button, a switch, a select, a value.\n */\nexport class SettingsRow extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tstatic properties = { label: {}, text: {} }\n\tlabel = ''\n\t/** What the setting does. */\n\ttext?: string\n\n\trender() {\n\t\treturn html`<div data-ds=\"settings-row\" class=\"row flex min-h-14 w-full items-center justify-between gap-6 px-4 py-3 text-fg max-sm:flex-wrap\">\n\t\t\t<div class=\"flex min-w-0 flex-col\"><span class=\"type-ui-strong\">${this.label}</span>${this.text ? html`<span class=\"type-caption text-fg-muted\">${this.text}</span>` : nothing}</div>\n\t\t\t<div class=\"flex shrink-0 items-center gap-3 type-ui text-fg-soft\"><slot></slot></div>\n\t\t</div>`\n\t}\n}\n\ndefine('settings-row', SettingsRow)\n"
+        },
+        {
+          "path": "elements/components/product/settings-row.css",
+          "content": ".row { border-top: var(--settings-line, 0) solid var(--ds-color-edge); }\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/settings-group.js",
+        "elements/settings-row.js",
+        "elements/button.js",
+        "elements/switch.js"
+      ],
+      "tag": "init-settings-group",
+      "tags": [
+        "init-settings-group",
+        "init-settings-row"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "elements": [
+          {
+            "tag": "init-settings-group",
+            "name": "SettingsGroup",
+            "module": "elements/settings-group.js",
+            "description": "Settings that belong together, in one card.",
+            "attributes": [
+              {
+                "name": "heading",
+                "field": "heading",
+                "type": "string",
+                "default": "''",
+                "description": "The group's name (React's `title`)."
+              }
+            ],
+            "properties": [
+              {
+                "name": "heading",
+                "type": "string",
+                "default": "''",
+                "description": "The group's name (React's `title`).",
+                "attribute": "heading"
+              }
+            ],
+            "events": [],
+            "slots": [
+              {
+                "name": "",
+                "description": "<init-settings-row> items."
+              },
+              {
+                "name": "action",
+                "description": "A button beside the title."
+              }
+            ],
+            "methods": []
+          },
+          {
+            "tag": "init-settings-row",
+            "name": "SettingsRow",
+            "module": "elements/settings-row.js",
+            "description": "One setting: its name, what it does and its control.",
+            "attributes": [
+              {
+                "name": "label",
+                "field": "label",
+                "type": "string",
+                "default": "''"
+              },
+              {
+                "name": "text",
+                "field": "text",
+                "type": "string | undefined",
+                "description": "What the setting does."
+              }
+            ],
+            "properties": [
+              {
+                "name": "label",
+                "type": "string",
+                "default": "''",
+                "attribute": "label"
+              },
+              {
+                "name": "text",
+                "type": "string | undefined",
+                "description": "What the setting does.",
+                "attribute": "text"
+              }
+            ],
+            "events": [],
+            "slots": [
+              {
+                "name": "",
+                "description": "The control: a button, a switch, a select, a value."
+              }
+            ],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Team",
+          "label": "A team's settings",
+          "center": true,
+          "half": false,
+          "path": "elements/examples/settings-group/Team.html",
+          "content": "<div class=\"w-160 max-w-full\">\n  <init-settings-group heading=\"Team\"><init-button slot=\"action\" size=\"sm\" variant=\"secondary\">Add people</init-button>\n    <init-settings-row label=\"Name\">IT Operations <init-button size=\"sm\" variant=\"secondary\">Rename</init-button></init-settings-row>\n    <init-settings-row label=\"Dry runs\" text=\"Try every change on a copy first\"><init-switch label=\"Dry runs\" checked></init-switch></init-settings-row>\n  </init-settings-group>\n</div>\n"
+        }
+      ]
+    }
+  }
+}

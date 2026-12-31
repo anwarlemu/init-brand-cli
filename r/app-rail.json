@@ -1,0 +1,212 @@
+{
+  "name": "app-rail",
+  "title": "App rail",
+  "type": "registry:ui",
+  "group": "product",
+  "surface": "product",
+  "description": "The narrow bar of pages down the left of the app.",
+  "use_for": "The app's main pages, up to eight.",
+  "never": [
+    "A page that belongs under another: use Sidebar",
+    "Without labels under the icons"
+  ],
+  "source": "The Init app: the 72px bar on the wash (a line under the lettering, 40px tiles, glass under the open page, a count on the corner).",
+  "body": "",
+  "requires": [
+    "logo"
+  ],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "react/components/product/AppRail.tsx",
+      "content": "import type { ComponentType, ReactNode } from 'react'\nimport { Logo } from '@/react/components/visuals/Logo'\nimport { cn } from '@/react/lib/cn'\n\nexport interface AppRailItem {\n  id: string\n  label: string\n  href: string\n  /** A Phosphor icon. */\n  icon: ComponentType<{ size?: number, 'aria-hidden'?: boolean | 'true' }>\n  /** A count on the icon's corner. */\n  badge?: number\n}\n\nexport interface AppRailProps {\n  items: AppRailItem[]\n  /** The id of the page that is open. */\n  current?: string\n  homeHref?: string\n  /** At the bottom: search, the person. */\n  children?: ReactNode\n  className?: string\n}\n\nexport function AppRail({ items, current, homeHref = '/', children, className }: AppRailProps) {\n  return (\n    <nav data-ds=\"app-rail\" aria-label=\"Main\" className={cn('flex h-full w-rail shrink-0 flex-col items-center gap-2 pt-1 pb-1 pl-2', className)}>\n      <a href={homeHref} aria-label=\"Init, home\" className=\"flex h-6 shrink-0 items-center\"><Logo height={20} /></a>\n      <span className=\"h-px w-6 shrink-0 bg-edge\" aria-hidden=\"true\" />\n      <ul role=\"list\" className=\"flex min-h-0 w-full flex-1 flex-col items-center gap-1.5 overflow-x-hidden overflow-y-auto pt-0.5 fade-y\" style={{ scrollbarWidth: 'none' }}>\n        {items.map(({ icon: Icon, ...i }) => {\n          const on = i.id === current\n          return (\n            <li key={i.id}>\n              <a href={i.href} aria-current={on ? 'page' : undefined} className=\"group flex w-16 flex-col items-center gap-0.5 rounded-frame -outline-offset-2\">\n                <span className={cn('relative flex size-10 items-center justify-center rounded-frame transition-[background-color,color] duration-160 ease-out', on ? 'bg-tile text-action-primary-fg shadow-ds-tile frost-tile' : 'text-fg-soft group-hover:bg-action-ghost-hover group-hover:text-fg')}>\n                  <Icon size={20} aria-hidden=\"true\" />\n                  {!!i.badge && <span className=\"absolute top-0.5 right-0 flex h-4 min-w-4 items-center justify-center rounded-pill border border-kbd-edge bg-surface-solid px-1 text-small font-medium text-fg tabular-nums\">{i.badge}</span>}\n                </span>\n                <span className={cn('type-small font-medium', on ? 'text-fg' : 'text-fg-muted group-hover:text-fg')}>{i.label}</span>\n              </a>\n            </li>\n          )\n        })}\n      </ul>\n      {children}\n    </nav>\n  )\n}\n\nexport default AppRail\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Rail",
+      "label": "The rail",
+      "center": true,
+      "half": false,
+      "path": "react/examples/app-rail/Rail.tsx",
+      "content": "import { AppRail } from '@/react/components/product/AppRail'\nimport { ChatsIcon, GearSixIcon, TicketIcon, TrayIcon } from '@phosphor-icons/react/ssr'\n\nexport default function Rail() {\n  return (\n    <div className=\"h-120\">\n      <AppRail current=\"tickets\" items={[\n        { id: 'chat', label: 'Chat', href: '#', icon: ChatsIcon },\n        { id: 'inbox', label: 'Inbox', href: '#', icon: TrayIcon, badge: 12 },\n        { id: 'tickets', label: 'Tickets', href: '#', icon: TicketIcon, badge: 2 },\n        { id: 'settings', label: 'Settings', href: '#', icon: GearSixIcon },\n      ]} />\n    </div>\n  )\n}\n",
+      "requires": [
+        "logo"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/product/AppRail.tsx",
+          "content": "import type { ComponentType, ReactNode } from 'react'\nimport { Logo } from '@/react/components/visuals/Logo'\nimport { cn } from '@/react/lib/cn'\n\nexport interface AppRailItem {\n  id: string\n  label: string\n  href: string\n  /** A Phosphor icon. */\n  icon: ComponentType<{ size?: number, 'aria-hidden'?: boolean | 'true' }>\n  /** A count on the icon's corner. */\n  badge?: number\n}\n\nexport interface AppRailProps {\n  items: AppRailItem[]\n  /** The id of the page that is open. */\n  current?: string\n  homeHref?: string\n  /** At the bottom: search, the person. */\n  children?: ReactNode\n  className?: string\n}\n\nexport function AppRail({ items, current, homeHref = '/', children, className }: AppRailProps) {\n  return (\n    <nav data-ds=\"app-rail\" aria-label=\"Main\" className={cn('flex h-full w-rail shrink-0 flex-col items-center gap-2 pt-1 pb-1 pl-2', className)}>\n      <a href={homeHref} aria-label=\"Init, home\" className=\"flex h-6 shrink-0 items-center\"><Logo height={20} /></a>\n      <span className=\"h-px w-6 shrink-0 bg-edge\" aria-hidden=\"true\" />\n      <ul role=\"list\" className=\"flex min-h-0 w-full flex-1 flex-col items-center gap-1.5 overflow-x-hidden overflow-y-auto pt-0.5 fade-y\" style={{ scrollbarWidth: 'none' }}>\n        {items.map(({ icon: Icon, ...i }) => {\n          const on = i.id === current\n          return (\n            <li key={i.id}>\n              <a href={i.href} aria-current={on ? 'page' : undefined} className=\"group flex w-16 flex-col items-center gap-0.5 rounded-frame -outline-offset-2\">\n                <span className={cn('relative flex size-10 items-center justify-center rounded-frame transition-[background-color,color] duration-160 ease-out', on ? 'bg-tile text-action-primary-fg shadow-ds-tile frost-tile' : 'text-fg-soft group-hover:bg-action-ghost-hover group-hover:text-fg')}>\n                  <Icon size={20} aria-hidden=\"true\" />\n                  {!!i.badge && <span className=\"absolute top-0.5 right-0 flex h-4 min-w-4 items-center justify-center rounded-pill border border-kbd-edge bg-surface-solid px-1 text-small font-medium text-fg tabular-nums\">{i.badge}</span>}\n                </span>\n                <span className={cn('type-small font-medium', on ? 'text-fg' : 'text-fg-muted group-hover:text-fg')}>{i.label}</span>\n              </a>\n            </li>\n          )\n        })}\n      </ul>\n      {children}\n    </nav>\n  )\n}\n\nexport default AppRail\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "logo"
+      ],
+      "api": {
+        "components": [
+          {
+            "name": "AppRail",
+            "file": "react/components/product/AppRail.tsx",
+            "props": [
+              {
+                "name": "items",
+                "type": "AppRailItem[]",
+                "required": true
+              },
+              {
+                "name": "current",
+                "type": "string",
+                "required": false,
+                "description": "The id of the page that is open."
+              },
+              {
+                "name": "homeHref",
+                "type": "string",
+                "required": false,
+                "default": "'/'"
+              },
+              {
+                "name": "children",
+                "type": "ReactNode",
+                "required": false,
+                "description": "At the bottom: search, the person."
+              },
+              {
+                "name": "className",
+                "type": "string",
+                "required": false
+              }
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Rail",
+          "label": "The rail",
+          "center": true,
+          "half": false,
+          "path": "react/examples/app-rail/Rail.tsx",
+          "content": "import { AppRail } from '@/react/components/product/AppRail'\nimport { ChatsIcon, GearSixIcon, TicketIcon, TrayIcon } from '@phosphor-icons/react/ssr'\n\nexport default function Rail() {\n  return (\n    <div className=\"h-120\">\n      <AppRail current=\"tickets\" items={[\n        { id: 'chat', label: 'Chat', href: '#', icon: ChatsIcon },\n        { id: 'inbox', label: 'Inbox', href: '#', icon: TrayIcon, badge: 12 },\n        { id: 'tickets', label: 'Tickets', href: '#', icon: TicketIcon, badge: 2 },\n        { id: 'settings', label: 'Settings', href: '#', icon: GearSixIcon },\n      ]} />\n    </div>\n  )\n}\n",
+          "registryDependencies": [
+            "logo"
+          ],
+          "dependencies": [
+            "@phosphor-icons/react@^2.1.10"
+          ]
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/product/app-rail.ts",
+          "content": "import { html, nothing } from 'lit'\nimport { ifDefined } from 'lit/directives/if-defined.js'\nimport { DsElement, define, HostLayoutController } from '@/elements/lib/element'\nimport '@/elements/components/visuals/logo'\nimport styles from 'virtual:tw'\n\nexport interface AppRailItem { id: string; label: string; href: string; badge?: number }\n\n/**\n * @summary The narrow bar of pages down the left of the app.\n * @slot - At the bottom: search, the person.\n * @slot icon-<id> - The 20px Phosphor icon of the page with that id.\n */\nexport class AppRail extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tprotected readonly layout = new HostLayoutController(this, () => this.renderRoot.querySelector<HTMLElement>('[data-ds=\"app-rail\"]'))\n\tstatic properties = { items: { type: Array }, current: {}, homeHref: { attribute: 'home-href' } }\n\t/** [{ id, label, href, badge }]. */\n\titems: AppRailItem[] = []\n\t/** The id of the page that is open. */\n\tcurrent?: string\n\thomeHref = '/'\n\n\trender() {\n\t\treturn html`<nav data-ds=\"app-rail\" aria-label=\"Main\" class=\"flex h-full w-rail shrink-0 flex-col items-center gap-2 pt-1 pb-1 pl-2\">\n\t\t\t<a href=${this.homeHref} aria-label=\"Init, home\" class=\"flex h-6 shrink-0 items-center\"><init-logo height=\"20\"></init-logo></a>\n\t\t\t<span class=\"h-px w-6 shrink-0 bg-edge\" aria-hidden=\"true\"></span>\n\t\t\t<ul role=\"list\" class=\"flex min-h-0 w-full flex-1 flex-col items-center gap-1.5 overflow-x-hidden overflow-y-auto pt-0.5 fade-y\" style=\"scrollbar-width: none\">\n\t\t\t\t${(this.items ?? []).map((i) => {\n\t\t\t\t\tconst on = i.id === this.current\n\t\t\t\t\treturn html`<li><a href=${i.href} aria-current=${ifDefined(on ? 'page' : undefined)} class=\"group flex w-16 flex-col items-center gap-0.5 rounded-frame -outline-offset-2\">\n\t\t\t\t\t\t<span class=${`relative flex size-10 items-center justify-center rounded-frame transition-[background-color,color] duration-160 ease-out ${on ? 'bg-tile text-action-primary-fg shadow-ds-tile frost-tile' : 'text-fg-soft group-hover:bg-action-ghost-hover group-hover:text-fg'}`}><slot name=${`icon-${i.id}`}></slot>${i.badge ? html`<span class=\"absolute top-0.5 right-0 flex h-4 min-w-4 items-center justify-center rounded-pill border border-kbd-edge bg-surface-solid px-1 text-small font-medium text-fg tabular-nums\">${i.badge}</span>` : nothing}</span>\n\t\t\t\t\t\t<span class=${`type-small font-medium ${on ? 'text-fg' : 'text-fg-muted group-hover:text-fg'}`}>${i.label}</span>\n\t\t\t\t\t</a></li>`\n\t\t\t\t})}\n\t\t\t</ul>\n\t\t\t<slot></slot>\n\t\t</nav>`\n\t}\n}\n\ndefine('app-rail', AppRail)\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/app-rail.js",
+        "elements/logo.js"
+      ],
+      "tag": "init-app-rail",
+      "tags": [
+        "init-app-rail"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "logo"
+      ],
+      "api": {
+        "elements": [
+          {
+            "tag": "init-app-rail",
+            "name": "AppRail",
+            "module": "elements/app-rail.js",
+            "description": "The narrow bar of pages down the left of the app.",
+            "attributes": [
+              {
+                "name": "items",
+                "field": "items",
+                "type": "AppRailItem[]",
+                "default": "[]",
+                "description": "[{ id, label, href, badge }]."
+              },
+              {
+                "name": "current",
+                "field": "current",
+                "type": "string | undefined",
+                "description": "The id of the page that is open."
+              },
+              {
+                "name": "home-href",
+                "field": "homeHref",
+                "type": "string",
+                "default": "'/'"
+              }
+            ],
+            "properties": [
+              {
+                "name": "items",
+                "type": "AppRailItem[]",
+                "default": "[]",
+                "description": "[{ id, label, href, badge }].",
+                "attribute": "items"
+              },
+              {
+                "name": "current",
+                "type": "string | undefined",
+                "description": "The id of the page that is open.",
+                "attribute": "current"
+              },
+              {
+                "name": "homeHref",
+                "type": "string",
+                "default": "'/'",
+                "attribute": "home-href"
+              }
+            ],
+            "events": [],
+            "slots": [
+              {
+                "name": "",
+                "description": "At the bottom: search, the person."
+              },
+              {
+                "name": "icon-<id>",
+                "description": "The 20px Phosphor icon of the page with that id."
+              }
+            ],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Rail",
+          "label": "The rail",
+          "center": true,
+          "half": false,
+          "path": "elements/examples/app-rail/Rail.html",
+          "content": "<div class=\"h-120\">\n  <init-app-rail current=\"tickets\" items='[{\"id\": \"chat\", \"label\": \"Chat\", \"href\": \"#\"}, {\"id\": \"inbox\", \"label\": \"Inbox\", \"href\": \"#\", \"badge\": 12}, {\"id\": \"tickets\", \"label\": \"Tickets\", \"href\": \"#\", \"badge\": 2}, {\"id\": \"settings\", \"label\": \"Settings\", \"href\": \"#\"}]'>\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" fill=\"currentColor\" viewBox=\"0 0 256 256\" slot=\"icon-chat\" aria-hidden=\"true\"><path d=\"M216,80H184V48a16,16,0,0,0-16-16H40A16,16,0,0,0,24,48V176a8,8,0,0,0,13,6.22L72,154V184a16,16,0,0,0,16,16h93.59L219,230.22a8,8,0,0,0,5,1.78,8,8,0,0,0,8-8V96A16,16,0,0,0,216,80ZM66.55,137.78,40,159.25V48H168v88H71.58A8,8,0,0,0,66.55,137.78ZM216,207.25l-26.55-21.47a8,8,0,0,0-5-1.78H88V152h80a16,16,0,0,0,16-16V96h32Z\"/></svg>\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" fill=\"currentColor\" viewBox=\"0 0 256 256\" slot=\"icon-inbox\" aria-hidden=\"true\"><path d=\"M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32Zm0,16V152h-28.7A15.86,15.86,0,0,0,168,156.69L148.69,176H107.31L88,156.69A15.86,15.86,0,0,0,76.69,152H48V48Zm0,160H48V168H76.69L96,187.31A15.86,15.86,0,0,0,107.31,192h41.38A15.86,15.86,0,0,0,160,187.31L179.31,168H208v40Z\"/></svg>\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" fill=\"currentColor\" viewBox=\"0 0 256 256\" slot=\"icon-tickets\" aria-hidden=\"true\"><path d=\"M232,104a8,8,0,0,0,8-8V64a16,16,0,0,0-16-16H32A16,16,0,0,0,16,64V96a8,8,0,0,0,8,8,24,24,0,0,1,0,48,8,8,0,0,0-8,8v32a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V160a8,8,0,0,0-8-8,24,24,0,0,1,0-48ZM32,167.2a40,40,0,0,0,0-78.4V64H88V192H32Zm192,0V192H104V64H224V88.8a40,40,0,0,0,0,78.4Z\"/></svg>\n    <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" fill=\"currentColor\" viewBox=\"0 0 256 256\" slot=\"icon-settings\" aria-hidden=\"true\"><path d=\"M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Zm109.94-52.79a8,8,0,0,0-3.89-5.4l-29.83-17-.12-33.62a8,8,0,0,0-2.83-6.08,111.91,111.91,0,0,0-36.72-20.67,8,8,0,0,0-6.46.59L128,41.85,97.88,25a8,8,0,0,0-6.47-.6A112.1,112.1,0,0,0,54.73,45.15a8,8,0,0,0-2.83,6.07l-.15,33.65-29.83,17a8,8,0,0,0-3.89,5.4,106.47,106.47,0,0,0,0,41.56,8,8,0,0,0,3.89,5.4l29.83,17,.12,33.62a8,8,0,0,0,2.83,6.08,111.91,111.91,0,0,0,36.72,20.67,8,8,0,0,0,6.46-.59L128,214.15,158.12,231a7.91,7.91,0,0,0,3.9,1,8.09,8.09,0,0,0,2.57-.42,112.1,112.1,0,0,0,36.68-20.73,8,8,0,0,0,2.83-6.07l.15-33.65,29.83-17a8,8,0,0,0,3.89-5.4A106.47,106.47,0,0,0,237.94,107.21Zm-15,34.91-28.57,16.25a8,8,0,0,0-3,3c-.58,1-1.19,2.06-1.81,3.06a7.94,7.94,0,0,0-1.22,4.21l-.15,32.25a95.89,95.89,0,0,1-25.37,14.3L134,199.13a8,8,0,0,0-3.91-1h-.19c-1.21,0-2.43,0-3.64,0a8.08,8.08,0,0,0-4.1,1l-28.84,16.1A96,96,0,0,1,67.88,201l-.11-32.2a8,8,0,0,0-1.22-4.22c-.62-1-1.23-2-1.8-3.06a8.09,8.09,0,0,0-3-3.06l-28.6-16.29a90.49,90.49,0,0,1,0-28.26L61.67,97.63a8,8,0,0,0,3-3c.58-1,1.19-2.06,1.81-3.06a7.94,7.94,0,0,0,1.22-4.21l.15-32.25a95.89,95.89,0,0,1,25.37-14.3L122,56.87a8,8,0,0,0,4.1,1c1.21,0,2.43,0,3.64,0a8.08,8.08,0,0,0,4.1-1l28.84-16.1A96,96,0,0,1,188.12,55l.11,32.2a8,8,0,0,0,1.22,4.22c.62,1,1.23,2,1.8,3.06a8.09,8.09,0,0,0,3,3.06l28.6,16.29A90.49,90.49,0,0,1,222.9,142.12Z\"/></svg>\n  </init-app-rail>\n</div>\n"
+        }
+      ]
+    }
+  }
+}

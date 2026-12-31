@@ -1,0 +1,613 @@
+{
+  "name": "dropdown-menu",
+  "title": "Dropdown menu",
+  "type": "registry:ui",
+  "group": "ui",
+  "surface": "both",
+  "description": "A button that opens a list of actions or options.",
+  "use_for": "A runbook's actions, a sort order, account actions: a handful of choices that don't need to stay on screen. Radio rows for one choice from a few.",
+  "never": [
+    "Writing your own outside-click or arrow handling",
+    "A shadow or a glow of its own: the thin line and the ground set it apart",
+    "A color for a row or its marker",
+    "Two or three views of one thing (use tabs)"
+  ],
+  "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+  "body": "`MenuItem`, `MenuLabel` and `MenuSeparator` are the rows of every menu here (the context menu uses them too); they are\nalso exported under shadcn's names (`DropdownMenuItem`, `DropdownMenuLabel`, `DropdownMenuSeparator`).",
+  "requires": [],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "react/components/ui/DropdownMenu.tsx",
+      "content": "'use client'\nimport { createContext, useEffect, useId, useImperativeHandle, useRef, type ReactNode, type Ref } from 'react'\nimport { useMenu } from '@/react/hooks/useMenu'\nimport { cn } from '@/react/lib/cn'\n\nexport const MenuClose = createContext<() => void>(() => {})\n\nexport interface DropdownMenuHandle { open: boolean, show: (focus?: 'first' | 'last' | 'none') => void, close: (refocus?: boolean) => void }\nexport interface DropdownMenuProps {\n  /** The menu's name for assistive tech. */\n  label: string\n  /** Opens upward. */\n  up?: boolean\n  /** The panel's edge: start, or end to line up with the trigger's end. */\n  align?: 'start' | 'end'\n  /** The panel's width. */\n  width?: string\n  /** Moves the panel in from its edge. */\n  offset?: string\n  /** Classes for the trigger button, in place of the small secondary button. */\n  triggerClass?: string\n  /** The trigger's name, when its content has none (an icon). */\n  triggerLabel?: string\n  /** The trigger's content, or a function of whether it is open. */\n  trigger?: ReactNode | ((open: boolean) => ReactNode)\n  /** Opens with the page. */\n  defaultOpen?: boolean\n  onOpenChange?: (open: boolean) => void\n  className?: string\n  children?: ReactNode\n  ref?: Ref<DropdownMenuHandle>\n}\n\nexport const MENU_TRIGGER = 'inline-flex h-control-sm cursor-pointer items-center gap-1.5 notch-control border rim-action-secondary-edge bg-action-secondary px-3 type-ui-strong text-action-secondary-fg shadow-ds-control transition-[background-color] duration-160 ease-standard hover:bg-action-secondary-hover aria-expanded:bg-action-secondary-hover max-md:h-control-touch'\n\nexport function DropdownMenu({ label, up, align = 'start', width = '240px', offset = '0px', triggerClass, triggerLabel, trigger: triggerContent, defaultOpen, onOpenChange, className, children, ref }: DropdownMenuProps) {\n  const { open, root, trigger, show, close, toggle, onTriggerKey, onMenuKey } = useMenu(defaultOpen)\n  const report = useRef(onOpenChange)\n  report.current = onOpenChange\n  const was = useRef(open)\n  useEffect(() => {\n    if (was.current === open) return\n    was.current = open\n    report.current?.(open)\n  }, [open])\n  useImperativeHandle(ref, () => ({ open, show, close }), [open, show, close])\n  const id = `menu-${useId()}`\n  return (\n    <MenuClose.Provider value={() => close(true)}>\n      <style href=\"ds-dropdown-menu\" precedence=\"ds\">{css}</style>\n      <div data-ds=\"dropdown-menu\" ref={root} className={cn('relative inline-block', className)}>\n        <button\n          ref={trigger}\n          type=\"button\"\n          className={triggerClass ?? MENU_TRIGGER}\n          aria-haspopup=\"menu\"\n          aria-expanded={open}\n          aria-controls={id}\n          aria-label={triggerLabel}\n          onClick={toggle}\n          onKeyDown={onTriggerKey}\n        >\n          {typeof triggerContent === 'function' ? triggerContent(open) : triggerContent}\n        </button>\n        {open && (\n          <div\n            id={id}\n            className=\"ds-menu\"\n            data-up={up || undefined}\n            data-align={align}\n            style={{ width, [align === 'end' ? 'right' : 'left']: offset, [up ? 'bottom' : 'top']: 'calc(100% + 4px)' }}\n            role=\"menu\"\n            aria-label={label}\n            onKeyDown={onMenuKey}\n          >\n            {children}\n          </div>\n        )}\n      </div>\n    </MenuClose.Provider>\n  )\n}\n\nexport default DropdownMenu\n\nconst css = `\n.ds-menu { position: absolute; z-index: 40; display: flex; max-width: calc(100vw - 16px); flex-direction: column; padding: var(--ds-space-xs); border: 0; border-radius: var(--ds-radius-float); box-shadow: var(--ds-shadow-float); backdrop-filter: var(--ds-frost-raised); background: var(--ds-color-surface-overlay); color: var(--ds-color-fg); transform-origin: top left; animation: ds-menu-in var(--ds-duration-enter) var(--ds-easing-out) both; scroll-margin: 8px; }\n.ds-menu[data-align=\"end\"] { transform-origin: top right; }\n.ds-menu[data-up] { transform-origin: bottom left; animation-name: ds-menu-up; }\n.ds-menu[data-up][data-align=\"end\"] { transform-origin: bottom right; }\n.ds-menu:has(:focus-visible) { animation: none; }\n.ds-menu > * { flex-shrink: 0; }\n@keyframes ds-menu-in { from { opacity: 0; transform: translateY(-4px) scale(0.98); } }\n@keyframes ds-menu-up { from { opacity: 0; transform: translateY(4px) scale(0.98); } }\n@media (prefers-reduced-motion: reduce) { .ds-menu, .ds-menu[data-up] { animation-name: ds-menu-fade; } }\n@keyframes ds-menu-fade { from { opacity: 0; } }\n`\n"
+    },
+    {
+      "path": "react/components/ui/MenuItem.tsx",
+      "content": "'use client'\nimport { useContext, type ReactNode } from 'react'\nimport { MenuClose } from '@/react/components/ui/DropdownMenu'\n\nexport interface MenuItemProps {\n  /** Renders a link. */\n  href?: string\n  /** The current choice, in Medium. */\n  current?: boolean\n  /** The red for leaving or deleting. */\n  danger?: boolean\n  disabled?: boolean\n  /** Choosing it leaves the menu open. */\n  keepOpen?: boolean\n  onSelect?: () => void\n  role?: 'menuitem' | 'menuitemradio' | 'menuitemcheckbox'\n  'aria-checked'?: boolean\n  className?: string\n  children?: ReactNode\n}\n\nexport const MENU_ITEM = 'rounded-control flex h-control-sm w-full shrink-0 cursor-pointer items-center gap-2 px-2 text-left type-ui text-fg outline-none transition-[background-color] duration-160 ease-standard hover:bg-action-ghost-hover focus-visible:bg-action-ghost-hover aria-[current=true]:font-medium disabled:cursor-not-allowed disabled:text-fg-faint disabled:hover:bg-transparent data-danger:text-fg-danger data-danger:hover:bg-surface-danger data-danger:focus-visible:bg-surface-danger max-md:h-auto max-md:min-h-control-touch'\n\nexport function MenuItem({ href, current, danger, disabled, keepOpen, onSelect, role = 'menuitem', 'aria-checked': checked, className, children }: MenuItemProps) {\n  const close = useContext(MenuClose)\n  function choose() {\n    onSelect?.()\n    if (!keepOpen) close()\n  }\n  const shared = { role, 'aria-checked': checked, className: className ? `${MENU_ITEM} ${className}` : MENU_ITEM, 'aria-current': current ? 'true' as const : undefined, 'data-danger': danger || undefined, onClick: choose }\n  return href && !disabled ? <a data-ds=\"menu-item\" href={href} {...shared}>{children}</a> : <button data-ds=\"menu-item\" type=\"button\" disabled={disabled} {...shared}>{children}</button>\n}\n\n/** shadcn's name for it. */\nexport { MenuItem as DropdownMenuItem }\n\nexport default MenuItem\n"
+    },
+    {
+      "path": "react/components/ui/MenuLabel.tsx",
+      "content": "import type { ReactNode } from 'react'\n\nexport function MenuLabel({ children }: { children?: ReactNode }) {\n  return <p data-ds=\"menu-label\" className=\"flex items-center justify-between gap-2 px-2 pt-2 pb-1 type-label text-fg-muted\">{children}</p>\n}\n\n/** shadcn's name for it. */\nexport { MenuLabel as DropdownMenuLabel }\n\nexport default MenuLabel\n"
+    },
+    {
+      "path": "react/components/ui/MenuSeparator.tsx",
+      "content": "export function MenuSeparator() {\n  return <div data-ds=\"menu-separator\" className=\"-mx-1 my-1 h-px bg-edge\" role=\"separator\" />\n}\n\n/** shadcn's name for it. */\nexport { MenuSeparator as DropdownMenuSeparator }\n\nexport default MenuSeparator\n"
+    },
+    {
+      "path": "react/hooks/useMenu.ts",
+      "content": "'use client'\nimport { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react'\n\n/**\n * A menu button's behavior: it opens on click, arrows move between items (opening the menu on their end of it from the\n * button), Home and End jump, Escape closes and returns focus to the button, Tab and a click outside close it.\n */\nexport function useMenu(initial = false) {\n  const [open, setOpen] = useState(initial)\n  const root = useRef<HTMLDivElement | null>(null)\n  const trigger = useRef<HTMLButtonElement | null>(null)\n  const pending = useRef<'first' | 'last' | 'none' | null>(null)\n  const [, setShown] = useState(0)\n\n  const items = () => [...(root.current?.querySelectorAll<HTMLElement>('[role^=\"menuitem\"]:not([disabled])') ?? [])]\n\n  useEffect(() => {\n    if (!open || !pending.current) return\n    const focus = pending.current\n    pending.current = null\n    items()[0]?.closest('[role=\"menu\"]')?.scrollIntoView({ block: 'nearest' })\n    if (focus === 'none') return\n    const list = items()\n    ;(focus === 'last' ? list.at(-1) : list[0])?.focus()\n  })\n\n  const show = useCallback((focus: 'first' | 'last' | 'none' = 'first') => {\n    pending.current = focus\n    setOpen(true)\n    setShown(n => n + 1)\n  }, [])\n  const close = useCallback((refocus = false) => {\n    setOpen(false)\n    if (refocus) trigger.current?.focus()\n  }, [])\n  function toggle() {\n    if (open) close()\n    else show('none')\n  }\n  function onTriggerKey(event: KeyboardEvent) {\n    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {\n      event.preventDefault()\n      show(event.key === 'ArrowDown' ? 'first' : 'last')\n    }\n    else if (event.key === 'Escape' && open) {\n      event.preventDefault()\n      close(true)\n    }\n  }\n  function onMenuKey(event: KeyboardEvent) {\n    const list = items()\n    const at = list.indexOf(document.activeElement as HTMLElement)\n    if (event.key === 'Escape') {\n      event.preventDefault()\n      close(true)\n    }\n    else if (event.key === 'Tab') {\n      close()\n    }\n    else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {\n      event.preventDefault()\n      const step = event.key === 'ArrowDown' ? 1 : -1\n      list[(at + step + list.length) % list.length]?.focus()\n    }\n    else if (event.key === 'Home' || event.key === 'End') {\n      event.preventDefault()\n      ;(event.key === 'Home' ? list[0] : list.at(-1))?.focus()\n    }\n  }\n  useEffect(() => {\n    function outside(event: PointerEvent) {\n      if (root.current && !root.current.contains(event.target as Node)) setOpen(false)\n    }\n    document.addEventListener('pointerdown', outside)\n    return () => document.removeEventListener('pointerdown', outside)\n  }, [])\n\n  return { open, root, trigger, show, close, toggle, onTriggerKey, onMenuKey }\n}\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Actions",
+      "label": "A work's actions",
+      "center": true,
+      "half": false,
+      "path": "react/examples/dropdown-menu/Actions.tsx",
+      "content": "import { BookmarkSimpleIcon, DotsThreeIcon, DownloadSimpleIcon, FlagIcon, LinkIcon } from '@phosphor-icons/react/ssr'\nimport { DropdownMenu } from '@/react/components/ui/DropdownMenu'\nimport { MenuItem } from '@/react/components/ui/MenuItem'\nimport { MenuLabel } from '@/react/components/ui/MenuLabel'\nimport { MenuSeparator } from '@/react/components/ui/MenuSeparator'\n\nexport default function Actions() {\n  return (\n    <div className=\"flex h-72 w-full items-start justify-center pt-2\">\n      <DropdownMenu label=\"Runbook actions\" defaultOpen trigger={<><DotsThreeIcon size={16} aria-hidden=\"true\" />Actions</>}>\n        <MenuLabel>New hire setup</MenuLabel>\n        <MenuItem><BookmarkSimpleIcon size={16} className=\"shrink-0 text-fg-muted\" aria-hidden=\"true\" />Share</MenuItem>\n        <MenuItem><LinkIcon size={16} className=\"shrink-0 text-fg-muted\" aria-hidden=\"true\" />Copy link</MenuItem>\n        <MenuItem><DownloadSimpleIcon size={16} className=\"shrink-0 text-fg-muted\" aria-hidden=\"true\" />Download</MenuItem>\n        <MenuSeparator />\n        <MenuItem danger><FlagIcon size={16} className=\"shrink-0\" aria-hidden=\"true\" />Archive</MenuItem>\n      </DropdownMenu>\n    </div>\n  )\n}\n",
+      "requires": [],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "Sort",
+      "label": "Radio rows",
+      "center": true,
+      "half": false,
+      "path": "react/examples/dropdown-menu/Sort.tsx",
+      "content": "'use client'\nimport { useState } from 'react'\nimport { CaretDownIcon, CheckIcon } from '@phosphor-icons/react/ssr'\nimport { DropdownMenu } from '@/react/components/ui/DropdownMenu'\nimport { MenuItem } from '@/react/components/ui/MenuItem'\nconst orders = ['Newest', 'Longest running', 'Most runs']\n\nexport default function Sort() {\n  const [order, setOrder] = useState('Newest')\n  return (\n    <div className=\"flex h-56 w-full items-start justify-center pt-2\">\n      <DropdownMenu label=\"Sort runbooks\" width=\"200px\" trigger={<><span>{`Sort: ${order}`}</span><CaretDownIcon size={16} aria-hidden=\"true\" /></>}>\n        {orders.map((o) => (\n          <MenuItem key={o} role=\"menuitemradio\" aria-checked={o === order} onSelect={() => setOrder(o)}>\n            <span className=\"min-w-0 flex-1 truncate\">{o}</span>\n            {o === order && <CheckIcon size={16} className=\"shrink-0\" aria-hidden=\"true\" />}\n          </MenuItem>\n        ))}\n      </DropdownMenu>\n    </div>\n  )\n}\n",
+      "requires": [],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/ui/DropdownMenu.tsx",
+          "content": "'use client'\nimport { createContext, useEffect, useId, useImperativeHandle, useRef, type ReactNode, type Ref } from 'react'\nimport { useMenu } from '@/react/hooks/useMenu'\nimport { cn } from '@/react/lib/cn'\n\nexport const MenuClose = createContext<() => void>(() => {})\n\nexport interface DropdownMenuHandle { open: boolean, show: (focus?: 'first' | 'last' | 'none') => void, close: (refocus?: boolean) => void }\nexport interface DropdownMenuProps {\n  /** The menu's name for assistive tech. */\n  label: string\n  /** Opens upward. */\n  up?: boolean\n  /** The panel's edge: start, or end to line up with the trigger's end. */\n  align?: 'start' | 'end'\n  /** The panel's width. */\n  width?: string\n  /** Moves the panel in from its edge. */\n  offset?: string\n  /** Classes for the trigger button, in place of the small secondary button. */\n  triggerClass?: string\n  /** The trigger's name, when its content has none (an icon). */\n  triggerLabel?: string\n  /** The trigger's content, or a function of whether it is open. */\n  trigger?: ReactNode | ((open: boolean) => ReactNode)\n  /** Opens with the page. */\n  defaultOpen?: boolean\n  onOpenChange?: (open: boolean) => void\n  className?: string\n  children?: ReactNode\n  ref?: Ref<DropdownMenuHandle>\n}\n\nexport const MENU_TRIGGER = 'inline-flex h-control-sm cursor-pointer items-center gap-1.5 notch-control border rim-action-secondary-edge bg-action-secondary px-3 type-ui-strong text-action-secondary-fg shadow-ds-control transition-[background-color] duration-160 ease-standard hover:bg-action-secondary-hover aria-expanded:bg-action-secondary-hover max-md:h-control-touch'\n\nexport function DropdownMenu({ label, up, align = 'start', width = '240px', offset = '0px', triggerClass, triggerLabel, trigger: triggerContent, defaultOpen, onOpenChange, className, children, ref }: DropdownMenuProps) {\n  const { open, root, trigger, show, close, toggle, onTriggerKey, onMenuKey } = useMenu(defaultOpen)\n  const report = useRef(onOpenChange)\n  report.current = onOpenChange\n  const was = useRef(open)\n  useEffect(() => {\n    if (was.current === open) return\n    was.current = open\n    report.current?.(open)\n  }, [open])\n  useImperativeHandle(ref, () => ({ open, show, close }), [open, show, close])\n  const id = `menu-${useId()}`\n  return (\n    <MenuClose.Provider value={() => close(true)}>\n      <style href=\"ds-dropdown-menu\" precedence=\"ds\">{css}</style>\n      <div data-ds=\"dropdown-menu\" ref={root} className={cn('relative inline-block', className)}>\n        <button\n          ref={trigger}\n          type=\"button\"\n          className={triggerClass ?? MENU_TRIGGER}\n          aria-haspopup=\"menu\"\n          aria-expanded={open}\n          aria-controls={id}\n          aria-label={triggerLabel}\n          onClick={toggle}\n          onKeyDown={onTriggerKey}\n        >\n          {typeof triggerContent === 'function' ? triggerContent(open) : triggerContent}\n        </button>\n        {open && (\n          <div\n            id={id}\n            className=\"ds-menu\"\n            data-up={up || undefined}\n            data-align={align}\n            style={{ width, [align === 'end' ? 'right' : 'left']: offset, [up ? 'bottom' : 'top']: 'calc(100% + 4px)' }}\n            role=\"menu\"\n            aria-label={label}\n            onKeyDown={onMenuKey}\n          >\n            {children}\n          </div>\n        )}\n      </div>\n    </MenuClose.Provider>\n  )\n}\n\nexport default DropdownMenu\n\nconst css = `\n.ds-menu { position: absolute; z-index: 40; display: flex; max-width: calc(100vw - 16px); flex-direction: column; padding: var(--ds-space-xs); border: 0; border-radius: var(--ds-radius-float); box-shadow: var(--ds-shadow-float); backdrop-filter: var(--ds-frost-raised); background: var(--ds-color-surface-overlay); color: var(--ds-color-fg); transform-origin: top left; animation: ds-menu-in var(--ds-duration-enter) var(--ds-easing-out) both; scroll-margin: 8px; }\n.ds-menu[data-align=\"end\"] { transform-origin: top right; }\n.ds-menu[data-up] { transform-origin: bottom left; animation-name: ds-menu-up; }\n.ds-menu[data-up][data-align=\"end\"] { transform-origin: bottom right; }\n.ds-menu:has(:focus-visible) { animation: none; }\n.ds-menu > * { flex-shrink: 0; }\n@keyframes ds-menu-in { from { opacity: 0; transform: translateY(-4px) scale(0.98); } }\n@keyframes ds-menu-up { from { opacity: 0; transform: translateY(4px) scale(0.98); } }\n@media (prefers-reduced-motion: reduce) { .ds-menu, .ds-menu[data-up] { animation-name: ds-menu-fade; } }\n@keyframes ds-menu-fade { from { opacity: 0; } }\n`\n"
+        },
+        {
+          "path": "react/components/ui/MenuItem.tsx",
+          "content": "'use client'\nimport { useContext, type ReactNode } from 'react'\nimport { MenuClose } from '@/react/components/ui/DropdownMenu'\n\nexport interface MenuItemProps {\n  /** Renders a link. */\n  href?: string\n  /** The current choice, in Medium. */\n  current?: boolean\n  /** The red for leaving or deleting. */\n  danger?: boolean\n  disabled?: boolean\n  /** Choosing it leaves the menu open. */\n  keepOpen?: boolean\n  onSelect?: () => void\n  role?: 'menuitem' | 'menuitemradio' | 'menuitemcheckbox'\n  'aria-checked'?: boolean\n  className?: string\n  children?: ReactNode\n}\n\nexport const MENU_ITEM = 'rounded-control flex h-control-sm w-full shrink-0 cursor-pointer items-center gap-2 px-2 text-left type-ui text-fg outline-none transition-[background-color] duration-160 ease-standard hover:bg-action-ghost-hover focus-visible:bg-action-ghost-hover aria-[current=true]:font-medium disabled:cursor-not-allowed disabled:text-fg-faint disabled:hover:bg-transparent data-danger:text-fg-danger data-danger:hover:bg-surface-danger data-danger:focus-visible:bg-surface-danger max-md:h-auto max-md:min-h-control-touch'\n\nexport function MenuItem({ href, current, danger, disabled, keepOpen, onSelect, role = 'menuitem', 'aria-checked': checked, className, children }: MenuItemProps) {\n  const close = useContext(MenuClose)\n  function choose() {\n    onSelect?.()\n    if (!keepOpen) close()\n  }\n  const shared = { role, 'aria-checked': checked, className: className ? `${MENU_ITEM} ${className}` : MENU_ITEM, 'aria-current': current ? 'true' as const : undefined, 'data-danger': danger || undefined, onClick: choose }\n  return href && !disabled ? <a data-ds=\"menu-item\" href={href} {...shared}>{children}</a> : <button data-ds=\"menu-item\" type=\"button\" disabled={disabled} {...shared}>{children}</button>\n}\n\n/** shadcn's name for it. */\nexport { MenuItem as DropdownMenuItem }\n\nexport default MenuItem\n"
+        },
+        {
+          "path": "react/components/ui/MenuLabel.tsx",
+          "content": "import type { ReactNode } from 'react'\n\nexport function MenuLabel({ children }: { children?: ReactNode }) {\n  return <p data-ds=\"menu-label\" className=\"flex items-center justify-between gap-2 px-2 pt-2 pb-1 type-label text-fg-muted\">{children}</p>\n}\n\n/** shadcn's name for it. */\nexport { MenuLabel as DropdownMenuLabel }\n\nexport default MenuLabel\n"
+        },
+        {
+          "path": "react/components/ui/MenuSeparator.tsx",
+          "content": "export function MenuSeparator() {\n  return <div data-ds=\"menu-separator\" className=\"-mx-1 my-1 h-px bg-edge\" role=\"separator\" />\n}\n\n/** shadcn's name for it. */\nexport { MenuSeparator as DropdownMenuSeparator }\n\nexport default MenuSeparator\n"
+        },
+        {
+          "path": "react/hooks/useMenu.ts",
+          "content": "'use client'\nimport { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react'\n\n/**\n * A menu button's behavior: it opens on click, arrows move between items (opening the menu on their end of it from the\n * button), Home and End jump, Escape closes and returns focus to the button, Tab and a click outside close it.\n */\nexport function useMenu(initial = false) {\n  const [open, setOpen] = useState(initial)\n  const root = useRef<HTMLDivElement | null>(null)\n  const trigger = useRef<HTMLButtonElement | null>(null)\n  const pending = useRef<'first' | 'last' | 'none' | null>(null)\n  const [, setShown] = useState(0)\n\n  const items = () => [...(root.current?.querySelectorAll<HTMLElement>('[role^=\"menuitem\"]:not([disabled])') ?? [])]\n\n  useEffect(() => {\n    if (!open || !pending.current) return\n    const focus = pending.current\n    pending.current = null\n    items()[0]?.closest('[role=\"menu\"]')?.scrollIntoView({ block: 'nearest' })\n    if (focus === 'none') return\n    const list = items()\n    ;(focus === 'last' ? list.at(-1) : list[0])?.focus()\n  })\n\n  const show = useCallback((focus: 'first' | 'last' | 'none' = 'first') => {\n    pending.current = focus\n    setOpen(true)\n    setShown(n => n + 1)\n  }, [])\n  const close = useCallback((refocus = false) => {\n    setOpen(false)\n    if (refocus) trigger.current?.focus()\n  }, [])\n  function toggle() {\n    if (open) close()\n    else show('none')\n  }\n  function onTriggerKey(event: KeyboardEvent) {\n    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {\n      event.preventDefault()\n      show(event.key === 'ArrowDown' ? 'first' : 'last')\n    }\n    else if (event.key === 'Escape' && open) {\n      event.preventDefault()\n      close(true)\n    }\n  }\n  function onMenuKey(event: KeyboardEvent) {\n    const list = items()\n    const at = list.indexOf(document.activeElement as HTMLElement)\n    if (event.key === 'Escape') {\n      event.preventDefault()\n      close(true)\n    }\n    else if (event.key === 'Tab') {\n      close()\n    }\n    else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {\n      event.preventDefault()\n      const step = event.key === 'ArrowDown' ? 1 : -1\n      list[(at + step + list.length) % list.length]?.focus()\n    }\n    else if (event.key === 'Home' || event.key === 'End') {\n      event.preventDefault()\n      ;(event.key === 'Home' ? list[0] : list.at(-1))?.focus()\n    }\n  }\n  useEffect(() => {\n    function outside(event: PointerEvent) {\n      if (root.current && !root.current.contains(event.target as Node)) setOpen(false)\n    }\n    document.addEventListener('pointerdown', outside)\n    return () => document.removeEventListener('pointerdown', outside)\n  }, [])\n\n  return { open, root, trigger, show, close, toggle, onTriggerKey, onMenuKey }\n}\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "components": [
+          {
+            "name": "DropdownMenu",
+            "file": "react/components/ui/DropdownMenu.tsx",
+            "props": [
+              {
+                "name": "label",
+                "type": "string",
+                "required": true,
+                "description": "The menu's name for assistive tech."
+              },
+              {
+                "name": "up",
+                "type": "boolean",
+                "required": false,
+                "description": "Opens upward."
+              },
+              {
+                "name": "align",
+                "type": "'start' | 'end'",
+                "required": false,
+                "default": "'start'",
+                "description": "The panel's edge: start, or end to line up with the trigger's end."
+              },
+              {
+                "name": "width",
+                "type": "string",
+                "required": false,
+                "default": "'240px'",
+                "description": "The panel's width."
+              },
+              {
+                "name": "offset",
+                "type": "string",
+                "required": false,
+                "default": "'0px'",
+                "description": "Moves the panel in from its edge."
+              },
+              {
+                "name": "triggerClass",
+                "type": "string",
+                "required": false,
+                "description": "Classes for the trigger button, in place of the small secondary button."
+              },
+              {
+                "name": "triggerLabel",
+                "type": "string",
+                "required": false,
+                "description": "The trigger's name, when its content has none (an icon)."
+              },
+              {
+                "name": "trigger",
+                "type": "ReactNode | ((open: boolean) => ReactNode)",
+                "required": false,
+                "description": "The trigger's content, or a function of whether it is open."
+              },
+              {
+                "name": "defaultOpen",
+                "type": "boolean",
+                "required": false,
+                "description": "Opens with the page."
+              },
+              {
+                "name": "onOpenChange",
+                "type": "(open: boolean) => void",
+                "required": false
+              },
+              {
+                "name": "className",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "children",
+                "type": "ReactNode",
+                "required": false
+              }
+            ]
+          },
+          {
+            "name": "MenuItem",
+            "file": "react/components/ui/MenuItem.tsx",
+            "props": [
+              {
+                "name": "href",
+                "type": "string",
+                "required": false,
+                "description": "Renders a link."
+              },
+              {
+                "name": "current",
+                "type": "boolean",
+                "required": false,
+                "description": "The current choice, in Medium."
+              },
+              {
+                "name": "danger",
+                "type": "boolean",
+                "required": false,
+                "description": "The red for leaving or deleting."
+              },
+              {
+                "name": "disabled",
+                "type": "boolean",
+                "required": false
+              },
+              {
+                "name": "keepOpen",
+                "type": "boolean",
+                "required": false,
+                "description": "Choosing it leaves the menu open."
+              },
+              {
+                "name": "onSelect",
+                "type": "() => void",
+                "required": false
+              },
+              {
+                "name": "role",
+                "type": "'menuitem' | 'menuitemradio' | 'menuitemcheckbox'",
+                "required": false,
+                "default": "'menuitem'"
+              },
+              {
+                "name": "aria-checked",
+                "type": "boolean",
+                "required": false
+              },
+              {
+                "name": "className",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "children",
+                "type": "ReactNode",
+                "required": false
+              }
+            ]
+          },
+          {
+            "name": "MenuLabel",
+            "file": "react/components/ui/MenuLabel.tsx",
+            "props": [
+              {
+                "name": "children",
+                "type": "ReactNode",
+                "required": false
+              }
+            ]
+          },
+          {
+            "name": "MenuSeparator",
+            "file": "react/components/ui/MenuSeparator.tsx",
+            "props": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Actions",
+          "label": "A work's actions",
+          "center": true,
+          "half": false,
+          "path": "react/examples/dropdown-menu/Actions.tsx",
+          "content": "import { BookmarkSimpleIcon, DotsThreeIcon, DownloadSimpleIcon, FlagIcon, LinkIcon } from '@phosphor-icons/react/ssr'\nimport { DropdownMenu } from '@/react/components/ui/DropdownMenu'\nimport { MenuItem } from '@/react/components/ui/MenuItem'\nimport { MenuLabel } from '@/react/components/ui/MenuLabel'\nimport { MenuSeparator } from '@/react/components/ui/MenuSeparator'\n\nexport default function Actions() {\n  return (\n    <div className=\"flex h-72 w-full items-start justify-center pt-2\">\n      <DropdownMenu label=\"Runbook actions\" defaultOpen trigger={<><DotsThreeIcon size={16} aria-hidden=\"true\" />Actions</>}>\n        <MenuLabel>New hire setup</MenuLabel>\n        <MenuItem><BookmarkSimpleIcon size={16} className=\"shrink-0 text-fg-muted\" aria-hidden=\"true\" />Share</MenuItem>\n        <MenuItem><LinkIcon size={16} className=\"shrink-0 text-fg-muted\" aria-hidden=\"true\" />Copy link</MenuItem>\n        <MenuItem><DownloadSimpleIcon size={16} className=\"shrink-0 text-fg-muted\" aria-hidden=\"true\" />Download</MenuItem>\n        <MenuSeparator />\n        <MenuItem danger><FlagIcon size={16} className=\"shrink-0\" aria-hidden=\"true\" />Archive</MenuItem>\n      </DropdownMenu>\n    </div>\n  )\n}\n",
+          "registryDependencies": [],
+          "dependencies": [
+            "@phosphor-icons/react@^2.1.10"
+          ]
+        },
+        {
+          "name": "Sort",
+          "label": "Radio rows",
+          "center": true,
+          "half": false,
+          "path": "react/examples/dropdown-menu/Sort.tsx",
+          "content": "'use client'\nimport { useState } from 'react'\nimport { CaretDownIcon, CheckIcon } from '@phosphor-icons/react/ssr'\nimport { DropdownMenu } from '@/react/components/ui/DropdownMenu'\nimport { MenuItem } from '@/react/components/ui/MenuItem'\nconst orders = ['Newest', 'Longest running', 'Most runs']\n\nexport default function Sort() {\n  const [order, setOrder] = useState('Newest')\n  return (\n    <div className=\"flex h-56 w-full items-start justify-center pt-2\">\n      <DropdownMenu label=\"Sort runbooks\" width=\"200px\" trigger={<><span>{`Sort: ${order}`}</span><CaretDownIcon size={16} aria-hidden=\"true\" /></>}>\n        {orders.map((o) => (\n          <MenuItem key={o} role=\"menuitemradio\" aria-checked={o === order} onSelect={() => setOrder(o)}>\n            <span className=\"min-w-0 flex-1 truncate\">{o}</span>\n            {o === order && <CheckIcon size={16} className=\"shrink-0\" aria-hidden=\"true\" />}\n          </MenuItem>\n        ))}\n      </DropdownMenu>\n    </div>\n  )\n}\n",
+          "registryDependencies": [],
+          "dependencies": [
+            "@phosphor-icons/react@^2.1.10"
+          ]
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/ui/dropdown-menu.ts",
+          "content": "import { html, nothing, type PropertyValues } from 'lit'\nimport { styleMap } from 'lit/directives/style-map.js'\nimport { DsElement, define, uid } from '@/elements/lib/element'\nimport { CloseOnSelect, menuRows } from '@/elements/lib/menu'\nimport styles from 'virtual:tw'\n\n/**\n * @summary A button that opens a short list of choices or actions.\n * @slot - The rows: <init-menu-item>, <init-menu-label>, <init-menu-separator>.\n * @slot trigger - A <button> to use as the trigger, or the default trigger's content.\n * @fires open-change - It opened or closed (detail.value).\n */\nexport class DropdownMenu extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tstatic properties = {\n\t\tlabel: {},\n\t\tup: { type: Boolean },\n\t\tplacement: {},\n\t\twidth: {},\n\t\toffset: {},\n\t\ttriggerLabel: { attribute: 'trigger-label' },\n\t\topen: { type: Boolean, reflect: true },\n\t\tinstant: { state: true },\n\t}\n\n\t/** The menu's name for assistive tech. */\n\tlabel = ''\n\t/** Opens upward. */\n\tup = false\n\t/** The panel's edge: start, or end to line up with the trigger's end (React's `align`). */\n\tplacement: 'start' | 'end' = 'start'\n\twidth = '240px'\n\t/** Moves the panel in from its edge. */\n\toffset = '0px'\n\t/** The default trigger's name, when its content has none. */\n\ttriggerLabel?: string\n\topen = false\n\tprivate instant = false\n\tprivate panelId = uid('menu')\n\tprivate pending: 'first' | 'last' | 'none' | null = null\n\n\t/** A <button slot=\"trigger\"> the page drew, or the default trigger in the shadow root. */\n\tconstructor() {\n\t\tsuper()\n\t\tnew CloseOnSelect(this, () => this.close(true))\n\t}\n\n\tprivate get trigger(): HTMLElement | null {\n\t\tconst own = this.querySelector<HTMLElement>(':scope > button[slot=\"trigger\"]')\n\t\treturn own ?? this.renderRoot.querySelector<HTMLElement>('button[data-trigger]')\n\t}\n\tprivate items() {\n\t\treturn menuRows(this)\n\t}\n\n\tshow(focus: 'first' | 'last' | 'none' = 'first') {\n\t\tthis.pending = focus\n\t\tthis.instant = focus !== 'none'\n\t\tthis.setOpen(true)\n\t\tthis.requestUpdate()\n\t}\n\tclose(refocus = false) {\n\t\tthis.setOpen(false)\n\t\tif (refocus) this.trigger?.focus()\n\t}\n\tprivate setOpen(open: boolean) {\n\t\tif (this.open === open) return\n\t\tthis.open = open\n\t\tthis.emit('open-change', { value: open })\n\t}\n\tprivate toggle = () => {\n\t\tif (this.open) this.close()\n\t\telse this.show('none')\n\t}\n\tprivate onTriggerKey = (event: KeyboardEvent) => {\n\t\tif (event.key === 'ArrowDown' || event.key === 'ArrowUp') {\n\t\t\tevent.preventDefault()\n\t\t\tthis.show(event.key === 'ArrowDown' ? 'first' : 'last')\n\t\t} else if (event.key === 'Escape' && this.open) {\n\t\t\tevent.preventDefault()\n\t\t\tthis.close(true)\n\t\t}\n\t}\n\tprivate onMenuKey = (event: KeyboardEvent) => {\n\t\tconst list = this.items()\n\t\tconst at = list.findIndex((i) => i.matches(':focus-within'))\n\t\tif (event.key === 'Escape') {\n\t\t\tevent.preventDefault()\n\t\t\tthis.close(true)\n\t\t} else if (event.key === 'Tab') {\n\t\t\tif (!event.shiftKey) {\n\t\t\t\tevent.preventDefault()\n\t\t\t\tthis.close(true)\n\t\t\t} else this.close()\n\t\t} else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {\n\t\t\tevent.preventDefault()\n\t\t\tconst step = event.key === 'ArrowDown' ? 1 : -1\n\t\t\tlist[(at + step + list.length) % list.length]?.focus()\n\t\t} else if (event.key === 'Home' || event.key === 'End') {\n\t\t\tevent.preventDefault()\n\t\t\t;(event.key === 'Home' ? list[0] : list.at(-1))?.focus()\n\t\t}\n\t}\n\tprivate outside = (event: PointerEvent) => {\n\t\tif (this.open && !event.composedPath().includes(this)) this.close()\n\t}\n\n\tconnectedCallback() {\n\t\tsuper.connectedCallback()\n\t\tdocument.addEventListener('pointerdown', this.outside)\n\t}\n\tdisconnectedCallback() {\n\t\tsuper.disconnectedCallback()\n\t\tdocument.removeEventListener('pointerdown', this.outside)\n\t\tthis.wire(null)\n\t}\n\n\tprivate wired: HTMLElement | null = null\n\tprivate wire(button: HTMLElement | null) {\n\t\tif (this.wired && this.wired !== button) {\n\t\t\tthis.wired.removeEventListener('click', this.toggle)\n\t\t\tthis.wired.removeEventListener('keydown', this.onTriggerKey)\n\t\t}\n\t\tif (button && this.wired !== button) {\n\t\t\tbutton.addEventListener('click', this.toggle)\n\t\t\tbutton.addEventListener('keydown', this.onTriggerKey)\n\t\t\tbutton.setAttribute('aria-haspopup', 'menu')\n\t\t}\n\t\tthis.wired = button\n\t\tif (button) {\n\t\t\tbutton.setAttribute('aria-expanded', String(this.open))\n\t\t\tif (this.triggerLabel) button.setAttribute('aria-label', this.triggerLabel)\n\t\t}\n\t}\n\n\tprotected updated(changed: PropertyValues<this>) {\n\t\tsuper.updated(changed)\n\t\tthis.wire(this.querySelector<HTMLElement>(':scope > button[slot=\"trigger\"]'))\n\t\tif (changed.has('open') && !this.open) this.instant = false\n\t\tconst focus = this.pending\n\t\tthis.pending = null\n\t\tif (!this.open || !focus) return\n\t\tthis.renderRoot.querySelector('[role=\"menu\"]')?.scrollIntoView({ block: 'nearest' })\n\t\tif (focus === 'none') return\n\t\tconst list = this.items()\n\t\t;(focus === 'last' ? list.at(-1) : list[0])?.focus()\n\t}\n\n\trender() {\n\t\tconst own = !!this.querySelector(':scope > button[slot=\"trigger\"]')\n\t\tconst panel = this.open\n\t\t\t? html`<div id=${this.panelId} class=\"ds-menu\" ?data-up=${this.up} data-align=${this.placement === 'end' ? 'end' : 'start'} ?data-instant=${this.instant} style=${styleMap({ width: this.width, [this.placement === 'end' ? 'right' : 'left']: this.offset, [this.up ? 'bottom' : 'top']: 'calc(100% + 4px)' })} role=\"menu\" aria-label=${this.label} @keydown=${this.onMenuKey}><slot></slot></div>`\n\t\t\t: nothing\n\t\tconst trigger = own\n\t\t\t? html`<slot name=\"trigger\"></slot>`\n\t\t\t: html`<button data-trigger type=\"button\" class=\"inline-flex h-control-sm cursor-pointer items-center gap-1.5 notch-control border rim-action-secondary-edge bg-action-secondary px-3 type-ui-strong text-action-secondary-fg shadow-ds-control transition-[background-color] duration-160 ease-standard hover:bg-action-secondary-hover aria-expanded:bg-action-secondary-hover max-md:h-control-touch\" aria-haspopup=\"menu\" aria-expanded=${String(this.open)} aria-label=${this.triggerLabel ?? nothing} @click=${this.toggle} @keydown=${this.onTriggerKey}><slot name=\"trigger\"></slot></button>`\n\t\treturn html`${trigger}${panel}`\n\t}\n}\n\ndefine('dropdown-menu', DropdownMenu)\n"
+        },
+        {
+          "path": "elements/components/ui/dropdown-menu.css",
+          "content": ":host { @apply relative inline-block; }\n.ds-menu { position: absolute; z-index: 40; display: flex; max-width: calc(100vw - 16px); flex-direction: column; padding: var(--ds-space-xs); border: 0; border-radius: var(--ds-radius-float); box-shadow: var(--ds-shadow-float); backdrop-filter: var(--ds-frost-raised); background: var(--ds-color-surface-overlay); color: var(--ds-color-fg); transform-origin: top left; animation: ds-menu-in var(--ds-duration-enter) var(--ds-easing-out) both; scroll-margin: 8px; }\n.ds-menu[data-align=\"end\"] { transform-origin: top right; }\n.ds-menu[data-up] { transform-origin: bottom left; animation-name: ds-menu-up; }\n.ds-menu[data-up][data-align=\"end\"] { transform-origin: bottom right; }\n.ds-menu:has(:focus-visible) { animation: none; }\n.ds-menu > * { flex-shrink: 0; }\n@keyframes ds-menu-in { from { opacity: 0; transform: translateY(-4px) scale(0.98); } }\n@keyframes ds-menu-up { from { opacity: 0; transform: translateY(4px) scale(0.98); } }\n@media (prefers-reduced-motion: reduce) { .ds-menu, .ds-menu[data-up] { animation-name: ds-menu-fade; } }\n@keyframes ds-menu-fade { from { opacity: 0; } }\n.ds-menu[data-instant] { animation: none; }\n"
+        },
+        {
+          "path": "elements/components/ui/menu-item.ts",
+          "content": "import { html, LitElement } from 'lit'\nimport { ifDefined } from 'lit/directives/if-defined.js'\nimport { DsElement, define } from '@/elements/lib/element'\nimport styles from 'virtual:tw'\n\n/**\n * @summary One row of a menu.\n * @slot - The row: an icon, the label, a count or a check.\n * @fires select - The row was chosen.\n */\nexport class MenuItem extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tstatic shadowRootOptions = { ...LitElement.shadowRootOptions, delegatesFocus: true }\n\tstatic properties = { href: {}, current: { type: Boolean }, danger: { type: Boolean }, disabled: { type: Boolean, reflect: true }, keepOpen: { type: Boolean, attribute: 'keep-open' }, itemRole: { attribute: false }, checked: { attribute: false } }\n\tstatic get observedAttributes() {\n\t\treturn [...super.observedAttributes, 'role', 'aria-checked']\n\t}\n\n\thref?: string\n\t/** The current choice, in Medium. */\n\tcurrent = false\n\t/** The red for leaving or deleting. */\n\tdanger = false\n\tdisabled = false\n\t/** Choosing it leaves the menu open. */\n\tkeepOpen = false\n\t/** The button's role: menuitem, or menuitemradio and menuitemcheckbox (the `role` attribute). */\n\titemRole = 'menuitem'\n\t/** A radio or checkbox row's state (the `aria-checked` attribute). */\n\tchecked?: boolean\n\n\tattributeChangedCallback(name: string, old: string | null, value: string | null) {\n\t\tif (name === 'role' || name === 'aria-checked') {\n\t\t\tif (value === null) return\n\t\t\tif (name === 'role') this.itemRole = value\n\t\t\telse this.checked = value === 'true'\n\t\t\tthis.removeAttribute(name)\n\t\t\treturn\n\t\t}\n\t\tsuper.attributeChangedCallback(name, old, value)\n\t}\n\n\tprivate choose = () => {\n\t\tthis.emit('select')\n\t}\n\n\trender() {\n\t\tconst current = this.current ? 'true' : undefined\n\t\tconst checked = this.checked === undefined ? undefined : String(this.checked)\n\t\treturn this.href && !this.disabled\n\t\t\t? html`<a data-ds=\"menu-item\" href=${this.href} role=${this.itemRole} class=\"rounded-control flex h-control-sm w-full shrink-0 cursor-pointer items-center gap-2 px-2 text-left type-ui text-fg outline-none transition-[background-color] duration-160 ease-standard hover:bg-action-ghost-hover focus-visible:bg-action-ghost-hover aria-[current=true]:font-medium disabled:cursor-not-allowed disabled:text-fg-faint disabled:hover:bg-transparent data-danger:text-fg-danger data-danger:hover:bg-surface-danger data-danger:focus-visible:bg-surface-danger max-md:h-auto max-md:min-h-control-touch\" aria-current=${ifDefined(current)} aria-checked=${ifDefined(checked)} ?data-danger=${this.danger} @click=${this.choose}><slot></slot></a>`\n\t\t\t: html`<button data-ds=\"menu-item\" type=\"button\" role=${this.itemRole} class=\"rounded-control flex h-control-sm w-full shrink-0 cursor-pointer items-center gap-2 px-2 text-left type-ui text-fg outline-none transition-[background-color] duration-160 ease-standard hover:bg-action-ghost-hover focus-visible:bg-action-ghost-hover aria-[current=true]:font-medium disabled:cursor-not-allowed disabled:text-fg-faint disabled:hover:bg-transparent data-danger:text-fg-danger data-danger:hover:bg-surface-danger data-danger:focus-visible:bg-surface-danger max-md:h-auto max-md:min-h-control-touch\" aria-current=${ifDefined(current)} aria-checked=${ifDefined(checked)} ?data-danger=${this.danger} ?disabled=${this.disabled} @click=${this.choose}><slot></slot></button>`\n\t}\n}\n\ndefine('menu-item', MenuItem)\n"
+        },
+        {
+          "path": "elements/components/ui/menu-label.ts",
+          "content": "import { html } from 'lit'\nimport { DsElement, define } from '@/elements/lib/element'\nimport styles from 'virtual:tw'\n\n/**\n * @summary A group's name in a menu.\n * @slot - The name.\n */\nexport class MenuLabel extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\trender() {\n\t\treturn html`<p data-ds=\"menu-label\" class=\"flex items-center justify-between gap-2 px-2 pt-2 pb-1 type-label text-fg-muted\"><slot></slot></p>`\n\t}\n}\n\ndefine('menu-label', MenuLabel)\n"
+        },
+        {
+          "path": "elements/components/ui/menu-separator.ts",
+          "content": "import { html } from 'lit'\nimport { DsElement, define } from '@/elements/lib/element'\nimport styles from 'virtual:tw'\n\n/** @summary A thin line between a menu's groups. */\nexport class MenuSeparator extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\trender() {\n\t\treturn html`<div data-ds=\"menu-separator\" class=\"-mx-1 my-1 h-px bg-edge\" role=\"separator\"></div>`\n\t}\n}\n\ndefine('menu-separator', MenuSeparator)\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/dropdown-menu.js",
+        "elements/menu-item.js",
+        "elements/menu-label.js",
+        "elements/menu-separator.js"
+      ],
+      "tag": "init-dropdown-menu",
+      "tags": [
+        "init-dropdown-menu",
+        "init-menu-item",
+        "init-menu-label",
+        "init-menu-separator"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "elements": [
+          {
+            "tag": "init-dropdown-menu",
+            "name": "DropdownMenu",
+            "module": "elements/dropdown-menu.js",
+            "description": "A button that opens a short list of choices or actions.",
+            "attributes": [
+              {
+                "name": "label",
+                "field": "label",
+                "type": "string",
+                "default": "''",
+                "description": "The menu's name for assistive tech."
+              },
+              {
+                "name": "up",
+                "field": "up",
+                "type": "boolean",
+                "default": "false",
+                "description": "Opens upward."
+              },
+              {
+                "name": "placement",
+                "field": "placement",
+                "type": "\"start\" | \"end\"",
+                "default": "'start'",
+                "description": "The panel's edge: start, or end to line up with the trigger's end (React's `align`)."
+              },
+              {
+                "name": "width",
+                "field": "width",
+                "type": "string",
+                "default": "'240px'"
+              },
+              {
+                "name": "offset",
+                "field": "offset",
+                "type": "string",
+                "default": "'0px'",
+                "description": "Moves the panel in from its edge."
+              },
+              {
+                "name": "trigger-label",
+                "field": "triggerLabel",
+                "type": "string | undefined",
+                "description": "The default trigger's name, when its content has none."
+              },
+              {
+                "name": "open",
+                "field": "open",
+                "type": "boolean",
+                "default": "false"
+              },
+              {
+                "name": "instant",
+                "field": "instant",
+                "type": "boolean",
+                "default": "false"
+              }
+            ],
+            "properties": [
+              {
+                "name": "label",
+                "type": "string",
+                "default": "''",
+                "description": "The menu's name for assistive tech.",
+                "attribute": "label"
+              },
+              {
+                "name": "up",
+                "type": "boolean",
+                "default": "false",
+                "description": "Opens upward.",
+                "attribute": "up"
+              },
+              {
+                "name": "placement",
+                "type": "\"start\" | \"end\"",
+                "default": "'start'",
+                "description": "The panel's edge: start, or end to line up with the trigger's end (React's `align`).",
+                "attribute": "placement"
+              },
+              {
+                "name": "width",
+                "type": "string",
+                "default": "'240px'",
+                "attribute": "width"
+              },
+              {
+                "name": "offset",
+                "type": "string",
+                "default": "'0px'",
+                "description": "Moves the panel in from its edge.",
+                "attribute": "offset"
+              },
+              {
+                "name": "triggerLabel",
+                "type": "string | undefined",
+                "description": "The default trigger's name, when its content has none.",
+                "attribute": "trigger-label"
+              },
+              {
+                "name": "open",
+                "type": "boolean",
+                "default": "false",
+                "attribute": "open"
+              }
+            ],
+            "events": [
+              {
+                "name": "open-change",
+                "description": "It opened or closed (detail.value)."
+              }
+            ],
+            "slots": [
+              {
+                "name": "",
+                "description": "The rows: <init-menu-item>, <init-menu-label>, <init-menu-separator>."
+              },
+              {
+                "name": "trigger",
+                "description": "A <button> to use as the trigger, or the default trigger's content."
+              }
+            ],
+            "methods": [
+              {
+                "name": "show"
+              },
+              {
+                "name": "close"
+              }
+            ]
+          },
+          {
+            "tag": "init-menu-item",
+            "name": "MenuItem",
+            "module": "elements/menu-item.js",
+            "description": "One row of a menu.",
+            "attributes": [
+              {
+                "name": "role"
+              },
+              {
+                "name": "aria-checked"
+              },
+              {
+                "name": "href",
+                "field": "href",
+                "type": "string | undefined"
+              },
+              {
+                "name": "current",
+                "field": "current",
+                "type": "boolean",
+                "default": "false",
+                "description": "The current choice, in Medium."
+              },
+              {
+                "name": "danger",
+                "field": "danger",
+                "type": "boolean",
+                "default": "false",
+                "description": "The red for leaving or deleting."
+              },
+              {
+                "name": "disabled",
+                "field": "disabled",
+                "type": "boolean",
+                "default": "false"
+              },
+              {
+                "name": "keep-open",
+                "field": "keepOpen",
+                "type": "boolean",
+                "default": "false",
+                "description": "Choosing it leaves the menu open."
+              }
+            ],
+            "properties": [
+              {
+                "name": "href",
+                "type": "string | undefined",
+                "attribute": "href"
+              },
+              {
+                "name": "current",
+                "type": "boolean",
+                "default": "false",
+                "description": "The current choice, in Medium.",
+                "attribute": "current"
+              },
+              {
+                "name": "danger",
+                "type": "boolean",
+                "default": "false",
+                "description": "The red for leaving or deleting.",
+                "attribute": "danger"
+              },
+              {
+                "name": "disabled",
+                "type": "boolean",
+                "default": "false",
+                "attribute": "disabled"
+              },
+              {
+                "name": "keepOpen",
+                "type": "boolean",
+                "default": "false",
+                "description": "Choosing it leaves the menu open.",
+                "attribute": "keep-open"
+              },
+              {
+                "name": "itemRole",
+                "type": "string",
+                "default": "'menuitem'",
+                "description": "The button's role: menuitem, or menuitemradio and menuitemcheckbox (the `role` attribute)."
+              },
+              {
+                "name": "checked",
+                "type": "boolean | undefined",
+                "description": "A radio or checkbox row's state (the `aria-checked` attribute)."
+              }
+            ],
+            "events": [
+              {
+                "name": "select",
+                "description": "The row was chosen."
+              }
+            ],
+            "slots": [
+              {
+                "name": "",
+                "description": "The row: an icon, the label, a count or a check."
+              }
+            ],
+            "methods": []
+          },
+          {
+            "tag": "init-menu-label",
+            "name": "MenuLabel",
+            "module": "elements/menu-label.js",
+            "description": "A group's name in a menu.",
+            "attributes": [],
+            "properties": [],
+            "events": [],
+            "slots": [
+              {
+                "name": "",
+                "description": "The name."
+              }
+            ],
+            "methods": []
+          },
+          {
+            "tag": "init-menu-separator",
+            "name": "MenuSeparator",
+            "module": "elements/menu-separator.js",
+            "description": "A thin line between a menu's groups.",
+            "attributes": [],
+            "properties": [],
+            "events": [],
+            "slots": [],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Actions",
+          "label": "A work's actions",
+          "center": true,
+          "half": false,
+          "path": "elements/examples/dropdown-menu/Actions.html",
+          "content": "<div class=\"flex h-72 w-full items-start justify-center pt-2\">\n  <init-dropdown-menu label=\"Runbook actions\" open>\n    <span slot=\"trigger\" class=\"contents\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128Zm56-12a12,12,0,1,0,12,12A12,12,0,0,0,196,116ZM60,116a12,12,0,1,0,12,12A12,12,0,0,0,60,116Z\"/></svg>Actions</span>\n    <init-menu-label>New hire setup</init-menu-label>\n    <init-menu-item><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 256 256\" class=\"shrink-0 text-fg-muted\" aria-hidden=\"true\"><path d=\"M184,32H72A16,16,0,0,0,56,48V224a8,8,0,0,0,12.24,6.78L128,193.43l59.77,37.35A8,8,0,0,0,200,224V48A16,16,0,0,0,184,32Zm0,177.57-51.77-32.35a8,8,0,0,0-8.48,0L72,209.57V48H184Z\"/></svg>Share</init-menu-item>\n    <init-menu-item><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 256 256\" class=\"shrink-0 text-fg-muted\" aria-hidden=\"true\"><path d=\"M240,88.23a54.43,54.43,0,0,1-16,37L189.25,160a54.27,54.27,0,0,1-38.63,16h-.05A54.63,54.63,0,0,1,96,119.84a8,8,0,0,1,16,.45A38.62,38.62,0,0,0,150.58,160h0a38.39,38.39,0,0,0,27.31-11.31l34.75-34.75a38.63,38.63,0,0,0-54.63-54.63l-11,11A8,8,0,0,1,135.7,59l11-11A54.65,54.65,0,0,1,224,48,54.86,54.86,0,0,1,240,88.23ZM109,185.66l-11,11A38.41,38.41,0,0,1,70.6,208h0a38.63,38.63,0,0,1-27.29-65.94L78,107.31A38.63,38.63,0,0,1,144,135.71a8,8,0,0,0,16,.45A54.86,54.86,0,0,0,144,96a54.65,54.65,0,0,0-77.27,0L32,130.75A54.62,54.62,0,0,0,70.56,224h0a54.28,54.28,0,0,0,38.64-16l11-11A8,8,0,0,0,109,185.66Z\"/></svg>Copy link</init-menu-item>\n    <init-menu-item><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 256 256\" class=\"shrink-0 text-fg-muted\" aria-hidden=\"true\"><path d=\"M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z\"/></svg>Download</init-menu-item>\n    <init-menu-separator></init-menu-separator>\n    <init-menu-item danger><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 256 256\" class=\"shrink-0\" aria-hidden=\"true\"><path d=\"M42.76,50A8,8,0,0,0,40,56V224a8,8,0,0,0,16,0V179.77c26.79-21.16,49.87-9.75,76.45,3.41,16.4,8.11,34.06,16.85,53,16.85,13.93,0,28.54-4.75,43.82-18a8,8,0,0,0,2.76-6V56A8,8,0,0,0,218.76,50c-28,24.23-51.72,12.49-79.21-1.12C111.07,34.76,78.78,18.79,42.76,50ZM216,172.25c-26.79,21.16-49.87,9.74-76.45-3.41-25-12.35-52.81-26.13-83.55-8.4V59.79c26.79-21.16,49.87-9.75,76.45,3.4,25,12.35,52.82,26.13,83.55,8.4Z\"/></svg>Archive</init-menu-item>\n  </init-dropdown-menu>\n</div>\n"
+        },
+        {
+          "name": "Sort",
+          "label": "Radio rows",
+          "center": true,
+          "half": false,
+          "path": "elements/examples/dropdown-menu/Sort.html",
+          "content": "<div class=\"flex h-56 w-full items-start justify-center pt-2\">\n  <init-dropdown-menu id=\"sort-menu\" label=\"Sort runbooks\" width=\"200px\">\n    <span slot=\"trigger\" class=\"contents\"><span id=\"sort-current\">Sort: Newest</span><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z\"/></svg></span>\n    <init-menu-item role=\"menuitemradio\" aria-checked=\"true\" data-order=\"Newest\"><span class=\"min-w-0 flex-1 truncate\">Newest</span><span data-check class=\"contents\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 256 256\" class=\"shrink-0\" aria-hidden=\"true\"><path d=\"M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z\"/></svg></span></init-menu-item>\n    <init-menu-item role=\"menuitemradio\" aria-checked=\"false\" data-order=\"Longest running\"><span class=\"min-w-0 flex-1 truncate\">Longest running</span><span data-check hidden class=\"contents\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 256 256\" class=\"shrink-0\" aria-hidden=\"true\"><path d=\"M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z\"/></svg></span></init-menu-item>\n    <init-menu-item role=\"menuitemradio\" aria-checked=\"false\" data-order=\"Most runs\"><span class=\"min-w-0 flex-1 truncate\">Most runs</span><span data-check hidden class=\"contents\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 256 256\" class=\"shrink-0\" aria-hidden=\"true\"><path d=\"M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z\"/></svg></span></init-menu-item>\n  </init-dropdown-menu>\n</div>\n<script type=\"module\">\n  const menu = document.getElementById('sort-menu')\n  menu.addEventListener('select', (e) => {\n    const row = e.target.closest('[data-order]')\n    if (!row) return\n    for (const r of menu.querySelectorAll('[data-order]')) {\n      r.checked = r === row\n      r.querySelector('[data-check]').hidden = r !== row\n    }\n    document.getElementById('sort-current').textContent = `Sort: ${row.dataset.order}`\n  })\n</script>\n"
+        }
+      ]
+    }
+  }
+}

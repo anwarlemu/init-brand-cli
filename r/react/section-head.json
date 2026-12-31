@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "section-head",
+  "type": "registry:ui",
+  "title": "Section head",
+  "description": "A label, a headline and a paragraph.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/site/SectionHead.tsx",
+      "type": "registry:ui",
+      "content": "import { cn } from '@/lib/cn'\n\nexport interface SectionHeadProps {\n  /** A word or two over the headline, in blue. */\n  label?: string\n  /** The headline. A line break in it shows from 768px up. */\n  title: string\n  /** The paragraph. */\n  text?: string\n  /** stack (the paragraph under the headline) or split (beside it). */\n  layout?: 'stack' | 'split'\n  /** The heading's level. */\n  level?: 1 | 2 | 3\n  className?: string\n}\n\nexport function SectionHead({ label, title, text, layout = 'stack', level = 2, className }: SectionHeadProps) {\n  const H = `h${level}` as 'h1' | 'h2' | 'h3'\n  return (\n    <header data-ds=\"section-head\" className={cn('flex w-full flex-col gap-6', layout === 'split' && 'lg:flex-row lg:items-end lg:justify-between lg:gap-16', className)}>\n      <div className=\"flex flex-col gap-4\">\n        {label && <p className=\"type-label text-fg-accent\">{label}</p>}\n        <H className=\"type-heading-1 text-fg md:whitespace-pre-line\">{title}</H>\n      </div>\n      {text && <p className={cn('type-body text-pretty text-fg-soft', layout === 'split' ? 'max-w-115 lg:pb-3' : 'max-w-140')}>{text}</p>}\n    </header>\n  )\n}\n\nexport default SectionHead\n"
+    },
+    {
+      "path": "lib/cn.ts",
+      "type": "registry:lib",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ]
+}

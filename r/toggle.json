@@ -1,0 +1,295 @@
+{
+  "name": "toggle",
+  "title": "Toggle",
+  "type": "registry:ui",
+  "group": "ui",
+  "surface": "both",
+  "description": "A button that stays pressed when on.",
+  "use_for": "One option that is on or off in a row of filters or tools: product only, saved only, show comments.",
+  "never": [
+    "A setting saved at once: use Switch",
+    "A pick of one from several: use Toggle Group or Tabs",
+    "A color for the pressed state"
+  ],
+  "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+  "body": "",
+  "requires": [],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "react/components/ui/Toggle.tsx",
+      "content": "'use client'\nimport type { ButtonHTMLAttributes, ReactNode } from 'react'\nimport { cn } from '@/react/lib/cn'\nimport { useControllable } from '@/react/hooks/useControllable'\n\nexport type ToggleVariant = 'default' | 'outline'\nexport type ToggleSize = 'sm' | 'md' | 'lg'\n\nconst VARIANTS: Record<ToggleVariant, string> = {\n  default: 'bg-transparent',\n  outline: 'border rim-action-secondary-edge bg-action-secondary aria-pressed:rim-edge-accent not-aria-pressed:hover:not-disabled:rim-action-secondary-edge-hover',\n}\nconst SIZES: Record<ToggleSize, string> = { sm: 'h-control-sm gap-1.5 type-ui-strong', md: 'h-control-md gap-2 type-ui-strong', lg: 'h-control-lg gap-2 type-body font-medium' }\nconst PADDING: Record<ToggleSize, string> = { sm: 'px-2.5', md: 'px-3', lg: 'px-4' }\nconst SQUARE: Record<ToggleSize, string> = { sm: 'w-control-sm px-0', md: 'w-control-md px-0', lg: 'w-control-lg px-0' }\n\nexport interface ToggleProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'type' | 'onClick'> {\n  /** default (no fill at rest) or outline (a thin line). */\n  variant?: ToggleVariant\n  /** sm (40px), md (48px) or lg (56px); 28, 32 and 36px in a product surface. */\n  size?: ToggleSize\n  /** A square icon toggle: put its name in aria-label. */\n  icon?: boolean\n  pressed?: boolean\n  defaultPressed?: boolean\n  onPressedChange?: (pressed: boolean) => void\n  children?: ReactNode\n}\n\nexport function toggleClasses({ variant = 'default', size = 'md', icon }: Pick<ToggleProps, 'variant' | 'size' | 'icon'> = {}) {\n  return cn(\n    'inline-flex shrink-0 cursor-pointer items-center justify-center notch-control whitespace-nowrap select-none text-fg-soft',\n    'transition-[background-color,color,border-color] duration-160 ease-out',\n    'not-aria-pressed:hover:not-disabled:bg-action-ghost-hover not-aria-pressed:hover:not-disabled:text-fg aria-pressed:bg-surface-subtle aria-pressed:text-fg-accent-text',\n    'disabled:cursor-not-allowed disabled:text-action-disabled-fg disabled:aria-pressed:bg-action-disabled',\n    SIZES[size],\n    icon ? SQUARE[size] : PADDING[size],\n    VARIANTS[variant],\n  )\n}\n\nexport function Toggle({ variant = 'default', size = 'md', icon, pressed, defaultPressed = false, onPressedChange, className, children, ...rest }: ToggleProps) {\n  const [on, setOn] = useControllable(pressed, defaultPressed, onPressedChange)\n  return <button data-ds=\"toggle\" type=\"button\" {...rest} className={cn(toggleClasses({ variant, size, icon }), className)} aria-pressed={on} onClick={() => setOn(!on)}>{children}</button>\n}\n\nexport default Toggle\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    },
+    {
+      "path": "react/hooks/useControllable.ts",
+      "content": "'use client'\nimport { useCallback, useRef, useState } from 'react'\n\nexport function useControllable<T>(value: T | undefined, defaultValue: T, onChange?: (value: T) => void) {\n\tconst [inner, setInner] = useState<T>(defaultValue)\n\tconst controlled = value !== undefined\n\tconst current = controlled ? value : inner\n\tconst ref = useRef(onChange)\n\tref.current = onChange\n\tconst set = useCallback((next: T) => {\n\t\tif (!controlled) setInner(next)\n\t\tref.current?.(next)\n\t}, [controlled])\n\treturn [current, set] as const\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Toolbar",
+      "label": "Filters",
+      "center": true,
+      "half": false,
+      "path": "react/examples/toggle/Toolbar.tsx",
+      "content": "import { BookmarkSimpleIcon, GridFourIcon, PlayIcon } from '@phosphor-icons/react/ssr'\nimport { Toggle } from '@/react/components/ui/Toggle'\n\nexport default function Toolbar() {\n  return (\n    <div className=\"flex flex-wrap items-center gap-2\">\n      <Toggle defaultPressed><PlayIcon size={16} aria-hidden=\"true\" />Access</Toggle>\n      <Toggle><GridFourIcon size={16} aria-hidden=\"true\" />Devices</Toggle>\n      <Toggle variant=\"outline\" icon aria-label=\"Saved only\"><BookmarkSimpleIcon size={16} aria-hidden=\"true\" /></Toggle>\n      <Toggle variant=\"outline\" disabled>Network</Toggle>\n    </div>\n  )\n}\n",
+      "requires": [],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "Sizes",
+      "label": "Sizes",
+      "center": true,
+      "half": false,
+      "path": "react/examples/toggle/Sizes.tsx",
+      "content": "import { Toggle } from '@/react/components/ui/Toggle'\n\nexport default function Sizes() {\n  return (\n    <div className=\"flex flex-wrap items-center gap-2\">\n      <Toggle size=\"sm\" variant=\"outline\" defaultPressed>Small</Toggle>\n      <Toggle size=\"md\" variant=\"outline\" defaultPressed>Medium</Toggle>\n      <Toggle size=\"lg\" variant=\"outline\" defaultPressed>Large</Toggle>\n    </div>\n  )\n}\n",
+      "requires": [],
+      "packages": []
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/ui/Toggle.tsx",
+          "content": "'use client'\nimport type { ButtonHTMLAttributes, ReactNode } from 'react'\nimport { cn } from '@/react/lib/cn'\nimport { useControllable } from '@/react/hooks/useControllable'\n\nexport type ToggleVariant = 'default' | 'outline'\nexport type ToggleSize = 'sm' | 'md' | 'lg'\n\nconst VARIANTS: Record<ToggleVariant, string> = {\n  default: 'bg-transparent',\n  outline: 'border rim-action-secondary-edge bg-action-secondary aria-pressed:rim-edge-accent not-aria-pressed:hover:not-disabled:rim-action-secondary-edge-hover',\n}\nconst SIZES: Record<ToggleSize, string> = { sm: 'h-control-sm gap-1.5 type-ui-strong', md: 'h-control-md gap-2 type-ui-strong', lg: 'h-control-lg gap-2 type-body font-medium' }\nconst PADDING: Record<ToggleSize, string> = { sm: 'px-2.5', md: 'px-3', lg: 'px-4' }\nconst SQUARE: Record<ToggleSize, string> = { sm: 'w-control-sm px-0', md: 'w-control-md px-0', lg: 'w-control-lg px-0' }\n\nexport interface ToggleProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'type' | 'onClick'> {\n  /** default (no fill at rest) or outline (a thin line). */\n  variant?: ToggleVariant\n  /** sm (40px), md (48px) or lg (56px); 28, 32 and 36px in a product surface. */\n  size?: ToggleSize\n  /** A square icon toggle: put its name in aria-label. */\n  icon?: boolean\n  pressed?: boolean\n  defaultPressed?: boolean\n  onPressedChange?: (pressed: boolean) => void\n  children?: ReactNode\n}\n\nexport function toggleClasses({ variant = 'default', size = 'md', icon }: Pick<ToggleProps, 'variant' | 'size' | 'icon'> = {}) {\n  return cn(\n    'inline-flex shrink-0 cursor-pointer items-center justify-center notch-control whitespace-nowrap select-none text-fg-soft',\n    'transition-[background-color,color,border-color] duration-160 ease-out',\n    'not-aria-pressed:hover:not-disabled:bg-action-ghost-hover not-aria-pressed:hover:not-disabled:text-fg aria-pressed:bg-surface-subtle aria-pressed:text-fg-accent-text',\n    'disabled:cursor-not-allowed disabled:text-action-disabled-fg disabled:aria-pressed:bg-action-disabled',\n    SIZES[size],\n    icon ? SQUARE[size] : PADDING[size],\n    VARIANTS[variant],\n  )\n}\n\nexport function Toggle({ variant = 'default', size = 'md', icon, pressed, defaultPressed = false, onPressedChange, className, children, ...rest }: ToggleProps) {\n  const [on, setOn] = useControllable(pressed, defaultPressed, onPressedChange)\n  return <button data-ds=\"toggle\" type=\"button\" {...rest} className={cn(toggleClasses({ variant, size, icon }), className)} aria-pressed={on} onClick={() => setOn(!on)}>{children}</button>\n}\n\nexport default Toggle\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        },
+        {
+          "path": "react/hooks/useControllable.ts",
+          "content": "'use client'\nimport { useCallback, useRef, useState } from 'react'\n\nexport function useControllable<T>(value: T | undefined, defaultValue: T, onChange?: (value: T) => void) {\n\tconst [inner, setInner] = useState<T>(defaultValue)\n\tconst controlled = value !== undefined\n\tconst current = controlled ? value : inner\n\tconst ref = useRef(onChange)\n\tref.current = onChange\n\tconst set = useCallback((next: T) => {\n\t\tif (!controlled) setInner(next)\n\t\tref.current?.(next)\n\t}, [controlled])\n\treturn [current, set] as const\n}\n"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "components": [
+          {
+            "name": "Toggle",
+            "file": "react/components/ui/Toggle.tsx",
+            "props": [
+              {
+                "name": "variant",
+                "type": "ToggleVariant",
+                "required": false,
+                "default": "'default'",
+                "description": "default (no fill at rest) or outline (a thin line)."
+              },
+              {
+                "name": "size",
+                "type": "ToggleSize",
+                "required": false,
+                "default": "'md'",
+                "description": "sm (40px), md (48px) or lg (56px); 28, 32 and 36px in a product surface."
+              },
+              {
+                "name": "icon",
+                "type": "boolean",
+                "required": false,
+                "description": "A square icon toggle: put its name in aria-label."
+              },
+              {
+                "name": "pressed",
+                "type": "boolean",
+                "required": false
+              },
+              {
+                "name": "defaultPressed",
+                "type": "boolean",
+                "required": false,
+                "default": "false"
+              },
+              {
+                "name": "onPressedChange",
+                "type": "(pressed: boolean) => void",
+                "required": false
+              },
+              {
+                "name": "children",
+                "type": "ReactNode",
+                "required": false
+              }
+            ],
+            "extends": [
+              "Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'type' | 'onClick'>"
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Toolbar",
+          "label": "Filters",
+          "center": true,
+          "half": false,
+          "path": "react/examples/toggle/Toolbar.tsx",
+          "content": "import { BookmarkSimpleIcon, GridFourIcon, PlayIcon } from '@phosphor-icons/react/ssr'\nimport { Toggle } from '@/react/components/ui/Toggle'\n\nexport default function Toolbar() {\n  return (\n    <div className=\"flex flex-wrap items-center gap-2\">\n      <Toggle defaultPressed><PlayIcon size={16} aria-hidden=\"true\" />Access</Toggle>\n      <Toggle><GridFourIcon size={16} aria-hidden=\"true\" />Devices</Toggle>\n      <Toggle variant=\"outline\" icon aria-label=\"Saved only\"><BookmarkSimpleIcon size={16} aria-hidden=\"true\" /></Toggle>\n      <Toggle variant=\"outline\" disabled>Network</Toggle>\n    </div>\n  )\n}\n",
+          "registryDependencies": [],
+          "dependencies": [
+            "@phosphor-icons/react@^2.1.10"
+          ]
+        },
+        {
+          "name": "Sizes",
+          "label": "Sizes",
+          "center": true,
+          "half": false,
+          "path": "react/examples/toggle/Sizes.tsx",
+          "content": "import { Toggle } from '@/react/components/ui/Toggle'\n\nexport default function Sizes() {\n  return (\n    <div className=\"flex flex-wrap items-center gap-2\">\n      <Toggle size=\"sm\" variant=\"outline\" defaultPressed>Small</Toggle>\n      <Toggle size=\"md\" variant=\"outline\" defaultPressed>Medium</Toggle>\n      <Toggle size=\"lg\" variant=\"outline\" defaultPressed>Large</Toggle>\n    </div>\n  )\n}\n",
+          "registryDependencies": [],
+          "dependencies": []
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/ui/toggle.ts",
+          "content": "import { html } from 'lit'\nimport { ifDefined } from 'lit/directives/if-defined.js'\nimport { DsElement, define, HostLayoutController } from '@/elements/lib/element'\nimport styles from 'virtual:tw'\n\nconst VARIANTS = {\n\tdefault: 'bg-transparent',\n\toutline: 'border rim-action-secondary-edge bg-action-secondary aria-pressed:rim-edge-accent not-aria-pressed:hover:not-disabled:rim-action-secondary-edge-hover',\n} as const\nconst SIZES = { sm: 'h-control-sm gap-1.5 type-ui-strong', md: 'h-control-md gap-2 type-ui-strong', lg: 'h-control-lg gap-2 type-body font-medium' } as const\nconst PADDING = { sm: 'px-2.5', md: 'px-3', lg: 'px-4' } as const\nconst SQUARE = { sm: 'w-control-sm px-0', md: 'w-control-md px-0', lg: 'w-control-lg px-0' } as const\nexport type ToggleVariant = keyof typeof VARIANTS\nexport type ToggleSize = keyof typeof SIZES\n\n/**\n * @summary A button that stays pressed.\n * @slot - The label, with a Phosphor icon before it if any.\n * @fires pressed-change - It was pressed; detail.value is the new state.\n */\nexport class Toggle extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tprotected readonly layout = new HostLayoutController(this, () => this.renderRoot.querySelector<HTMLElement>('button'))\n\tstatic properties = {\n\t\tpressed: { type: Boolean, reflect: true },\n\t\tdisabled: { type: Boolean, reflect: true },\n\t\tvariant: { reflect: true },\n\t\tsize: { reflect: true },\n\t\ticon: { type: Boolean },\n\t\tlabel: { attribute: 'aria-label' },\n\t}\n\n\tpressed = false\n\tdisabled = false\n\t/** default (no fill at rest) or outline (a thin line). */\n\tvariant: ToggleVariant = 'default'\n\t/** sm (40px), md (48px) or lg (56px); 28, 32 and 36px in a product surface. */\n\tsize: ToggleSize = 'md'\n\t/** A square icon toggle (put its name in aria-label). */\n\ticon = false\n\t/** The name for assistive tech, passed to the inner button. */\n\tlabel?: string\n\n\trender() {\n\t\tconst size = SIZES[this.size] ? this.size : 'md'\n\t\tconst classes = [\n\t\t\t'inline-flex shrink-0 cursor-pointer items-center justify-center notch-control whitespace-nowrap select-none text-fg-soft',\n\t\t\t'transition-[background-color,color,border-color] duration-160 ease-out',\n\t\t\t'not-aria-pressed:hover:not-disabled:bg-action-ghost-hover not-aria-pressed:hover:not-disabled:text-fg aria-pressed:bg-surface-subtle aria-pressed:text-fg-accent-text',\n\t\t\t'disabled:cursor-not-allowed disabled:text-action-disabled-fg disabled:aria-pressed:bg-action-disabled',\n\t\t\tSIZES[size],\n\t\t\tthis.icon ? SQUARE[size] : PADDING[size],\n\t\t\tVARIANTS[this.variant] ?? VARIANTS.default,\n\t\t].join(' ')\n\t\treturn html`<button data-ds=\"toggle\" type=\"button\" class=${classes} aria-pressed=${String(this.pressed)} aria-label=${ifDefined(this.label)} ?disabled=${this.disabled} @click=${() => this.commit(!this.pressed, 'pressed')}><slot></slot></button>`\n\t}\n}\n\ndefine('toggle', Toggle)\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/toggle.js"
+      ],
+      "tag": "init-toggle",
+      "tags": [
+        "init-toggle"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "elements": [
+          {
+            "tag": "init-toggle",
+            "name": "Toggle",
+            "module": "elements/toggle.js",
+            "description": "A button that stays pressed.",
+            "attributes": [
+              {
+                "name": "pressed",
+                "field": "pressed",
+                "type": "boolean",
+                "default": "false"
+              },
+              {
+                "name": "disabled",
+                "field": "disabled",
+                "type": "boolean",
+                "default": "false"
+              },
+              {
+                "name": "variant",
+                "field": "variant",
+                "type": "\"default\" | \"outline\"",
+                "default": "'default'",
+                "description": "default (no fill at rest) or outline (a thin line)."
+              },
+              {
+                "name": "size",
+                "field": "size",
+                "type": "\"sm\" | \"md\" | \"lg\"",
+                "default": "'md'",
+                "description": "sm (40px), md (48px) or lg (56px); 28, 32 and 36px in a product surface."
+              },
+              {
+                "name": "icon",
+                "field": "icon",
+                "type": "boolean",
+                "default": "false",
+                "description": "A square icon toggle (put its name in aria-label)."
+              },
+              {
+                "name": "aria-label",
+                "field": "label",
+                "type": "string | undefined",
+                "description": "The name for assistive tech, passed to the inner button."
+              }
+            ],
+            "properties": [
+              {
+                "name": "pressed",
+                "type": "boolean",
+                "default": "false",
+                "attribute": "pressed"
+              },
+              {
+                "name": "disabled",
+                "type": "boolean",
+                "default": "false",
+                "attribute": "disabled"
+              },
+              {
+                "name": "variant",
+                "type": "\"default\" | \"outline\"",
+                "default": "'default'",
+                "description": "default (no fill at rest) or outline (a thin line).",
+                "attribute": "variant"
+              },
+              {
+                "name": "size",
+                "type": "\"sm\" | \"md\" | \"lg\"",
+                "default": "'md'",
+                "description": "sm (40px), md (48px) or lg (56px); 28, 32 and 36px in a product surface.",
+                "attribute": "size"
+              },
+              {
+                "name": "icon",
+                "type": "boolean",
+                "default": "false",
+                "description": "A square icon toggle (put its name in aria-label).",
+                "attribute": "icon"
+              },
+              {
+                "name": "label",
+                "type": "string | undefined",
+                "description": "The name for assistive tech, passed to the inner button.",
+                "attribute": "aria-label"
+              }
+            ],
+            "events": [
+              {
+                "name": "pressed-change",
+                "description": "It was pressed; detail.value is the new state."
+              }
+            ],
+            "slots": [
+              {
+                "name": "",
+                "description": "The label, with a Phosphor icon before it if any."
+              }
+            ],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Toolbar",
+          "label": "Filters",
+          "center": true,
+          "half": false,
+          "path": "elements/examples/toggle/Toolbar.html",
+          "content": "<div class=\"flex flex-wrap items-center gap-2\">\n  <init-toggle pressed><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M232.4,114.49,88.32,26.35a16,16,0,0,0-16.2-.3A15.86,15.86,0,0,0,64,39.87V216.13A15.94,15.94,0,0,0,80,232a16.07,16.07,0,0,0,8.36-2.35L232.4,141.51a15.81,15.81,0,0,0,0-27ZM80,215.94V40l143.83,88Z\"/></svg>Access</init-toggle>\n  <init-toggle><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M200,40H56A16,16,0,0,0,40,56V200a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,80H136V56h64ZM120,56v64H56V56ZM56,136h64v64H56Zm144,64H136V136h64v64Z\"/></svg>Devices</init-toggle>\n  <init-toggle variant=\"outline\" icon aria-label=\"Saved only\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M184,32H72A16,16,0,0,0,56,48V224a8,8,0,0,0,12.24,6.78L128,193.43l59.77,37.35A8,8,0,0,0,200,224V48A16,16,0,0,0,184,32Zm0,177.57-51.77-32.35a8,8,0,0,0-8.48,0L72,209.57V48H184Z\"/></svg></init-toggle>\n  <init-toggle variant=\"outline\" disabled>Network</init-toggle>\n</div>\n"
+        },
+        {
+          "name": "Sizes",
+          "label": "Sizes",
+          "center": true,
+          "half": false,
+          "path": "elements/examples/toggle/Sizes.html",
+          "content": "<div class=\"flex flex-wrap items-center gap-2\">\n  <init-toggle size=\"sm\" variant=\"outline\" pressed>Small</init-toggle>\n  <init-toggle size=\"md\" variant=\"outline\" pressed>Medium</init-toggle>\n  <init-toggle size=\"lg\" variant=\"outline\" pressed>Large</init-toggle>\n</div>\n"
+        }
+      ]
+    }
+  }
+}

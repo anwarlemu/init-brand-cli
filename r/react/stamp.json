@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stamp",
+  "type": "registry:ui",
+  "title": "Stamp",
+  "description": "A perforated stamp with a title, a drawing and a sentence.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://init-ds.vercel.app/r/react/thread-art.json"
+  ],
+  "files": [
+    {
+      "path": "components/visuals/Stamp.tsx",
+      "type": "registry:ui",
+      "content": "import type { CSSProperties } from 'react'\nimport type { ThreadArtKind } from '@/lib/thread-art'\nimport type { ThreadPart } from '@/lib/threads'\nimport { ThreadArt } from '@/components/visuals/ThreadArt'\nimport { cn } from '@/lib/cn'\n\nexport type StampTone = 'blue' | 'cream' | 'ink' | 'beige'\n\nconst TONES: Record<StampTone, { sheet: string; paper: string; ink: string }> = {\n  blue: { sheet: 'bg-stamp-blue', paper: 'paper-stamp-blue', ink: 'text-(--ds-color-white)' },\n  cream: { sheet: 'bg-stamp-cream', paper: 'paper-stamp-cream', ink: 'text-(--ds-color-night)' },\n  ink: { sheet: 'bg-stamp-ink', paper: 'paper-stamp-ink', ink: 'text-(--ds-color-white)' },\n  beige: { sheet: 'bg-stamp-beige', paper: 'paper-stamp-beige', ink: 'text-(--ds-color-night)' },\n}\nconst OBJECTS = ['lock', 'key', 'laptop', 'licenses', 'servers']\n\nexport interface StampProps {\n  /** One or two words at the top. */\n  title: string\n  /** A short sentence at the bottom. */\n  text?: string\n  /** The drawing: an object, a wave or your own parts. */\n  art?: ThreadArtKind | ThreadPart[]\n  /** blue, cream, ink or beige. */\n  tone?: StampTone\n  /** How far it leans, in degrees. It straightens under the pointer. */\n  lean?: number\n  /** Hold the drawing still. */\n  still?: boolean\n  className?: string\n}\n\nexport function Stamp({ title, text, art = 'lock', tone = 'blue', lean = 0, still, className }: StampProps) {\n  const t = TONES[tone] ?? TONES.blue\n  const object = typeof art !== 'string' || OBJECTS.includes(art)\n  return (\n    <>\n      <style href=\"ds-stamp\" precedence=\"ds\">{css}</style>\n      <article data-ds=\"stamp\" data-thread-area=\"\" className={cn('ds-stamp relative aspect-[428/548] w-full', t.ink, className)} style={{ '--lean': `${lean}deg` } as CSSProperties}>\n        <div className=\"ds-stamp-card absolute inset-0\">\n          <span className=\"ds-stamp-sheet absolute inset-0\" aria-hidden=\"true\"><span className={cn('absolute inset-0 stamp-edge', t.sheet)} /></span>\n          <div className={cn('absolute overflow-hidden', object ? 'inset-x-1 top-14 bottom-17' : 'inset-1')}><ThreadArt art={art} still={still} className={t.paper} /></div>\n          <h3 className=\"absolute inset-x-6 top-6 type-heading-4\">{title}</h3>\n          {text && <p className=\"absolute right-8 bottom-6 left-6 type-ui text-balance\">{text}</p>}\n        </div>\n      </article>\n    </>\n  )\n}\n\nexport default Stamp\n\nconst css = `\n.ds-stamp-card { rotate: var(--lean, 0deg); transition: translate var(--ds-duration-lift) var(--ds-easing-out), rotate var(--ds-duration-lift) var(--ds-easing-out); }\n.ds-stamp-sheet { filter: drop-shadow(0 1px 1px var(--ds-color-stamp-shade)) drop-shadow(0 6px 12px var(--ds-color-stamp-shade)); }\n@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .ds-stamp:hover .ds-stamp-card { rotate: 0deg; translate: 0 -12px; } }\n`\n"
+    },
+    {
+      "path": "lib/cn.ts",
+      "type": "registry:lib",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "name": "stamp-row",
+  "title": "Stamp row",
+  "type": "registry:ui",
+  "group": "visuals",
+  "surface": "website",
+  "description": "Three to five stamps side by side, or three in a pile.",
+  "use_for": "A set of use cases (row), or the picture beside a form (pile).",
+  "never": [
+    "More than five in a row",
+    "Two rows of stamps"
+  ],
+  "source": "init.inc: the use case row and the pile beside the sign-up form.",
+  "body": "",
+  "requires": [
+    "stamp"
+  ],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "react/components/visuals/StampRow.tsx",
+      "content": "import { Stamp, type StampProps } from '@/react/components/visuals/Stamp'\nimport { cn } from '@/react/lib/cn'\n\nconst LEANS = [-2, 1.6, -1, 2.4, -1.6]\nconst TONES = ['blue', 'cream', 'ink', 'beige', 'blue'] as const\n\nexport interface StampRowProps {\n  /** Three to five stamps. Tones and leans are picked by place when left out. */\n  stamps: Omit<StampProps, 'className'>[]\n  /** row (side by side, a scroller on small screens) or pile (one large, two small). */\n  layout?: 'row' | 'pile'\n  className?: string\n}\n\nexport function StampRow({ stamps, layout = 'row', className }: StampRowProps) {\n  if (layout === 'pile') {\n    const [a, b, c] = stamps\n    return (\n      <div data-ds=\"stamp-row\" className={cn('relative aspect-[9/8] w-full max-w-150', className)}>\n        {b && <div className=\"absolute top-0 right-[2%] w-[36%]\"><Stamp tone=\"cream\" lean={3} {...b} /></div>}\n        {a && <div className=\"absolute top-[2%] left-0 w-[62%]\"><Stamp tone=\"blue\" lean={-2} {...a} /></div>}\n        {c && <div className=\"absolute right-0 bottom-0 w-[43%]\"><Stamp tone=\"ink\" lean={2} {...c} /></div>}\n      </div>\n    )\n  }\n  return (\n    <ul data-ds=\"stamp-row\" role=\"list\" className={cn('fade-x flex w-full gap-3 overflow-x-auto px-4 pt-6 pb-8 lg:gap-0 lg:overflow-visible lg:px-0', className)} style={{ scrollbarWidth: 'none' }}>\n      {stamps.map((s, i) => <li key={s.title} className=\"relative w-64 shrink-0 md:w-78 lg:-mr-4 lg:w-auto lg:min-w-0 lg:flex-1 lg:last:mr-0\"><Stamp tone={TONES[i % 5]} lean={LEANS[i % 5]} {...s} /></li>)}\n    </ul>\n  )\n}\n\nexport default StampRow\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Row",
+      "label": "Side by side",
+      "center": false,
+      "half": false,
+      "bleed": true,
+      "path": "react/examples/stamp-row/Row.tsx",
+      "content": "import { StampRow } from '@/react/components/visuals/StampRow'\nimport { HOME } from '@/lib/pages/home'\n\nexport default function Row() {\n  return (\n    <div className=\"w-full px-10 py-12\"><StampRow stamps={HOME.uses.stamps} /></div>\n  )\n}\n",
+      "requires": [
+        "home-page",
+        "stamp"
+      ],
+      "packages": []
+    },
+    {
+      "name": "Pile",
+      "label": "In a pile",
+      "center": true,
+      "half": false,
+      "path": "react/examples/stamp-row/Pile.tsx",
+      "content": "import { StampRow } from '@/react/components/visuals/StampRow'\n\nexport default function Pile() {\n  return (\n    <div className=\"w-140 max-w-full\"><StampRow\n      layout=\"pile\"\n      stamps={[\n        { title: 'On a call with you', text: 'Init hops on a call with you and does the work.', art: 'voice' },\n        { title: 'Simulate it first', art: 'peak' },\n        { title: 'Work in parallel', art: 'field' },\n      ]}\n    /></div>\n  )\n}\n",
+      "requires": [
+        "stamp"
+      ],
+      "packages": []
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/visuals/StampRow.tsx",
+          "content": "import { Stamp, type StampProps } from '@/react/components/visuals/Stamp'\nimport { cn } from '@/react/lib/cn'\n\nconst LEANS = [-2, 1.6, -1, 2.4, -1.6]\nconst TONES = ['blue', 'cream', 'ink', 'beige', 'blue'] as const\n\nexport interface StampRowProps {\n  /** Three to five stamps. Tones and leans are picked by place when left out. */\n  stamps: Omit<StampProps, 'className'>[]\n  /** row (side by side, a scroller on small screens) or pile (one large, two small). */\n  layout?: 'row' | 'pile'\n  className?: string\n}\n\nexport function StampRow({ stamps, layout = 'row', className }: StampRowProps) {\n  if (layout === 'pile') {\n    const [a, b, c] = stamps\n    return (\n      <div data-ds=\"stamp-row\" className={cn('relative aspect-[9/8] w-full max-w-150', className)}>\n        {b && <div className=\"absolute top-0 right-[2%] w-[36%]\"><Stamp tone=\"cream\" lean={3} {...b} /></div>}\n        {a && <div className=\"absolute top-[2%] left-0 w-[62%]\"><Stamp tone=\"blue\" lean={-2} {...a} /></div>}\n        {c && <div className=\"absolute right-0 bottom-0 w-[43%]\"><Stamp tone=\"ink\" lean={2} {...c} /></div>}\n      </div>\n    )\n  }\n  return (\n    <ul data-ds=\"stamp-row\" role=\"list\" className={cn('fade-x flex w-full gap-3 overflow-x-auto px-4 pt-6 pb-8 lg:gap-0 lg:overflow-visible lg:px-0', className)} style={{ scrollbarWidth: 'none' }}>\n      {stamps.map((s, i) => <li key={s.title} className=\"relative w-64 shrink-0 md:w-78 lg:-mr-4 lg:w-auto lg:min-w-0 lg:flex-1 lg:last:mr-0\"><Stamp tone={TONES[i % 5]} lean={LEANS[i % 5]} {...s} /></li>)}\n    </ul>\n  )\n}\n\nexport default StampRow\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "stamp"
+      ],
+      "api": {
+        "components": [
+          {
+            "name": "StampRow",
+            "file": "react/components/visuals/StampRow.tsx",
+            "props": [
+              {
+                "name": "stamps",
+                "type": "Omit<StampProps, 'className'>[]",
+                "required": true,
+                "description": "Three to five stamps. Tones and leans are picked by place when left out."
+              },
+              {
+                "name": "layout",
+                "type": "'row' | 'pile'",
+                "required": false,
+                "default": "'row'",
+                "description": "row (side by side, a scroller on small screens) or pile (one large, two small)."
+              },
+              {
+                "name": "className",
+                "type": "string",
+                "required": false
+              }
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Row",
+          "label": "Side by side",
+          "center": false,
+          "half": false,
+          "bleed": true,
+          "path": "react/examples/stamp-row/Row.tsx",
+          "content": "import { StampRow } from '@/react/components/visuals/StampRow'\nimport { HOME } from '@/lib/pages/home'\n\nexport default function Row() {\n  return (\n    <div className=\"w-full px-10 py-12\"><StampRow stamps={HOME.uses.stamps} /></div>\n  )\n}\n",
+          "registryDependencies": [
+            "home-page",
+            "stamp"
+          ],
+          "dependencies": []
+        },
+        {
+          "name": "Pile",
+          "label": "In a pile",
+          "center": true,
+          "half": false,
+          "path": "react/examples/stamp-row/Pile.tsx",
+          "content": "import { StampRow } from '@/react/components/visuals/StampRow'\n\nexport default function Pile() {\n  return (\n    <div className=\"w-140 max-w-full\"><StampRow\n      layout=\"pile\"\n      stamps={[\n        { title: 'On a call with you', text: 'Init hops on a call with you and does the work.', art: 'voice' },\n        { title: 'Simulate it first', art: 'peak' },\n        { title: 'Work in parallel', art: 'field' },\n      ]}\n    /></div>\n  )\n}\n",
+          "registryDependencies": [
+            "stamp"
+          ],
+          "dependencies": []
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/visuals/stamp-row.ts",
+          "content": "import { html, nothing } from 'lit'\nimport { DsElement, define, HostLayoutController } from '@/elements/lib/element'\nimport type { ThreadArtKind } from '@/lib/thread-art'\nimport type { StampTone } from '@/elements/components/visuals/stamp'\nimport '@/elements/components/visuals/stamp'\nimport styles from 'virtual:tw'\n\nexport interface StampRowItem { title: string; text?: string; art?: ThreadArtKind; tone?: StampTone; lean?: number; still?: boolean }\n\nconst LEANS = [-2, 1.6, -1, 2.4, -1.6]\nconst TONES = ['blue', 'cream', 'ink', 'beige', 'blue'] as const\n\n/**\n * @summary Stamps side by side, or one large and two small in a pile.\n */\nexport class StampRow extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tprotected readonly layoutBox = new HostLayoutController(this, () => this.renderRoot.querySelector<HTMLElement>('[data-ds=\"stamp-row\"]'))\n\tstatic properties = { stamps: { type: Array }, layout: {} }\n\t/** Three to five stamps: [{ title, text, art, tone, lean }]. Tones and leans are picked by place when left out. */\n\tstamps: StampRowItem[] = []\n\t/** row (side by side, a scroller on small screens) or pile (one large, two small). */\n\tlayout: 'row' | 'pile' = 'row'\n\n\tprivate stamp(s: StampRowItem, tone: StampTone, lean: number) {\n\t\treturn html`<init-stamp heading=${s.title} .text=${s.text} art=${s.art ?? 'lock'} tone=${s.tone ?? tone} lean=${s.lean ?? lean} ?still=${s.still}></init-stamp>`\n\t}\n\n\trender() {\n\t\tconst stamps = this.stamps ?? []\n\t\tif (this.layout === 'pile') {\n\t\t\tconst [a, b, c] = stamps\n\t\t\treturn html`<div data-ds=\"stamp-row\" class=\"relative aspect-[9/8] w-full max-w-150\">\n\t\t\t\t${b ? html`<div class=\"absolute top-0 right-[2%] w-[36%]\">${this.stamp(b, 'cream', 3)}</div>` : nothing}\n\t\t\t\t${a ? html`<div class=\"absolute top-[2%] left-0 w-[62%]\">${this.stamp(a, 'blue', -2)}</div>` : nothing}\n\t\t\t\t${c ? html`<div class=\"absolute right-0 bottom-0 w-[43%]\">${this.stamp(c, 'ink', 2)}</div>` : nothing}\n\t\t\t</div>`\n\t\t}\n\t\treturn html`<ul data-ds=\"stamp-row\" role=\"list\" class=\"fade-x flex w-full gap-3 overflow-x-auto px-4 pt-6 pb-8 lg:gap-0 lg:overflow-visible lg:px-0\" style=\"scrollbar-width: none\">\n\t\t\t${stamps.map((s, i) => html`<li class=\"relative w-64 shrink-0 md:w-78 lg:-mr-4 lg:w-auto lg:min-w-0 lg:flex-1 lg:last:mr-0\">${this.stamp(s, TONES[i % 5]!, LEANS[i % 5]!)}</li>`)}\n\t\t</ul>`\n\t}\n}\n\ndefine('stamp-row', StampRow)\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/stamp-row.js",
+        "elements/stamp.js",
+        "elements/thread-art.js"
+      ],
+      "tag": "init-stamp-row",
+      "tags": [
+        "init-stamp-row"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "stamp",
+        "thread-art"
+      ],
+      "api": {
+        "elements": [
+          {
+            "tag": "init-stamp-row",
+            "name": "StampRow",
+            "module": "elements/stamp-row.js",
+            "description": "Stamps side by side, or one large and two small in a pile.",
+            "attributes": [
+              {
+                "name": "stamps",
+                "field": "stamps",
+                "type": "StampRowItem[]",
+                "default": "[]",
+                "description": "Three to five stamps: [{ title, text, art, tone, lean }]. Tones and leans are picked by place when left out."
+              },
+              {
+                "name": "layout",
+                "field": "layout",
+                "type": "\"row\" | \"pile\"",
+                "default": "'row'",
+                "description": "row (side by side, a scroller on small screens) or pile (one large, two small)."
+              }
+            ],
+            "properties": [
+              {
+                "name": "stamps",
+                "type": "StampRowItem[]",
+                "default": "[]",
+                "description": "Three to five stamps: [{ title, text, art, tone, lean }]. Tones and leans are picked by place when left out.",
+                "attribute": "stamps"
+              },
+              {
+                "name": "layout",
+                "type": "\"row\" | \"pile\"",
+                "default": "'row'",
+                "description": "row (side by side, a scroller on small screens) or pile (one large, two small).",
+                "attribute": "layout"
+              }
+            ],
+            "events": [],
+            "slots": [],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Row",
+          "label": "Side by side",
+          "center": false,
+          "half": false,
+          "bleed": true,
+          "path": "elements/examples/stamp-row/Row.html",
+          "content": "<div class=\"w-full px-10 py-12\"><init-stamp-row stamps='[{\"title\": \"IT security\", \"text\": \"Renews certificates before they expire.\", \"art\": \"lock\"}, {\"title\": \"Access\", \"text\": \"Lets people back in, day or night.\", \"art\": \"key\"}, {\"title\": \"Devices\", \"text\": \"Sets up laptops before day one.\", \"art\": \"laptop\"}, {\"title\": \"Licenses\", \"text\": \"Frees the seats nobody uses.\", \"art\": \"licenses\"}, {\"title\": \"Servers\", \"text\": \"Moves everything off, then shuts it down.\", \"art\": \"servers\"}]'></init-stamp-row></div>\n"
+        },
+        {
+          "name": "Pile",
+          "label": "In a pile",
+          "center": true,
+          "half": false,
+          "path": "elements/examples/stamp-row/Pile.html",
+          "content": "<div class=\"w-140 max-w-full\"><init-stamp-row layout=\"pile\" stamps='[{\"title\": \"On a call with you\", \"text\": \"Init hops on a call with you and does the work.\", \"art\": \"voice\"}, {\"title\": \"Simulate it first\", \"art\": \"peak\"}, {\"title\": \"Work in parallel\", \"art\": \"field\"}]'></init-stamp-row></div>\n"
+        }
+      ]
+    }
+  }
+}

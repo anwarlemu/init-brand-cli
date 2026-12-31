@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge",
+  "type": "registry:ui",
+  "title": "Badge",
+  "description": "A short label in blue, green, amber, red or a neutral fill, with an optional dot.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/ui/Badge.tsx",
+      "type": "registry:ui",
+      "content": "import type { HTMLAttributes } from 'react'\nimport { cn } from '@/lib/cn'\n\nexport type BadgeVariant = 'default' | 'info' | 'success' | 'caution' | 'danger'\n\nconst VARIANTS: Record<BadgeVariant, string> = {\n\tdefault: 'border-edge-strong text-fg-soft',\n\tinfo: 'border-fg-info/(--ds-tint-ring) bg-surface-info text-fg-info',\n\tsuccess: 'border-fg-success/(--ds-tint-ring) bg-surface-success text-fg-success',\n\tcaution: 'border-fg-caution/(--ds-tint-ring) bg-surface-caution text-fg-caution',\n\tdanger: 'border-fg-danger/(--ds-tint-ring) bg-surface-danger text-fg-danger',\n}\n\nexport interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {\n  /** default (a thin line), info, success, caution or danger (a soft fill). */\n  variant?: BadgeVariant\n  /** A small dot in the same color before the word. */\n  dot?: boolean\n}\n\nexport function Badge({ variant = 'default', dot, className, children, ...rest }: BadgeProps) {\n  return (\n    <span data-ds=\"badge\" className={cn('inline-flex h-5 shrink-0 items-center gap-1.5 rounded-chip border px-1.75 type-caption-strong whitespace-nowrap', VARIANTS[variant] ?? VARIANTS.default, className)} {...rest}>\n      {dot && <span className=\"size-1.5 shrink-0 rounded-full bg-current\" aria-hidden=\"true\" />}\n      {children}\n    </span>\n  )\n}\n\nexport default Badge\n"
+    },
+    {
+      "path": "lib/cn.ts",
+      "type": "registry:lib",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ]
+}

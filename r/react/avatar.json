@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar",
+  "type": "registry:ui",
+  "title": "Avatar",
+  "description": "A profile picture, or initials when there is no picture. Square on the site, round in the product.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/ui/Avatar.tsx",
+      "type": "registry:ui",
+      "content": "'use client'\nimport { useState, type HTMLAttributes } from 'react'\nimport { cn } from '@/lib/cn'\n\nexport type AvatarSize = 'sm' | 'md' | 'lg'\n\nconst SIZES: Record<AvatarSize, string> = { sm: 'size-6 text-small', md: 'size-8 text-caption', lg: 'size-10 text-label' }\n\nexport interface AvatarProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'children'> {\n  /** Whose it is: its initials, and the name for assistive tech. */\n  name?: string\n  /** A picture, cropped round. */\n  src?: string\n  /** sm (24px), md (32px) or lg (40px). */\n  size?: AvatarSize\n}\n\n/** The first letters of the first two words. */\nexport function initials(name = '') {\n  return name.trim().split(/\\s+/).slice(0, 2).map((w) => w[0] ?? '').join('').toUpperCase()\n}\n\nexport function Avatar({ name, src, size = 'md', className, ...rest }: AvatarProps) {\n  const [failed, setFailed] = useState(false)\n  return (\n    <span\n      data-ds=\"avatar\"\n      className={cn('inline-flex shrink-0 items-center justify-center overflow-hidden rounded-pill border border-edge bg-surface-subtle leading-none font-medium text-fg-accent-text select-none', SIZES[size] ?? SIZES.md, className)}\n      role={name ? 'img' : undefined}\n      aria-label={name}\n      aria-hidden={name ? undefined : 'true'}\n      {...rest}\n    >\n      {src && !failed ? <img src={src} alt=\"\" className=\"size-full object-cover\" onError={() => setFailed(true)} /> : initials(name)}\n    </span>\n  )\n}\n\nexport default Avatar\n"
+    },
+    {
+      "path": "lib/cn.ts",
+      "type": "registry:lib",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ]
+}

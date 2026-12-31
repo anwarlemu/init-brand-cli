@@ -1,0 +1,189 @@
+{
+  "name": "avatar",
+  "title": "Avatar",
+  "type": "registry:ui",
+  "group": "ui",
+  "surface": "both",
+  "description": "A profile picture, or initials when there is no picture. Square on the site, round in the product.",
+  "use_for": "A runbook's team, the account in a header, who left a comment.",
+  "never": [
+    "A real person's photo or name in examples: use Acme",
+    "A color behind the initials",
+    "The logomark as an avatar for anything but the brand itself"
+  ],
+  "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+  "body": "",
+  "requires": [],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "react/components/ui/Avatar.tsx",
+      "content": "'use client'\nimport { useState, type HTMLAttributes } from 'react'\nimport { cn } from '@/react/lib/cn'\n\nexport type AvatarSize = 'sm' | 'md' | 'lg'\n\nconst SIZES: Record<AvatarSize, string> = { sm: 'size-6 text-small', md: 'size-8 text-caption', lg: 'size-10 text-label' }\n\nexport interface AvatarProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'children'> {\n  /** Whose it is: its initials, and the name for assistive tech. */\n  name?: string\n  /** A picture, cropped round. */\n  src?: string\n  /** sm (24px), md (32px) or lg (40px). */\n  size?: AvatarSize\n}\n\n/** The first letters of the first two words. */\nexport function initials(name = '') {\n  return name.trim().split(/\\s+/).slice(0, 2).map((w) => w[0] ?? '').join('').toUpperCase()\n}\n\nexport function Avatar({ name, src, size = 'md', className, ...rest }: AvatarProps) {\n  const [failed, setFailed] = useState(false)\n  return (\n    <span\n      data-ds=\"avatar\"\n      className={cn('inline-flex shrink-0 items-center justify-center overflow-hidden rounded-pill border border-edge bg-surface-subtle leading-none font-medium text-fg-accent-text select-none', SIZES[size] ?? SIZES.md, className)}\n      role={name ? 'img' : undefined}\n      aria-label={name}\n      aria-hidden={name ? undefined : 'true'}\n      {...rest}\n    >\n      {src && !failed ? <img src={src} alt=\"\" className=\"size-full object-cover\" onError={() => setFailed(true)} /> : initials(name)}\n    </span>\n  )\n}\n\nexport default Avatar\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Sizes",
+      "label": "Sizes and a stack",
+      "center": true,
+      "half": false,
+      "path": "react/examples/avatar/Sizes.tsx",
+      "content": "import { Avatar } from '@/react/components/ui/Avatar'\nconst members = ['New hire setup', 'Laptop checks', 'License cleanup', 'Certificate renewal']\n\nexport default function Sizes() {\n  return (\n    <div className=\"flex flex-wrap items-center gap-8\">\n      <div className=\"flex items-center gap-3\">\n        <Avatar name=\"New hire setup\" size=\"sm\" />\n        <Avatar name=\"New hire setup\" size=\"md\" />\n        <Avatar name=\"New hire setup\" size=\"lg\" />\n      </div>\n      <div className=\"flex items-center\">\n        {members.map((m, i) => <span key={m} className={i ? '-ml-2 inline-flex rounded-full border-2 border-surface' : 'inline-flex rounded-full border-2 border-surface'}><Avatar name={m} /></span>)}\n        <span className=\"ml-3 type-caption text-fg-muted\">4 members</span>\n      </div>\n    </div>\n  )\n}\n",
+      "requires": [],
+      "packages": []
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/ui/Avatar.tsx",
+          "content": "'use client'\nimport { useState, type HTMLAttributes } from 'react'\nimport { cn } from '@/react/lib/cn'\n\nexport type AvatarSize = 'sm' | 'md' | 'lg'\n\nconst SIZES: Record<AvatarSize, string> = { sm: 'size-6 text-small', md: 'size-8 text-caption', lg: 'size-10 text-label' }\n\nexport interface AvatarProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'children'> {\n  /** Whose it is: its initials, and the name for assistive tech. */\n  name?: string\n  /** A picture, cropped round. */\n  src?: string\n  /** sm (24px), md (32px) or lg (40px). */\n  size?: AvatarSize\n}\n\n/** The first letters of the first two words. */\nexport function initials(name = '') {\n  return name.trim().split(/\\s+/).slice(0, 2).map((w) => w[0] ?? '').join('').toUpperCase()\n}\n\nexport function Avatar({ name, src, size = 'md', className, ...rest }: AvatarProps) {\n  const [failed, setFailed] = useState(false)\n  return (\n    <span\n      data-ds=\"avatar\"\n      className={cn('inline-flex shrink-0 items-center justify-center overflow-hidden rounded-pill border border-edge bg-surface-subtle leading-none font-medium text-fg-accent-text select-none', SIZES[size] ?? SIZES.md, className)}\n      role={name ? 'img' : undefined}\n      aria-label={name}\n      aria-hidden={name ? undefined : 'true'}\n      {...rest}\n    >\n      {src && !failed ? <img src={src} alt=\"\" className=\"size-full object-cover\" onError={() => setFailed(true)} /> : initials(name)}\n    </span>\n  )\n}\n\nexport default Avatar\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "components": [
+          {
+            "name": "Avatar",
+            "file": "react/components/ui/Avatar.tsx",
+            "props": [
+              {
+                "name": "name",
+                "type": "string",
+                "required": false,
+                "description": "Whose it is: its initials, and the name for assistive tech."
+              },
+              {
+                "name": "src",
+                "type": "string",
+                "required": false,
+                "description": "A picture, cropped round."
+              },
+              {
+                "name": "size",
+                "type": "AvatarSize",
+                "required": false,
+                "default": "'md'",
+                "description": "sm (24px), md (32px) or lg (40px)."
+              }
+            ],
+            "extends": [
+              "Omit<HTMLAttributes<HTMLSpanElement>, 'children'>"
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Sizes",
+          "label": "Sizes and a stack",
+          "center": true,
+          "half": false,
+          "path": "react/examples/avatar/Sizes.tsx",
+          "content": "import { Avatar } from '@/react/components/ui/Avatar'\nconst members = ['New hire setup', 'Laptop checks', 'License cleanup', 'Certificate renewal']\n\nexport default function Sizes() {\n  return (\n    <div className=\"flex flex-wrap items-center gap-8\">\n      <div className=\"flex items-center gap-3\">\n        <Avatar name=\"New hire setup\" size=\"sm\" />\n        <Avatar name=\"New hire setup\" size=\"md\" />\n        <Avatar name=\"New hire setup\" size=\"lg\" />\n      </div>\n      <div className=\"flex items-center\">\n        {members.map((m, i) => <span key={m} className={i ? '-ml-2 inline-flex rounded-full border-2 border-surface' : 'inline-flex rounded-full border-2 border-surface'}><Avatar name={m} /></span>)}\n        <span className=\"ml-3 type-caption text-fg-muted\">4 members</span>\n      </div>\n    </div>\n  )\n}\n",
+          "registryDependencies": [],
+          "dependencies": []
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/ui/avatar.ts",
+          "content": "import { html } from 'lit'\nimport { ifDefined } from 'lit/directives/if-defined.js'\nimport { DsElement, define, HostLayoutController } from '@/elements/lib/element'\nimport styles from 'virtual:tw'\n\nexport type AvatarSize = 'sm' | 'md' | 'lg'\nconst SIZES: Record<AvatarSize, string> = { sm: 'size-6 text-small', md: 'size-8 text-caption', lg: 'size-10 text-label' }\n\nconst initials = (name = '') => name.trim().split(/\\s+/).slice(0, 2).map((w) => w[0] ?? '').join('').toUpperCase()\n\n/**\n * @summary Who or what something belongs to: a picture or initials in a circle.\n */\nexport class Avatar extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tprotected readonly layout = new HostLayoutController(this, () => this.renderRoot.querySelector<HTMLElement>('[data-ds=\"avatar\"]'))\n\tstatic properties = { name: {}, src: {}, size: { reflect: true }, failed: { state: true } }\n\n\t/** Whose it is: its initials, and the name for assistive tech. */\n\tname?: string\n\t/** A picture, cropped round. */\n\tsrc?: string\n\t/** sm (24px), md (32px) or lg (40px). */\n\tsize: AvatarSize = 'md'\n\tprivate failed = false\n\n\trender() {\n\t\tconst classes = ['inline-flex shrink-0 items-center justify-center overflow-hidden rounded-pill border border-edge bg-surface-subtle leading-none font-medium text-fg-accent-text select-none', SIZES[this.size] ?? SIZES.md].join(' ')\n\t\treturn html`<span data-ds=\"avatar\" class=${classes} role=${ifDefined(this.name ? 'img' : undefined)} aria-label=${ifDefined(this.name)} aria-hidden=${ifDefined(this.name ? undefined : 'true')}>${this.src && !this.failed ? html`<img src=${this.src} alt=\"\" class=\"size-full object-cover\" @error=${() => { this.failed = true }}>` : initials(this.name)}</span>`\n\t}\n}\n\ndefine('avatar', Avatar)\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/avatar.js"
+      ],
+      "tag": "init-avatar",
+      "tags": [
+        "init-avatar"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "elements": [
+          {
+            "tag": "init-avatar",
+            "name": "Avatar",
+            "module": "elements/avatar.js",
+            "description": "Who or what something belongs to: a picture or initials in a circle.",
+            "attributes": [
+              {
+                "name": "name",
+                "field": "name",
+                "type": "string | undefined",
+                "description": "Whose it is: its initials, and the name for assistive tech."
+              },
+              {
+                "name": "src",
+                "field": "src",
+                "type": "string | undefined",
+                "description": "A picture, cropped round."
+              },
+              {
+                "name": "size",
+                "field": "size",
+                "type": "AvatarSize",
+                "default": "'md'",
+                "description": "sm (24px), md (32px) or lg (40px)."
+              },
+              {
+                "name": "failed",
+                "field": "failed",
+                "type": "boolean",
+                "default": "false"
+              }
+            ],
+            "properties": [
+              {
+                "name": "name",
+                "type": "string | undefined",
+                "description": "Whose it is: its initials, and the name for assistive tech.",
+                "attribute": "name"
+              },
+              {
+                "name": "src",
+                "type": "string | undefined",
+                "description": "A picture, cropped round.",
+                "attribute": "src"
+              },
+              {
+                "name": "size",
+                "type": "AvatarSize",
+                "default": "'md'",
+                "description": "sm (24px), md (32px) or lg (40px).",
+                "attribute": "size"
+              }
+            ],
+            "events": [],
+            "slots": [],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Sizes",
+          "label": "Sizes and a stack",
+          "center": true,
+          "half": false,
+          "path": "elements/examples/avatar/Sizes.html",
+          "content": "<div class=\"flex flex-wrap items-center gap-8\">\n  <div class=\"flex items-center gap-3\">\n    <init-avatar name=\"New hire setup\" size=\"sm\"></init-avatar>\n    <init-avatar name=\"New hire setup\" size=\"md\"></init-avatar>\n    <init-avatar name=\"New hire setup\" size=\"lg\"></init-avatar>\n  </div>\n  <div class=\"flex items-center\">\n    <span class=\"inline-flex rounded-full border-2 border-surface\"><init-avatar name=\"New hire setup\"></init-avatar></span>\n    <span class=\"-ml-2 inline-flex rounded-full border-2 border-surface\"><init-avatar name=\"Laptop checks\"></init-avatar></span>\n    <span class=\"-ml-2 inline-flex rounded-full border-2 border-surface\"><init-avatar name=\"License cleanup\"></init-avatar></span>\n    <span class=\"-ml-2 inline-flex rounded-full border-2 border-surface\"><init-avatar name=\"Certificate renewal\"></init-avatar></span>\n    <span class=\"ml-3 type-caption text-fg-muted\">4 members</span>\n  </div>\n</div>\n"
+        }
+      ]
+    }
+  }
+}

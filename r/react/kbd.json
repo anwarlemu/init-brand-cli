@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kbd",
+  "type": "registry:ui",
+  "title": "Kbd",
+  "description": "Shows a keyboard key or shortcut.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/ui/Kbd.tsx",
+      "type": "registry:ui",
+      "content": "import type { HTMLAttributes, ReactNode } from 'react'\nimport { cn } from '@/lib/cn'\n\nexport interface KbdProps extends HTMLAttributes<HTMLElement> {\n  children?: ReactNode\n}\n\nexport const kbdClasses = 'inline-flex h-4.5 min-w-4.5 shrink-0 items-center justify-center gap-1 rounded-check border border-kbd-edge bg-kbd px-1 font-code text-small whitespace-nowrap text-fg-soft select-none'\n\nexport function Kbd({ className, children, ...rest }: KbdProps) {\n  return <kbd data-ds=\"kbd\" className={cn(kbdClasses, className)} {...rest}>{children}</kbd>\n}\n\nexport default Kbd\n"
+    },
+    {
+      "path": "components/ui/KbdGroup.tsx",
+      "type": "registry:ui",
+      "content": "import type { HTMLAttributes, ReactNode } from 'react'\nimport { cn } from '@/lib/cn'\n\nexport interface KbdGroupProps extends HTMLAttributes<HTMLElement> {\n  children?: ReactNode\n}\n\nexport function KbdGroup({ className, children, ...rest }: KbdGroupProps) {\n  return <kbd data-ds=\"kbd-group\" className={cn('inline-flex items-center gap-1', className)} {...rest}>{children}</kbd>\n}\n\nexport default KbdGroup\n"
+    },
+    {
+      "path": "lib/cn.ts",
+      "type": "registry:lib",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ]
+}

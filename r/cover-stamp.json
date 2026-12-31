@@ -1,0 +1,210 @@
+{
+  "name": "cover-stamp",
+  "title": "Cover stamp",
+  "type": "registry:ui",
+  "group": "site",
+  "surface": "website",
+  "description": "A wide stamp with one line and a curl of threads.",
+  "use_for": "The last thing on a page, before the footer.",
+  "never": [
+    "More than one line of copy under it",
+    "Twice on a page"
+  ],
+  "source": "init.inc: the closing stamp (white paper with blue threads in light, ink paper with pale ones in dark, in a see-through frame with a soft shadow).",
+  "body": "",
+  "requires": [
+    "button",
+    "logo",
+    "thread-art"
+  ],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "react/components/site/CoverStamp.tsx",
+      "content": "import type { SiteAction } from '@/lib/site'\nimport { Button } from '@/react/components/ui/Button'\nimport { Logo } from '@/react/components/visuals/Logo'\nimport { ThreadArt } from '@/react/components/visuals/ThreadArt'\nimport { cn } from '@/react/lib/cn'\n\nexport interface CoverStampProps {\n  /** The last line of the page. A line break in it is kept. */\n  title: string\n  action?: SiteAction\n  /** Hold the threads still. */\n  still?: boolean\n  className?: string\n}\n\nexport function CoverStamp({ title, action, still, className }: CoverStampProps) {\n  return (\n    <section data-ds=\"cover-stamp\" data-thread-area=\"\" className={cn('@container relative aspect-[4/5] w-full bg-cover-frame p-4 text-cover-fg shadow-ds-cover md:aspect-video lg:aspect-[36/13] md:p-8', className)}>\n      <div className=\"relative size-full\">\n        <div className=\"absolute inset-0 stamp-edge bg-cover-paper [--pitch:4cqw] md:[--pitch:2.5cqw]\" aria-hidden=\"true\">\n          <div className=\"absolute inset-[calc(var(--edge)*-1)] text-cover-thread\"><ThreadArt art=\"curl\" still={still} /></div>\n        </div>\n        <div className=\"absolute inset-0 flex flex-col items-start p-8 pb-7 md:p-12 md:pb-10 lg:px-16\">\n          <Logo tone=\"text\" height={26} />\n          <h2 className=\"mt-auto type-heading-1 leading-10 whitespace-pre-line md:leading-16\">{title}</h2>\n          {action && <div className=\"mt-8\"><Button href={action.href} variant={action.variant ?? 'primary'}>{action.label}</Button></div>}\n        </div>\n      </div>\n    </section>\n  )\n}\n\nexport default CoverStamp\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Cover",
+      "label": "The closing stamp",
+      "center": false,
+      "half": false,
+      "bleed": true,
+      "path": "react/examples/cover-stamp/Cover.tsx",
+      "content": "import { CoverStamp } from '@/react/components/site/CoverStamp'\n\nexport default function Cover() {\n  return (\n    <div className=\"bg-close p-10\"><CoverStamp title={'Great infrastructure\\nis invisible.'} /></div>\n  )\n}\n",
+      "requires": [
+        "button",
+        "logo",
+        "thread-art"
+      ],
+      "packages": []
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/site/CoverStamp.tsx",
+          "content": "import type { SiteAction } from '@/lib/site'\nimport { Button } from '@/react/components/ui/Button'\nimport { Logo } from '@/react/components/visuals/Logo'\nimport { ThreadArt } from '@/react/components/visuals/ThreadArt'\nimport { cn } from '@/react/lib/cn'\n\nexport interface CoverStampProps {\n  /** The last line of the page. A line break in it is kept. */\n  title: string\n  action?: SiteAction\n  /** Hold the threads still. */\n  still?: boolean\n  className?: string\n}\n\nexport function CoverStamp({ title, action, still, className }: CoverStampProps) {\n  return (\n    <section data-ds=\"cover-stamp\" data-thread-area=\"\" className={cn('@container relative aspect-[4/5] w-full bg-cover-frame p-4 text-cover-fg shadow-ds-cover md:aspect-video lg:aspect-[36/13] md:p-8', className)}>\n      <div className=\"relative size-full\">\n        <div className=\"absolute inset-0 stamp-edge bg-cover-paper [--pitch:4cqw] md:[--pitch:2.5cqw]\" aria-hidden=\"true\">\n          <div className=\"absolute inset-[calc(var(--edge)*-1)] text-cover-thread\"><ThreadArt art=\"curl\" still={still} /></div>\n        </div>\n        <div className=\"absolute inset-0 flex flex-col items-start p-8 pb-7 md:p-12 md:pb-10 lg:px-16\">\n          <Logo tone=\"text\" height={26} />\n          <h2 className=\"mt-auto type-heading-1 leading-10 whitespace-pre-line md:leading-16\">{title}</h2>\n          {action && <div className=\"mt-8\"><Button href={action.href} variant={action.variant ?? 'primary'}>{action.label}</Button></div>}\n        </div>\n      </div>\n    </section>\n  )\n}\n\nexport default CoverStamp\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "button",
+        "logo",
+        "thread-art"
+      ],
+      "api": {
+        "components": [
+          {
+            "name": "CoverStamp",
+            "file": "react/components/site/CoverStamp.tsx",
+            "props": [
+              {
+                "name": "title",
+                "type": "string",
+                "required": true,
+                "description": "The last line of the page. A line break in it is kept."
+              },
+              {
+                "name": "action",
+                "type": "SiteAction",
+                "required": false
+              },
+              {
+                "name": "still",
+                "type": "boolean",
+                "required": false,
+                "description": "Hold the threads still."
+              },
+              {
+                "name": "className",
+                "type": "string",
+                "required": false
+              }
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Cover",
+          "label": "The closing stamp",
+          "center": false,
+          "half": false,
+          "bleed": true,
+          "path": "react/examples/cover-stamp/Cover.tsx",
+          "content": "import { CoverStamp } from '@/react/components/site/CoverStamp'\n\nexport default function Cover() {\n  return (\n    <div className=\"bg-close p-10\"><CoverStamp title={'Great infrastructure\\nis invisible.'} /></div>\n  )\n}\n",
+          "registryDependencies": [
+            "button",
+            "logo",
+            "thread-art"
+          ],
+          "dependencies": []
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/site/cover-stamp.ts",
+          "content": "import { html, nothing } from 'lit'\nimport { DsElement, define, HostLayoutController } from '@/elements/lib/element'\nimport type { SiteAction } from '@/lib/site'\nimport '@/elements/components/ui/button'\nimport '@/elements/components/visuals/logo'\nimport '@/elements/components/visuals/thread-art'\nimport styles from 'virtual:tw'\n\n/**\n * @summary The wide stamp that closes a page: the logo, one line and a curl of threads.\n */\nexport class CoverStamp extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tprotected readonly layout = new HostLayoutController(this, () => this.renderRoot.querySelector<HTMLElement>('[data-ds=\"cover-stamp\"]'))\n\tstatic properties = { heading: {}, action: { type: Object }, still: { type: Boolean } }\n\t/** The last line of the page (React's `title`). A line break in it is kept. */\n\theading = ''\n\t/** { label, href, variant }. */\n\taction?: SiteAction\n\t/** Hold the threads still. */\n\tstill = false\n\n\trender() {\n\t\tconst a = this.action\n\t\treturn html`<section data-ds=\"cover-stamp\" data-thread-area=\"\" class=\"@container relative aspect-[4/5] w-full bg-cover-frame p-4 text-cover-fg shadow-ds-cover md:aspect-video lg:aspect-[36/13] md:p-8\">\n\t\t\t<div class=\"relative size-full\">\n\t\t\t\t<div class=\"absolute inset-0 stamp-edge bg-cover-paper [--pitch:4cqw] md:[--pitch:2.5cqw]\" aria-hidden=\"true\">\n\t\t\t\t\t<div class=\"absolute inset-[calc(var(--edge)*-1)] text-cover-thread\"><init-thread-art art=\"curl\" ?still=${this.still}></init-thread-art></div>\n\t\t\t\t</div>\n\t\t\t\t<div class=\"absolute inset-0 flex flex-col items-start p-8 pb-7 md:p-12 md:pb-10 lg:px-16\">\n\t\t\t\t\t<init-logo tone=\"text\" height=\"26\"></init-logo>\n\t\t\t\t\t<h2 class=\"mt-auto type-heading-1 leading-10 whitespace-pre-line md:leading-16\">${this.heading}</h2>\n\t\t\t\t\t${a ? html`<div class=\"mt-8\"><init-button href=${a.href} variant=${a.variant ?? 'primary'}>${a.label}</init-button></div>` : nothing}\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t</section>`\n\t}\n}\n\ndefine('cover-stamp', CoverStamp)\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/cover-stamp.js",
+        "elements/button.js",
+        "elements/logo.js",
+        "elements/thread-art.js"
+      ],
+      "tag": "init-cover-stamp",
+      "tags": [
+        "init-cover-stamp"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "button",
+        "logo",
+        "thread-art"
+      ],
+      "api": {
+        "elements": [
+          {
+            "tag": "init-cover-stamp",
+            "name": "CoverStamp",
+            "module": "elements/cover-stamp.js",
+            "description": "The wide stamp that closes a page: the logo, one line and a curl of threads.",
+            "attributes": [
+              {
+                "name": "heading",
+                "field": "heading",
+                "type": "string",
+                "default": "''",
+                "description": "The last line of the page (React's `title`). A line break in it is kept."
+              },
+              {
+                "name": "action",
+                "field": "action",
+                "type": "SiteAction | undefined",
+                "description": "{ label, href, variant }."
+              },
+              {
+                "name": "still",
+                "field": "still",
+                "type": "boolean",
+                "default": "false",
+                "description": "Hold the threads still."
+              }
+            ],
+            "properties": [
+              {
+                "name": "heading",
+                "type": "string",
+                "default": "''",
+                "description": "The last line of the page (React's `title`). A line break in it is kept.",
+                "attribute": "heading"
+              },
+              {
+                "name": "action",
+                "type": "SiteAction | undefined",
+                "description": "{ label, href, variant }.",
+                "attribute": "action"
+              },
+              {
+                "name": "still",
+                "type": "boolean",
+                "default": "false",
+                "description": "Hold the threads still.",
+                "attribute": "still"
+              }
+            ],
+            "events": [],
+            "slots": [],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Cover",
+          "label": "The closing stamp",
+          "center": false,
+          "half": false,
+          "bleed": true,
+          "path": "elements/examples/cover-stamp/Cover.html",
+          "content": "<div class=\"bg-close p-10\"><init-cover-stamp heading=\"Great infrastructure&#10;is invisible.\"></init-cover-stamp></div>\n"
+        }
+      ]
+    }
+  }
+}

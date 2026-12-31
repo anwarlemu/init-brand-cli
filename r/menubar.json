@@ -1,0 +1,537 @@
+{
+  "name": "menubar",
+  "title": "Menubar",
+  "type": "registry:ui",
+  "group": "ui",
+  "surface": "both",
+  "description": "A row of menus, like an app menu bar.",
+  "use_for": "A tool's commands grouped under a few words, as in an editor: a runbook's actions, its view, its sharing. Three to five menus.",
+  "never": [
+    "Site or app navigation: use the app rail, the sidebar or the navigation menu",
+    "One menu alone: use Dropdown Menu",
+    "The blue fill on the open trigger: it takes the quiet hover fill"
+  ],
+  "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+  "body": "",
+  "requires": [
+    "popover"
+  ],
+  "dependencies": [
+    "@phosphor-icons/react@^2.1.10"
+  ],
+  "files": [
+    {
+      "path": "react/components/ui/Menubar.tsx",
+      "content": "'use client'\nimport { createContext, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react'\n\nexport interface MenubarEntry { key: string, el: () => HTMLElement | null, open: () => Promise<void> }\nexport interface MenubarContextValue {\n  active: string | null\n  setActive: Dispatch<SetStateAction<string | null>>\n  focused: string | null\n  setFocused: Dispatch<SetStateAction<string | null>>\n  entries: MenubarEntry[]\n  move: (from: string, step: number, open: boolean) => void\n}\nexport const MenubarContext = createContext<MenubarContextValue | null>(null)\n/** Closes the menu a row is in (refocusing its trigger). */\nexport const MenubarClose = createContext<() => void>(() => {})\n\nexport interface MenubarProps {\n  /** The bar's name for assistive tech. */\n  label: string\n  /** MenubarMenu elements. */\n  children?: ReactNode\n}\n\nexport function Menubar({ label, children }: MenubarProps) {\n  const [active, setActive] = useState<string | null>(null)\n  const [focused, setFocused] = useState<string | null>(null)\n  const entries = useRef<MenubarEntry[]>([]).current\n  function move(from: string, step: number, open: boolean) {\n    const at = entries.findIndex((e) => e.key === from)\n    const next = entries[(at + step + entries.length) % entries.length]\n    if (!next) return\n    setFocused(next.key)\n    next.el()?.focus()\n    if (open) void next.open()\n  }\n  return (\n    <MenubarContext.Provider value={{ active, setActive, focused, setFocused, entries, move }}>\n      <div data-ds=\"menubar\" role=\"menubar\" aria-label={label} className=\"inline-flex items-center gap-1 rounded-frame border border-edge bg-surface p-1\">\n        {children}\n      </div>\n    </MenubarContext.Provider>\n  )\n}\n\nexport default Menubar\n"
+    },
+    {
+      "path": "react/components/ui/MenubarMenu.tsx",
+      "content": "'use client'\nimport { useContext, useEffect, useId, useRef, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react'\nimport { MenubarClose, MenubarContext } from '@/react/components/ui/Menubar'\nimport { PopoverPanel } from '@/react/components/ui/PopoverPanel'\nimport { onMenuRows, usePopover } from '@/react/hooks/usePopover'\n\nexport interface MenubarMenuProps {\n  /** The trigger's label. */\n  label: string\n  /** The panel's width (a CSS length). */\n  width?: string\n  children?: ReactNode\n}\n\nexport function MenubarMenu({ label, width = '224px', children }: MenubarMenuProps) {\n  const bar = useContext(MenubarContext)!\n  const key = useId()\n  const pop = usePopover({ side: 'bottom', align: 'start', gap: 8 })\n\n  async function open(focus: 'first' | 'last' | 'none' = 'first', keyboard = true) {\n    await pop.show({ keyboard })\n    if (focus === 'none') return pop.panel.current?.focus({ preventScroll: true })\n    const rows = [...(pop.panel.current?.querySelectorAll<HTMLElement>('[role^=\"menuitem\"]:not([disabled])') ?? [])]\n    ;(focus === 'last' ? rows.at(-1) : rows[0])?.focus()\n  }\n  const openRef = useRef(open)\n  openRef.current = open\n  useEffect(() => {\n    const entry = { key, el: () => pop.anchor.current, open: () => openRef.current('first') }\n    bar.entries.push(entry)\n    bar.setFocused((f) => f ?? key)\n    return () => { bar.entries.splice(bar.entries.indexOf(entry), 1) }\n  }, []) // eslint-disable-line react-hooks/exhaustive-deps\n\n  useEffect(() => {\n    if (pop.open) bar.setActive(key)\n    else bar.setActive((a) => (a === key ? null : a))\n  }, [pop.open]) // eslint-disable-line react-hooks/exhaustive-deps\n  useEffect(() => {\n    if (bar.active !== key && pop.open) pop.hide(false, true)\n  }, [bar.active]) // eslint-disable-line react-hooks/exhaustive-deps\n\n  function onClick(event: MouseEvent) {\n    if (pop.open) return pop.hide(event.detail === 0, event.detail === 0)\n    void open(event.detail === 0 ? 'first' : 'none', event.detail === 0)\n  }\n  function onEnter() {\n    if (bar.active && bar.active !== key) void open('none', true)\n  }\n  function onTriggerKey(event: KeyboardEvent) {\n    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {\n      event.preventDefault()\n      bar.move(key, event.key === 'ArrowRight' ? 1 : -1, false)\n    }\n    else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {\n      event.preventDefault()\n      void open(event.key === 'ArrowDown' ? 'first' : 'last')\n    }\n  }\n  function onPanelKey(event: KeyboardEvent) {\n    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {\n      event.preventDefault()\n      pop.hide(false, true)\n      bar.move(key, event.key === 'ArrowRight' ? 1 : -1, true)\n      return\n    }\n    onMenuRows(event, pop.panel.current, pop.hide)\n  }\n  return (\n    <MenubarClose.Provider value={() => pop.hide(true)}>\n      <button\n        data-ds=\"menubar-menu\"\n        ref={(el) => { pop.anchor.current = el }}\n        type=\"button\"\n        role=\"menuitem\"\n        aria-haspopup=\"menu\"\n        aria-expanded={pop.open}\n        tabIndex={bar.focused === key ? 0 : -1}\n        className=\"rounded-chip inline-flex h-control-sm cursor-pointer items-center px-3 type-ui-strong text-fg-soft -outline-offset-2 transition-[background-color,color] duration-160 ease-standard hover:not-aria-expanded:bg-action-ghost-hover hover:text-fg aria-expanded:bg-action-ghost-hover aria-expanded:text-fg max-md:h-control-touch\"\n        onClick={onClick}\n        onPointerEnter={onEnter}\n        onFocus={() => bar.setFocused(key)}\n        onKeyDown={onTriggerKey}\n      >\n        {label}\n      </button>\n      <PopoverPanel data-ds=\"menubar-menu\" pop={pop} role=\"menu\" aria-label={label} tabIndex={-1} className=\"flex flex-col p-1\" style={{ width }} onKeyDown={onPanelKey}>\n        {children}\n      </PopoverPanel>\n    </MenubarClose.Provider>\n  )\n}\n\nexport default MenubarMenu\n"
+    },
+    {
+      "path": "react/components/ui/MenubarItem.tsx",
+      "content": "'use client'\nimport { useContext, type PointerEvent, type ReactNode } from 'react'\nimport { CheckIcon } from '@phosphor-icons/react/ssr'\nimport { MenubarClose } from '@/react/components/ui/Menubar'\nimport { cn } from '@/react/lib/cn'\n\nexport interface MenubarItemProps {\n  /** A key or keys, shown muted at the end. */\n  shortcut?: string\n  /** A destructive row (red). */\n  danger?: boolean\n  disabled?: boolean\n  /** Keeps the menu open after it is chosen. */\n  keepOpen?: boolean\n  /** Checked, for a radio or checkbox row. */\n  checked?: boolean\n  role?: 'menuitem' | 'menuitemradio' | 'menuitemcheckbox'\n  onSelect?: () => void\n  className?: string\n  children?: ReactNode\n}\n\nexport function MenubarItem({ shortcut, danger, disabled, keepOpen, checked, role = 'menuitem', onSelect, className, children }: MenubarItemProps) {\n  const close = useContext(MenubarClose)\n  function choose() {\n    onSelect?.()\n    if (!keepOpen) close()\n  }\n  function onPointerMove(event: PointerEvent<HTMLButtonElement>) {\n    if (!disabled && document.activeElement !== event.currentTarget) event.currentTarget.focus({ preventScroll: true })\n  }\n  return (\n    <button\n      data-ds=\"menubar-item\"\n      type=\"button\"\n      role={role}\n      aria-checked={role === 'menuitem' ? undefined : !!checked}\n      disabled={disabled}\n      data-danger={danger || undefined}\n      className={cn('rounded-control flex h-control-sm w-full shrink-0 cursor-pointer items-center gap-3 px-2 text-left type-ui text-fg-soft outline-none transition-[background-color,color] duration-160 ease-standard focus:bg-action-ghost-hover focus:text-fg disabled:cursor-not-allowed disabled:text-fg-faint data-danger:text-fg-danger max-md:h-control-touch', className)}\n      onPointerMove={onPointerMove}\n      onClick={choose}\n    >\n      <span className=\"flex min-w-0 flex-1 items-center gap-3\">{children}</span>\n      {shortcut && <span className=\"type-caption text-fg-muted\">{shortcut}</span>}\n      {role !== 'menuitem' && checked && <CheckIcon size={16} aria-hidden=\"true\" className=\"shrink-0\" />}\n    </button>\n  )\n}\n\nexport default MenubarItem\n"
+    },
+    {
+      "path": "react/components/ui/MenubarLabel.tsx",
+      "content": "import type { ReactNode } from 'react'\n\nexport interface MenubarLabelProps {\n  children?: ReactNode\n}\n\nexport function MenubarLabel({ children }: MenubarLabelProps) {\n  return <p data-ds=\"menubar-label\" className=\"px-2 pt-2 pb-1 type-label text-fg-muted\">{children}</p>\n}\n\nexport default MenubarLabel\n"
+    },
+    {
+      "path": "react/components/ui/MenubarSeparator.tsx",
+      "content": "export function MenubarSeparator() {\n  return <div data-ds=\"menubar-separator\" role=\"separator\" className=\"-mx-1 my-1 h-px shrink-0 bg-edge\" />\n}\n\nexport default MenubarSeparator\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Project",
+      "label": "A runbook's tools",
+      "center": false,
+      "half": false,
+      "path": "react/examples/menubar/Project.tsx",
+      "content": "'use client'\nimport { useState } from 'react'\nimport { CopyIcon, DownloadSimpleIcon, FolderPlusIcon, LinkIcon, TrashIcon, UserPlusIcon } from '@phosphor-icons/react/ssr'\nimport { Menubar } from '@/react/components/ui/Menubar'\nimport { MenubarItem } from '@/react/components/ui/MenubarItem'\nimport { MenubarLabel } from '@/react/components/ui/MenubarLabel'\nimport { MenubarMenu } from '@/react/components/ui/MenubarMenu'\nimport { MenubarSeparator } from '@/react/components/ui/MenubarSeparator'\nconst sorts = [{ id: 'newest', label: 'Newest first' }, { id: 'longest', label: 'Longest running' }, { id: 'comments', label: 'Most steps' }] as const\n\nexport default function Runbook() {\n  const [sort, setSort] = useState<'newest' | 'longest' | 'comments'>('newest')\n  return (\n    <div className=\"min-h-72\">\n      <Menubar label=\"Runbook\">\n        <MenubarMenu label=\"Runbook\">\n          <MenubarItem shortcut=\"⌘N\"><FolderPlusIcon size={16} className=\"shrink-0 text-fg-muted\" aria-hidden=\"true\" />New runbook</MenubarItem>\n          <MenubarItem><CopyIcon size={16} className=\"shrink-0 text-fg-muted\" aria-hidden=\"true\" />Duplicate</MenubarItem>\n          <MenubarItem><DownloadSimpleIcon size={16} className=\"shrink-0 text-fg-muted\" aria-hidden=\"true\" />Export as PDF</MenubarItem>\n          <MenubarSeparator />\n          <MenubarItem danger><TrashIcon size={16} className=\"shrink-0\" aria-hidden=\"true\" />Archive runbook</MenubarItem>\n        </MenubarMenu>\n        <MenubarMenu label=\"View\">\n          <MenubarLabel>Sort runs</MenubarLabel>\n          {sorts.map((s) => (\n            <MenubarItem key={s.id} role=\"menuitemradio\" checked={sort === s.id} onSelect={() => setSort(s.id)}>{s.label}</MenubarItem>\n          ))}\n        </MenubarMenu>\n        <MenubarMenu label=\"Share\">\n          <MenubarItem><LinkIcon size={16} className=\"shrink-0 text-fg-muted\" aria-hidden=\"true\" />Copy link</MenubarItem>\n          <MenubarItem><UserPlusIcon size={16} className=\"shrink-0 text-fg-muted\" aria-hidden=\"true\" />Invite a teammate</MenubarItem>\n        </MenubarMenu>\n      </Menubar>\n    </div>\n  )\n}\n",
+      "requires": [
+        "popover"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/ui/Menubar.tsx",
+          "content": "'use client'\nimport { createContext, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react'\n\nexport interface MenubarEntry { key: string, el: () => HTMLElement | null, open: () => Promise<void> }\nexport interface MenubarContextValue {\n  active: string | null\n  setActive: Dispatch<SetStateAction<string | null>>\n  focused: string | null\n  setFocused: Dispatch<SetStateAction<string | null>>\n  entries: MenubarEntry[]\n  move: (from: string, step: number, open: boolean) => void\n}\nexport const MenubarContext = createContext<MenubarContextValue | null>(null)\n/** Closes the menu a row is in (refocusing its trigger). */\nexport const MenubarClose = createContext<() => void>(() => {})\n\nexport interface MenubarProps {\n  /** The bar's name for assistive tech. */\n  label: string\n  /** MenubarMenu elements. */\n  children?: ReactNode\n}\n\nexport function Menubar({ label, children }: MenubarProps) {\n  const [active, setActive] = useState<string | null>(null)\n  const [focused, setFocused] = useState<string | null>(null)\n  const entries = useRef<MenubarEntry[]>([]).current\n  function move(from: string, step: number, open: boolean) {\n    const at = entries.findIndex((e) => e.key === from)\n    const next = entries[(at + step + entries.length) % entries.length]\n    if (!next) return\n    setFocused(next.key)\n    next.el()?.focus()\n    if (open) void next.open()\n  }\n  return (\n    <MenubarContext.Provider value={{ active, setActive, focused, setFocused, entries, move }}>\n      <div data-ds=\"menubar\" role=\"menubar\" aria-label={label} className=\"inline-flex items-center gap-1 rounded-frame border border-edge bg-surface p-1\">\n        {children}\n      </div>\n    </MenubarContext.Provider>\n  )\n}\n\nexport default Menubar\n"
+        },
+        {
+          "path": "react/components/ui/MenubarMenu.tsx",
+          "content": "'use client'\nimport { useContext, useEffect, useId, useRef, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react'\nimport { MenubarClose, MenubarContext } from '@/react/components/ui/Menubar'\nimport { PopoverPanel } from '@/react/components/ui/PopoverPanel'\nimport { onMenuRows, usePopover } from '@/react/hooks/usePopover'\n\nexport interface MenubarMenuProps {\n  /** The trigger's label. */\n  label: string\n  /** The panel's width (a CSS length). */\n  width?: string\n  children?: ReactNode\n}\n\nexport function MenubarMenu({ label, width = '224px', children }: MenubarMenuProps) {\n  const bar = useContext(MenubarContext)!\n  const key = useId()\n  const pop = usePopover({ side: 'bottom', align: 'start', gap: 8 })\n\n  async function open(focus: 'first' | 'last' | 'none' = 'first', keyboard = true) {\n    await pop.show({ keyboard })\n    if (focus === 'none') return pop.panel.current?.focus({ preventScroll: true })\n    const rows = [...(pop.panel.current?.querySelectorAll<HTMLElement>('[role^=\"menuitem\"]:not([disabled])') ?? [])]\n    ;(focus === 'last' ? rows.at(-1) : rows[0])?.focus()\n  }\n  const openRef = useRef(open)\n  openRef.current = open\n  useEffect(() => {\n    const entry = { key, el: () => pop.anchor.current, open: () => openRef.current('first') }\n    bar.entries.push(entry)\n    bar.setFocused((f) => f ?? key)\n    return () => { bar.entries.splice(bar.entries.indexOf(entry), 1) }\n  }, []) // eslint-disable-line react-hooks/exhaustive-deps\n\n  useEffect(() => {\n    if (pop.open) bar.setActive(key)\n    else bar.setActive((a) => (a === key ? null : a))\n  }, [pop.open]) // eslint-disable-line react-hooks/exhaustive-deps\n  useEffect(() => {\n    if (bar.active !== key && pop.open) pop.hide(false, true)\n  }, [bar.active]) // eslint-disable-line react-hooks/exhaustive-deps\n\n  function onClick(event: MouseEvent) {\n    if (pop.open) return pop.hide(event.detail === 0, event.detail === 0)\n    void open(event.detail === 0 ? 'first' : 'none', event.detail === 0)\n  }\n  function onEnter() {\n    if (bar.active && bar.active !== key) void open('none', true)\n  }\n  function onTriggerKey(event: KeyboardEvent) {\n    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {\n      event.preventDefault()\n      bar.move(key, event.key === 'ArrowRight' ? 1 : -1, false)\n    }\n    else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {\n      event.preventDefault()\n      void open(event.key === 'ArrowDown' ? 'first' : 'last')\n    }\n  }\n  function onPanelKey(event: KeyboardEvent) {\n    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {\n      event.preventDefault()\n      pop.hide(false, true)\n      bar.move(key, event.key === 'ArrowRight' ? 1 : -1, true)\n      return\n    }\n    onMenuRows(event, pop.panel.current, pop.hide)\n  }\n  return (\n    <MenubarClose.Provider value={() => pop.hide(true)}>\n      <button\n        data-ds=\"menubar-menu\"\n        ref={(el) => { pop.anchor.current = el }}\n        type=\"button\"\n        role=\"menuitem\"\n        aria-haspopup=\"menu\"\n        aria-expanded={pop.open}\n        tabIndex={bar.focused === key ? 0 : -1}\n        className=\"rounded-chip inline-flex h-control-sm cursor-pointer items-center px-3 type-ui-strong text-fg-soft -outline-offset-2 transition-[background-color,color] duration-160 ease-standard hover:not-aria-expanded:bg-action-ghost-hover hover:text-fg aria-expanded:bg-action-ghost-hover aria-expanded:text-fg max-md:h-control-touch\"\n        onClick={onClick}\n        onPointerEnter={onEnter}\n        onFocus={() => bar.setFocused(key)}\n        onKeyDown={onTriggerKey}\n      >\n        {label}\n      </button>\n      <PopoverPanel data-ds=\"menubar-menu\" pop={pop} role=\"menu\" aria-label={label} tabIndex={-1} className=\"flex flex-col p-1\" style={{ width }} onKeyDown={onPanelKey}>\n        {children}\n      </PopoverPanel>\n    </MenubarClose.Provider>\n  )\n}\n\nexport default MenubarMenu\n"
+        },
+        {
+          "path": "react/components/ui/MenubarItem.tsx",
+          "content": "'use client'\nimport { useContext, type PointerEvent, type ReactNode } from 'react'\nimport { CheckIcon } from '@phosphor-icons/react/ssr'\nimport { MenubarClose } from '@/react/components/ui/Menubar'\nimport { cn } from '@/react/lib/cn'\n\nexport interface MenubarItemProps {\n  /** A key or keys, shown muted at the end. */\n  shortcut?: string\n  /** A destructive row (red). */\n  danger?: boolean\n  disabled?: boolean\n  /** Keeps the menu open after it is chosen. */\n  keepOpen?: boolean\n  /** Checked, for a radio or checkbox row. */\n  checked?: boolean\n  role?: 'menuitem' | 'menuitemradio' | 'menuitemcheckbox'\n  onSelect?: () => void\n  className?: string\n  children?: ReactNode\n}\n\nexport function MenubarItem({ shortcut, danger, disabled, keepOpen, checked, role = 'menuitem', onSelect, className, children }: MenubarItemProps) {\n  const close = useContext(MenubarClose)\n  function choose() {\n    onSelect?.()\n    if (!keepOpen) close()\n  }\n  function onPointerMove(event: PointerEvent<HTMLButtonElement>) {\n    if (!disabled && document.activeElement !== event.currentTarget) event.currentTarget.focus({ preventScroll: true })\n  }\n  return (\n    <button\n      data-ds=\"menubar-item\"\n      type=\"button\"\n      role={role}\n      aria-checked={role === 'menuitem' ? undefined : !!checked}\n      disabled={disabled}\n      data-danger={danger || undefined}\n      className={cn('rounded-control flex h-control-sm w-full shrink-0 cursor-pointer items-center gap-3 px-2 text-left type-ui text-fg-soft outline-none transition-[background-color,color] duration-160 ease-standard focus:bg-action-ghost-hover focus:text-fg disabled:cursor-not-allowed disabled:text-fg-faint data-danger:text-fg-danger max-md:h-control-touch', className)}\n      onPointerMove={onPointerMove}\n      onClick={choose}\n    >\n      <span className=\"flex min-w-0 flex-1 items-center gap-3\">{children}</span>\n      {shortcut && <span className=\"type-caption text-fg-muted\">{shortcut}</span>}\n      {role !== 'menuitem' && checked && <CheckIcon size={16} aria-hidden=\"true\" className=\"shrink-0\" />}\n    </button>\n  )\n}\n\nexport default MenubarItem\n"
+        },
+        {
+          "path": "react/components/ui/MenubarLabel.tsx",
+          "content": "import type { ReactNode } from 'react'\n\nexport interface MenubarLabelProps {\n  children?: ReactNode\n}\n\nexport function MenubarLabel({ children }: MenubarLabelProps) {\n  return <p data-ds=\"menubar-label\" className=\"px-2 pt-2 pb-1 type-label text-fg-muted\">{children}</p>\n}\n\nexport default MenubarLabel\n"
+        },
+        {
+          "path": "react/components/ui/MenubarSeparator.tsx",
+          "content": "export function MenubarSeparator() {\n  return <div data-ds=\"menubar-separator\" role=\"separator\" className=\"-mx-1 my-1 h-px shrink-0 bg-edge\" />\n}\n\nexport default MenubarSeparator\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "registryDependencies": [
+        "popover"
+      ],
+      "api": {
+        "components": [
+          {
+            "name": "Menubar",
+            "file": "react/components/ui/Menubar.tsx",
+            "props": [
+              {
+                "name": "label",
+                "type": "string",
+                "required": true,
+                "description": "The bar's name for assistive tech."
+              },
+              {
+                "name": "children",
+                "type": "ReactNode",
+                "required": false,
+                "description": "MenubarMenu elements."
+              }
+            ]
+          },
+          {
+            "name": "MenubarMenu",
+            "file": "react/components/ui/MenubarMenu.tsx",
+            "props": [
+              {
+                "name": "label",
+                "type": "string",
+                "required": true,
+                "description": "The trigger's label."
+              },
+              {
+                "name": "width",
+                "type": "string",
+                "required": false,
+                "default": "'224px'",
+                "description": "The panel's width (a CSS length)."
+              },
+              {
+                "name": "children",
+                "type": "ReactNode",
+                "required": false
+              }
+            ]
+          },
+          {
+            "name": "MenubarItem",
+            "file": "react/components/ui/MenubarItem.tsx",
+            "props": [
+              {
+                "name": "shortcut",
+                "type": "string",
+                "required": false,
+                "description": "A key or keys, shown muted at the end."
+              },
+              {
+                "name": "danger",
+                "type": "boolean",
+                "required": false,
+                "description": "A destructive row (red)."
+              },
+              {
+                "name": "disabled",
+                "type": "boolean",
+                "required": false
+              },
+              {
+                "name": "keepOpen",
+                "type": "boolean",
+                "required": false,
+                "description": "Keeps the menu open after it is chosen."
+              },
+              {
+                "name": "checked",
+                "type": "boolean",
+                "required": false,
+                "description": "Checked, for a radio or checkbox row."
+              },
+              {
+                "name": "role",
+                "type": "'menuitem' | 'menuitemradio' | 'menuitemcheckbox'",
+                "required": false,
+                "default": "'menuitem'"
+              },
+              {
+                "name": "onSelect",
+                "type": "() => void",
+                "required": false
+              },
+              {
+                "name": "className",
+                "type": "string",
+                "required": false
+              },
+              {
+                "name": "children",
+                "type": "ReactNode",
+                "required": false
+              }
+            ]
+          },
+          {
+            "name": "MenubarLabel",
+            "file": "react/components/ui/MenubarLabel.tsx",
+            "props": [
+              {
+                "name": "children",
+                "type": "ReactNode",
+                "required": false
+              }
+            ]
+          },
+          {
+            "name": "MenubarSeparator",
+            "file": "react/components/ui/MenubarSeparator.tsx",
+            "props": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Project",
+          "label": "A runbook's tools",
+          "center": false,
+          "half": false,
+          "path": "react/examples/menubar/Project.tsx",
+          "content": "'use client'\nimport { useState } from 'react'\nimport { CopyIcon, DownloadSimpleIcon, FolderPlusIcon, LinkIcon, TrashIcon, UserPlusIcon } from '@phosphor-icons/react/ssr'\nimport { Menubar } from '@/react/components/ui/Menubar'\nimport { MenubarItem } from '@/react/components/ui/MenubarItem'\nimport { MenubarLabel } from '@/react/components/ui/MenubarLabel'\nimport { MenubarMenu } from '@/react/components/ui/MenubarMenu'\nimport { MenubarSeparator } from '@/react/components/ui/MenubarSeparator'\nconst sorts = [{ id: 'newest', label: 'Newest first' }, { id: 'longest', label: 'Longest running' }, { id: 'comments', label: 'Most steps' }] as const\n\nexport default function Runbook() {\n  const [sort, setSort] = useState<'newest' | 'longest' | 'comments'>('newest')\n  return (\n    <div className=\"min-h-72\">\n      <Menubar label=\"Runbook\">\n        <MenubarMenu label=\"Runbook\">\n          <MenubarItem shortcut=\"⌘N\"><FolderPlusIcon size={16} className=\"shrink-0 text-fg-muted\" aria-hidden=\"true\" />New runbook</MenubarItem>\n          <MenubarItem><CopyIcon size={16} className=\"shrink-0 text-fg-muted\" aria-hidden=\"true\" />Duplicate</MenubarItem>\n          <MenubarItem><DownloadSimpleIcon size={16} className=\"shrink-0 text-fg-muted\" aria-hidden=\"true\" />Export as PDF</MenubarItem>\n          <MenubarSeparator />\n          <MenubarItem danger><TrashIcon size={16} className=\"shrink-0\" aria-hidden=\"true\" />Archive runbook</MenubarItem>\n        </MenubarMenu>\n        <MenubarMenu label=\"View\">\n          <MenubarLabel>Sort runs</MenubarLabel>\n          {sorts.map((s) => (\n            <MenubarItem key={s.id} role=\"menuitemradio\" checked={sort === s.id} onSelect={() => setSort(s.id)}>{s.label}</MenubarItem>\n          ))}\n        </MenubarMenu>\n        <MenubarMenu label=\"Share\">\n          <MenubarItem><LinkIcon size={16} className=\"shrink-0 text-fg-muted\" aria-hidden=\"true\" />Copy link</MenubarItem>\n          <MenubarItem><UserPlusIcon size={16} className=\"shrink-0 text-fg-muted\" aria-hidden=\"true\" />Invite a teammate</MenubarItem>\n        </MenubarMenu>\n      </Menubar>\n    </div>\n  )\n}\n",
+          "registryDependencies": [
+            "popover"
+          ],
+          "dependencies": [
+            "@phosphor-icons/react@^2.1.10"
+          ]
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/ui/menubar.ts",
+          "content": "import { html, type PropertyValues } from 'lit'\nimport { DsElement, define, tagName } from '@/elements/lib/element'\nimport styles from 'virtual:tw'\n\n/** What a <init-menubar-menu> offers its bar. */\nexport interface MenubarEntry extends HTMLElement { focusTrigger(): void, openMenu(focus?: 'first' | 'last' | 'none'): Promise<void> }\n\n/**\n * @summary Menu triggers in a row.\n * @slot - The menus: <init-menubar-menu>.\n */\nexport class Menubar extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tstatic properties = { label: {} }\n\n\t/** The bar's name for assistive tech. */\n\tlabel = ''\n\t/** The open menu, if any. */\n\tactive: Element | null = null\n\t/** The trigger in the tab order (the first until another takes focus). */\n\tfocused: Element | null = null\n\n\t/** The menus, in the order they sit. */\n\tentries() {\n\t\treturn [...this.querySelectorAll<MenubarEntry>(tagName('menubar-menu'))]\n\t}\n\t/** The trigger in the tab order. */\n\tcurrent() {\n\t\treturn this.focused ?? this.entries()[0] ?? null\n\t}\n\tprivate refresh() {\n\t\tfor (const m of this.entries()) (m as unknown as { requestUpdate(): void }).requestUpdate?.()\n\t}\n\tsetActive(menu: Element | null) {\n\t\tif (this.active === menu) return\n\t\tthis.active = menu\n\t\tthis.refresh()\n\t}\n\tsetFocused(menu: Element) {\n\t\tif (this.focused === menu) return\n\t\tthis.focused = menu\n\t\tthis.refresh()\n\t}\n\tmove(from: Element, step: number, open: boolean) {\n\t\tconst list = this.entries()\n\t\tconst at = list.indexOf(from as MenubarEntry)\n\t\tconst next = list[(at + step + list.length) % list.length]\n\t\tif (!next) return\n\t\tthis.setFocused(next)\n\t\tnext.focusTrigger()\n\t\tif (open) void next.openMenu('first')\n\t}\n\n\tprotected firstUpdated(changed: PropertyValues<this>) {\n\t\tsuper.firstUpdated(changed)\n\t\tthis.refresh()\n\t}\n\n\trender() {\n\t\treturn html`<div data-ds=\"menubar\" role=\"menubar\" aria-label=${this.label} class=\"inline-flex items-center gap-1 rounded-frame border border-edge bg-surface p-1\"><slot></slot></div>`\n\t}\n}\n\ndefine('menubar', Menubar)\n"
+        },
+        {
+          "path": "elements/components/ui/menubar-menu.ts",
+          "content": "import { html, nothing, type PropertyValues } from 'lit'\nimport { DsElement, define, tagName } from '@/elements/lib/element'\nimport { onMenuRows } from '@/elements/lib/menu'\nimport { PopoverController, popoverStyles } from '@/elements/lib/popover'\nimport type { Menubar } from '@/elements/components/ui/menubar'\nimport styles from 'virtual:tw'\n\ntype Row = HTMLElement & { disabled?: boolean, keepOpen?: boolean }\n\n/**\n * @summary One menu of a menubar.\n * @slot - The rows.\n */\nexport class MenubarMenu extends DsElement {\n\tstatic styles = [DsElement.styles, popoverStyles, styles]\n\tstatic properties = { label: {}, width: {} }\n\n\t/** The trigger's text and the menu's name. */\n\tlabel = ''\n\t/** The panel's width (a CSS length). */\n\twidth = '224px'\n\tprivate wasOpen = false\n\tprivate pop = new PopoverController(this, {\n\t\tside: 'bottom',\n\t\talign: 'start',\n\t\tgap: 8,\n\t\tanchor: () => this.renderRoot.querySelector<HTMLElement>('button[role=\"menuitem\"]'),\n\t\tpanel: () => this.renderRoot.querySelector<HTMLElement>('.ds-pop'),\n\t})\n\n\tprivate get bar() {\n\t\tconst b = this.closest(tagName('menubar')) as Menubar | null\n\t\treturn b && typeof b.setActive === 'function' ? b : null\n\t}\n\n\tprivate onSelect = (event: Event) => {\n\t\tconst row = event.composedPath()[0] as Row\n\t\tif (row?.localName !== tagName('menubar-item')) return\n\t\tif (!row.keepOpen) this.pop.hide(true)\n\t}\n\tconnectedCallback() {\n\t\tsuper.connectedCallback()\n\t\tthis.addEventListener('select', this.onSelect)\n\t}\n\tdisconnectedCallback() {\n\t\tsuper.disconnectedCallback()\n\t\tthis.removeEventListener('select', this.onSelect)\n\t}\n\n\tprivate rows() {\n\t\treturn [...this.querySelectorAll<Row>(tagName('menubar-item'))].filter((r) => !r.disabled)\n\t}\n\t/** Focuses the trigger (the bar's arrows). */\n\tfocusTrigger() {\n\t\tthis.renderRoot.querySelector<HTMLElement>('button[role=\"menuitem\"]')?.focus()\n\t}\n\t/** Opens the menu, focusing its first or last row, or the panel. */\n\tasync openMenu(focus: 'first' | 'last' | 'none' = 'first', keyboard = true) {\n\t\tawait this.pop.show({ keyboard })\n\t\tawait this.updateComplete\n\t\tif (focus === 'none') return this.renderRoot.querySelector<HTMLElement>('.ds-pop')?.focus({ preventScroll: true })\n\t\tconst rows = this.rows()\n\t\t;(focus === 'last' ? rows.at(-1) : rows[0])?.focus()\n\t}\n\n\tprivate onClick = (event: MouseEvent) => {\n\t\tif (this.pop.open) return this.pop.hide(event.detail === 0, event.detail === 0)\n\t\tvoid this.openMenu(event.detail === 0 ? 'first' : 'none', event.detail === 0)\n\t}\n\tprivate onEnter = () => {\n\t\tconst bar = this.bar\n\t\tif (bar?.active && bar.active !== this) void this.openMenu('none', true)\n\t}\n\tprivate onTriggerKey = (event: KeyboardEvent) => {\n\t\tif (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {\n\t\t\tevent.preventDefault()\n\t\t\tthis.bar?.move(this, event.key === 'ArrowRight' ? 1 : -1, false)\n\t\t} else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {\n\t\t\tevent.preventDefault()\n\t\t\tvoid this.openMenu(event.key === 'ArrowDown' ? 'first' : 'last')\n\t\t}\n\t}\n\tprivate onPanelKey = (event: KeyboardEvent) => {\n\t\tif (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {\n\t\t\tevent.preventDefault()\n\t\t\tthis.pop.hide(false, true)\n\t\t\tthis.bar?.move(this, event.key === 'ArrowRight' ? 1 : -1, true)\n\t\t\treturn\n\t\t}\n\t\tonMenuRows(event, this.rows(), (refocus) => this.pop.hide(refocus))\n\t}\n\tprotected updated(changed: PropertyValues<this>) {\n\t\tsuper.updated(changed)\n\t\tconst bar = this.bar\n\t\tif (!bar) return\n\t\tif (this.pop.open !== this.wasOpen) {\n\t\t\tthis.wasOpen = this.pop.open\n\t\t\tif (this.pop.open) bar.setActive(this)\n\t\t\telse if (bar.active === this) bar.setActive(null)\n\t\t}\n\t\tif (bar.active !== this && this.pop.open) this.pop.hide(false, true)\n\t}\n\n\trender() {\n\t\tconst bar = this.bar\n\t\tconst tabbable = !bar || bar.current() === this\n\t\tconst panel = this.pop.rendered\n\t\t\t? html`<div data-ds=\"menubar-menu\" popover=\"manual\" class=\"ds-pop flex flex-col p-1 fade-y\" role=\"menu\" aria-label=${this.label} tabindex=\"-1\" data-side=${this.pop.pos.side} ?data-instant=${this.pop.instant} ?data-placed=${this.pop.pos.placed} style=${this.pop.style(`width: ${this.width}`)} @keydown=${this.onPanelKey} @focusout=${this.pop.onFocusOut}><slot></slot></div>`\n\t\t\t: nothing\n\t\treturn html`<button data-ds=\"menubar-menu\" type=\"button\" role=\"menuitem\" aria-haspopup=\"menu\" aria-expanded=${String(this.pop.open)} tabindex=${tabbable ? 0 : -1} class=\"rounded-chip inline-flex h-control-sm cursor-pointer items-center px-3 type-ui-strong text-fg-soft -outline-offset-2 transition-[background-color,color] duration-160 ease-standard hover:not-aria-expanded:bg-action-ghost-hover hover:text-fg aria-expanded:bg-action-ghost-hover aria-expanded:text-fg max-md:h-control-touch\" @click=${this.onClick} @pointerenter=${this.onEnter} @focus=${() => this.bar?.setFocused(this)} @keydown=${this.onTriggerKey}>${this.label}</button>${panel}`\n\t}\n}\n\ndefine('menubar-menu', MenubarMenu)\n"
+        },
+        {
+          "path": "elements/components/ui/menubar-item.ts",
+          "content": "import { html, LitElement, nothing } from 'lit'\nimport { ifDefined } from 'lit/directives/if-defined.js'\nimport Check from 'virtual:icon/check'\nimport { DsElement, define } from '@/elements/lib/element'\nimport { icon } from '@/elements/lib/icon'\nimport styles from 'virtual:tw'\n\n/**\n * @summary One row of a menubar menu.\n * @slot - The row: an icon and the label.\n * @fires select - The row was chosen.\n */\nexport class MenubarItem extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tstatic shadowRootOptions = { ...LitElement.shadowRootOptions, delegatesFocus: true }\n\tstatic properties = { shortcut: {}, danger: { type: Boolean }, disabled: { type: Boolean, reflect: true }, keepOpen: { type: Boolean, attribute: 'keep-open' }, checked: { type: Boolean }, itemRole: { attribute: 'item-role' } }\n\n\t/** A key or keys, shown muted at the end. */\n\tshortcut?: string\n\t/** A destructive row (red). */\n\tdanger = false\n\tdisabled = false\n\t/** Choosing it leaves the menu open. */\n\tkeepOpen = false\n\t/** Checked, for a radio or checkbox row. */\n\tchecked = false\n\t/** menuitem, menuitemradio or menuitemcheckbox. */\n\titemRole: 'menuitem' | 'menuitemradio' | 'menuitemcheckbox' = 'menuitem'\n\n\tprivate onPointerMove = (event: PointerEvent) => {\n\t\tconst el = event.currentTarget as HTMLElement\n\t\tif (!this.disabled && (this.renderRoot as ShadowRoot).activeElement !== el) el.focus({ preventScroll: true })\n\t}\n\n\trender() {\n\t\tconst role = this.itemRole\n\t\treturn html`<button data-ds=\"menubar-item\" type=\"button\" role=${role} aria-checked=${ifDefined(role === 'menuitem' ? undefined : String(this.checked))} ?disabled=${this.disabled} ?data-danger=${this.danger} class=\"rounded-control flex h-control-sm w-full shrink-0 cursor-pointer items-center gap-3 px-2 text-left type-ui text-fg-soft outline-none transition-[background-color,color] duration-160 ease-standard focus:bg-action-ghost-hover focus:text-fg disabled:cursor-not-allowed disabled:text-fg-faint data-danger:text-fg-danger max-md:h-control-touch\" @pointermove=${this.onPointerMove} @click=${() => this.emit('select')}><span class=\"flex min-w-0 flex-1 items-center gap-3\"><slot></slot></span>${this.shortcut ? html`<span class=\"type-caption text-fg-muted\">${this.shortcut}</span>` : nothing}${role !== 'menuitem' && this.checked ? icon(Check, { size: 16, class: 'shrink-0', attrs: { 'aria-hidden': 'true' } }) : nothing}</button>`\n\t}\n}\n\ndefine('menubar-item', MenubarItem)\n"
+        },
+        {
+          "path": "elements/components/ui/menubar-label.ts",
+          "content": "import { html } from 'lit'\nimport { DsElement, define } from '@/elements/lib/element'\nimport styles from 'virtual:tw'\n\n/**\n * @summary A group's name in a menubar menu.\n * @slot - The name.\n */\nexport class MenubarLabel extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\trender() {\n\t\treturn html`<p data-ds=\"menubar-label\" class=\"px-2 pt-2 pb-1 type-label text-fg-muted\"><slot></slot></p>`\n\t}\n}\n\ndefine('menubar-label', MenubarLabel)\n"
+        },
+        {
+          "path": "elements/components/ui/menubar-separator.ts",
+          "content": "import { html } from 'lit'\nimport { DsElement, define } from '@/elements/lib/element'\nimport styles from 'virtual:tw'\n\n/**\n * @summary A thin line between groups of rows.\n */\nexport class MenubarSeparator extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\trender() {\n\t\treturn html`<div data-ds=\"menubar-separator\" role=\"separator\" class=\"-mx-1 my-1 h-px shrink-0 bg-edge\"></div>`\n\t}\n}\n\ndefine('menubar-separator', MenubarSeparator)\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/menubar.js",
+        "elements/menubar-menu.js",
+        "elements/menubar-item.js",
+        "elements/menubar-label.js",
+        "elements/menubar-separator.js"
+      ],
+      "tag": "init-menubar",
+      "tags": [
+        "init-menubar",
+        "init-menubar-menu",
+        "init-menubar-item",
+        "init-menubar-label",
+        "init-menubar-separator"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "elements": [
+          {
+            "tag": "init-menubar",
+            "name": "Menubar",
+            "module": "elements/menubar.js",
+            "description": "Menu triggers in a row.",
+            "attributes": [
+              {
+                "name": "label",
+                "field": "label",
+                "type": "string",
+                "default": "''",
+                "description": "The bar's name for assistive tech."
+              }
+            ],
+            "properties": [
+              {
+                "name": "label",
+                "type": "string",
+                "default": "''",
+                "description": "The bar's name for assistive tech.",
+                "attribute": "label"
+              },
+              {
+                "name": "active",
+                "type": "Element | null",
+                "default": "null",
+                "description": "The open menu, if any."
+              },
+              {
+                "name": "focused",
+                "type": "Element | null",
+                "default": "null",
+                "description": "The trigger in the tab order (the first until another takes focus)."
+              }
+            ],
+            "events": [],
+            "slots": [
+              {
+                "name": "",
+                "description": "The menus: <init-menubar-menu>."
+              }
+            ],
+            "methods": [
+              {
+                "name": "entries",
+                "description": "The menus, in the order they sit."
+              },
+              {
+                "name": "current",
+                "description": "The trigger in the tab order."
+              },
+              {
+                "name": "setActive"
+              },
+              {
+                "name": "setFocused"
+              },
+              {
+                "name": "move"
+              }
+            ]
+          },
+          {
+            "tag": "init-menubar-menu",
+            "name": "MenubarMenu",
+            "module": "elements/menubar-menu.js",
+            "description": "One menu of a menubar.",
+            "attributes": [
+              {
+                "name": "label",
+                "field": "label",
+                "type": "string",
+                "default": "''",
+                "description": "The trigger's text and the menu's name."
+              },
+              {
+                "name": "width",
+                "field": "width",
+                "type": "string",
+                "default": "'224px'",
+                "description": "The panel's width (a CSS length)."
+              }
+            ],
+            "properties": [
+              {
+                "name": "label",
+                "type": "string",
+                "default": "''",
+                "description": "The trigger's text and the menu's name.",
+                "attribute": "label"
+              },
+              {
+                "name": "width",
+                "type": "string",
+                "default": "'224px'",
+                "description": "The panel's width (a CSS length).",
+                "attribute": "width"
+              }
+            ],
+            "events": [],
+            "slots": [
+              {
+                "name": "",
+                "description": "The rows."
+              }
+            ],
+            "methods": [
+              {
+                "name": "focusTrigger",
+                "description": "Focuses the trigger (the bar's arrows)."
+              },
+              {
+                "name": "openMenu",
+                "description": "Opens the menu, focusing its first or last row, or the panel."
+              }
+            ]
+          },
+          {
+            "tag": "init-menubar-item",
+            "name": "MenubarItem",
+            "module": "elements/menubar-item.js",
+            "description": "One row of a menubar menu.",
+            "attributes": [
+              {
+                "name": "shortcut",
+                "field": "shortcut",
+                "type": "string | undefined",
+                "description": "A key or keys, shown muted at the end."
+              },
+              {
+                "name": "danger",
+                "field": "danger",
+                "type": "boolean",
+                "default": "false",
+                "description": "A destructive row (red)."
+              },
+              {
+                "name": "disabled",
+                "field": "disabled",
+                "type": "boolean",
+                "default": "false"
+              },
+              {
+                "name": "keep-open",
+                "field": "keepOpen",
+                "type": "boolean",
+                "default": "false",
+                "description": "Choosing it leaves the menu open."
+              },
+              {
+                "name": "checked",
+                "field": "checked",
+                "type": "boolean",
+                "default": "false",
+                "description": "Checked, for a radio or checkbox row."
+              },
+              {
+                "name": "item-role",
+                "field": "itemRole",
+                "type": "\"menuitem\" | \"menuitemradio\" | \"menuitemcheckbox\"",
+                "default": "'menuitem'",
+                "description": "menuitem, menuitemradio or menuitemcheckbox."
+              }
+            ],
+            "properties": [
+              {
+                "name": "shortcut",
+                "type": "string | undefined",
+                "description": "A key or keys, shown muted at the end.",
+                "attribute": "shortcut"
+              },
+              {
+                "name": "danger",
+                "type": "boolean",
+                "default": "false",
+                "description": "A destructive row (red).",
+                "attribute": "danger"
+              },
+              {
+                "name": "disabled",
+                "type": "boolean",
+                "default": "false",
+                "attribute": "disabled"
+              },
+              {
+                "name": "keepOpen",
+                "type": "boolean",
+                "default": "false",
+                "description": "Choosing it leaves the menu open.",
+                "attribute": "keep-open"
+              },
+              {
+                "name": "checked",
+                "type": "boolean",
+                "default": "false",
+                "description": "Checked, for a radio or checkbox row.",
+                "attribute": "checked"
+              },
+              {
+                "name": "itemRole",
+                "type": "\"menuitem\" | \"menuitemradio\" | \"menuitemcheckbox\"",
+                "default": "'menuitem'",
+                "description": "menuitem, menuitemradio or menuitemcheckbox.",
+                "attribute": "item-role"
+              }
+            ],
+            "events": [
+              {
+                "name": "select",
+                "description": "The row was chosen."
+              }
+            ],
+            "slots": [
+              {
+                "name": "",
+                "description": "The row: an icon and the label."
+              }
+            ],
+            "methods": []
+          },
+          {
+            "tag": "init-menubar-label",
+            "name": "MenubarLabel",
+            "module": "elements/menubar-label.js",
+            "description": "A group's name in a menubar menu.",
+            "attributes": [],
+            "properties": [],
+            "events": [],
+            "slots": [
+              {
+                "name": "",
+                "description": "The name."
+              }
+            ],
+            "methods": []
+          },
+          {
+            "tag": "init-menubar-separator",
+            "name": "MenubarSeparator",
+            "module": "elements/menubar-separator.js",
+            "description": "A thin line between groups of rows.",
+            "attributes": [],
+            "properties": [],
+            "events": [],
+            "slots": [],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Project",
+          "label": "A runbook's tools",
+          "center": false,
+          "half": false,
+          "path": "elements/examples/menubar/Project.html",
+          "content": "<div class=\"min-h-72\">\n  <init-menubar label=\"Runbook\">\n    <init-menubar-menu label=\"Runbook\">\n      <init-menubar-item shortcut=\"⌘N\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 256 256\" class=\"shrink-0 text-fg-muted\" aria-hidden=\"true\"><path d=\"M216,72H131.31L104,44.69A15.86,15.86,0,0,0,92.69,40H40A16,16,0,0,0,24,56V200.62A15.4,15.4,0,0,0,39.38,216H216.89A15.13,15.13,0,0,0,232,200.89V88A16,16,0,0,0,216,72ZM92.69,56l16,16H40V56ZM216,200H40V88H216Zm-88-88a8,8,0,0,1,8,8v16h16a8,8,0,0,1,0,16H136v16a8,8,0,0,1-16,0V152H104a8,8,0,0,1,0-16h16V120A8,8,0,0,1,128,112Z\"/></svg>New runbook</init-menubar-item>\n      <init-menubar-item><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 256 256\" class=\"shrink-0 text-fg-muted\" aria-hidden=\"true\"><path d=\"M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z\"/></svg>Duplicate</init-menubar-item>\n      <init-menubar-item><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 256 256\" class=\"shrink-0 text-fg-muted\" aria-hidden=\"true\"><path d=\"M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z\"/></svg>Export as PDF</init-menubar-item>\n      <init-menubar-separator></init-menubar-separator>\n      <init-menubar-item danger><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 256 256\" class=\"shrink-0\" aria-hidden=\"true\"><path d=\"M216,48H176V40a24,24,0,0,0-24-24H104A24,24,0,0,0,80,40v8H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM96,40a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Zm96,168H64V64H192ZM112,104v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm48,0v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Z\"/></svg>Archive runbook</init-menubar-item>\n    </init-menubar-menu>\n    <init-menubar-menu label=\"View\">\n      <init-menubar-label>Sort runs</init-menubar-label>\n      <init-menubar-item item-role=\"menuitemradio\" data-sort=\"newest\" checked>Newest first</init-menubar-item>\n      <init-menubar-item item-role=\"menuitemradio\" data-sort=\"longest\">Longest running</init-menubar-item>\n      <init-menubar-item item-role=\"menuitemradio\" data-sort=\"comments\">Most steps</init-menubar-item>\n    </init-menubar-menu>\n    <init-menubar-menu label=\"Share\">\n      <init-menubar-item><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 256 256\" class=\"shrink-0 text-fg-muted\" aria-hidden=\"true\"><path d=\"M240,88.23a54.43,54.43,0,0,1-16,37L189.25,160a54.27,54.27,0,0,1-38.63,16h-.05A54.63,54.63,0,0,1,96,119.84a8,8,0,0,1,16,.45A38.62,38.62,0,0,0,150.58,160h0a38.39,38.39,0,0,0,27.31-11.31l34.75-34.75a38.63,38.63,0,0,0-54.63-54.63l-11,11A8,8,0,0,1,135.7,59l11-11A54.65,54.65,0,0,1,224,48,54.86,54.86,0,0,1,240,88.23ZM109,185.66l-11,11A38.41,38.41,0,0,1,70.6,208h0a38.63,38.63,0,0,1-27.29-65.94L78,107.31A38.63,38.63,0,0,1,144,135.71a8,8,0,0,0,16,.45A54.86,54.86,0,0,0,144,96a54.65,54.65,0,0,0-77.27,0L32,130.75A54.62,54.62,0,0,0,70.56,224h0a54.28,54.28,0,0,0,38.64-16l11-11A8,8,0,0,0,109,185.66Z\"/></svg>Copy link</init-menubar-item>\n      <init-menubar-item><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 256 256\" class=\"shrink-0 text-fg-muted\" aria-hidden=\"true\"><path d=\"M256,136a8,8,0,0,1-8,8H232v16a8,8,0,0,1-16,0V144H200a8,8,0,0,1,0-16h16V112a8,8,0,0,1,16,0v16h16A8,8,0,0,1,256,136Zm-57.87,58.85a8,8,0,0,1-12.26,10.3C165.75,181.19,138.09,168,108,168s-57.75,13.19-77.87,37.15a8,8,0,0,1-12.25-10.3c14.94-17.78,33.52-30.41,54.17-37.17a68,68,0,1,1,71.9,0C164.6,164.44,183.18,177.07,198.13,194.85ZM108,152a52,52,0,1,0-52-52A52.06,52.06,0,0,0,108,152Z\"/></svg>Invite a teammate</init-menubar-item>\n    </init-menubar-menu>\n  </init-menubar>\n</div>\n<script type=\"module\">\n  const rows = document.querySelectorAll('init-menubar-item[data-sort]')\n  for (const row of rows) row.addEventListener('select', () => { for (const r of rows) r.checked = r === row })\n</script>\n"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "settings-group",
+  "type": "registry:ui",
+  "title": "Settings group",
+  "description": "Settings that belong together, in one card.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/product/SettingsGroup.tsx",
+      "type": "registry:ui",
+      "content": "import type { ReactNode } from 'react'\nimport { cn } from '@/lib/cn'\n\nexport interface SettingsGroupProps {\n  title: string\n  /** A button beside the title. */\n  action?: ReactNode\n  /** SettingsRow items. */\n  children?: ReactNode\n  className?: string\n}\n\nexport function SettingsGroup({ title, action, children, className }: SettingsGroupProps) {\n  return (\n    <section data-ds=\"settings-group\" className={cn('flex w-full flex-col gap-2 text-fg', className)}>\n      <header className=\"flex min-h-control-sm items-center justify-between gap-4\"><h2 className=\"type-heading-4\">{title}</h2>{action}</header>\n      <div className=\"relative plate-container rim-edge-card [&>*+*]:border-t [&>*+*]:border-edge\">{children}</div>\n    </section>\n  )\n}\n\nexport default SettingsGroup\n"
+    },
+    {
+      "path": "components/product/SettingsRow.tsx",
+      "type": "registry:ui",
+      "content": "import type { ReactNode } from 'react'\nimport { cn } from '@/lib/cn'\n\nexport interface SettingsRowProps {\n  label: string\n  /** What the setting does. */\n  text?: string\n  /** The control: a button, a switch, a select, a value. */\n  children?: ReactNode\n  className?: string\n}\n\nexport function SettingsRow({ label, text, children, className }: SettingsRowProps) {\n  return (\n    <div data-ds=\"settings-row\" className={cn('flex min-h-14 w-full items-center justify-between gap-6 px-4 py-3 text-fg max-sm:flex-wrap', className)}>\n      <div className=\"flex min-w-0 flex-col\"><span className=\"type-ui-strong\">{label}</span>{text && <span className=\"type-caption text-fg-muted\">{text}</span>}</div>\n      <div className=\"flex shrink-0 items-center gap-3 type-ui text-fg-soft\">{children}</div>\n    </div>\n  )\n}\n\nexport default SettingsRow\n"
+    },
+    {
+      "path": "lib/cn.ts",
+      "type": "registry:lib",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "name": "app-shell",
+  "title": "App shell",
+  "type": "registry:ui",
+  "group": "product",
+  "surface": "product",
+  "description": "The app's frame: the rail on a soft wash and the page on a glass pane.",
+  "use_for": "Every page of the app. Put the rail in `rail` and the page inside.",
+  "never": [
+    "On the website",
+    "A second pane inside the pane: use Card or a line",
+    "A solid fill over the pane"
+  ],
+  "source": "The Init app: an 8px inset, a 20px corner, blurred glass over a pale blue, lilac and peach wash with fine grain.",
+  "body": "",
+  "requires": [],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "react/components/product/AppShell.tsx",
+      "content": "import type { ReactNode } from 'react'\nimport { cn } from '@/react/lib/cn'\n\nexport interface AppShellProps {\n  /** Down the left side, on the wash (an AppRail). Hidden on a phone. */\n  rail?: ReactNode\n  /** The page, on the glass pane. */\n  children?: ReactNode\n  className?: string\n}\n\nexport function AppShell({ rail, children, className }: AppShellProps) {\n  return (\n    <div data-ds=\"app-shell\" data-surface=\"product\" className={cn('relative wash flex h-full w-full overflow-hidden text-fg md:gap-2 md:py-2 md:pr-2', className)}>\n      {rail && <div className=\"shrink-0 max-md:hidden\">{rail}</div>}\n      <div className=\"relative pane flex min-h-0 min-w-0 flex-1 overflow-hidden\">{children}</div>\n    </div>\n  )\n}\n\nexport default AppShell\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Shell",
+      "label": "A page",
+      "center": false,
+      "half": false,
+      "bleed": true,
+      "path": "react/examples/app-shell/Shell.tsx",
+      "content": "import { AppRail } from '@/react/components/product/AppRail'\nimport { ChatsIcon, GearSixIcon, TicketIcon, TrayIcon } from '@phosphor-icons/react/ssr'\n\nimport { AppShell } from '@/react/components/product/AppShell'\nimport { PageHeader } from '@/react/components/product/PageHeader'\nimport { Button } from '@/react/components/ui/Button'\nimport { Card } from '@/react/components/ui/Card'\n\nexport default function Shell() {\n  return (\n    <div className=\"h-120\">\n      <AppShell rail={\n        <AppRail current=\"tickets\" items={[\n          { id: 'chat', label: 'Chat', href: '#', icon: ChatsIcon },\n          { id: 'inbox', label: 'Inbox', href: '#', icon: TrayIcon, badge: 12 },\n          { id: 'tickets', label: 'Tickets', href: '#', icon: TicketIcon, badge: 2 },\n          { id: 'settings', label: 'Settings', href: '#', icon: GearSixIcon },\n        ]} />\n      }>\n        <div className=\"flex min-w-0 flex-1 flex-col\">\n          <PageHeader title=\"Tickets\" ask=\"Ask about Tickets\"><Button size=\"sm\">New ticket</Button></PageHeader>\n          <div className=\"p-7 max-md:p-4\"><Card title=\"Nothing is waiting\" description=\"New tickets show up here.\" /></div>\n        </div>\n      </AppShell>\n    </div>\n  )\n}\n",
+      "requires": [
+        "app-rail",
+        "button",
+        "card",
+        "page-header"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/product/AppShell.tsx",
+          "content": "import type { ReactNode } from 'react'\nimport { cn } from '@/react/lib/cn'\n\nexport interface AppShellProps {\n  /** Down the left side, on the wash (an AppRail). Hidden on a phone. */\n  rail?: ReactNode\n  /** The page, on the glass pane. */\n  children?: ReactNode\n  className?: string\n}\n\nexport function AppShell({ rail, children, className }: AppShellProps) {\n  return (\n    <div data-ds=\"app-shell\" data-surface=\"product\" className={cn('relative wash flex h-full w-full overflow-hidden text-fg md:gap-2 md:py-2 md:pr-2', className)}>\n      {rail && <div className=\"shrink-0 max-md:hidden\">{rail}</div>}\n      <div className=\"relative pane flex min-h-0 min-w-0 flex-1 overflow-hidden\">{children}</div>\n    </div>\n  )\n}\n\nexport default AppShell\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "components": [
+          {
+            "name": "AppShell",
+            "file": "react/components/product/AppShell.tsx",
+            "props": [
+              {
+                "name": "rail",
+                "type": "ReactNode",
+                "required": false,
+                "description": "Down the left side, on the wash (an AppRail). Hidden on a phone."
+              },
+              {
+                "name": "children",
+                "type": "ReactNode",
+                "required": false,
+                "description": "The page, on the glass pane."
+              },
+              {
+                "name": "className",
+                "type": "string",
+                "required": false
+              }
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Shell",
+          "label": "A page",
+          "center": false,
+          "half": false,
+          "bleed": true,
+          "path": "react/examples/app-shell/Shell.tsx",
+          "content": "import { AppRail } from '@/react/components/product/AppRail'\nimport { ChatsIcon, GearSixIcon, TicketIcon, TrayIcon } from '@phosphor-icons/react/ssr'\n\nimport { AppShell } from '@/react/components/product/AppShell'\nimport { PageHeader } from '@/react/components/product/PageHeader'\nimport { Button } from '@/react/components/ui/Button'\nimport { Card } from '@/react/components/ui/Card'\n\nexport default function Shell() {\n  return (\n    <div className=\"h-120\">\n      <AppShell rail={\n        <AppRail current=\"tickets\" items={[\n          { id: 'chat', label: 'Chat', href: '#', icon: ChatsIcon },\n          { id: 'inbox', label: 'Inbox', href: '#', icon: TrayIcon, badge: 12 },\n          { id: 'tickets', label: 'Tickets', href: '#', icon: TicketIcon, badge: 2 },\n          { id: 'settings', label: 'Settings', href: '#', icon: GearSixIcon },\n        ]} />\n      }>\n        <div className=\"flex min-w-0 flex-1 flex-col\">\n          <PageHeader title=\"Tickets\" ask=\"Ask about Tickets\"><Button size=\"sm\">New ticket</Button></PageHeader>\n          <div className=\"p-7 max-md:p-4\"><Card title=\"Nothing is waiting\" description=\"New tickets show up here.\" /></div>\n        </div>\n      </AppShell>\n    </div>\n  )\n}\n",
+          "registryDependencies": [
+            "app-rail",
+            "button",
+            "card",
+            "page-header"
+          ],
+          "dependencies": [
+            "@phosphor-icons/react@^2.1.10"
+          ]
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/product/app-shell.ts",
+          "content": "import { html, nothing } from 'lit'\nimport { ifDefined } from 'lit/directives/if-defined.js'\nimport { DsElement, define, HostLayoutController } from '@/elements/lib/element'\nimport { ThemeController } from '@/elements/lib/theme'\nimport styles from 'virtual:tw'\n\n/**\n * @summary The app's frame: the rail on a soft wash and the page on a glass pane.\n * @slot - The page, on the glass pane.\n * @slot rail - Down the left side, on the wash (an <init-app-rail>). Hidden on a phone.\n */\nexport class AppShell extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tprotected readonly layout = new HostLayoutController(this, () => this.renderRoot.querySelector<HTMLElement>('[data-ds=\"app-shell\"]'))\n\tprotected readonly theme = new ThemeController(this)\n\n\trender() {\n\t\treturn html`<div data-ds=\"app-shell\" data-surface=\"product\" data-theme=${ifDefined(this.theme.value)} class=\"relative wash flex h-full w-full overflow-hidden text-fg md:gap-2 md:py-2 md:pr-2\">\n\t\t\t${this.hasSlot('rail') ? html`<div class=\"shrink-0 max-md:hidden\"><slot name=\"rail\"></slot></div>` : nothing}\n\t\t\t<div class=\"relative pane flex min-h-0 min-w-0 flex-1 overflow-hidden\"><slot></slot></div>\n\t\t</div>`\n\t}\n}\n\ndefine('app-shell', AppShell)\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/app-shell.js",
+        "elements/app-rail.js",
+        "elements/page-header.js",
+        "elements/button.js",
+        "elements/card.js"
+      ],
+      "tag": "init-app-shell",
+      "tags": [
+        "init-app-shell"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "elements": [
+          {
+            "tag": "init-app-shell",
+            "name": "AppShell",
+            "module": "elements/app-shell.js",
+            "description": "The app's frame: the rail on a soft wash and the page on a glass pane.",
+            "attributes": [],
+            "properties": [],
+            "events": [],
+            "slots": [
+              {
+                "name": "",
+                "description": "The page, on the glass pane."
+              },
+              {
+                "name": "rail",
+                "description": "Down the left side, on the wash (an <init-app-rail>). Hidden on a phone."
+              }
+            ],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Shell",
+          "label": "A page",
+          "center": false,
+          "half": false,
+          "bleed": true,
+          "path": "elements/examples/app-shell/Shell.html",
+          "content": "<div class=\"h-120\">\n  <init-app-shell>\n    <init-app-rail slot=\"rail\" current=\"tickets\" items='[{\"id\": \"chat\", \"label\": \"Chat\", \"href\": \"#\"}, {\"id\": \"inbox\", \"label\": \"Inbox\", \"href\": \"#\", \"badge\": 12}, {\"id\": \"tickets\", \"label\": \"Tickets\", \"href\": \"#\", \"badge\": 2}, {\"id\": \"settings\", \"label\": \"Settings\", \"href\": \"#\"}]'>\n      <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" fill=\"currentColor\" viewBox=\"0 0 256 256\" slot=\"icon-chat\" aria-hidden=\"true\"><path d=\"M216,80H184V48a16,16,0,0,0-16-16H40A16,16,0,0,0,24,48V176a8,8,0,0,0,13,6.22L72,154V184a16,16,0,0,0,16,16h93.59L219,230.22a8,8,0,0,0,5,1.78,8,8,0,0,0,8-8V96A16,16,0,0,0,216,80ZM66.55,137.78,40,159.25V48H168v88H71.58A8,8,0,0,0,66.55,137.78ZM216,207.25l-26.55-21.47a8,8,0,0,0-5-1.78H88V152h80a16,16,0,0,0,16-16V96h32Z\"/></svg>\n      <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" fill=\"currentColor\" viewBox=\"0 0 256 256\" slot=\"icon-inbox\" aria-hidden=\"true\"><path d=\"M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32Zm0,16V152h-28.7A15.86,15.86,0,0,0,168,156.69L148.69,176H107.31L88,156.69A15.86,15.86,0,0,0,76.69,152H48V48Zm0,160H48V168H76.69L96,187.31A15.86,15.86,0,0,0,107.31,192h41.38A15.86,15.86,0,0,0,160,187.31L179.31,168H208v40Z\"/></svg>\n      <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" fill=\"currentColor\" viewBox=\"0 0 256 256\" slot=\"icon-tickets\" aria-hidden=\"true\"><path d=\"M232,104a8,8,0,0,0,8-8V64a16,16,0,0,0-16-16H32A16,16,0,0,0,16,64V96a8,8,0,0,0,8,8,24,24,0,0,1,0,48,8,8,0,0,0-8,8v32a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V160a8,8,0,0,0-8-8,24,24,0,0,1,0-48ZM32,167.2a40,40,0,0,0,0-78.4V64H88V192H32Zm192,0V192H104V64H224V88.8a40,40,0,0,0,0,78.4Z\"/></svg>\n      <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" fill=\"currentColor\" viewBox=\"0 0 256 256\" slot=\"icon-settings\" aria-hidden=\"true\"><path d=\"M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Zm109.94-52.79a8,8,0,0,0-3.89-5.4l-29.83-17-.12-33.62a8,8,0,0,0-2.83-6.08,111.91,111.91,0,0,0-36.72-20.67,8,8,0,0,0-6.46.59L128,41.85,97.88,25a8,8,0,0,0-6.47-.6A112.1,112.1,0,0,0,54.73,45.15a8,8,0,0,0-2.83,6.07l-.15,33.65-29.83,17a8,8,0,0,0-3.89,5.4,106.47,106.47,0,0,0,0,41.56,8,8,0,0,0,3.89,5.4l29.83,17,.12,33.62a8,8,0,0,0,2.83,6.08,111.91,111.91,0,0,0,36.72,20.67,8,8,0,0,0,6.46-.59L128,214.15,158.12,231a7.91,7.91,0,0,0,3.9,1,8.09,8.09,0,0,0,2.57-.42,112.1,112.1,0,0,0,36.68-20.73,8,8,0,0,0,2.83-6.07l.15-33.65,29.83-17a8,8,0,0,0,3.89-5.4A106.47,106.47,0,0,0,237.94,107.21Zm-15,34.91-28.57,16.25a8,8,0,0,0-3,3c-.58,1-1.19,2.06-1.81,3.06a7.94,7.94,0,0,0-1.22,4.21l-.15,32.25a95.89,95.89,0,0,1-25.37,14.3L134,199.13a8,8,0,0,0-3.91-1h-.19c-1.21,0-2.43,0-3.64,0a8.08,8.08,0,0,0-4.1,1l-28.84,16.1A96,96,0,0,1,67.88,201l-.11-32.2a8,8,0,0,0-1.22-4.22c-.62-1-1.23-2-1.8-3.06a8.09,8.09,0,0,0-3-3.06l-28.6-16.29a90.49,90.49,0,0,1,0-28.26L61.67,97.63a8,8,0,0,0,3-3c.58-1,1.19-2.06,1.81-3.06a7.94,7.94,0,0,0,1.22-4.21l.15-32.25a95.89,95.89,0,0,1,25.37-14.3L122,56.87a8,8,0,0,0,4.1,1c1.21,0,2.43,0,3.64,0a8.08,8.08,0,0,0,4.1-1l28.84-16.1A96,96,0,0,1,188.12,55l.11,32.2a8,8,0,0,0,1.22,4.22c.62,1,1.23,2,1.8,3.06a8.09,8.09,0,0,0,3,3.06l28.6,16.29A90.49,90.49,0,0,1,222.9,142.12Z\"/></svg>\n    </init-app-rail>\n    <div class=\"flex min-w-0 flex-1 flex-col\">\n      <init-page-header heading=\"Tickets\" ask=\"Ask about Tickets\"><init-button size=\"sm\">New ticket</init-button></init-page-header>\n      <div class=\"p-7 max-md:p-4\"><init-card heading=\"Nothing is waiting\" description=\"New tickets show up here.\"></init-card></div>\n    </div>\n  </init-app-shell>\n</div>\n"
+        }
+      ]
+    }
+  }
+}

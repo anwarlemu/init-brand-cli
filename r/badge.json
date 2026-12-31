@@ -1,0 +1,172 @@
+{
+  "name": "badge",
+  "title": "Badge",
+  "type": "registry:ui",
+  "group": "ui",
+  "surface": "both",
+  "description": "A short label in blue, green, amber, red or a neutral fill, with an optional dot.",
+  "use_for": "The state of a run or a ticket, a filter's chosen option, a team beside a name.",
+  "never": [
+    "A corner of its own: the surface sets it, square on the site and round in the product",
+    "Color alone for the meaning: the word says it",
+    "Sentences in a badge"
+  ],
+  "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+  "body": "",
+  "requires": [],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "react/components/ui/Badge.tsx",
+      "content": "import type { HTMLAttributes } from 'react'\nimport { cn } from '@/react/lib/cn'\n\nexport type BadgeVariant = 'default' | 'info' | 'success' | 'caution' | 'danger'\n\nconst VARIANTS: Record<BadgeVariant, string> = {\n\tdefault: 'border-edge-strong text-fg-soft',\n\tinfo: 'border-fg-info/(--ds-tint-ring) bg-surface-info text-fg-info',\n\tsuccess: 'border-fg-success/(--ds-tint-ring) bg-surface-success text-fg-success',\n\tcaution: 'border-fg-caution/(--ds-tint-ring) bg-surface-caution text-fg-caution',\n\tdanger: 'border-fg-danger/(--ds-tint-ring) bg-surface-danger text-fg-danger',\n}\n\nexport interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {\n  /** default (a thin line), info, success, caution or danger (a soft fill). */\n  variant?: BadgeVariant\n  /** A small dot in the same color before the word. */\n  dot?: boolean\n}\n\nexport function Badge({ variant = 'default', dot, className, children, ...rest }: BadgeProps) {\n  return (\n    <span data-ds=\"badge\" className={cn('inline-flex h-5 shrink-0 items-center gap-1.5 rounded-chip border px-1.75 type-caption-strong whitespace-nowrap', VARIANTS[variant] ?? VARIANTS.default, className)} {...rest}>\n      {dot && <span className=\"size-1.5 shrink-0 rounded-full bg-current\" aria-hidden=\"true\" />}\n      {children}\n    </span>\n  )\n}\n\nexport default Badge\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Variants",
+      "label": "Variants and dots",
+      "center": true,
+      "half": false,
+      "path": "react/examples/badge/Variants.tsx",
+      "content": "import { Badge } from '@/react/components/ui/Badge'\n\nexport default function Variants() {\n  return (\n    <div className=\"flex flex-col items-center gap-4\">\n      <div className=\"flex flex-wrap items-center justify-center gap-2\">\n        <Badge>All</Badge>\n        <Badge variant=\"info\">IT</Badge>\n        <Badge variant=\"default\">Engineering</Badge>\n        <Badge variant=\"danger\">Closed</Badge>\n      </div>\n      <div className=\"flex flex-wrap items-center justify-center gap-2\">\n        <Badge variant=\"default\" dot>Live</Badge>\n        <Badge variant=\"default\" dot>Draft</Badge>\n      </div>\n    </div>\n  )\n}\n",
+      "requires": [],
+      "packages": []
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/ui/Badge.tsx",
+          "content": "import type { HTMLAttributes } from 'react'\nimport { cn } from '@/react/lib/cn'\n\nexport type BadgeVariant = 'default' | 'info' | 'success' | 'caution' | 'danger'\n\nconst VARIANTS: Record<BadgeVariant, string> = {\n\tdefault: 'border-edge-strong text-fg-soft',\n\tinfo: 'border-fg-info/(--ds-tint-ring) bg-surface-info text-fg-info',\n\tsuccess: 'border-fg-success/(--ds-tint-ring) bg-surface-success text-fg-success',\n\tcaution: 'border-fg-caution/(--ds-tint-ring) bg-surface-caution text-fg-caution',\n\tdanger: 'border-fg-danger/(--ds-tint-ring) bg-surface-danger text-fg-danger',\n}\n\nexport interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {\n  /** default (a thin line), info, success, caution or danger (a soft fill). */\n  variant?: BadgeVariant\n  /** A small dot in the same color before the word. */\n  dot?: boolean\n}\n\nexport function Badge({ variant = 'default', dot, className, children, ...rest }: BadgeProps) {\n  return (\n    <span data-ds=\"badge\" className={cn('inline-flex h-5 shrink-0 items-center gap-1.5 rounded-chip border px-1.75 type-caption-strong whitespace-nowrap', VARIANTS[variant] ?? VARIANTS.default, className)} {...rest}>\n      {dot && <span className=\"size-1.5 shrink-0 rounded-full bg-current\" aria-hidden=\"true\" />}\n      {children}\n    </span>\n  )\n}\n\nexport default Badge\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "components": [
+          {
+            "name": "Badge",
+            "file": "react/components/ui/Badge.tsx",
+            "props": [
+              {
+                "name": "variant",
+                "type": "BadgeVariant",
+                "required": false,
+                "default": "'default'",
+                "description": "default (a thin line), info, success, caution or danger (a soft fill)."
+              },
+              {
+                "name": "dot",
+                "type": "boolean",
+                "required": false,
+                "description": "A small dot in the same color before the word."
+              }
+            ],
+            "extends": [
+              "HTMLAttributes<HTMLSpanElement>"
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Variants",
+          "label": "Variants and dots",
+          "center": true,
+          "half": false,
+          "path": "react/examples/badge/Variants.tsx",
+          "content": "import { Badge } from '@/react/components/ui/Badge'\n\nexport default function Variants() {\n  return (\n    <div className=\"flex flex-col items-center gap-4\">\n      <div className=\"flex flex-wrap items-center justify-center gap-2\">\n        <Badge>All</Badge>\n        <Badge variant=\"info\">IT</Badge>\n        <Badge variant=\"default\">Engineering</Badge>\n        <Badge variant=\"danger\">Closed</Badge>\n      </div>\n      <div className=\"flex flex-wrap items-center justify-center gap-2\">\n        <Badge variant=\"default\" dot>Live</Badge>\n        <Badge variant=\"default\" dot>Draft</Badge>\n      </div>\n    </div>\n  )\n}\n",
+          "registryDependencies": [],
+          "dependencies": []
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/ui/badge.ts",
+          "content": "import { html, nothing } from 'lit'\nimport { DsElement, define } from '@/elements/lib/element'\nimport styles from 'virtual:tw'\n\nexport type BadgeVariant = 'default' | 'info' | 'success' | 'caution' | 'danger'\nconst VARIANTS: Record<BadgeVariant, string> = {\n\tdefault: 'border-edge-strong text-fg-soft',\n\tinfo: 'border-fg-info/(--ds-tint-ring) bg-surface-info text-fg-info',\n\tsuccess: 'border-fg-success/(--ds-tint-ring) bg-surface-success text-fg-success',\n\tcaution: 'border-fg-caution/(--ds-tint-ring) bg-surface-caution text-fg-caution',\n\tdanger: 'border-fg-danger/(--ds-tint-ring) bg-surface-danger text-fg-danger',\n}\n\n/**\n * @summary A short label for a state or a kind.\n * @slot - The word.\n */\nexport class Badge extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tstatic properties = { variant: { reflect: true }, dot: { type: Boolean } }\n\n\t/** default (a thin line), info, success, caution or danger (a soft fill). */\n\tvariant: BadgeVariant = 'default'\n\t/** A small dot in the same color before the word. */\n\tdot = false\n\n\trender() {\n\t\treturn html`<span data-ds=\"badge\" class=${['inline-flex h-5 shrink-0 items-center gap-1.5 rounded-chip border px-1.75 type-caption-strong whitespace-nowrap', VARIANTS[this.variant] ?? VARIANTS.default].join(' ')}>${this.dot ? html`<span class=\"size-1.5 shrink-0 rounded-full bg-current\" aria-hidden=\"true\"></span>` : nothing}<slot></slot></span>`\n\t}\n}\n\ndefine('badge', Badge)\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/badge.js"
+      ],
+      "tag": "init-badge",
+      "tags": [
+        "init-badge"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "elements": [
+          {
+            "tag": "init-badge",
+            "name": "Badge",
+            "module": "elements/badge.js",
+            "description": "A short label for a state or a kind.",
+            "attributes": [
+              {
+                "name": "variant",
+                "field": "variant",
+                "type": "BadgeVariant",
+                "default": "'default'",
+                "description": "default (a thin line), info, success, caution or danger (a soft fill)."
+              },
+              {
+                "name": "dot",
+                "field": "dot",
+                "type": "boolean",
+                "default": "false",
+                "description": "A small dot in the same color before the word."
+              }
+            ],
+            "properties": [
+              {
+                "name": "variant",
+                "type": "BadgeVariant",
+                "default": "'default'",
+                "description": "default (a thin line), info, success, caution or danger (a soft fill).",
+                "attribute": "variant"
+              },
+              {
+                "name": "dot",
+                "type": "boolean",
+                "default": "false",
+                "description": "A small dot in the same color before the word.",
+                "attribute": "dot"
+              }
+            ],
+            "events": [],
+            "slots": [
+              {
+                "name": "",
+                "description": "The word."
+              }
+            ],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Variants",
+          "label": "Variants and dots",
+          "center": true,
+          "half": false,
+          "path": "elements/examples/badge/Variants.html",
+          "content": "<div class=\"flex flex-col items-center gap-4\">\n  <div class=\"flex flex-wrap items-center justify-center gap-2\">\n    <init-badge>All</init-badge>\n    <init-badge variant=\"info\">IT</init-badge>\n    <init-badge variant=\"default\">Engineering</init-badge>\n    <init-badge variant=\"danger\">Closed</init-badge>\n  </div>\n  <div class=\"flex flex-wrap items-center justify-center gap-2\">\n    <init-badge variant=\"default\" dot>Live</init-badge>\n    <init-badge variant=\"default\" dot>Draft</init-badge>\n  </div>\n</div>\n"
+        }
+      ]
+    }
+  }
+}

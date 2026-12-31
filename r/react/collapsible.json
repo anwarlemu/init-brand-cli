@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "collapsible",
+  "type": "registry:ui",
+  "title": "Collapsible",
+  "description": "A section that opens and closes in place.",
+  "dependencies": [
+    "@phosphor-icons/react@^2.1.10"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/ui/Collapsible.tsx",
+      "type": "registry:ui",
+      "content": "'use client'\nimport { useId, useState, type MouseEvent, type ReactNode } from 'react'\nimport { CaretDownIcon } from '@phosphor-icons/react/ssr'\nimport { useControllable } from '@/hooks/useControllable'\n\nexport interface CollapsibleProps {\n  /** Classes for the trigger button, in place of the quiet row. */\n  triggerClass?: string\n  /** The trigger's content, or a function of whether it is open. */\n  trigger?: ReactNode | ((open: boolean) => ReactNode)\n  open?: boolean\n  defaultOpen?: boolean\n  onOpenChange?: (open: boolean) => void\n  children?: ReactNode\n}\n\nexport function Collapsible({ triggerClass, trigger, open: openProp, defaultOpen = false, onOpenChange, children }: CollapsibleProps) {\n  const [open, setOpen] = useControllable(openProp, defaultOpen, onOpenChange)\n  const [instant, setInstant] = useState(false)\n  const id = `collapse-${useId()}`\n  function toggle(event: MouseEvent) {\n    setInstant(event.detail === 0)\n    setOpen(!open)\n  }\n  return (\n    <>\n      <style href=\"ds-collapsible\" precedence=\"ds\">{css}</style>\n      <div data-ds=\"collapsible\" className=\"ds-collapsible\" data-open={open || undefined} data-instant={instant || undefined}>\n        <button\n          type=\"button\"\n          className={triggerClass ?? 'flex w-full cursor-pointer items-center gap-2 py-2 text-left type-ui-strong text-fg max-md:min-h-control-touch'}\n          aria-expanded={open}\n          aria-controls={id}\n          onClick={toggle}\n        >\n          {typeof trigger === 'function' ? trigger(open) : trigger}\n          <CaretDownIcon size={16} className=\"ds-collapsible-chev ml-auto shrink-0 text-fg-muted\" aria-hidden=\"true\" />\n        </button>\n        <div id={id} className=\"ds-collapsible-region\" inert={!open || undefined}>\n          <div><div className=\"ds-collapsible-content\">{children}</div></div>\n        </div>\n      </div>\n    </>\n  )\n}\n\nexport default Collapsible\n\nconst css = `\n.ds-collapsible-region { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--ds-duration-exit) var(--ds-easing-out); }\n.ds-collapsible[data-open] > .ds-collapsible-region { grid-template-rows: 1fr; transition-duration: var(--ds-duration-glide); }\n.ds-collapsible-region > div { min-height: 0; overflow: hidden; }\n.ds-collapsible-content { opacity: 0; transform: translateY(-4px); transition: opacity var(--ds-duration-exit) var(--ds-easing-standard), transform var(--ds-duration-exit) var(--ds-easing-out); }\n.ds-collapsible[data-open] > .ds-collapsible-region .ds-collapsible-content { opacity: 1; transform: none; transition-duration: var(--ds-duration-glide); }\n.ds-collapsible-chev { transition: rotate var(--ds-duration-glide) var(--ds-easing-in-out); }\n.ds-collapsible[data-open] > button .ds-collapsible-chev { rotate: 180deg; }\n.ds-collapsible[data-instant] :is(.ds-collapsible-region, .ds-collapsible-content, .ds-collapsible-chev) { transition: none; }\n@media (prefers-reduced-motion: reduce) {\n  .ds-collapsible-region, .ds-collapsible-chev { transition: none; }\n  .ds-collapsible-content, .ds-collapsible[data-open] > .ds-collapsible-region .ds-collapsible-content { transform: none; }\n}\n`\n"
+    },
+    {
+      "path": "hooks/useControllable.ts",
+      "type": "registry:hook",
+      "content": "'use client'\nimport { useCallback, useRef, useState } from 'react'\n\nexport function useControllable<T>(value: T | undefined, defaultValue: T, onChange?: (value: T) => void) {\n\tconst [inner, setInner] = useState<T>(defaultValue)\n\tconst controlled = value !== undefined\n\tconst current = controlled ? value : inner\n\tconst ref = useRef(onChange)\n\tref.current = onChange\n\tconst set = useCallback((next: T) => {\n\t\tif (!controlled) setInner(next)\n\t\tref.current?.(next)\n\t}, [controlled])\n\treturn [current, set] as const\n}\n"
+    }
+  ]
+}

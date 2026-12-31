@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "app-rail",
+  "type": "registry:ui",
+  "title": "App rail",
+  "description": "The narrow bar of pages down the left of the app.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://init-ds.vercel.app/r/react/logo.json"
+  ],
+  "files": [
+    {
+      "path": "components/product/AppRail.tsx",
+      "type": "registry:ui",
+      "content": "import type { ComponentType, ReactNode } from 'react'\nimport { Logo } from '@/components/visuals/Logo'\nimport { cn } from '@/lib/cn'\n\nexport interface AppRailItem {\n  id: string\n  label: string\n  href: string\n  /** A Phosphor icon. */\n  icon: ComponentType<{ size?: number, 'aria-hidden'?: boolean | 'true' }>\n  /** A count on the icon's corner. */\n  badge?: number\n}\n\nexport interface AppRailProps {\n  items: AppRailItem[]\n  /** The id of the page that is open. */\n  current?: string\n  homeHref?: string\n  /** At the bottom: search, the person. */\n  children?: ReactNode\n  className?: string\n}\n\nexport function AppRail({ items, current, homeHref = '/', children, className }: AppRailProps) {\n  return (\n    <nav data-ds=\"app-rail\" aria-label=\"Main\" className={cn('flex h-full w-rail shrink-0 flex-col items-center gap-2 pt-1 pb-1 pl-2', className)}>\n      <a href={homeHref} aria-label=\"Init, home\" className=\"flex h-6 shrink-0 items-center\"><Logo height={20} /></a>\n      <span className=\"h-px w-6 shrink-0 bg-edge\" aria-hidden=\"true\" />\n      <ul role=\"list\" className=\"flex min-h-0 w-full flex-1 flex-col items-center gap-1.5 overflow-x-hidden overflow-y-auto pt-0.5 fade-y\" style={{ scrollbarWidth: 'none' }}>\n        {items.map(({ icon: Icon, ...i }) => {\n          const on = i.id === current\n          return (\n            <li key={i.id}>\n              <a href={i.href} aria-current={on ? 'page' : undefined} className=\"group flex w-16 flex-col items-center gap-0.5 rounded-frame -outline-offset-2\">\n                <span className={cn('relative flex size-10 items-center justify-center rounded-frame transition-[background-color,color] duration-160 ease-out', on ? 'bg-tile text-action-primary-fg shadow-ds-tile frost-tile' : 'text-fg-soft group-hover:bg-action-ghost-hover group-hover:text-fg')}>\n                  <Icon size={20} aria-hidden=\"true\" />\n                  {!!i.badge && <span className=\"absolute top-0.5 right-0 flex h-4 min-w-4 items-center justify-center rounded-pill border border-kbd-edge bg-surface-solid px-1 text-small font-medium text-fg tabular-nums\">{i.badge}</span>}\n                </span>\n                <span className={cn('type-small font-medium', on ? 'text-fg' : 'text-fg-muted group-hover:text-fg')}>{i.label}</span>\n              </a>\n            </li>\n          )\n        })}\n      </ul>\n      {children}\n    </nav>\n  )\n}\n\nexport default AppRail\n"
+    },
+    {
+      "path": "lib/cn.ts",
+      "type": "registry:lib",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ]
+}

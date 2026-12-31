@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "app-shell",
+  "type": "registry:ui",
+  "title": "App shell",
+  "description": "The app's frame: the rail on a soft wash and the page on a glass pane.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/product/AppShell.tsx",
+      "type": "registry:ui",
+      "content": "import type { ReactNode } from 'react'\nimport { cn } from '@/lib/cn'\n\nexport interface AppShellProps {\n  /** Down the left side, on the wash (an AppRail). Hidden on a phone. */\n  rail?: ReactNode\n  /** The page, on the glass pane. */\n  children?: ReactNode\n  className?: string\n}\n\nexport function AppShell({ rail, children, className }: AppShellProps) {\n  return (\n    <div data-ds=\"app-shell\" data-surface=\"product\" className={cn('relative wash flex h-full w-full overflow-hidden text-fg md:gap-2 md:py-2 md:pr-2', className)}>\n      {rail && <div className=\"shrink-0 max-md:hidden\">{rail}</div>}\n      <div className=\"relative pane flex min-h-0 min-w-0 flex-1 overflow-hidden\">{children}</div>\n    </div>\n  )\n}\n\nexport default AppShell\n"
+    },
+    {
+      "path": "lib/cn.ts",
+      "type": "registry:lib",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ]
+}

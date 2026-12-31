@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "switch",
+  "type": "registry:ui",
+  "title": "Switch",
+  "description": "An on/off switch.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/ui/Switch.tsx",
+      "type": "registry:ui",
+      "content": "'use client'\nimport { useControllable } from '@/hooks/useControllable'\n\nexport interface SwitchProps {\n  /** What it turns, for assistive tech (the row beside it says it for the eye). */\n  label: string\n  disabled?: boolean\n  checked?: boolean\n  defaultChecked?: boolean\n  onCheckedChange?: (checked: boolean) => void\n  className?: string\n}\n\nexport function Switch({ label, disabled, checked, defaultChecked = false, onCheckedChange, className }: SwitchProps) {\n  const [on, setOn] = useControllable(checked, defaultChecked, onCheckedChange)\n  return (\n    <>\n      <style href=\"ds-switch\" precedence=\"ds\">{css}</style>\n      <button data-ds=\"switch\" type=\"button\" role=\"switch\" className={className ? `ds-switch ${className}` : 'ds-switch'} aria-checked={on} aria-label={label} disabled={disabled} onClick={() => setOn(!on)}><span aria-hidden=\"true\" /></button>\n    </>\n  )\n}\n\nexport default Switch\n\nconst css = `\n.ds-switch { --w: 32px; --h: 20px; position: relative; display: inline-flex; width: var(--w); height: var(--h); flex-shrink: 0; align-items: center; padding: var(--ds-space-2xs); border: var(--ds-border-hairline) solid var(--ds-color-edge-check); border-radius: var(--ds-radius-pill); background: var(--ds-color-surface-field); cursor: pointer; touch-action: manipulation; transition: border-color var(--ds-duration-micro) var(--ds-easing-standard), background-color var(--ds-duration-micro) var(--ds-easing-standard); }\n.ds-switch > span { width: calc(var(--h) - 6px); height: calc(var(--h) - 6px); border-radius: var(--ds-radius-thumb); background: var(--ds-color-fg-muted); clip-path: var(--ds-cut, polygon(0 0, calc(100% - var(--ds-notch-check)) 0, 100% var(--ds-notch-check), 100% 100%, 0 100%)); transition: transform var(--ds-duration-glide) var(--ds-easing-out), background-color var(--ds-duration-micro) var(--ds-easing-standard); }\n.ds-switch[aria-checked=\"true\"] { border-color: var(--ds-color-action-on-edge); background: var(--ds-color-action-on); }\n.ds-switch[aria-checked=\"true\"] > span { background: var(--ds-color-action-primary-fg); transform: translateX(calc(var(--w) - var(--h))); }\n.ds-switch:disabled { border-color: var(--ds-color-edge); background: var(--ds-color-action-disabled); cursor: not-allowed; }\n.ds-switch:disabled > span { background: var(--ds-color-action-disabled-fg); }\n.ds-switch:focus-visible { outline: var(--ds-border-focus) solid var(--ds-color-edge-focus); outline-offset: var(--ds-border-focus); }\n@media (hover: hover) and (pointer: fine) {\n  .ds-switch:hover:not(:disabled, [aria-checked=\"true\"]) { border-color: var(--ds-color-action-secondary-edge-hover); }\n  .ds-switch[aria-checked=\"true\"]:hover:not(:disabled) { border-color: var(--ds-color-action-on-edge-hover); background: var(--ds-color-action-primary-hover); }\n}\n@media (pointer: coarse), (max-width: 767px) { .ds-switch::after { position: absolute; inset: -12px; content: \"\"; } }\n@media (prefers-reduced-motion: reduce) { .ds-switch > span { transition: background-color var(--ds-duration-micro) var(--ds-easing-standard); } }\n`\n"
+    },
+    {
+      "path": "hooks/useControllable.ts",
+      "type": "registry:hook",
+      "content": "'use client'\nimport { useCallback, useRef, useState } from 'react'\n\nexport function useControllable<T>(value: T | undefined, defaultValue: T, onChange?: (value: T) => void) {\n\tconst [inner, setInner] = useState<T>(defaultValue)\n\tconst controlled = value !== undefined\n\tconst current = controlled ? value : inner\n\tconst ref = useRef(onChange)\n\tref.current = onChange\n\tconst set = useCallback((next: T) => {\n\t\tif (!controlled) setInner(next)\n\t\tref.current?.(next)\n\t}, [controlled])\n\treturn [current, set] as const\n}\n"
+    }
+  ]
+}

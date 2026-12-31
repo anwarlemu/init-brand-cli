@@ -1,0 +1,309 @@
+{
+  "name": "drawer",
+  "title": "Drawer",
+  "type": "registry:ui",
+  "group": "ui",
+  "surface": "both",
+  "description": "A panel that slides in from the edge of the screen.",
+  "use_for": "A choice or a short list on a phone (a team, a sort, the pages), where a dropdown would be cramped. The scrim, Escape and the close button close it.",
+  "never": [
+    "A long form: use a page",
+    "A shadow: the scrim and the thin line set it apart",
+    "A cut corner on the edge it slides from"
+  ],
+  "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+  "body": "",
+  "requires": [
+    "button",
+    "popover"
+  ],
+  "dependencies": [
+    "@phosphor-icons/react@^2.1.10"
+  ],
+  "files": [
+    {
+      "path": "react/components/ui/Drawer.tsx",
+      "content": "'use client'\nimport { XIcon } from '@phosphor-icons/react/ssr'\nimport { useRef, type ReactNode } from 'react'\nimport { Button } from '@/react/components/ui/Button'\nimport { useControllable } from '@/react/hooks/useControllable'\nimport { useSheet } from '@/react/hooks/useSheet'\n\nexport interface DrawerProps {\n  /** The title, and the panel's name. */\n  title: string\n  /** A line under the title. */\n  description?: string\n  /** The edge it comes from. */\n  side?: 'bottom' | 'left' | 'right'\n  open?: boolean\n  defaultOpen?: boolean\n  onOpenChange?: (open: boolean) => void\n  children?: ReactNode | ((close: () => void) => ReactNode)\n}\n\nexport function Drawer({ title, description, side = 'bottom', open: given, defaultOpen = false, onOpenChange, children }: DrawerProps) {\n  const [open, setOpen] = useControllable(given, defaultOpen, onOpenChange)\n  const dialog = useRef<HTMLDialogElement | null>(null)\n  const { shown, onCancel, onClick } = useSheet(dialog, open, setOpen)\n  const close = () => setOpen(false)\n  return (\n    <dialog data-ds=\"drawer\" ref={dialog} className=\"ds-drawer\" data-side={side} data-shown={shown || undefined} aria-label={title} tabIndex={-1} onCancel={onCancel} onClick={onClick}>\n      <style href=\"ds-drawer\" precedence=\"ds\">{css}</style>\n      {side === 'bottom' && <div className=\"mx-auto mt-3 h-1 w-10 shrink-0 bg-edge-strong\" aria-hidden=\"true\" />}\n      <div className=\"flex shrink-0 items-start gap-4 pt-4 pr-4 pb-2 pl-6\">\n        <div className=\"flex min-w-0 flex-1 flex-col gap-1.5 pt-1.5\">\n          <h2 className=\"type-heading-4\">{title}</h2>\n          {description && <p className=\"type-ui text-fg-muted\">{description}</p>}\n        </div>\n        <Button variant=\"ghost\" size=\"sm\" icon aria-label=\"Close\" onClick={close}><XIcon size={16} aria-hidden=\"true\" /></Button>\n      </div>\n      <div className=\"flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-3 pb-6 fade-y\" data-sheet-body=\"\">\n        {typeof children === 'function' ? children(close) : children}\n      </div>\n    </dialog>\n  )\n}\n\nexport default Drawer\n\nconst css = `\n.ds-drawer { position: fixed; max-width: none; max-height: none; margin: 0; padding: 0; border: 0 solid var(--ds-color-edge-strong); background: var(--ds-color-surface-sheet); backdrop-filter: var(--ds-frost-raised); color: var(--ds-color-fg); font-family: var(--ds-font-text); font-size: var(--ds-text-ui); line-height: var(--ds-text-ui-leading); transition: transform var(--ds-duration-enter) var(--ds-easing-drawer); }\n.ds-drawer[open] { display: flex; flex-direction: column; }\n.ds-drawer:focus { outline: none; }\n.ds-drawer[data-side=\"bottom\"] { inset: auto 0 0; width: 100vw; max-height: 85dvh; border-top-width: var(--ds-border-hairline); border-radius: var(--ds-radius-dialog) var(--ds-radius-dialog) 0 0; transform: translateY(100%); padding-bottom: env(safe-area-inset-bottom); }\n.ds-drawer[data-side=\"left\"] { inset: 0 auto 0 0; width: min(320px, 85vw); height: 100dvh; border-right-width: var(--ds-border-hairline); border-radius: 0 var(--ds-radius-dialog) var(--ds-radius-dialog) 0; transform: translateX(-100%); }\n.ds-drawer[data-side=\"right\"] { inset: 0 0 0 auto; width: min(320px, 85vw); height: 100dvh; border-left-width: var(--ds-border-hairline); border-radius: var(--ds-radius-dialog) 0 0 var(--ds-radius-dialog); transform: translateX(100%); }\n.ds-drawer[data-shown] { transform: none; transition-duration: var(--ds-duration-entrance); }\n.ds-drawer::backdrop { background: var(--ds-color-scrim); opacity: 0; transition: opacity var(--ds-duration-enter) var(--ds-easing-drawer); }\n.ds-drawer[data-shown]::backdrop { opacity: 1; transition-duration: var(--ds-duration-entrance); }\n@media (prefers-reduced-motion: reduce) {\n  .ds-drawer, .ds-drawer[data-side] { transform: none; opacity: 0; transition: opacity var(--ds-duration-enter) var(--ds-easing-out); }\n  .ds-drawer[data-shown] { opacity: 1; }\n}\n`\n"
+    },
+    {
+      "path": "react/hooks/useControllable.ts",
+      "content": "'use client'\nimport { useCallback, useRef, useState } from 'react'\n\nexport function useControllable<T>(value: T | undefined, defaultValue: T, onChange?: (value: T) => void) {\n\tconst [inner, setInner] = useState<T>(defaultValue)\n\tconst controlled = value !== undefined\n\tconst current = controlled ? value : inner\n\tconst ref = useRef(onChange)\n\tref.current = onChange\n\tconst set = useCallback((next: T) => {\n\t\tif (!controlled) setInner(next)\n\t\tref.current?.(next)\n\t}, [controlled])\n\treturn [current, set] as const\n}\n"
+    },
+    {
+      "path": "react/hooks/useSheet.ts",
+      "content": "'use client'\nimport { useEffect, useRef, useState, type RefObject } from 'react'\nimport { firstFocusable } from '@/react/hooks/usePopover'\n\n/**\n * A native modal dialog that slides (Sheet, Drawer): showModal keeps focus inside and the page inert; the panel and its\n * scrim come in on `data-shown` and leave on its removal, closing once the exit transition has run (read from CSS, so\n * reduced motion and the tokens decide). Escape closes at once (keyboard actions don't animate); the scrim closes it;\n * focus returns to what opened it. Focus starts on the first control in `[data-autofocus]` or the body, else the panel.\n * `open` and `setOpen` are the component's controllable open state (Vue's v-model:open).\n */\nexport function useSheet(dialog: RefObject<HTMLDialogElement | null>, open: boolean, setOpen: (open: boolean) => void, options: { dismissable?: () => boolean } = {}) {\n  const [shown, setShownState] = useState(false)\n  const isShown = useRef(false)\n  const setShown = (v: boolean) => {\n    isShown.current = v\n    setShownState(v)\n  }\n  const returnTo = useRef<HTMLElement | null>(null)\n  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)\n  const exiting = useRef(false)\n\n  function exitMs(el: HTMLElement) {\n    const parts = getComputedStyle(el).transitionDuration.split(',').map(s => Number.parseFloat(s) * (s.trim().endsWith('ms') ? 1 : 1000))\n    return Math.max(0, ...parts.filter(n => !Number.isNaN(n)))\n  }\n  async function show() {\n    const d = dialog.current\n    if (!d || d.open) return\n    clearTimeout(timer.current)\n    returnTo.current = document.activeElement instanceof HTMLElement ? document.activeElement : null\n    d.showModal()\n    const start = d.querySelector<HTMLElement>('[data-autofocus]') ?? firstFocusable(d.querySelector<HTMLElement>('[data-sheet-body]'))\n    ;(start ?? d).focus({ preventScroll: true })\n    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))\n    setShown(true)\n  }\n  function finish() {\n    dialog.current?.close()\n    returnTo.current?.focus({ preventScroll: true })\n    returnTo.current = null\n  }\n  function hide(instant = false) {\n    const d = dialog.current\n    if (!d?.open) return\n    if (instant) {\n      setShown(false)\n      return finish()\n    }\n    if (!isShown.current) timer.current = setTimeout(finish, exitMs(d))\n    else {\n      exiting.current = true\n      setShown(false)\n    }\n  }\n  useEffect(() => {\n    const d = dialog.current\n    if (shown || !exiting.current || !d) return\n    exiting.current = false\n    timer.current = setTimeout(finish, exitMs(d))\n  }, [shown]) // eslint-disable-line react-hooks/exhaustive-deps\n\n  const mounted = useRef(false)\n  useEffect(() => {\n    if (!mounted.current) {\n      mounted.current = true\n      if (open) void show()\n      return\n    }\n    if (open) void show()\n    else hide()\n  }, [open]) // eslint-disable-line react-hooks/exhaustive-deps\n  useEffect(() => () => clearTimeout(timer.current), [])\n\n  /** Escape: at once, no exit motion. */\n  function onCancel(event: { preventDefault: () => void }) {\n    event.preventDefault()\n    if (options.dismissable && !options.dismissable()) return\n    setOpen(false)\n    hide(true)\n  }\n  /** A press on the scrim lands on the dialog element itself. */\n  function onClick(event: { target: EventTarget | null }) {\n    if (event.target === dialog.current && (!options.dismissable || options.dismissable())) setOpen(false)\n  }\n  return { shown, onCancel, onClick, hide }\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Format",
+      "label": "From the bottom",
+      "center": true,
+      "half": false,
+      "path": "react/examples/drawer/Format.tsx",
+      "content": "'use client'\nimport { useState } from 'react'\nimport { CheckIcon, SlidersHorizontalIcon } from '@phosphor-icons/react/ssr'\nimport { Button } from '@/react/components/ui/Button'\nimport { Drawer } from '@/react/components/ui/Drawer'\nconst teams = ['All teams', 'Access', 'Devices', 'Licenses', 'Servers']\n\nexport default function Format() {\n  const [open, setOpen] = useState(false)\n  const [team, setTeam] = useState('All teams')\n  return (\n    <div className=\"flex min-h-72 items-center justify-center\">\n      <Button variant=\"secondary\" onClick={() => setOpen(true)}><SlidersHorizontalIcon size={16} aria-hidden=\"true\" />{team}</Button>\n      <Drawer open={open} onOpenChange={setOpen} title=\"Team\" description=\"Show one team, or all of them.\">\n        {(close) => (\n          <ul className=\"flex flex-col gap-1\">\n            {teams.map((f) => (\n              <li key={f}>\n                <button type=\"button\" aria-pressed={team === f} data-autofocus={team === f || undefined} className=\"rounded-control flex h-11 w-full cursor-pointer items-center gap-3 px-3 text-left type-body text-fg outline-none transition-[background-color] duration-160 ease-standard hover:bg-action-ghost-hover focus-visible:bg-action-ghost-hover\" onClick={() => { setTeam(f); close() }}>\n                  <span className=\"min-w-0 flex-1\">{f}</span>\n                  {team === f && <CheckIcon size={16} aria-hidden=\"true\" />}\n                </button>\n              </li>\n            ))}\n          </ul>\n        )}\n      </Drawer>\n    </div>\n  )\n}\n",
+      "requires": [
+        "button",
+        "popover"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "Navigation",
+      "label": "From the left",
+      "center": true,
+      "half": false,
+      "path": "react/examples/drawer/Navigation.tsx",
+      "content": "'use client'\nimport { useState } from 'react'\nimport { BookmarkSimpleIcon, BuildingsIcon, GearSixIcon, ListIcon, MagnifyingGlassIcon } from '@phosphor-icons/react/ssr'\nimport { Button } from '@/react/components/ui/Button'\nimport { Drawer } from '@/react/components/ui/Drawer'\nconst pages = [\n  { label: 'Work', icon: MagnifyingGlassIcon },\n  { label: 'Runbooks', icon: BookmarkSimpleIcon },\n  { label: 'People', icon: BuildingsIcon },\n  { label: 'Settings', icon: GearSixIcon },\n]\n\nexport default function Navigation() {\n  const [open, setOpen] = useState(false)\n  const [page, setPage] = useState('Work')\n  return (\n    <div className=\"flex min-h-72 flex-col items-center justify-center gap-3\">\n      <Button variant=\"secondary\" icon aria-label=\"Open menu\" onClick={() => setOpen(true)}><ListIcon size={16} aria-hidden=\"true\" /></Button>\n      <p className=\"type-caption text-fg-muted\" aria-live=\"polite\">On {page}.</p>\n      <Drawer open={open} onOpenChange={setOpen} title=\"Init\" side=\"left\">\n        <nav className=\"flex flex-col gap-1\" aria-label=\"Pages\">\n          {pages.map(({ label, icon: Icon }) => (\n            <a key={label} href=\"#\" aria-current={page === label ? 'page' : undefined} className=\"rounded-control flex h-10 items-center gap-3 px-3 type-ui text-fg-soft outline-none transition-[background-color,color] duration-160 ease-standard hover:bg-action-ghost-hover hover:text-fg focus-visible:bg-action-ghost-hover aria-[current=page]:bg-action-ghost-hover aria-[current=page]:text-fg\" onClick={(e) => { e.preventDefault(); setPage(label); setOpen(false) }}>\n              <Icon size={16} aria-hidden=\"true\" />{label}\n            </a>\n          ))}\n        </nav>\n      </Drawer>\n    </div>\n  )\n}\n",
+      "requires": [
+        "button",
+        "popover"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/ui/Drawer.tsx",
+          "content": "'use client'\nimport { XIcon } from '@phosphor-icons/react/ssr'\nimport { useRef, type ReactNode } from 'react'\nimport { Button } from '@/react/components/ui/Button'\nimport { useControllable } from '@/react/hooks/useControllable'\nimport { useSheet } from '@/react/hooks/useSheet'\n\nexport interface DrawerProps {\n  /** The title, and the panel's name. */\n  title: string\n  /** A line under the title. */\n  description?: string\n  /** The edge it comes from. */\n  side?: 'bottom' | 'left' | 'right'\n  open?: boolean\n  defaultOpen?: boolean\n  onOpenChange?: (open: boolean) => void\n  children?: ReactNode | ((close: () => void) => ReactNode)\n}\n\nexport function Drawer({ title, description, side = 'bottom', open: given, defaultOpen = false, onOpenChange, children }: DrawerProps) {\n  const [open, setOpen] = useControllable(given, defaultOpen, onOpenChange)\n  const dialog = useRef<HTMLDialogElement | null>(null)\n  const { shown, onCancel, onClick } = useSheet(dialog, open, setOpen)\n  const close = () => setOpen(false)\n  return (\n    <dialog data-ds=\"drawer\" ref={dialog} className=\"ds-drawer\" data-side={side} data-shown={shown || undefined} aria-label={title} tabIndex={-1} onCancel={onCancel} onClick={onClick}>\n      <style href=\"ds-drawer\" precedence=\"ds\">{css}</style>\n      {side === 'bottom' && <div className=\"mx-auto mt-3 h-1 w-10 shrink-0 bg-edge-strong\" aria-hidden=\"true\" />}\n      <div className=\"flex shrink-0 items-start gap-4 pt-4 pr-4 pb-2 pl-6\">\n        <div className=\"flex min-w-0 flex-1 flex-col gap-1.5 pt-1.5\">\n          <h2 className=\"type-heading-4\">{title}</h2>\n          {description && <p className=\"type-ui text-fg-muted\">{description}</p>}\n        </div>\n        <Button variant=\"ghost\" size=\"sm\" icon aria-label=\"Close\" onClick={close}><XIcon size={16} aria-hidden=\"true\" /></Button>\n      </div>\n      <div className=\"flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-3 pb-6 fade-y\" data-sheet-body=\"\">\n        {typeof children === 'function' ? children(close) : children}\n      </div>\n    </dialog>\n  )\n}\n\nexport default Drawer\n\nconst css = `\n.ds-drawer { position: fixed; max-width: none; max-height: none; margin: 0; padding: 0; border: 0 solid var(--ds-color-edge-strong); background: var(--ds-color-surface-sheet); backdrop-filter: var(--ds-frost-raised); color: var(--ds-color-fg); font-family: var(--ds-font-text); font-size: var(--ds-text-ui); line-height: var(--ds-text-ui-leading); transition: transform var(--ds-duration-enter) var(--ds-easing-drawer); }\n.ds-drawer[open] { display: flex; flex-direction: column; }\n.ds-drawer:focus { outline: none; }\n.ds-drawer[data-side=\"bottom\"] { inset: auto 0 0; width: 100vw; max-height: 85dvh; border-top-width: var(--ds-border-hairline); border-radius: var(--ds-radius-dialog) var(--ds-radius-dialog) 0 0; transform: translateY(100%); padding-bottom: env(safe-area-inset-bottom); }\n.ds-drawer[data-side=\"left\"] { inset: 0 auto 0 0; width: min(320px, 85vw); height: 100dvh; border-right-width: var(--ds-border-hairline); border-radius: 0 var(--ds-radius-dialog) var(--ds-radius-dialog) 0; transform: translateX(-100%); }\n.ds-drawer[data-side=\"right\"] { inset: 0 0 0 auto; width: min(320px, 85vw); height: 100dvh; border-left-width: var(--ds-border-hairline); border-radius: var(--ds-radius-dialog) 0 0 var(--ds-radius-dialog); transform: translateX(100%); }\n.ds-drawer[data-shown] { transform: none; transition-duration: var(--ds-duration-entrance); }\n.ds-drawer::backdrop { background: var(--ds-color-scrim); opacity: 0; transition: opacity var(--ds-duration-enter) var(--ds-easing-drawer); }\n.ds-drawer[data-shown]::backdrop { opacity: 1; transition-duration: var(--ds-duration-entrance); }\n@media (prefers-reduced-motion: reduce) {\n  .ds-drawer, .ds-drawer[data-side] { transform: none; opacity: 0; transition: opacity var(--ds-duration-enter) var(--ds-easing-out); }\n  .ds-drawer[data-shown] { opacity: 1; }\n}\n`\n"
+        },
+        {
+          "path": "react/hooks/useControllable.ts",
+          "content": "'use client'\nimport { useCallback, useRef, useState } from 'react'\n\nexport function useControllable<T>(value: T | undefined, defaultValue: T, onChange?: (value: T) => void) {\n\tconst [inner, setInner] = useState<T>(defaultValue)\n\tconst controlled = value !== undefined\n\tconst current = controlled ? value : inner\n\tconst ref = useRef(onChange)\n\tref.current = onChange\n\tconst set = useCallback((next: T) => {\n\t\tif (!controlled) setInner(next)\n\t\tref.current?.(next)\n\t}, [controlled])\n\treturn [current, set] as const\n}\n"
+        },
+        {
+          "path": "react/hooks/useSheet.ts",
+          "content": "'use client'\nimport { useEffect, useRef, useState, type RefObject } from 'react'\nimport { firstFocusable } from '@/react/hooks/usePopover'\n\n/**\n * A native modal dialog that slides (Sheet, Drawer): showModal keeps focus inside and the page inert; the panel and its\n * scrim come in on `data-shown` and leave on its removal, closing once the exit transition has run (read from CSS, so\n * reduced motion and the tokens decide). Escape closes at once (keyboard actions don't animate); the scrim closes it;\n * focus returns to what opened it. Focus starts on the first control in `[data-autofocus]` or the body, else the panel.\n * `open` and `setOpen` are the component's controllable open state (Vue's v-model:open).\n */\nexport function useSheet(dialog: RefObject<HTMLDialogElement | null>, open: boolean, setOpen: (open: boolean) => void, options: { dismissable?: () => boolean } = {}) {\n  const [shown, setShownState] = useState(false)\n  const isShown = useRef(false)\n  const setShown = (v: boolean) => {\n    isShown.current = v\n    setShownState(v)\n  }\n  const returnTo = useRef<HTMLElement | null>(null)\n  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)\n  const exiting = useRef(false)\n\n  function exitMs(el: HTMLElement) {\n    const parts = getComputedStyle(el).transitionDuration.split(',').map(s => Number.parseFloat(s) * (s.trim().endsWith('ms') ? 1 : 1000))\n    return Math.max(0, ...parts.filter(n => !Number.isNaN(n)))\n  }\n  async function show() {\n    const d = dialog.current\n    if (!d || d.open) return\n    clearTimeout(timer.current)\n    returnTo.current = document.activeElement instanceof HTMLElement ? document.activeElement : null\n    d.showModal()\n    const start = d.querySelector<HTMLElement>('[data-autofocus]') ?? firstFocusable(d.querySelector<HTMLElement>('[data-sheet-body]'))\n    ;(start ?? d).focus({ preventScroll: true })\n    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))\n    setShown(true)\n  }\n  function finish() {\n    dialog.current?.close()\n    returnTo.current?.focus({ preventScroll: true })\n    returnTo.current = null\n  }\n  function hide(instant = false) {\n    const d = dialog.current\n    if (!d?.open) return\n    if (instant) {\n      setShown(false)\n      return finish()\n    }\n    if (!isShown.current) timer.current = setTimeout(finish, exitMs(d))\n    else {\n      exiting.current = true\n      setShown(false)\n    }\n  }\n  useEffect(() => {\n    const d = dialog.current\n    if (shown || !exiting.current || !d) return\n    exiting.current = false\n    timer.current = setTimeout(finish, exitMs(d))\n  }, [shown]) // eslint-disable-line react-hooks/exhaustive-deps\n\n  const mounted = useRef(false)\n  useEffect(() => {\n    if (!mounted.current) {\n      mounted.current = true\n      if (open) void show()\n      return\n    }\n    if (open) void show()\n    else hide()\n  }, [open]) // eslint-disable-line react-hooks/exhaustive-deps\n  useEffect(() => () => clearTimeout(timer.current), [])\n\n  /** Escape: at once, no exit motion. */\n  function onCancel(event: { preventDefault: () => void }) {\n    event.preventDefault()\n    if (options.dismissable && !options.dismissable()) return\n    setOpen(false)\n    hide(true)\n  }\n  /** A press on the scrim lands on the dialog element itself. */\n  function onClick(event: { target: EventTarget | null }) {\n    if (event.target === dialog.current && (!options.dismissable || options.dismissable())) setOpen(false)\n  }\n  return { shown, onCancel, onClick, hide }\n}\n"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "registryDependencies": [
+        "button",
+        "popover"
+      ],
+      "api": {
+        "components": [
+          {
+            "name": "Drawer",
+            "file": "react/components/ui/Drawer.tsx",
+            "props": [
+              {
+                "name": "title",
+                "type": "string",
+                "required": true,
+                "description": "The title, and the panel's name."
+              },
+              {
+                "name": "description",
+                "type": "string",
+                "required": false,
+                "description": "A line under the title."
+              },
+              {
+                "name": "side",
+                "type": "'bottom' | 'left' | 'right'",
+                "required": false,
+                "default": "'bottom'",
+                "description": "The edge it comes from."
+              },
+              {
+                "name": "open",
+                "type": "boolean",
+                "required": false
+              },
+              {
+                "name": "defaultOpen",
+                "type": "boolean",
+                "required": false,
+                "default": "false"
+              },
+              {
+                "name": "onOpenChange",
+                "type": "(open: boolean) => void",
+                "required": false
+              },
+              {
+                "name": "children",
+                "type": "ReactNode | ((close: () => void) => ReactNode)",
+                "required": false
+              }
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Format",
+          "label": "From the bottom",
+          "center": true,
+          "half": false,
+          "path": "react/examples/drawer/Format.tsx",
+          "content": "'use client'\nimport { useState } from 'react'\nimport { CheckIcon, SlidersHorizontalIcon } from '@phosphor-icons/react/ssr'\nimport { Button } from '@/react/components/ui/Button'\nimport { Drawer } from '@/react/components/ui/Drawer'\nconst teams = ['All teams', 'Access', 'Devices', 'Licenses', 'Servers']\n\nexport default function Format() {\n  const [open, setOpen] = useState(false)\n  const [team, setTeam] = useState('All teams')\n  return (\n    <div className=\"flex min-h-72 items-center justify-center\">\n      <Button variant=\"secondary\" onClick={() => setOpen(true)}><SlidersHorizontalIcon size={16} aria-hidden=\"true\" />{team}</Button>\n      <Drawer open={open} onOpenChange={setOpen} title=\"Team\" description=\"Show one team, or all of them.\">\n        {(close) => (\n          <ul className=\"flex flex-col gap-1\">\n            {teams.map((f) => (\n              <li key={f}>\n                <button type=\"button\" aria-pressed={team === f} data-autofocus={team === f || undefined} className=\"rounded-control flex h-11 w-full cursor-pointer items-center gap-3 px-3 text-left type-body text-fg outline-none transition-[background-color] duration-160 ease-standard hover:bg-action-ghost-hover focus-visible:bg-action-ghost-hover\" onClick={() => { setTeam(f); close() }}>\n                  <span className=\"min-w-0 flex-1\">{f}</span>\n                  {team === f && <CheckIcon size={16} aria-hidden=\"true\" />}\n                </button>\n              </li>\n            ))}\n          </ul>\n        )}\n      </Drawer>\n    </div>\n  )\n}\n",
+          "registryDependencies": [
+            "button",
+            "popover"
+          ],
+          "dependencies": [
+            "@phosphor-icons/react@^2.1.10"
+          ]
+        },
+        {
+          "name": "Navigation",
+          "label": "From the left",
+          "center": true,
+          "half": false,
+          "path": "react/examples/drawer/Navigation.tsx",
+          "content": "'use client'\nimport { useState } from 'react'\nimport { BookmarkSimpleIcon, BuildingsIcon, GearSixIcon, ListIcon, MagnifyingGlassIcon } from '@phosphor-icons/react/ssr'\nimport { Button } from '@/react/components/ui/Button'\nimport { Drawer } from '@/react/components/ui/Drawer'\nconst pages = [\n  { label: 'Work', icon: MagnifyingGlassIcon },\n  { label: 'Runbooks', icon: BookmarkSimpleIcon },\n  { label: 'People', icon: BuildingsIcon },\n  { label: 'Settings', icon: GearSixIcon },\n]\n\nexport default function Navigation() {\n  const [open, setOpen] = useState(false)\n  const [page, setPage] = useState('Work')\n  return (\n    <div className=\"flex min-h-72 flex-col items-center justify-center gap-3\">\n      <Button variant=\"secondary\" icon aria-label=\"Open menu\" onClick={() => setOpen(true)}><ListIcon size={16} aria-hidden=\"true\" /></Button>\n      <p className=\"type-caption text-fg-muted\" aria-live=\"polite\">On {page}.</p>\n      <Drawer open={open} onOpenChange={setOpen} title=\"Init\" side=\"left\">\n        <nav className=\"flex flex-col gap-1\" aria-label=\"Pages\">\n          {pages.map(({ label, icon: Icon }) => (\n            <a key={label} href=\"#\" aria-current={page === label ? 'page' : undefined} className=\"rounded-control flex h-10 items-center gap-3 px-3 type-ui text-fg-soft outline-none transition-[background-color,color] duration-160 ease-standard hover:bg-action-ghost-hover hover:text-fg focus-visible:bg-action-ghost-hover aria-[current=page]:bg-action-ghost-hover aria-[current=page]:text-fg\" onClick={(e) => { e.preventDefault(); setPage(label); setOpen(false) }}>\n              <Icon size={16} aria-hidden=\"true\" />{label}\n            </a>\n          ))}\n        </nav>\n      </Drawer>\n    </div>\n  )\n}\n",
+          "registryDependencies": [
+            "button",
+            "popover"
+          ],
+          "dependencies": [
+            "@phosphor-icons/react@^2.1.10"
+          ]
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/ui/drawer.ts",
+          "content": "import { html, nothing, type PropertyValues } from 'lit'\nimport { ifDefined } from 'lit/directives/if-defined.js'\nimport X from 'virtual:icon/x'\nimport { DsElement, define } from '@/elements/lib/element'\nimport { icon } from '@/elements/lib/icon'\nimport { SheetController } from '@/elements/controllers/sheet'\nimport '@/elements/components/ui/button'\nimport styles from 'virtual:tw'\n\n/**\n * @summary A panel that slides in from an edge over a night scrim.\n * @slot - The panel's body.\n * @fires open-change - It opened or closed (detail.value; read `open`).\n */\nexport class Drawer extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tstatic properties = { heading: {}, description: {}, side: { reflect: true }, open: { type: Boolean, reflect: true } }\n\n\t/** The title, and the panel's name (React's `title`). */\n\theading = ''\n\t/** A line under the heading. */\n\tdescription?: string\n\t/** The edge it comes from. */\n\tside: 'bottom' | 'left' | 'right' = 'bottom'\n\t/** Whether it is showing. */\n\topen = false\n\n\tprivate sheet = new SheetController(this, () => this.renderRoot.querySelector('dialog'), (open) => this.setOpen(open))\n\n\t/** Closes it, with its exit. */\n\tclose() {\n\t\tthis.setOpen(false)\n\t}\n\tprivate setOpen(open: boolean) {\n\t\tif (this.open === open) return\n\t\tthis.open = open\n\t\tthis.emit('open-change', { value: open })\n\t}\n\n\tprotected updated(changed: PropertyValues) {\n\t\tsuper.updated(changed)\n\t\tif (!changed.has('open')) return\n\t\tif (this.open) void this.sheet.show()\n\t\telse if (changed.get('open') !== undefined) void this.sheet.hide()\n\t}\n\n\trender() {\n\t\treturn html`<dialog data-ds=\"drawer\" class=\"ds-drawer\" data-side=${this.side} data-shown=${ifDefined(this.sheet.shown ? 'true' : undefined)} aria-label=${this.heading} tabindex=\"-1\" @cancel=${this.sheet.onCancel} @click=${this.sheet.onClick}>\n\t\t\t${this.side === 'bottom' ? html`<div class=\"mx-auto mt-3 h-1 w-10 shrink-0 bg-edge-strong\" aria-hidden=\"true\"></div>` : nothing}\n\t\t\t<div class=\"flex shrink-0 items-start gap-4 pt-4 pr-4 pb-2 pl-6\">\n\t\t\t\t<div class=\"flex min-w-0 flex-1 flex-col gap-1.5 pt-1.5\">\n\t\t\t\t\t<h2 class=\"type-heading-4\">${this.heading}</h2>\n\t\t\t\t\t${this.description ? html`<p class=\"type-ui text-fg-muted\">${this.description}</p>` : nothing}\n\t\t\t\t</div>\n\t\t\t\t<init-button variant=\"ghost\" size=\"sm\" icon aria-label=\"Close\" @click=${() => this.close()}>${icon(X, { size: 16, attrs: { 'aria-hidden': 'true' } })}</init-button>\n\t\t\t</div>\n\t\t\t<div class=\"flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-3 pb-6 fade-y\" data-sheet-body><slot></slot></div>\n\t\t</dialog>`\n\t}\n}\n\ndefine('drawer', Drawer)\n"
+        },
+        {
+          "path": "elements/components/ui/drawer.css",
+          "content": ".ds-drawer { position: fixed; max-width: none; max-height: none; margin: 0; padding: 0; border: 0 solid var(--ds-color-edge-strong); background: var(--ds-color-surface-sheet); backdrop-filter: var(--ds-frost-raised); color: var(--ds-color-fg); font-family: var(--ds-font-text); font-size: var(--ds-text-ui); line-height: var(--ds-text-ui-leading); transition: transform var(--ds-duration-enter) var(--ds-easing-drawer); }\n.ds-drawer[open] { display: flex; flex-direction: column; }\n.ds-drawer:focus { outline: none; }\n.ds-drawer[data-side=\"bottom\"] { inset: auto 0 0; width: 100vw; max-height: 85dvh; border-top-width: var(--ds-border-hairline); border-radius: var(--ds-radius-dialog) var(--ds-radius-dialog) 0 0; transform: translateY(100%); padding-bottom: env(safe-area-inset-bottom); }\n.ds-drawer[data-side=\"left\"] { inset: 0 auto 0 0; width: min(320px, 85vw); height: 100dvh; border-right-width: var(--ds-border-hairline); border-radius: 0 var(--ds-radius-dialog) var(--ds-radius-dialog) 0; transform: translateX(-100%); }\n.ds-drawer[data-side=\"right\"] { inset: 0 0 0 auto; width: min(320px, 85vw); height: 100dvh; border-left-width: var(--ds-border-hairline); border-radius: var(--ds-radius-dialog) 0 0 var(--ds-radius-dialog); transform: translateX(100%); }\n.ds-drawer[data-shown] { transform: none; transition-duration: var(--ds-duration-entrance); }\n.ds-drawer::backdrop { background: var(--ds-color-scrim); opacity: 0; transition: opacity var(--ds-duration-enter) var(--ds-easing-drawer); }\n.ds-drawer[data-shown]::backdrop { opacity: 1; transition-duration: var(--ds-duration-entrance); }\n@media (prefers-reduced-motion: reduce) {\n  .ds-drawer, .ds-drawer[data-side] { transform: none; opacity: 0; transition: opacity var(--ds-duration-enter) var(--ds-easing-out); }\n  .ds-drawer[data-shown] { opacity: 1; }\n}\n"
+        },
+        {
+          "path": "elements/controllers/sheet.ts",
+          "content": "import type { ReactiveController, ReactiveControllerHost } from 'lit'\nimport { firstFocusable } from '@/elements/lib/popover'\n\n/**\n * useSheet as a Lit controller: a native modal dialog that slides (Sheet, Drawer): showModal keeps focus inside and\n * the page inert; the panel and its scrim come in on `data-shown` and leave on its removal, closing once the exit\n * transition has run (read from CSS, so reduced motion and the tokens decide). Escape closes at once (keyboard actions\n * don't animate); the scrim closes it; focus returns to what opened it, through shadow roots. Focus starts on the first\n * control in `[data-autofocus]` (in the page's content or the panel) or the body, else the panel. The element calls\n * show() and hide() when its `open` changes and passes `setOpen` for Escape and the scrim.\n */\nexport class SheetController implements ReactiveController {\n\tshown = false\n\tprivate returnTo: HTMLElement | null = null\n\tprivate timer?: ReturnType<typeof setTimeout>\n\n\tconstructor(\n\t\tprivate host: ReactiveControllerHost & HTMLElement,\n\t\tprivate dialog: () => HTMLDialogElement | null,\n\t\tprivate setOpen: (open: boolean) => void,\n\t\tprivate options: { dismissable?: () => boolean } = {},\n\t) {\n\t\thost.addController(this)\n\t}\n\thostDisconnected() {\n\t\tclearTimeout(this.timer)\n\t}\n\n\tprivate exitMs(el: HTMLElement) {\n\t\tconst parts = getComputedStyle(el).transitionDuration.split(',').map((s) => Number.parseFloat(s) * (s.trim().endsWith('ms') ? 1 : 1000))\n\t\treturn Math.max(0, ...parts.filter((n) => !Number.isNaN(n)))\n\t}\n\tprivate setShown(v: boolean) {\n\t\tthis.shown = v\n\t\tthis.host.requestUpdate()\n\t}\n\n\tasync show() {\n\t\tconst d = this.dialog()\n\t\tif (!d || d.open) return\n\t\tclearTimeout(this.timer)\n\t\tlet active = document.activeElement as HTMLElement | null\n\t\twhile (active?.shadowRoot?.activeElement) active = active.shadowRoot.activeElement as HTMLElement\n\t\tthis.returnTo = active\n\t\td.showModal()\n\t\tconst start = this.host.querySelector<HTMLElement>('[data-autofocus]') ?? d.querySelector<HTMLElement>('[data-autofocus]') ?? firstFocusable(d.querySelector<HTMLElement>('[data-sheet-body]'))\n\t\t;(start ?? d).focus({ preventScroll: true })\n\t\tawait new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))\n\t\tthis.setShown(true)\n\t}\n\tprivate finish() {\n\t\tthis.dialog()?.close()\n\t\tthis.returnTo?.focus({ preventScroll: true })\n\t\tthis.returnTo = null\n\t}\n\tasync hide(instant = false) {\n\t\tconst d = this.dialog()\n\t\tif (!d?.open) return\n\t\tthis.setShown(false)\n\t\tif (instant) return this.finish()\n\t\tawait this.host.updateComplete\n\t\tthis.timer = setTimeout(() => this.finish(), this.exitMs(d))\n\t}\n\n\t/** Escape: at once, no exit motion. */\n\tonCancel = (event: Event) => {\n\t\tevent.preventDefault()\n\t\tif (this.options.dismissable && !this.options.dismissable()) return\n\t\tthis.setOpen(false)\n\t\tvoid this.hide(true)\n\t}\n\t/** A press on the scrim lands on the dialog element itself. */\n\tonClick = (event: MouseEvent) => {\n\t\tif (event.target === this.dialog() && (!this.options.dismissable || this.options.dismissable())) this.setOpen(false)\n\t}\n}\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/drawer.js",
+        "elements/button.js"
+      ],
+      "tag": "init-drawer",
+      "tags": [
+        "init-drawer"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "button"
+      ],
+      "api": {
+        "elements": [
+          {
+            "tag": "init-drawer",
+            "name": "Drawer",
+            "module": "elements/drawer.js",
+            "description": "A panel that slides in from an edge over a night scrim.",
+            "attributes": [
+              {
+                "name": "heading",
+                "field": "heading",
+                "type": "string",
+                "default": "''",
+                "description": "The title, and the panel's name (React's `title`)."
+              },
+              {
+                "name": "description",
+                "field": "description",
+                "type": "string | undefined",
+                "description": "A line under the heading."
+              },
+              {
+                "name": "side",
+                "field": "side",
+                "type": "\"right\" | \"bottom\" | \"left\"",
+                "default": "'bottom'",
+                "description": "The edge it comes from."
+              },
+              {
+                "name": "open",
+                "field": "open",
+                "type": "boolean",
+                "default": "false",
+                "description": "Whether it is showing."
+              }
+            ],
+            "properties": [
+              {
+                "name": "heading",
+                "type": "string",
+                "default": "''",
+                "description": "The title, and the panel's name (React's `title`).",
+                "attribute": "heading"
+              },
+              {
+                "name": "description",
+                "type": "string | undefined",
+                "description": "A line under the heading.",
+                "attribute": "description"
+              },
+              {
+                "name": "side",
+                "type": "\"right\" | \"bottom\" | \"left\"",
+                "default": "'bottom'",
+                "description": "The edge it comes from.",
+                "attribute": "side"
+              },
+              {
+                "name": "open",
+                "type": "boolean",
+                "default": "false",
+                "description": "Whether it is showing.",
+                "attribute": "open"
+              }
+            ],
+            "events": [
+              {
+                "name": "open-change",
+                "description": "It opened or closed (detail.value; read `open`)."
+              }
+            ],
+            "slots": [
+              {
+                "name": "",
+                "description": "The panel's body."
+              }
+            ],
+            "methods": [
+              {
+                "name": "close",
+                "description": "Closes it, with its exit."
+              }
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Format",
+          "label": "From the bottom",
+          "center": true,
+          "half": false,
+          "path": "elements/examples/drawer/Format.html",
+          "content": "<div class=\"flex min-h-72 items-center justify-center\">\n  <init-button id=\"format-open\" variant=\"secondary\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M40,88H73a32,32,0,0,0,62,0h81a8,8,0,0,0,0-16H135a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16Zm64-24A16,16,0,1,1,88,80,16,16,0,0,1,104,64ZM216,168H199a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16h97a32,32,0,0,0,62,0h17a8,8,0,0,0,0-16Zm-48,24a16,16,0,1,1,16-16A16,16,0,0,1,168,192Z\"/></svg><span id=\"format-current\">All teams</span></init-button>\n  <init-drawer id=\"format-drawer\" heading=\"Team\" description=\"Show one team, or all of them.\">\n    <ul class=\"flex flex-col gap-1\">\n      <li><button type=\"button\" aria-pressed=\"true\" data-autofocus data-team=\"All teams\" class=\"rounded-control flex h-11 w-full cursor-pointer items-center gap-3 px-3 text-left type-body text-fg outline-none transition-[background-color] duration-160 ease-standard hover:bg-action-ghost-hover focus-visible:bg-action-ghost-hover\"><span class=\"min-w-0 flex-1\">All teams</span><span data-check class=\"contents\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z\"/></svg></span></button></li>\n      <li><button type=\"button\" aria-pressed=\"false\" data-team=\"Access\" class=\"rounded-control flex h-11 w-full cursor-pointer items-center gap-3 px-3 text-left type-body text-fg outline-none transition-[background-color] duration-160 ease-standard hover:bg-action-ghost-hover focus-visible:bg-action-ghost-hover\"><span class=\"min-w-0 flex-1\">Access</span><span data-check hidden class=\"contents\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z\"/></svg></span></button></li>\n      <li><button type=\"button\" aria-pressed=\"false\" data-team=\"Devices\" class=\"rounded-control flex h-11 w-full cursor-pointer items-center gap-3 px-3 text-left type-body text-fg outline-none transition-[background-color] duration-160 ease-standard hover:bg-action-ghost-hover focus-visible:bg-action-ghost-hover\"><span class=\"min-w-0 flex-1\">Devices</span><span data-check hidden class=\"contents\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z\"/></svg></span></button></li>\n      <li><button type=\"button\" aria-pressed=\"false\" data-team=\"Licenses\" class=\"rounded-control flex h-11 w-full cursor-pointer items-center gap-3 px-3 text-left type-body text-fg outline-none transition-[background-color] duration-160 ease-standard hover:bg-action-ghost-hover focus-visible:bg-action-ghost-hover\"><span class=\"min-w-0 flex-1\">Licenses</span><span data-check hidden class=\"contents\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z\"/></svg></span></button></li>\n      <li><button type=\"button\" aria-pressed=\"false\" data-team=\"Servers\" class=\"rounded-control flex h-11 w-full cursor-pointer items-center gap-3 px-3 text-left type-body text-fg outline-none transition-[background-color] duration-160 ease-standard hover:bg-action-ghost-hover focus-visible:bg-action-ghost-hover\"><span class=\"min-w-0 flex-1\">Servers</span><span data-check hidden class=\"contents\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z\"/></svg></span></button></li>\n    </ul>\n  </init-drawer>\n</div>\n<script type=\"module\">\n  const drawer = document.getElementById('format-drawer')\n  document.getElementById('format-open').addEventListener('click', () => { drawer.open = true })\n  for (const b of drawer.querySelectorAll('[data-team]')) {\n    b.addEventListener('click', () => {\n      for (const o of drawer.querySelectorAll('[data-team]')) {\n        const on = o === b\n        o.setAttribute('aria-pressed', String(on))\n        o.toggleAttribute('data-autofocus', on)\n        o.querySelector('[data-check]').hidden = !on\n      }\n      document.getElementById('format-current').textContent = b.dataset.team\n      drawer.close()\n    })\n  }\n</script>\n"
+        },
+        {
+          "name": "Navigation",
+          "label": "From the left",
+          "center": true,
+          "half": false,
+          "path": "elements/examples/drawer/Navigation.html",
+          "content": "<div class=\"flex min-h-72 flex-col items-center justify-center gap-3\">\n  <init-button id=\"nav-open\" variant=\"secondary\" icon aria-label=\"Open menu\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z\"/></svg></init-button>\n  <p id=\"nav-page\" class=\"type-caption text-fg-muted\" aria-live=\"polite\">On Work.</p>\n  <init-drawer id=\"nav-drawer\" heading=\"Init\" side=\"left\">\n    <nav class=\"flex flex-col gap-1\" aria-label=\"Pages\">\n      <a href=\"#\" aria-current=\"page\" data-page=\"Work\" class=\"rounded-control flex h-10 items-center gap-3 px-3 type-ui text-fg-soft outline-none transition-[background-color,color] duration-160 ease-standard hover:bg-action-ghost-hover hover:text-fg focus-visible:bg-action-ghost-hover aria-[current=page]:bg-action-ghost-hover aria-[current=page]:text-fg\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z\"/></svg>Work</a>\n      <a href=\"#\" data-page=\"Runbooks\" class=\"rounded-control flex h-10 items-center gap-3 px-3 type-ui text-fg-soft outline-none transition-[background-color,color] duration-160 ease-standard hover:bg-action-ghost-hover hover:text-fg focus-visible:bg-action-ghost-hover aria-[current=page]:bg-action-ghost-hover aria-[current=page]:text-fg\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M184,32H72A16,16,0,0,0,56,48V224a8,8,0,0,0,12.24,6.78L128,193.43l59.77,37.35A8,8,0,0,0,200,224V48A16,16,0,0,0,184,32Zm0,177.57-51.77-32.35a8,8,0,0,0-8.48,0L72,209.57V48H184Z\"/></svg>Runbooks</a>\n      <a href=\"#\" data-page=\"People\" class=\"rounded-control flex h-10 items-center gap-3 px-3 type-ui text-fg-soft outline-none transition-[background-color,color] duration-160 ease-standard hover:bg-action-ghost-hover hover:text-fg focus-visible:bg-action-ghost-hover aria-[current=page]:bg-action-ghost-hover aria-[current=page]:text-fg\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M240,208H224V96a16,16,0,0,0-16-16H144V32a16,16,0,0,0-24.88-13.32L39.12,72A16,16,0,0,0,32,85.34V208H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM208,96V208H144V96ZM48,85.34,128,32V208H48ZM112,112v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm-32,0v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm0,56v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Zm32,0v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Z\"/></svg>People</a>\n      <a href=\"#\" data-page=\"Settings\" class=\"rounded-control flex h-10 items-center gap-3 px-3 type-ui text-fg-soft outline-none transition-[background-color,color] duration-160 ease-standard hover:bg-action-ghost-hover hover:text-fg focus-visible:bg-action-ghost-hover aria-[current=page]:bg-action-ghost-hover aria-[current=page]:text-fg\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Zm109.94-52.79a8,8,0,0,0-3.89-5.4l-29.83-17-.12-33.62a8,8,0,0,0-2.83-6.08,111.91,111.91,0,0,0-36.72-20.67,8,8,0,0,0-6.46.59L128,41.85,97.88,25a8,8,0,0,0-6.47-.6A112.1,112.1,0,0,0,54.73,45.15a8,8,0,0,0-2.83,6.07l-.15,33.65-29.83,17a8,8,0,0,0-3.89,5.4,106.47,106.47,0,0,0,0,41.56,8,8,0,0,0,3.89,5.4l29.83,17,.12,33.62a8,8,0,0,0,2.83,6.08,111.91,111.91,0,0,0,36.72,20.67,8,8,0,0,0,6.46-.59L128,214.15,158.12,231a7.91,7.91,0,0,0,3.9,1,8.09,8.09,0,0,0,2.57-.42,112.1,112.1,0,0,0,36.68-20.73,8,8,0,0,0,2.83-6.07l.15-33.65,29.83-17a8,8,0,0,0,3.89-5.4A106.47,106.47,0,0,0,237.94,107.21Zm-15,34.91-28.57,16.25a8,8,0,0,0-3,3c-.58,1-1.19,2.06-1.81,3.06a7.94,7.94,0,0,0-1.22,4.21l-.15,32.25a95.89,95.89,0,0,1-25.37,14.3L134,199.13a8,8,0,0,0-3.91-1h-.19c-1.21,0-2.43,0-3.64,0a8.08,8.08,0,0,0-4.1,1l-28.84,16.1A96,96,0,0,1,67.88,201l-.11-32.2a8,8,0,0,0-1.22-4.22c-.62-1-1.23-2-1.8-3.06a8.09,8.09,0,0,0-3-3.06l-28.6-16.29a90.49,90.49,0,0,1,0-28.26L61.67,97.63a8,8,0,0,0,3-3c.58-1,1.19-2.06,1.81-3.06a7.94,7.94,0,0,0,1.22-4.21l.15-32.25a95.89,95.89,0,0,1,25.37-14.3L122,56.87a8,8,0,0,0,4.1,1c1.21,0,2.43,0,3.64,0a8.08,8.08,0,0,0,4.1-1l28.84-16.1A96,96,0,0,1,188.12,55l.11,32.2a8,8,0,0,0,1.22,4.22c.62,1,1.23,2,1.8,3.06a8.09,8.09,0,0,0,3,3.06l28.6,16.29A90.49,90.49,0,0,1,222.9,142.12Z\"/></svg>Settings</a>\n    </nav>\n  </init-drawer>\n</div>\n<script type=\"module\">\n  const drawer = document.getElementById('nav-drawer')\n  document.getElementById('nav-open').addEventListener('click', () => { drawer.open = true })\n  for (const a of drawer.querySelectorAll('[data-page]')) {\n    a.addEventListener('click', (e) => {\n      e.preventDefault()\n      for (const o of drawer.querySelectorAll('[data-page]')) o.toggleAttribute('aria-current', false)\n      a.setAttribute('aria-current', 'page')\n      document.getElementById('nav-page').textContent = `On ${a.dataset.page}.`\n      drawer.open = false\n    })\n  }\n</script>\n"
+        }
+      ]
+    }
+  }
+}

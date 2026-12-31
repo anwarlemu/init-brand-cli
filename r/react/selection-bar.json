@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "selection-bar",
+  "type": "registry:ui",
+  "title": "Selection bar",
+  "description": "The bar that floats over the bottom of a list while rows are selected.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://init-ds.vercel.app/r/react/button.json"
+  ],
+  "files": [
+    {
+      "path": "components/product/SelectionBar.tsx",
+      "type": "registry:ui",
+      "content": "import type { ReactNode } from 'react'\nimport { Button } from '@/components/ui/Button'\nimport { cn } from '@/lib/cn'\n\nexport interface SelectionBarProps {\n  /** How many rows are selected. At 0 there is no bar. */\n  count: number\n  /** What the group of buttons is for, for assistive tech. */\n  label?: string\n  /** The words of the last button. */\n  clear?: string\n  onClear?: () => void\n  /** Small secondary buttons: what to do with the selected rows. */\n  children?: ReactNode\n  className?: string\n}\n\nexport function SelectionBar({ count, label = 'Actions for the selected rows', clear = 'Clear selection', onClear, children, className }: SelectionBarProps) {\n  if (!count) return null\n  return (\n    <div data-ds=\"selection-bar\" className={cn('pointer-events-none absolute inset-x-0 bottom-3 z-30 flex justify-center px-3', className)}>\n      <div className=\"pointer-events-auto relative plate-float rim-edge-float paper-surface-overlay flex max-w-full py-1 pr-1 pl-3 text-fg\">\n        <div role=\"group\" aria-label={label} className=\"flex min-w-0 items-center gap-2 overflow-x-auto p-1 fade-x\" style={{ scrollbarWidth: 'none' }}>\n          <span role=\"status\" className=\"mr-1 shrink-0 type-ui-strong whitespace-nowrap text-fg-muted tabular-nums\">{count} selected</span>\n          {children}\n          <Button size=\"sm\" variant=\"ghost\" onClick={onClear}>{clear}</Button>\n        </div>\n      </div>\n    </div>\n  )\n}\n\nexport default SelectionBar\n"
+    },
+    {
+      "path": "lib/cn.ts",
+      "type": "registry:lib",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ]
+}

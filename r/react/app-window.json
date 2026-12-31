@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "app-window",
+  "type": "registry:ui",
+  "title": "App window",
+  "description": "A window of the app, for showing the product on the site.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/product/AppWindow.tsx",
+      "type": "registry:ui",
+      "content": "import type { ReactNode } from 'react'\nimport { cn } from '@/lib/cn'\n\nexport interface AppWindowProps {\n  /** The bar's words, on the left. */\n  title: string\n  /** A status or a button at the bar's end. */\n  end?: ReactNode\n  /** Down the left side (an AppRail). */\n  rail?: ReactNode\n  children?: ReactNode\n  className?: string\n}\n\nexport function AppWindow({ title, end, rail, children, className }: AppWindowProps) {\n  return (\n    <div data-ds=\"app-window\" data-surface=\"window\" className={cn('w-full lift-float text-fg', className)}>\n      <div className=\"flex w-full overflow-hidden notch-panel border rim-edge-strong bg-surface-raised\">\n        {rail && <div className=\"shrink-0 border-r border-edge bg-surface-sunken max-md:hidden\">{rail}</div>}\n        <div className=\"flex min-w-0 flex-1 flex-col\">\n          <div className=\"flex h-header shrink-0 items-center justify-between gap-4 border-b border-edge pr-8 pl-4\"><span className=\"min-w-0 truncate type-ui-strong\">{title}</span>{end}</div>\n          <div className=\"flex min-h-0 flex-1 flex-col gap-4 p-6 max-md:p-4\">{children}</div>\n        </div>\n      </div>\n    </div>\n  )\n}\n\nexport default AppWindow\n"
+    },
+    {
+      "path": "lib/cn.ts",
+      "type": "registry:lib",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ]
+}

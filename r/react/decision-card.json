@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "decision-card",
+  "type": "registry:ui",
+  "title": "Decision card",
+  "description": "A change that waits for someone to approve or deny it.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://init-ds.vercel.app/r/react/button.json",
+    "https://init-ds.vercel.app/r/react/status-badge.json"
+  ],
+  "files": [
+    {
+      "path": "components/product/DecisionCard.tsx",
+      "type": "registry:ui",
+      "content": "import type { ReactNode } from 'react'\nimport { Button } from '@/components/ui/Button'\nimport { StatusBadge } from '@/components/product/StatusBadge'\nimport type { Status } from '@/lib/status'\nimport { cn } from '@/lib/cn'\n\nexport interface DecisionCardProps {\n  /** What will change. */\n  title: string\n  /** waiting (until someone decides), done or failed. */\n  status?: Status\n  /** The status's word, when it is not its own. */\n  statusLabel?: string\n  /** What the change affects: rows, a table, a line of text. */\n  children?: ReactNode\n  /** The words of the two buttons. */\n  approve?: string\n  deny?: string\n  onApprove?: () => void\n  onDeny?: () => void\n  className?: string\n}\n\nexport function DecisionCard({ title, status = 'waiting', statusLabel = status === 'waiting' ? 'Waiting on you' : undefined, children, approve = 'Apply', deny = 'Deny', onApprove, onDeny, className }: DecisionCardProps) {\n  const open = status === 'waiting'\n  return (\n    <section data-ds=\"decision-card\" className={cn('relative plate-container flex w-full flex-col gap-4 p-4 text-fg', open ? 'rim-edge-caution' : 'rim-edge-card', className)}>\n      <header className=\"flex flex-wrap items-center justify-between gap-2 pr-4\">\n        <h3 className=\"type-heading-4\">{title}</h3>\n        <StatusBadge status={status} label={statusLabel} />\n      </header>\n      {children}\n      {open && <footer className=\"flex justify-end gap-2\"><Button size=\"sm\" variant=\"secondary\" onClick={onDeny}>{deny}</Button><Button size=\"sm\" onClick={onApprove}>{approve}</Button></footer>}\n    </section>\n  )\n}\n\nexport default DecisionCard\n"
+    },
+    {
+      "path": "lib/cn.ts",
+      "type": "registry:lib",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ]
+}

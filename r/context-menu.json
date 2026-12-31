@@ -1,0 +1,201 @@
+{
+  "name": "context-menu",
+  "title": "Context menu",
+  "type": "registry:ui",
+  "group": "ui",
+  "surface": "both",
+  "description": "A menu that opens on right-click.",
+  "use_for": "Shortcuts for a row in a dense list (open, copy a link, move, remove), alongside a visible way to do the same.",
+  "never": [
+    "The only way to an action: right-clicks are hidden; keep a dropdown menu or a button in the row",
+    "Destructive actions that don't confirm: confirm with an alert dialog",
+    "A shadow or a glow of its own: the thin line and the ground set it apart"
+  ],
+  "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+  "body": "Put `data-context=\"<id>\"` on each row; `onOpen` (React) or the `open` event (web component) gets the id of the row\nthat was clicked, so one menu serves the list. `PopoverPanel` is the floating panel every overlay here draws (the\ncontext menu, the combobox, the date picker): portalled, placed beside its anchor or the pointer, flipped to the side\nwith room.",
+  "requires": [
+    "dropdown-menu",
+    "popover"
+  ],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "react/components/ui/ContextMenu.tsx",
+      "content": "'use client'\nimport type { KeyboardEvent, MouseEvent, ReactNode } from 'react'\nimport { MenuClose } from '@/react/components/ui/DropdownMenu'\nimport { PopoverPanel } from '@/react/components/ui/PopoverPanel'\nimport { onMenuRows, usePopover } from '@/react/hooks/usePopover'\n\nexport interface ContextMenuProps {\n  /** The menu's name for assistive tech. */\n  label: string\n  /** The panel's width. */\n  width?: string\n  /** The rows: MenuItem, MenuLabel, MenuSeparator. */\n  menu?: ReactNode\n  /** It is opening, with the closest [data-context] value under the pointer. */\n  onOpen?: (context: string | undefined) => void\n  children?: ReactNode\n}\n\nfunction context(target: EventTarget | null) {\n  return (target as HTMLElement | null)?.closest<HTMLElement>('[data-context]')?.dataset.context\n}\n\nexport function ContextMenu({ label, width, menu, onOpen, children }: ContextMenuProps) {\n  const pop = usePopover({ side: 'bottom', align: 'start', gap: 0 })\n\n  async function onContextMenu(event: MouseEvent<HTMLElement>) {\n    const from = event.currentTarget\n    event.preventDefault()\n    onOpen?.(context(event.target))\n    await pop.show({ at: { x: event.clientX, y: event.clientY }, from })\n    pop.panel.current?.focus({ preventScroll: true })\n  }\n  async function onKey(event: KeyboardEvent<HTMLElement>) {\n    const from = event.currentTarget\n    if (event.key !== 'ContextMenu' && !(event.shiftKey && event.key === 'F10')) return\n    event.preventDefault()\n    const r = (event.target as HTMLElement).getBoundingClientRect()\n    onOpen?.(context(event.target))\n    await pop.show({ keyboard: true, at: { x: r.left + 8, y: r.bottom }, from })\n    pop.panel.current?.querySelector<HTMLElement>('[role^=\"menuitem\"]:not([disabled])')?.focus()\n  }\n  return (\n    <MenuClose.Provider value={() => pop.hide(true)}>\n      <div data-ds=\"context-menu\" onContextMenu={onContextMenu} onKeyDown={onKey}>\n        {children}\n      </div>\n      <PopoverPanel data-ds=\"context-menu\" pop={pop} role=\"menu\" aria-label={label} tabIndex={-1} className=\"flex flex-col p-1\" style={{ width: width ?? '224px' }} onKeyDown={event => onMenuRows(event, pop.panel.current, pop.hide)}>\n        {menu}\n      </PopoverPanel>\n    </MenuClose.Provider>\n  )\n}\n\nexport default ContextMenu\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Project",
+      "label": "A runbook's runs",
+      "center": false,
+      "half": false,
+      "path": "react/examples/context-menu/Project.tsx",
+      "content": "'use client'\nimport { useState } from 'react'\nimport { ArrowSquareOutIcon, BookmarkSimpleIcon, CopyIcon, ImageIcon, TrashIcon } from '@phosphor-icons/react/ssr'\nimport { ContextMenu } from '@/react/components/ui/ContextMenu'\nimport { MenuItem } from '@/react/components/ui/MenuItem'\nimport { MenuLabel } from '@/react/components/ui/MenuLabel'\nimport { MenuSeparator } from '@/react/components/ui/MenuSeparator'\nconst runs = [\n  { id: 'sc_8f2k1', title: 'VPN access, New hire setup', format: 'Run log' },\n  { id: 'sc_3m9q7', title: 'Disk space, Laptop checks', format: 'Check' },\n  { id: 'sc_5t0x2', title: 'Unused seats, License cleanup', format: 'Run log' },\n]\n\nexport default function Runbook() {\n  const [picked, setPicked] = useState<string>()\n  const [last, setLast] = useState('')\n  const run = runs.find((c) => c.id === picked)\n  const act = (what: string) => () => setLast(`${what}: ${run?.title ?? ''}`)\n  return (\n    <div className=\"min-h-80 w-full max-w-120\">\n      <ContextMenu\n        label=\"Run\"\n        onOpen={setPicked}\n        menu={(\n          <>\n            <MenuLabel><span className=\"truncate\">{run?.format}</span></MenuLabel>\n            <MenuItem onSelect={act('Opened')}><ArrowSquareOutIcon size={16} className=\"shrink-0 text-fg-muted\" aria-hidden=\"true\" />Open</MenuItem>\n            <MenuItem onSelect={act('Copied link')}><CopyIcon size={16} className=\"shrink-0 text-fg-muted\" aria-hidden=\"true\" />Copy link</MenuItem>\n            <MenuItem onSelect={act('Saved')}><BookmarkSimpleIcon size={16} className=\"shrink-0 text-fg-muted\" aria-hidden=\"true\" />Move to another runbook</MenuItem>\n            <MenuSeparator />\n            <MenuItem danger onSelect={act('Removed')}><TrashIcon size={16} className=\"shrink-0\" aria-hidden=\"true\" />Remove from runbook</MenuItem>\n          </>\n        )}\n      >\n        <ul className=\"flex flex-col gap-1\">\n          {runs.map((c) => (\n            <li key={c.id} data-context={c.id} tabIndex={0} className=\"flex h-row items-center gap-3 rounded-control px-3 outline-none transition-[background-color] duration-160 ease-standard hover:bg-surface-raised focus-visible:bg-surface-raised focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-edge-focus\">\n              <ImageIcon size={16} className=\"shrink-0 text-fg-muted\" aria-hidden=\"true\" />\n              <span className=\"min-w-0 flex-1 truncate type-ui\">{c.title}</span>\n              <span className=\"type-caption text-fg-muted max-sm:hidden\">{c.format}</span>\n            </li>\n          ))}\n        </ul>\n      </ContextMenu>\n      <p className=\"mt-3 type-caption text-fg-muted\" aria-live=\"polite\">{last || 'Right-click a run, or focus it and press Shift+F10.'}</p>\n    </div>\n  )\n}\n",
+      "requires": [
+        "dropdown-menu",
+        "popover"
+      ],
+      "packages": [
+        "@phosphor-icons/react"
+      ]
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/ui/ContextMenu.tsx",
+          "content": "'use client'\nimport type { KeyboardEvent, MouseEvent, ReactNode } from 'react'\nimport { MenuClose } from '@/react/components/ui/DropdownMenu'\nimport { PopoverPanel } from '@/react/components/ui/PopoverPanel'\nimport { onMenuRows, usePopover } from '@/react/hooks/usePopover'\n\nexport interface ContextMenuProps {\n  /** The menu's name for assistive tech. */\n  label: string\n  /** The panel's width. */\n  width?: string\n  /** The rows: MenuItem, MenuLabel, MenuSeparator. */\n  menu?: ReactNode\n  /** It is opening, with the closest [data-context] value under the pointer. */\n  onOpen?: (context: string | undefined) => void\n  children?: ReactNode\n}\n\nfunction context(target: EventTarget | null) {\n  return (target as HTMLElement | null)?.closest<HTMLElement>('[data-context]')?.dataset.context\n}\n\nexport function ContextMenu({ label, width, menu, onOpen, children }: ContextMenuProps) {\n  const pop = usePopover({ side: 'bottom', align: 'start', gap: 0 })\n\n  async function onContextMenu(event: MouseEvent<HTMLElement>) {\n    const from = event.currentTarget\n    event.preventDefault()\n    onOpen?.(context(event.target))\n    await pop.show({ at: { x: event.clientX, y: event.clientY }, from })\n    pop.panel.current?.focus({ preventScroll: true })\n  }\n  async function onKey(event: KeyboardEvent<HTMLElement>) {\n    const from = event.currentTarget\n    if (event.key !== 'ContextMenu' && !(event.shiftKey && event.key === 'F10')) return\n    event.preventDefault()\n    const r = (event.target as HTMLElement).getBoundingClientRect()\n    onOpen?.(context(event.target))\n    await pop.show({ keyboard: true, at: { x: r.left + 8, y: r.bottom }, from })\n    pop.panel.current?.querySelector<HTMLElement>('[role^=\"menuitem\"]:not([disabled])')?.focus()\n  }\n  return (\n    <MenuClose.Provider value={() => pop.hide(true)}>\n      <div data-ds=\"context-menu\" onContextMenu={onContextMenu} onKeyDown={onKey}>\n        {children}\n      </div>\n      <PopoverPanel data-ds=\"context-menu\" pop={pop} role=\"menu\" aria-label={label} tabIndex={-1} className=\"flex flex-col p-1\" style={{ width: width ?? '224px' }} onKeyDown={event => onMenuRows(event, pop.panel.current, pop.hide)}>\n        {menu}\n      </PopoverPanel>\n    </MenuClose.Provider>\n  )\n}\n\nexport default ContextMenu\n"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "dropdown-menu",
+        "popover"
+      ],
+      "api": {
+        "components": [
+          {
+            "name": "ContextMenu",
+            "file": "react/components/ui/ContextMenu.tsx",
+            "props": [
+              {
+                "name": "label",
+                "type": "string",
+                "required": true,
+                "description": "The menu's name for assistive tech."
+              },
+              {
+                "name": "width",
+                "type": "string",
+                "required": false,
+                "description": "The panel's width."
+              },
+              {
+                "name": "menu",
+                "type": "ReactNode",
+                "required": false,
+                "description": "The rows: MenuItem, MenuLabel, MenuSeparator."
+              },
+              {
+                "name": "onOpen",
+                "type": "(context: string | undefined) => void",
+                "required": false,
+                "description": "It is opening, with the closest [data-context] value under the pointer."
+              },
+              {
+                "name": "children",
+                "type": "ReactNode",
+                "required": false
+              }
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Project",
+          "label": "A runbook's runs",
+          "center": false,
+          "half": false,
+          "path": "react/examples/context-menu/Project.tsx",
+          "content": "'use client'\nimport { useState } from 'react'\nimport { ArrowSquareOutIcon, BookmarkSimpleIcon, CopyIcon, ImageIcon, TrashIcon } from '@phosphor-icons/react/ssr'\nimport { ContextMenu } from '@/react/components/ui/ContextMenu'\nimport { MenuItem } from '@/react/components/ui/MenuItem'\nimport { MenuLabel } from '@/react/components/ui/MenuLabel'\nimport { MenuSeparator } from '@/react/components/ui/MenuSeparator'\nconst runs = [\n  { id: 'sc_8f2k1', title: 'VPN access, New hire setup', format: 'Run log' },\n  { id: 'sc_3m9q7', title: 'Disk space, Laptop checks', format: 'Check' },\n  { id: 'sc_5t0x2', title: 'Unused seats, License cleanup', format: 'Run log' },\n]\n\nexport default function Runbook() {\n  const [picked, setPicked] = useState<string>()\n  const [last, setLast] = useState('')\n  const run = runs.find((c) => c.id === picked)\n  const act = (what: string) => () => setLast(`${what}: ${run?.title ?? ''}`)\n  return (\n    <div className=\"min-h-80 w-full max-w-120\">\n      <ContextMenu\n        label=\"Run\"\n        onOpen={setPicked}\n        menu={(\n          <>\n            <MenuLabel><span className=\"truncate\">{run?.format}</span></MenuLabel>\n            <MenuItem onSelect={act('Opened')}><ArrowSquareOutIcon size={16} className=\"shrink-0 text-fg-muted\" aria-hidden=\"true\" />Open</MenuItem>\n            <MenuItem onSelect={act('Copied link')}><CopyIcon size={16} className=\"shrink-0 text-fg-muted\" aria-hidden=\"true\" />Copy link</MenuItem>\n            <MenuItem onSelect={act('Saved')}><BookmarkSimpleIcon size={16} className=\"shrink-0 text-fg-muted\" aria-hidden=\"true\" />Move to another runbook</MenuItem>\n            <MenuSeparator />\n            <MenuItem danger onSelect={act('Removed')}><TrashIcon size={16} className=\"shrink-0\" aria-hidden=\"true\" />Remove from runbook</MenuItem>\n          </>\n        )}\n      >\n        <ul className=\"flex flex-col gap-1\">\n          {runs.map((c) => (\n            <li key={c.id} data-context={c.id} tabIndex={0} className=\"flex h-row items-center gap-3 rounded-control px-3 outline-none transition-[background-color] duration-160 ease-standard hover:bg-surface-raised focus-visible:bg-surface-raised focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-edge-focus\">\n              <ImageIcon size={16} className=\"shrink-0 text-fg-muted\" aria-hidden=\"true\" />\n              <span className=\"min-w-0 flex-1 truncate type-ui\">{c.title}</span>\n              <span className=\"type-caption text-fg-muted max-sm:hidden\">{c.format}</span>\n            </li>\n          ))}\n        </ul>\n      </ContextMenu>\n      <p className=\"mt-3 type-caption text-fg-muted\" aria-live=\"polite\">{last || 'Right-click a run, or focus it and press Shift+F10.'}</p>\n    </div>\n  )\n}\n",
+          "registryDependencies": [
+            "dropdown-menu",
+            "popover"
+          ],
+          "dependencies": [
+            "@phosphor-icons/react@^2.1.10"
+          ]
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/ui/context-menu.ts",
+          "content": "import { html, nothing } from 'lit'\nimport { DsElement, define } from '@/elements/lib/element'\nimport { CloseOnSelect, menuRows, onMenuRows } from '@/elements/lib/menu'\nimport { PopoverController, popoverStyles } from '@/elements/lib/popover'\nimport styles from 'virtual:tw'\n\n/**\n * @summary A menu opened at the pointer by a right-click or Shift+F10.\n * @slot - What the menu is for (a list whose rows carry data-context).\n * @slot menu - The rows: <init-menu-item slot=\"menu\">, labels and separators.\n * @fires open - It is opening (detail.context: the closest [data-context] value).\n */\nexport class ContextMenu extends DsElement {\n\tstatic styles = [DsElement.styles, popoverStyles, styles]\n\tstatic properties = { label: {}, width: {} }\n\n\t/** The menu's name for assistive tech. */\n\tlabel = ''\n\twidth?: string\n\tprivate pop = new PopoverController(this, {\n\t\tside: 'bottom',\n\t\talign: 'start',\n\t\tgap: 0,\n\t\tanchor: () => null,\n\t\tpanel: () => this.renderRoot.querySelector<HTMLElement>('.ds-pop'),\n\t})\n\n\tconstructor() {\n\t\tsuper()\n\t\tnew CloseOnSelect(this, () => this.pop.hide(true))\n\t}\n\n\tprivate rows() {\n\t\treturn menuRows(this, 'menu')\n\t}\n\tprivate context(event: Event) {\n\t\treturn (event.composedPath()[0] as HTMLElement | null)?.closest?.<HTMLElement>('[data-context]')?.dataset.context\n\t}\n\tprivate onContextMenu = async (event: MouseEvent) => {\n\t\tevent.preventDefault()\n\t\tthis.emit('open', { context: this.context(event) })\n\t\tawait this.pop.show({ at: { x: event.clientX, y: event.clientY } })\n\t\tthis.renderRoot.querySelector<HTMLElement>('.ds-pop')?.focus({ preventScroll: true })\n\t}\n\tprivate onKey = async (event: KeyboardEvent) => {\n\t\tif (event.key !== 'ContextMenu' && !(event.shiftKey && event.key === 'F10')) return\n\t\tevent.preventDefault()\n\t\tconst r = (event.composedPath()[0] as HTMLElement).getBoundingClientRect()\n\t\tthis.emit('open', { context: this.context(event) })\n\t\tawait this.pop.show({ keyboard: true, at: { x: r.left + 8, y: r.bottom } })\n\t\tawait this.updateComplete\n\t\tthis.rows()[0]?.focus()\n\t}\n\tprivate onMenuKey = (event: KeyboardEvent) => {\n\t\tonMenuRows(event, this.rows(), (refocus) => this.pop.hide(refocus))\n\t}\n\n\trender() {\n\t\tconst panel = this.pop.rendered\n\t\t\t? html`<div data-ds=\"context-menu\" popover=\"manual\" class=\"ds-pop flex flex-col p-1 fade-y\" role=\"menu\" aria-label=${this.label} tabindex=\"-1\" data-side=${this.pop.pos.side} ?data-instant=${this.pop.instant} ?data-placed=${this.pop.pos.placed} style=${this.pop.style(`width: ${this.width ?? '224px'}`)} @keydown=${this.onMenuKey} @focusout=${this.pop.onFocusOut}><slot name=\"menu\"></slot></div>`\n\t\t\t: nothing\n\t\treturn html`<div data-ds=\"context-menu\" @contextmenu=${this.onContextMenu} @keydown=${this.onKey}><slot></slot></div>${panel}`\n\t}\n}\n\ndefine('context-menu', ContextMenu)\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/context-menu.js",
+        "elements/menu-label.js",
+        "elements/menu-item.js",
+        "elements/menu-separator.js"
+      ],
+      "tag": "init-context-menu",
+      "tags": [
+        "init-context-menu"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "elements": [
+          {
+            "tag": "init-context-menu",
+            "name": "ContextMenu",
+            "module": "elements/context-menu.js",
+            "description": "A menu opened at the pointer by a right-click or Shift+F10.",
+            "attributes": [
+              {
+                "name": "label",
+                "field": "label",
+                "type": "string",
+                "default": "''",
+                "description": "The menu's name for assistive tech."
+              },
+              {
+                "name": "width",
+                "field": "width",
+                "type": "string | undefined"
+              }
+            ],
+            "properties": [
+              {
+                "name": "label",
+                "type": "string",
+                "default": "''",
+                "description": "The menu's name for assistive tech.",
+                "attribute": "label"
+              },
+              {
+                "name": "width",
+                "type": "string | undefined",
+                "attribute": "width"
+              }
+            ],
+            "events": [
+              {
+                "name": "open",
+                "description": "It is opening (detail.context: the closest [data-context] value)."
+              }
+            ],
+            "slots": [
+              {
+                "name": "",
+                "description": "What the menu is for (a list whose rows carry data-context)."
+              },
+              {
+                "name": "menu",
+                "description": "The rows: <init-menu-item slot=\"menu\">, labels and separators."
+              }
+            ],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Project",
+          "label": "A runbook's runs",
+          "center": false,
+          "half": false,
+          "path": "elements/examples/context-menu/Project.html",
+          "content": "<div class=\"min-h-80 w-full max-w-120\">\n  <init-context-menu label=\"Run\" id=\"run-menu\">\n    <ul class=\"flex flex-col gap-1\">\n      <li data-context=\"sc_8f2k1\" tabindex=\"0\" class=\"flex h-row items-center gap-3 rounded-control px-3 outline-none transition-[background-color] duration-160 ease-standard hover:bg-surface-raised focus-visible:bg-surface-raised focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-edge-focus\">\n        <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 256 256\" class=\"shrink-0 text-fg-muted\" aria-hidden=\"true\"><path d=\"M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V158.75l-26.07-26.06a16,16,0,0,0-22.63,0l-20,20-44-44a16,16,0,0,0-22.62,0L40,149.37V56ZM40,172l52-52,80,80H40Zm176,28H194.63l-36-36,20-20L216,181.38V200ZM144,100a12,12,0,1,1,12,12A12,12,0,0,1,144,100Z\"/></svg>\n        <span class=\"min-w-0 flex-1 truncate type-ui\">VPN access, New hire setup</span>\n        <span class=\"type-caption text-fg-muted max-sm:hidden\">Run log</span>\n      </li>\n      <li data-context=\"sc_3m9q7\" tabindex=\"0\" class=\"flex h-row items-center gap-3 rounded-control px-3 outline-none transition-[background-color] duration-160 ease-standard hover:bg-surface-raised focus-visible:bg-surface-raised focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-edge-focus\">\n        <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 256 256\" class=\"shrink-0 text-fg-muted\" aria-hidden=\"true\"><path d=\"M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V158.75l-26.07-26.06a16,16,0,0,0-22.63,0l-20,20-44-44a16,16,0,0,0-22.62,0L40,149.37V56ZM40,172l52-52,80,80H40Zm176,28H194.63l-36-36,20-20L216,181.38V200ZM144,100a12,12,0,1,1,12,12A12,12,0,0,1,144,100Z\"/></svg>\n        <span class=\"min-w-0 flex-1 truncate type-ui\">Disk space, Laptop checks</span>\n        <span class=\"type-caption text-fg-muted max-sm:hidden\">Check</span>\n      </li>\n      <li data-context=\"sc_5t0x2\" tabindex=\"0\" class=\"flex h-row items-center gap-3 rounded-control px-3 outline-none transition-[background-color] duration-160 ease-standard hover:bg-surface-raised focus-visible:bg-surface-raised focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-edge-focus\">\n        <svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 256 256\" class=\"shrink-0 text-fg-muted\" aria-hidden=\"true\"><path d=\"M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V158.75l-26.07-26.06a16,16,0,0,0-22.63,0l-20,20-44-44a16,16,0,0,0-22.62,0L40,149.37V56ZM40,172l52-52,80,80H40Zm176,28H194.63l-36-36,20-20L216,181.38V200ZM144,100a12,12,0,1,1,12,12A12,12,0,0,1,144,100Z\"/></svg>\n        <span class=\"min-w-0 flex-1 truncate type-ui\">Unused seats, License cleanup</span>\n        <span class=\"type-caption text-fg-muted max-sm:hidden\">Run log</span>\n      </li>\n    </ul>\n    <init-menu-label slot=\"menu\"><span class=\"truncate\" data-format></span></init-menu-label>\n    <init-menu-item slot=\"menu\" data-note=\"Opened\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 256 256\" class=\"shrink-0 text-fg-muted\" aria-hidden=\"true\"><path d=\"M224,104a8,8,0,0,1-16,0V59.32l-66.33,66.34a8,8,0,0,1-11.32-11.32L196.68,48H152a8,8,0,0,1,0-16h64a8,8,0,0,1,8,8Zm-40,24a8,8,0,0,0-8,8v72H48V80h72a8,8,0,0,0,0-16H48A16,16,0,0,0,32,80V208a16,16,0,0,0,16,16H176a16,16,0,0,0,16-16V136A8,8,0,0,0,184,128Z\"/></svg>Open</init-menu-item>\n    <init-menu-item slot=\"menu\" data-note=\"Copied link\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 256 256\" class=\"shrink-0 text-fg-muted\" aria-hidden=\"true\"><path d=\"M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z\"/></svg>Copy link</init-menu-item>\n    <init-menu-item slot=\"menu\" data-note=\"Saved\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 256 256\" class=\"shrink-0 text-fg-muted\" aria-hidden=\"true\"><path d=\"M184,32H72A16,16,0,0,0,56,48V224a8,8,0,0,0,12.24,6.78L128,193.43l59.77,37.35A8,8,0,0,0,200,224V48A16,16,0,0,0,184,32Zm0,177.57-51.77-32.35a8,8,0,0,0-8.48,0L72,209.57V48H184Z\"/></svg>Move to another runbook</init-menu-item>\n    <init-menu-separator slot=\"menu\"></init-menu-separator>\n    <init-menu-item slot=\"menu\" danger data-note=\"Removed\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 256 256\" class=\"shrink-0\" aria-hidden=\"true\"><path d=\"M216,48H176V40a24,24,0,0,0-24-24H104A24,24,0,0,0,80,40v8H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM96,40a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Zm96,168H64V64H192ZM112,104v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm48,0v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Z\"/></svg>Remove from runbook</init-menu-item>\n  </init-context-menu>\n  <p id=\"run-last\" class=\"mt-3 type-caption text-fg-muted\" aria-live=\"polite\">Right-click a run, or focus it and press Shift+F10.</p>\n</div>\n<script type=\"module\">\n  // The menu names the kind of run it opened for; each row says what it did under the list.\n  const menu = document.getElementById('run-menu')\n  let row\n  menu.addEventListener('open', (event) => {\n    row = menu.querySelector(`[data-context=\"${event.detail.context}\"]`)\n    menu.querySelector('[data-format]').textContent = row?.querySelector('.type-caption')?.textContent ?? ''\n  })\n  for (const item of menu.querySelectorAll('[data-note]')) {\n    item.addEventListener('select', () => {\n      document.getElementById('run-last').textContent = `${item.dataset.note}: ${row?.querySelector('.truncate')?.textContent ?? ''}`\n    })\n  }\n</script>\n"
+        }
+      ]
+    }
+  }
+}

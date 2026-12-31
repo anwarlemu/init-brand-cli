@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "native-select",
+  "type": "registry:ui",
+  "title": "Native Select",
+  "description": "The browser's own dropdown, styled to match the fields.",
+  "dependencies": [
+    "@phosphor-icons/react@^2.1.10"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/ui/NativeSelect.tsx",
+      "type": "registry:ui",
+      "content": "import type { Ref, SelectHTMLAttributes } from 'react'\nimport { CaretDownIcon } from '@phosphor-icons/react/ssr'\nimport { cn } from '@/lib/cn'\n\nexport type NativeSelectSize = 'sm' | 'md' | 'lg'\n\nconst SIZES: Record<NativeSelectSize, string> = { sm: 'h-control-sm pr-8 pl-2.5', md: 'h-control-md pr-9 pl-3', lg: 'h-control-lg pr-10 pl-4' }\nconst CHEVRON: Record<NativeSelectSize, string> = { sm: 'right-2.5', md: 'right-3', lg: 'right-4' }\n\nexport interface NativeSelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement>, 'size'> {\n  /** sm (40px), md (48px) or lg (56px); 28, 32 and 36px in a product surface. */\n  size?: NativeSelectSize\n  /** A red line (with the message beside it). */\n  invalid?: boolean\n  ref?: Ref<HTMLSelectElement>\n}\n\nexport function NativeSelect({ size = 'md', invalid, className, children, ...rest }: NativeSelectProps) {\n  return (\n    <span data-ds=\"native-select\" className={cn('relative inline-flex w-full items-center', className)}>\n      <select {...rest} aria-invalid={invalid || undefined} className={cn('w-full min-w-0 cursor-pointer appearance-none notch-field border rim-edge-field bg-surface-field type-ui text-fg outline-none transition-[background-color,box-shadow] duration-160 ease-out hover:not-disabled:bg-surface-hover focus-visible:rim-edge-focus focus-visible:rim-thick focus-visible:shadow-ds-field-focus aria-invalid:rim-edge-danger aria-invalid:bg-surface-danger disabled:cursor-not-allowed disabled:text-fg-faint max-md:text-input pointer-coarse:text-input', SIZES[size])}>{children}</select>\n      <CaretDownIcon size={16} aria-hidden=\"true\" className={cn('pointer-events-none absolute text-fg-muted', CHEVRON[size])} />\n    </span>\n  )\n}\n\nexport default NativeSelect\n"
+    },
+    {
+      "path": "lib/cn.ts",
+      "type": "registry:lib",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ]
+}

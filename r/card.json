@@ -1,0 +1,206 @@
+{
+  "name": "card",
+  "title": "Card",
+  "type": "registry:ui",
+  "group": "ui",
+  "surface": "both",
+  "description": "A panel with a title, a description, content and actions.",
+  "use_for": "A summary, a figure or a group of settings set apart from the page.",
+  "never": [
+    "A shadow: the thin line and the fill set it apart",
+    "A corner of its own: the surface sets it, cut on the site and round in the product",
+    "A card on a card"
+  ],
+  "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+  "body": "",
+  "requires": [],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "react/components/ui/Card.tsx",
+      "content": "import type { HTMLAttributes, ReactNode } from 'react'\nimport { cn } from '@/react/lib/cn'\n\nexport interface CardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {\n  title?: ReactNode\n  description?: ReactNode\n  /** Buttons or links at the foot. */\n  actions?: ReactNode\n}\n\nexport function Card({ title, description, actions, className, children, ...rest }: CardProps) {\n  return (\n    <div data-ds=\"card\" {...rest} className={cn('flex flex-col gap-6 relative plate-container rim-edge-card p-6 text-fg', className)}>\n      {(title || description) && (\n        <div className=\"flex flex-col gap-2\">\n          {title && <h3 className=\"type-heading-3\">{title}</h3>}\n          {description && <p className=\"type-body text-fg-soft\">{description}</p>}\n        </div>\n      )}\n      {children}\n      {actions && <div className=\"mt-2 flex flex-wrap gap-3\">{actions}</div>}\n    </div>\n  )\n}\n\nexport default Card\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Partnership",
+      "label": "Plan",
+      "center": true,
+      "half": false,
+      "path": "react/examples/card/Partnership.tsx",
+      "content": "import { Button } from '@/react/components/ui/Button'\nimport { Card } from '@/react/components/ui/Card'\n\nexport default function Plan() {\n  return (\n    <Card\n      className=\"w-150 max-w-full\"\n      title=\"Access review\"\n      description=\"Every quarter, on the first Monday\"\n      actions={<Button className=\"w-full\">Start with one runbook</Button>}\n    >\n      <ul className=\"flex flex-col gap-2 type-ui text-fg\">\n        <li>Every admin account</li>\n        <li>Onboarding</li>\n        <li>A log of every step, change and answer</li>\n      </ul>\n    </Card>\n  )\n}\n",
+      "requires": [
+        "button"
+      ],
+      "packages": []
+    },
+    {
+      "name": "Stats",
+      "label": "Stats",
+      "center": false,
+      "half": false,
+      "path": "react/examples/card/Stats.tsx",
+      "content": "import { Card } from '@/react/components/ui/Card'\n\nexport default function Stats() {\n  return (\n    <div className=\"grid gap-4 sm:grid-cols-3\">\n      <Card title=\"48\" description=\"Runs finished this month\" />\n      <Card title=\"112\" description=\"Certificates renewed this year\" />\n      <Card title=\"6\" description=\"Changes waiting for approval\" />\n    </div>\n  )\n}\n",
+      "requires": [],
+      "packages": []
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/ui/Card.tsx",
+          "content": "import type { HTMLAttributes, ReactNode } from 'react'\nimport { cn } from '@/react/lib/cn'\n\nexport interface CardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {\n  title?: ReactNode\n  description?: ReactNode\n  /** Buttons or links at the foot. */\n  actions?: ReactNode\n}\n\nexport function Card({ title, description, actions, className, children, ...rest }: CardProps) {\n  return (\n    <div data-ds=\"card\" {...rest} className={cn('flex flex-col gap-6 relative plate-container rim-edge-card p-6 text-fg', className)}>\n      {(title || description) && (\n        <div className=\"flex flex-col gap-2\">\n          {title && <h3 className=\"type-heading-3\">{title}</h3>}\n          {description && <p className=\"type-body text-fg-soft\">{description}</p>}\n        </div>\n      )}\n      {children}\n      {actions && <div className=\"mt-2 flex flex-wrap gap-3\">{actions}</div>}\n    </div>\n  )\n}\n\nexport default Card\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "components": [
+          {
+            "name": "Card",
+            "file": "react/components/ui/Card.tsx",
+            "props": [
+              {
+                "name": "title",
+                "type": "ReactNode",
+                "required": false
+              },
+              {
+                "name": "description",
+                "type": "ReactNode",
+                "required": false
+              },
+              {
+                "name": "actions",
+                "type": "ReactNode",
+                "required": false,
+                "description": "Buttons or links at the foot."
+              }
+            ],
+            "extends": [
+              "Omit<HTMLAttributes<HTMLDivElement>, 'title'>"
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Partnership",
+          "label": "Plan",
+          "center": true,
+          "half": false,
+          "path": "react/examples/card/Partnership.tsx",
+          "content": "import { Button } from '@/react/components/ui/Button'\nimport { Card } from '@/react/components/ui/Card'\n\nexport default function Plan() {\n  return (\n    <Card\n      className=\"w-150 max-w-full\"\n      title=\"Access review\"\n      description=\"Every quarter, on the first Monday\"\n      actions={<Button className=\"w-full\">Start with one runbook</Button>}\n    >\n      <ul className=\"flex flex-col gap-2 type-ui text-fg\">\n        <li>Every admin account</li>\n        <li>Onboarding</li>\n        <li>A log of every step, change and answer</li>\n      </ul>\n    </Card>\n  )\n}\n",
+          "registryDependencies": [
+            "button"
+          ],
+          "dependencies": []
+        },
+        {
+          "name": "Stats",
+          "label": "Stats",
+          "center": false,
+          "half": false,
+          "path": "react/examples/card/Stats.tsx",
+          "content": "import { Card } from '@/react/components/ui/Card'\n\nexport default function Stats() {\n  return (\n    <div className=\"grid gap-4 sm:grid-cols-3\">\n      <Card title=\"48\" description=\"Runs finished this month\" />\n      <Card title=\"112\" description=\"Certificates renewed this year\" />\n      <Card title=\"6\" description=\"Changes waiting for approval\" />\n    </div>\n  )\n}\n",
+          "registryDependencies": [],
+          "dependencies": []
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/ui/card.ts",
+          "content": "import { html, nothing } from 'lit'\nimport { DsElement, define, HostLayoutController } from '@/elements/lib/element'\nimport styles from 'virtual:tw'\n\n/**\n * @summary A card: the brand's white fill, a title, a line and actions.\n * @slot - The body.\n * @slot actions - Buttons or links at the foot.\n */\nexport class Card extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tprotected readonly layout = new HostLayoutController(this, () => this.renderRoot.querySelector<HTMLElement>('[data-ds=\"card\"]'))\n\tstatic properties = { heading: {}, description: {} }\n\t/** The card title (React's `title`). */\n\theading?: string\n\tdescription?: string\n\n\trender() {\n\t\tconst head = this.heading || this.description\n\t\treturn html`<div data-ds=\"card\" class=\"flex flex-col gap-6 relative plate-container rim-edge-card p-6 text-fg\">${head ? html`<div class=\"flex flex-col gap-2\">${this.heading ? html`<h3 class=\"type-heading-3\">${this.heading}</h3>` : nothing}${this.description ? html`<p class=\"type-body text-fg-soft\">${this.description}</p>` : nothing}</div>` : nothing}<slot></slot>${this.hasSlot('actions') ? html`<div class=\"mt-2 flex flex-wrap gap-3\"><slot name=\"actions\"></slot></div>` : nothing}</div>`\n\t}\n}\n\ndefine('card', Card)\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/card.js",
+        "elements/button.js"
+      ],
+      "tag": "init-card",
+      "tags": [
+        "init-card"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "elements": [
+          {
+            "tag": "init-card",
+            "name": "Card",
+            "module": "elements/card.js",
+            "description": "A card: the brand's white fill, a title, a line and actions.",
+            "attributes": [
+              {
+                "name": "heading",
+                "field": "heading",
+                "type": "string | undefined",
+                "description": "The card title (React's `title`)."
+              },
+              {
+                "name": "description",
+                "field": "description",
+                "type": "string | undefined"
+              }
+            ],
+            "properties": [
+              {
+                "name": "heading",
+                "type": "string | undefined",
+                "description": "The card title (React's `title`).",
+                "attribute": "heading"
+              },
+              {
+                "name": "description",
+                "type": "string | undefined",
+                "attribute": "description"
+              }
+            ],
+            "events": [],
+            "slots": [
+              {
+                "name": "",
+                "description": "The body."
+              },
+              {
+                "name": "actions",
+                "description": "Buttons or links at the foot."
+              }
+            ],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Partnership",
+          "label": "Plan",
+          "center": true,
+          "half": false,
+          "path": "elements/examples/card/Partnership.html",
+          "content": "<init-card class=\"w-150 max-w-full\" heading=\"Access review\" description=\"Every quarter, on the first Monday\">\n  <ul class=\"flex flex-col gap-2 type-ui text-fg\">\n    <li>Every admin account</li>\n    <li>Onboarding</li>\n    <li>A log of every step, change and answer</li>\n  </ul>\n  <init-button slot=\"actions\" class=\"w-full\">Start with one runbook</init-button>\n</init-card>\n"
+        },
+        {
+          "name": "Stats",
+          "label": "Stats",
+          "center": false,
+          "half": false,
+          "path": "elements/examples/card/Stats.html",
+          "content": "<div class=\"grid gap-4 sm:grid-cols-3\">\n  <init-card heading=\"48\" description=\"Runs finished this month\"></init-card>\n  <init-card heading=\"112\" description=\"Certificates renewed this year\"></init-card>\n  <init-card heading=\"6\" description=\"Changes waiting for approval\"></init-card>\n</div>\n"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+ "$comment": "The colors the asset engine draws with. `themes` holds one set of roles per theme: a layout names a role ($fg, $soft, $line, $card, $action) and the theme gives it a token, read in light or dark (light:edge, dark:edge). `logo` is the lettering's file for each tone. `shape` is the cut corner of buttons and cards on a 1080 canvas; it scales with the canvas.",
+ "themes": {
+  "dark": {
+   "scheme": "dark",
+   "ground": "dark:surface",
+   "fg": "white",
+   "soft": "dark:fg-muted",
+   "faint": "dark:fg-faint",
+   "line": "dark:edge",
+   "edge": "dark:edge-strong",
+   "card": "dark:surface-raised",
+   "inset": "dark:surface-subtle",
+   "field": "dark:surface-field",
+   "action": "blue",
+   "actionFg": "white",
+   "accent": "blue-light",
+   "mark": "white",
+   "stamp": "blue",
+   "cover": "night",
+   "coverInk": "dark:fg-muted"
+  },
+  "light": {
+   "scheme": "light",
+   "ground": "light:surface",
+   "fg": "night",
+   "soft": "light:fg-muted",
+   "faint": "light:fg-faint",
+   "line": "light:edge",
+   "edge": "light:edge-strong",
+   "card": "white",
+   "inset": "tint",
+   "field": "field",
+   "action": "blue",
+   "actionFg": "white",
+   "accent": "blue",
+   "mark": "ink",
+   "stamp": "blue",
+   "cover": "white",
+   "coverInk": "blue"
+  },
+  "blue": {
+   "scheme": "dark",
+   "ground": "blue",
+   "fg": "white",
+   "soft": "tint",
+   "faint": "tint",
+   "line": "blue-mid",
+   "edge": "blue-mid",
+   "card": "blue-press",
+   "inset": "blue-press",
+   "field": "blue-press",
+   "action": "white",
+   "actionFg": "night",
+   "accent": "white",
+   "mark": "white",
+   "stamp": "ink",
+   "cover": "blue-press",
+   "coverInk": "white"
+  }
+ },
+ "logo": {
+  "white": "white",
+  "ink": "ink",
+  "black": "ink",
+  "color": "color"
+ },
+ "shape": {
+  "notch": 14,
+  "cardNotch": 24,
+  "line": 1.5
+ }
+}

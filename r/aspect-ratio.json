@@ -1,0 +1,160 @@
+{
+  "name": "aspect-ratio",
+  "title": "Aspect ratio",
+  "type": "registry:ui",
+  "group": "ui",
+  "surface": "both",
+  "description": "Keeps its content at a fixed shape, such as 1:1, 4:5 or 16:9.",
+  "use_for": "Images in a grid, a screenshot of the app, a video or a slide that must not reflow while it loads.",
+  "never": [
+    "Stretching or cropping a logo to fit the box",
+    "Grading or filtering the picture inside"
+  ],
+  "source": "shadcn's component, drawn in Init's tokens: square corners with one cut corner on the site (init.inc), round corners and glass in the product (the Init app), DM Sans.",
+  "body": "",
+  "requires": [],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "react/components/ui/AspectRatio.tsx",
+      "content": "import type { HTMLAttributes } from 'react'\nimport { cn } from '@/react/lib/cn'\n\nexport interface AspectRatioProps extends HTMLAttributes<HTMLDivElement> {\n  /** Width over height (1 for a post, 4 / 5 for a story, 16 / 9 for a slide). */\n  ratio?: number\n}\n\nexport function AspectRatio({ ratio = 1, className, style, children, ...rest }: AspectRatioProps) {\n  return (\n    <div data-ds=\"aspect-ratio\" className={cn('relative w-full overflow-hidden', className)} style={{ ...style, aspectRatio: String(ratio) }} {...rest}>\n      {children}\n    </div>\n  )\n}\n\nexport default AspectRatio\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Formats",
+      "label": "The brand's canvases",
+      "center": true,
+      "half": false,
+      "path": "react/examples/aspect-ratio/Formats.tsx",
+      "content": "import { AspectRatio } from '@/react/components/ui/AspectRatio'\nimport { ThreadArt } from '@/react/components/visuals/ThreadArt'\n\nconst formats = [\n  { label: 'Square, 1:1', ratio: 1, art: 'lock' },\n  { label: 'Portrait, 4:5', ratio: 4 / 5, art: 'key' },\n  { label: 'Slide, 16:9', ratio: 16 / 9, art: 'laptop' },\n] as const\n\nexport default function Formats() {\n  return (\n    <div className=\"grid w-200 max-w-full grid-cols-3 items-end gap-4 max-sm:grid-cols-1\">\n      {formats.map((f) => (\n        <AspectRatio key={f.label} ratio={f.ratio} className=\"rounded-container border border-edge bg-surface-subtle text-fg\">\n          <div className=\"absolute inset-x-4 top-4 bottom-12\"><ThreadArt art={f.art} className=\"paper-surface-subtle\" /></div>\n          <span className=\"absolute bottom-3 left-3 type-label\">{f.label}</span>\n        </AspectRatio>\n      ))}\n    </div>\n  )\n}\n",
+      "requires": [
+        "thread-art"
+      ],
+      "packages": []
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/ui/AspectRatio.tsx",
+          "content": "import type { HTMLAttributes } from 'react'\nimport { cn } from '@/react/lib/cn'\n\nexport interface AspectRatioProps extends HTMLAttributes<HTMLDivElement> {\n  /** Width over height (1 for a post, 4 / 5 for a story, 16 / 9 for a slide). */\n  ratio?: number\n}\n\nexport function AspectRatio({ ratio = 1, className, style, children, ...rest }: AspectRatioProps) {\n  return (\n    <div data-ds=\"aspect-ratio\" className={cn('relative w-full overflow-hidden', className)} style={{ ...style, aspectRatio: String(ratio) }} {...rest}>\n      {children}\n    </div>\n  )\n}\n\nexport default AspectRatio\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "components": [
+          {
+            "name": "AspectRatio",
+            "file": "react/components/ui/AspectRatio.tsx",
+            "props": [
+              {
+                "name": "ratio",
+                "type": "number",
+                "required": false,
+                "default": "1",
+                "description": "Width over height (1 for a post, 4 / 5 for a story, 16 / 9 for a slide)."
+              }
+            ],
+            "extends": [
+              "HTMLAttributes<HTMLDivElement>"
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Formats",
+          "label": "The brand's canvases",
+          "center": true,
+          "half": false,
+          "path": "react/examples/aspect-ratio/Formats.tsx",
+          "content": "import { AspectRatio } from '@/react/components/ui/AspectRatio'\nimport { ThreadArt } from '@/react/components/visuals/ThreadArt'\n\nconst formats = [\n  { label: 'Square, 1:1', ratio: 1, art: 'lock' },\n  { label: 'Portrait, 4:5', ratio: 4 / 5, art: 'key' },\n  { label: 'Slide, 16:9', ratio: 16 / 9, art: 'laptop' },\n] as const\n\nexport default function Formats() {\n  return (\n    <div className=\"grid w-200 max-w-full grid-cols-3 items-end gap-4 max-sm:grid-cols-1\">\n      {formats.map((f) => (\n        <AspectRatio key={f.label} ratio={f.ratio} className=\"rounded-container border border-edge bg-surface-subtle text-fg\">\n          <div className=\"absolute inset-x-4 top-4 bottom-12\"><ThreadArt art={f.art} className=\"paper-surface-subtle\" /></div>\n          <span className=\"absolute bottom-3 left-3 type-label\">{f.label}</span>\n        </AspectRatio>\n      ))}\n    </div>\n  )\n}\n",
+          "registryDependencies": [
+            "thread-art"
+          ],
+          "dependencies": []
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/ui/aspect-ratio.ts",
+          "content": "import { html, type PropertyValues } from 'lit'\nimport { DsElement, define } from '@/elements/lib/element'\nimport styles from 'virtual:tw'\n\n/**\n * @summary A box that keeps its shape as it grows.\n * @slot - What fills it (position it absolutely to fill the box).\n */\nexport class AspectRatio extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tstatic properties = { ratio: { type: Number } }\n\n\t/** Width over height. */\n\tratio = 1\n\n\tprotected updated(changed: PropertyValues) {\n\t\tsuper.updated(changed)\n\t\tif (changed.has('ratio')) this.style.aspectRatio = String(this.ratio)\n\t}\n\n\trender() {\n\t\treturn html`<slot></slot>`\n\t}\n}\n\ndefine('aspect-ratio', AspectRatio)\n"
+        },
+        {
+          "path": "elements/components/ui/aspect-ratio.css",
+          "content": ":host { @apply relative block w-full overflow-hidden; }\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/aspect-ratio.js",
+        "elements/thread-art.js"
+      ],
+      "tag": "init-aspect-ratio",
+      "tags": [
+        "init-aspect-ratio"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "elements": [
+          {
+            "tag": "init-aspect-ratio",
+            "name": "AspectRatio",
+            "module": "elements/aspect-ratio.js",
+            "description": "A box that keeps its shape as it grows.",
+            "attributes": [
+              {
+                "name": "ratio",
+                "field": "ratio",
+                "type": "number",
+                "default": "1",
+                "description": "Width over height."
+              }
+            ],
+            "properties": [
+              {
+                "name": "ratio",
+                "type": "number",
+                "default": "1",
+                "description": "Width over height.",
+                "attribute": "ratio"
+              }
+            ],
+            "events": [],
+            "slots": [
+              {
+                "name": "",
+                "description": "What fills it (position it absolutely to fill the box)."
+              }
+            ],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Formats",
+          "label": "The brand's canvases",
+          "center": true,
+          "half": false,
+          "path": "elements/examples/aspect-ratio/Formats.html",
+          "content": "<div class=\"grid w-200 max-w-full grid-cols-3 items-end gap-4 max-sm:grid-cols-1\">\n  <init-aspect-ratio ratio=\"1\" class=\"rounded-container border border-edge bg-surface-subtle text-fg\"><div class=\"absolute inset-x-4 top-4 bottom-12\"><init-thread-art art=\"lock\" class=\"paper-surface-subtle\"></init-thread-art></div><span class=\"absolute bottom-3 left-3 type-label\">Square, 1:1</span></init-aspect-ratio>\n  <init-aspect-ratio ratio=\"0.8\" class=\"rounded-container border border-edge bg-surface-subtle text-fg\"><div class=\"absolute inset-x-4 top-4 bottom-12\"><init-thread-art art=\"key\" class=\"paper-surface-subtle\"></init-thread-art></div><span class=\"absolute bottom-3 left-3 type-label\">Portrait, 4:5</span></init-aspect-ratio>\n  <init-aspect-ratio ratio=\"1.7777777777777777\" class=\"rounded-container border border-edge bg-surface-subtle text-fg\"><div class=\"absolute inset-x-4 top-4 bottom-12\"><init-thread-art art=\"laptop\" class=\"paper-surface-subtle\"></init-thread-art></div><span class=\"absolute bottom-3 left-3 type-label\">Slide, 16:9</span></init-aspect-ratio>\n</div>\n"
+        }
+      ]
+    }
+  }
+}

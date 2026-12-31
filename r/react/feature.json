@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "feature",
+  "type": "registry:ui",
+  "title": "Feature",
+  "description": "A headline and paragraph beside a picture of the product.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/site/Feature.tsx",
+      "type": "registry:ui",
+      "content": "import type { ReactNode } from 'react'\nimport { cn } from '@/lib/cn'\n\nexport interface FeatureProps {\n  /** A number in a blue tile over the label. */\n  number?: number\n  /** A word or two over the headline, in blue. */\n  label?: string\n  title: string\n  text?: string\n  /** Short lines under the paragraph. */\n  points?: string[]\n  /** The picture on the left. */\n  flip?: boolean\n  /** The picture: a window, a stamp, a chat. */\n  children?: ReactNode\n  className?: string\n}\n\nexport function Feature({ number, label, title, text, points = [], flip = false, children, className }: FeatureProps) {\n  return (\n    <div data-ds=\"feature\" className={cn('grid w-full items-center gap-12 lg:gap-16', flip ? 'lg:grid-cols-[3fr_2fr]' : 'lg:grid-cols-[2fr_3fr]', className)}>\n      <div className={cn('flex flex-col items-start', flip && 'lg:order-last')}>\n        {number !== undefined && <span className=\"mb-6 flex size-10 items-center justify-center notch-control bg-action-primary type-ui text-action-primary-fg\">{number}</span>}\n        {label && <p className=\"mb-4 type-label text-fg-accent\">{label}</p>}\n        <h2 className=\"type-heading-2 text-fg\">{title}</h2>\n        {text && <p className=\"mt-6 max-w-115 type-body text-pretty text-fg-soft\">{text}</p>}\n        {points.length > 0 && <ul role=\"list\" className=\"mt-6 flex flex-col gap-3\">{points.map((p) => <li key={p} className=\"flex items-center gap-3 type-ui text-fg\"><span className=\"size-2 shrink-0 bg-action-primary\" aria-hidden=\"true\" />{p}</li>)}</ul>}\n      </div>\n      <div className=\"min-w-0\">{children}</div>\n    </div>\n  )\n}\n\nexport default Feature\n"
+    },
+    {
+      "path": "lib/cn.ts",
+      "type": "registry:lib",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ]
+}

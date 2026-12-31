@@ -1,0 +1,248 @@
+{
+  "name": "signup-form",
+  "title": "Sign-up form",
+  "type": "registry:ui",
+  "group": "site",
+  "surface": "website",
+  "description": "One email field and a button.",
+  "use_for": "Early access, a demo request, a newsletter.",
+  "never": [
+    "More than one field: use Form",
+    "A checkbox that is on by default"
+  ],
+  "source": "init.inc: the early access form (a 56px field with a 12px cut corner, a 48px button under it).",
+  "body": "",
+  "requires": [
+    "button",
+    "input"
+  ],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "react/components/site/SignupForm.tsx",
+      "content": "'use client'\nimport { useId, useState, type FormEvent } from 'react'\nimport { Button } from '@/react/components/ui/Button'\nimport { Input } from '@/react/components/ui/Input'\nimport { cn } from '@/react/lib/cn'\n\nexport interface SignupFormProps {\n  /** The field's label. */\n  label?: string\n  placeholder?: string\n  /** The button's words. */\n  action?: string\n  /** The line that takes the form's place once it is sent. */\n  done?: string\n  /** Called with the address. Return a promise that rejects with an Error to show its message. */\n  onSubmit?: (email: string) => void | Promise<void>\n  className?: string\n}\n\nexport function SignupForm({ label = 'Work email', placeholder = 'you@company.com', action = 'Request early access', done = 'Thanks. We will write to you soon.', onSubmit, className }: SignupFormProps) {\n  const id = useId()\n  const [error, setError] = useState('')\n  const [state, setState] = useState<'idle' | 'busy' | 'done'>('idle')\n  async function send(event: FormEvent<HTMLFormElement>) {\n    event.preventDefault()\n    const email = String(new FormData(event.currentTarget).get('email') ?? '').trim()\n    if (!/^\\S+@\\S+\\.\\S+$/.test(email)) return setError('Enter a work email, like you@company.com.')\n    setError('')\n    setState('busy')\n    try {\n      await onSubmit?.(email)\n      setState('done')\n    } catch (e) {\n      setState('idle')\n      setError(e instanceof Error ? e.message : 'That did not go through. Try again.')\n    }\n  }\n  if (state === 'done') return <p data-ds=\"signup-form\" role=\"status\" className={cn('type-body text-fg', className)}>{done}</p>\n  return (\n    <form data-ds=\"signup-form\" noValidate onSubmit={send} className={cn('flex w-full max-w-100 flex-col items-start gap-6', className)}>\n      <div className=\"flex w-full flex-col gap-2\">\n        <label htmlFor={id} className=\"type-caption-strong text-fg\">{label}</label>\n        <Input id={id} name=\"email\" type=\"email\" size=\"lg\" autoComplete=\"email\" placeholder={placeholder} invalid={!!error} aria-describedby={error ? `${id}-error` : undefined} onInput={() => error && setError('')} />\n        {error && <p id={`${id}-error`} role=\"alert\" className=\"type-caption text-fg-danger\">{error}</p>}\n      </div>\n      <Button type=\"submit\" disabled={state === 'busy'}>{action}</Button>\n    </form>\n  )\n}\n\nexport default SignupForm\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Email",
+      "label": "The form",
+      "center": true,
+      "half": false,
+      "path": "react/examples/signup-form/Email.tsx",
+      "content": "import { SignupForm } from '@/react/components/site/SignupForm'\n\nexport default function Email() {\n  return (\n    <div className=\"w-100 max-w-full\"><SignupForm /></div>\n  )\n}\n",
+      "requires": [
+        "button",
+        "input"
+      ],
+      "packages": []
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/site/SignupForm.tsx",
+          "content": "'use client'\nimport { useId, useState, type FormEvent } from 'react'\nimport { Button } from '@/react/components/ui/Button'\nimport { Input } from '@/react/components/ui/Input'\nimport { cn } from '@/react/lib/cn'\n\nexport interface SignupFormProps {\n  /** The field's label. */\n  label?: string\n  placeholder?: string\n  /** The button's words. */\n  action?: string\n  /** The line that takes the form's place once it is sent. */\n  done?: string\n  /** Called with the address. Return a promise that rejects with an Error to show its message. */\n  onSubmit?: (email: string) => void | Promise<void>\n  className?: string\n}\n\nexport function SignupForm({ label = 'Work email', placeholder = 'you@company.com', action = 'Request early access', done = 'Thanks. We will write to you soon.', onSubmit, className }: SignupFormProps) {\n  const id = useId()\n  const [error, setError] = useState('')\n  const [state, setState] = useState<'idle' | 'busy' | 'done'>('idle')\n  async function send(event: FormEvent<HTMLFormElement>) {\n    event.preventDefault()\n    const email = String(new FormData(event.currentTarget).get('email') ?? '').trim()\n    if (!/^\\S+@\\S+\\.\\S+$/.test(email)) return setError('Enter a work email, like you@company.com.')\n    setError('')\n    setState('busy')\n    try {\n      await onSubmit?.(email)\n      setState('done')\n    } catch (e) {\n      setState('idle')\n      setError(e instanceof Error ? e.message : 'That did not go through. Try again.')\n    }\n  }\n  if (state === 'done') return <p data-ds=\"signup-form\" role=\"status\" className={cn('type-body text-fg', className)}>{done}</p>\n  return (\n    <form data-ds=\"signup-form\" noValidate onSubmit={send} className={cn('flex w-full max-w-100 flex-col items-start gap-6', className)}>\n      <div className=\"flex w-full flex-col gap-2\">\n        <label htmlFor={id} className=\"type-caption-strong text-fg\">{label}</label>\n        <Input id={id} name=\"email\" type=\"email\" size=\"lg\" autoComplete=\"email\" placeholder={placeholder} invalid={!!error} aria-describedby={error ? `${id}-error` : undefined} onInput={() => error && setError('')} />\n        {error && <p id={`${id}-error`} role=\"alert\" className=\"type-caption text-fg-danger\">{error}</p>}\n      </div>\n      <Button type=\"submit\" disabled={state === 'busy'}>{action}</Button>\n    </form>\n  )\n}\n\nexport default SignupForm\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "button",
+        "input"
+      ],
+      "api": {
+        "components": [
+          {
+            "name": "SignupForm",
+            "file": "react/components/site/SignupForm.tsx",
+            "props": [
+              {
+                "name": "label",
+                "type": "string",
+                "required": false,
+                "default": "'Work email'",
+                "description": "The field's label."
+              },
+              {
+                "name": "placeholder",
+                "type": "string",
+                "required": false,
+                "default": "'you@company.com'"
+              },
+              {
+                "name": "action",
+                "type": "string",
+                "required": false,
+                "default": "'Request early access'",
+                "description": "The button's words."
+              },
+              {
+                "name": "done",
+                "type": "string",
+                "required": false,
+                "default": "'Thanks. We will write to you soon.'",
+                "description": "The line that takes the form's place once it is sent."
+              },
+              {
+                "name": "onSubmit",
+                "type": "(email: string) => void | Promise<void>",
+                "required": false,
+                "description": "Called with the address. Return a promise that rejects with an Error to show its message."
+              },
+              {
+                "name": "className",
+                "type": "string",
+                "required": false
+              }
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Email",
+          "label": "The form",
+          "center": true,
+          "half": false,
+          "path": "react/examples/signup-form/Email.tsx",
+          "content": "import { SignupForm } from '@/react/components/site/SignupForm'\n\nexport default function Email() {\n  return (\n    <div className=\"w-100 max-w-full\"><SignupForm /></div>\n  )\n}\n",
+          "registryDependencies": [
+            "button",
+            "input"
+          ],
+          "dependencies": []
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/site/signup-form.ts",
+          "content": "import { html, nothing } from 'lit'\nimport { DsElement, define, HostLayoutController } from '@/elements/lib/element'\nimport '@/elements/components/ui/button'\nimport '@/elements/components/ui/input'\nimport styles from 'virtual:tw'\n\n/**\n * @summary One email field and a button.\n * @fires signup - With { email, waitUntil(promise) } in detail. A rejected promise shows its message.\n */\nexport class SignupForm extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tprotected readonly layout = new HostLayoutController(this, () => this.renderRoot.querySelector<HTMLElement>('[data-ds=\"signup-form\"]'))\n\tstatic properties = { label: {}, placeholder: {}, action: {}, done: {}, error: { state: true }, state: { state: true } }\n\t/** The field's label. */\n\tlabel = 'Work email'\n\tplaceholder = 'you@company.com'\n\t/** The button's words. */\n\taction = 'Request early access'\n\t/** The line that takes the form's place once it is sent. */\n\tdone = 'Thanks. We will write to you soon.'\n\tprivate error = ''\n\tprivate state: 'idle' | 'busy' | 'done' = 'idle'\n\tprivate email = ''\n\n\tprivate async send(event: Event) {\n\t\tevent.preventDefault()\n\t\tconst email = this.email.trim()\n\t\tif (!/^\\S+@\\S+\\.\\S+$/.test(email)) { this.error = 'Enter a work email, like you@company.com.'; return }\n\t\tthis.error = ''\n\t\tthis.state = 'busy'\n\t\tconst waits: Promise<unknown>[] = []\n\t\tthis.dispatchEvent(new CustomEvent('signup', { bubbles: true, composed: true, detail: { email, waitUntil: (p: Promise<unknown>) => waits.push(p) } }))\n\t\ttry {\n\t\t\tawait Promise.all(waits)\n\t\t\tthis.state = 'done'\n\t\t} catch (e) {\n\t\t\tthis.state = 'idle'\n\t\t\tthis.error = e instanceof Error ? e.message : 'That did not go through. Try again.'\n\t\t}\n\t}\n\n\trender() {\n\t\tif (this.state === 'done') return html`<p data-ds=\"signup-form\" role=\"status\" class=\"type-body text-fg\">${this.done}</p>`\n\t\treturn html`<form data-ds=\"signup-form\" novalidate @submit=${(e: Event) => void this.send(e)} class=\"flex w-full max-w-100 flex-col items-start gap-6\">\n\t\t\t<div class=\"flex w-full flex-col gap-2\">\n\t\t\t\t<label for=\"email\" class=\"type-caption-strong text-fg\" @click=${() => this.renderRoot.querySelector<HTMLElement>('#email')?.focus()}>${this.label}</label>\n\t\t\t\t<init-input id=\"email\" name=\"email\" type=\"email\" size=\"lg\" autocomplete=\"email\" placeholder=${this.placeholder} aria-label=${this.label} ?invalid=${!!this.error} @input=${(e: Event) => { this.email = (e.target as HTMLInputElement).value; if (this.error) this.error = '' }}></init-input>\n\t\t\t\t${this.error ? html`<p role=\"alert\" class=\"type-caption text-fg-danger\">${this.error}</p>` : nothing}\n\t\t\t</div>\n\t\t\t<init-button type=\"submit\" ?disabled=${this.state === 'busy'}>${this.action}</init-button>\n\t\t</form>`\n\t}\n}\n\ndefine('signup-form', SignupForm)\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/signup-form.js",
+        "elements/button.js",
+        "elements/input.js"
+      ],
+      "tag": "init-signup-form",
+      "tags": [
+        "init-signup-form"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "button",
+        "input"
+      ],
+      "api": {
+        "elements": [
+          {
+            "tag": "init-signup-form",
+            "name": "SignupForm",
+            "module": "elements/signup-form.js",
+            "description": "One email field and a button.",
+            "attributes": [
+              {
+                "name": "label",
+                "field": "label",
+                "type": "string",
+                "default": "'Work email'",
+                "description": "The field's label."
+              },
+              {
+                "name": "placeholder",
+                "field": "placeholder",
+                "type": "string",
+                "default": "'you@company.com'"
+              },
+              {
+                "name": "action",
+                "field": "action",
+                "type": "string",
+                "default": "'Request early access'",
+                "description": "The button's words."
+              },
+              {
+                "name": "done",
+                "field": "done",
+                "type": "string",
+                "default": "'Thanks. We will write to you soon.'",
+                "description": "The line that takes the form's place once it is sent."
+              },
+              {
+                "name": "error",
+                "field": "error",
+                "type": "string",
+                "default": "''"
+              },
+              {
+                "name": "state",
+                "field": "state",
+                "type": "'idle' | 'busy' | 'done'",
+                "default": "'idle'"
+              }
+            ],
+            "properties": [
+              {
+                "name": "label",
+                "type": "string",
+                "default": "'Work email'",
+                "description": "The field's label.",
+                "attribute": "label"
+              },
+              {
+                "name": "placeholder",
+                "type": "string",
+                "default": "'you@company.com'",
+                "attribute": "placeholder"
+              },
+              {
+                "name": "action",
+                "type": "string",
+                "default": "'Request early access'",
+                "description": "The button's words.",
+                "attribute": "action"
+              },
+              {
+                "name": "done",
+                "type": "string",
+                "default": "'Thanks. We will write to you soon.'",
+                "description": "The line that takes the form's place once it is sent.",
+                "attribute": "done"
+              }
+            ],
+            "events": [
+              {
+                "name": "signup",
+                "description": "With { email, waitUntil(promise) } in detail. A rejected promise shows its message."
+              }
+            ],
+            "slots": [],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Email",
+          "label": "The form",
+          "center": true,
+          "half": false,
+          "path": "elements/examples/signup-form/Email.html",
+          "content": "<div class=\"w-100 max-w-full\"><init-signup-form></init-signup-form></div>\n"
+        }
+      ]
+    }
+  }
+}

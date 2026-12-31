@@ -1,0 +1,167 @@
+{
+  "name": "run-bars",
+  "title": "Run bars",
+  "type": "registry:ui",
+  "group": "product",
+  "surface": "product",
+  "description": "A row of small bars, one a day.",
+  "use_for": "How often something ran, in a table row.",
+  "never": [
+    "A chart with an axis: use Chart",
+    "More than 60 bars"
+  ],
+  "source": "The Init app: the runs column of the runbook list.",
+  "body": "",
+  "requires": [],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "react/components/product/RunBars.tsx",
+      "content": "import { cn } from '@/react/lib/cn'\n\nexport interface RunBarsProps {\n  /** One number a day, oldest first. */\n  values: number[]\n  /** What the bars count, for assistive tech. */\n  label: string\n  className?: string\n}\n\nexport function RunBars({ values, label, className }: RunBarsProps) {\n  const most = Math.max(1, ...values)\n  return (\n    <svg data-ds=\"run-bars\" role=\"img\" aria-label={label} viewBox={`0 0 ${values.length * 4} 16`} width={values.length * 4} height={16} preserveAspectRatio=\"none\" className={cn('block shrink-0', className)}>\n      {values.map((v, i) => <rect key={i} x={i * 4 + 1} y={v ? 16 - Math.max(3, Math.round((v / most) * 16)) : 15} width={2} height={v ? Math.max(3, Math.round((v / most) * 16)) : 1} className={v ? 'fill-surface-accent' : 'fill-edge-strong'} />)}\n    </svg>\n  )\n}\n\nexport default RunBars\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Bars",
+      "label": "A month",
+      "center": true,
+      "half": false,
+      "path": "react/examples/run-bars/Bars.tsx",
+      "content": "import { RunBars } from '@/react/components/product/RunBars'\n\nexport default function Bars() {\n  return (\n    <RunBars label=\"36 runs in 24 days\" values={[0, 2, 0, 0, 4, 0, 3, 3, 0, 0, 2, 0, 5, 5, 0, 1, 0, 4, 0, 0, 3, 0, 2, 2]} />\n  )\n}\n",
+      "requires": [],
+      "packages": []
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/product/RunBars.tsx",
+          "content": "import { cn } from '@/react/lib/cn'\n\nexport interface RunBarsProps {\n  /** One number a day, oldest first. */\n  values: number[]\n  /** What the bars count, for assistive tech. */\n  label: string\n  className?: string\n}\n\nexport function RunBars({ values, label, className }: RunBarsProps) {\n  const most = Math.max(1, ...values)\n  return (\n    <svg data-ds=\"run-bars\" role=\"img\" aria-label={label} viewBox={`0 0 ${values.length * 4} 16`} width={values.length * 4} height={16} preserveAspectRatio=\"none\" className={cn('block shrink-0', className)}>\n      {values.map((v, i) => <rect key={i} x={i * 4 + 1} y={v ? 16 - Math.max(3, Math.round((v / most) * 16)) : 15} width={2} height={v ? Math.max(3, Math.round((v / most) * 16)) : 1} className={v ? 'fill-surface-accent' : 'fill-edge-strong'} />)}\n    </svg>\n  )\n}\n\nexport default RunBars\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "components": [
+          {
+            "name": "RunBars",
+            "file": "react/components/product/RunBars.tsx",
+            "props": [
+              {
+                "name": "values",
+                "type": "number[]",
+                "required": true,
+                "description": "One number a day, oldest first."
+              },
+              {
+                "name": "label",
+                "type": "string",
+                "required": true,
+                "description": "What the bars count, for assistive tech."
+              },
+              {
+                "name": "className",
+                "type": "string",
+                "required": false
+              }
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Bars",
+          "label": "A month",
+          "center": true,
+          "half": false,
+          "path": "react/examples/run-bars/Bars.tsx",
+          "content": "import { RunBars } from '@/react/components/product/RunBars'\n\nexport default function Bars() {\n  return (\n    <RunBars label=\"36 runs in 24 days\" values={[0, 2, 0, 0, 4, 0, 3, 3, 0, 0, 2, 0, 5, 5, 0, 1, 0, 4, 0, 0, 3, 0, 2, 2]} />\n  )\n}\n",
+          "registryDependencies": [],
+          "dependencies": []
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/product/run-bars.ts",
+          "content": "import { html, svg } from 'lit'\nimport { DsElement, define, HostLayoutController } from '@/elements/lib/element'\nimport styles from 'virtual:tw'\n\n/**\n * @summary A row of small bars, one a day.\n */\nexport class RunBars extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tprotected readonly layout = new HostLayoutController(this, () => this.renderRoot.querySelector<HTMLElement>('svg') as unknown as HTMLElement)\n\tstatic properties = { values: { type: Array }, label: {} }\n\t/** One number a day, oldest first. */\n\tvalues: number[] = []\n\t/** What the bars count, for assistive tech. */\n\tlabel = ''\n\n\trender() {\n\t\tconst values = this.values ?? [], most = Math.max(1, ...values)\n\t\treturn html`<svg data-ds=\"run-bars\" role=\"img\" aria-label=${this.label} viewBox=${`0 0 ${values.length * 4} 16`} width=${values.length * 4} height=\"16\" preserveAspectRatio=\"none\" class=\"block shrink-0\">${values.map((v, i) => { const h = v ? Math.max(3, Math.round((v / most) * 16)) : 1; return svg`<rect x=${i * 4 + 1} y=${16 - h} width=\"2\" height=${h} class=${v ? 'fill-surface-accent' : 'fill-edge-strong'}></rect>` })}</svg>`\n\t}\n}\n\ndefine('run-bars', RunBars)\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/run-bars.js"
+      ],
+      "tag": "init-run-bars",
+      "tags": [
+        "init-run-bars"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "elements": [
+          {
+            "tag": "init-run-bars",
+            "name": "RunBars",
+            "module": "elements/run-bars.js",
+            "description": "A row of small bars, one a day.",
+            "attributes": [
+              {
+                "name": "values",
+                "field": "values",
+                "type": "number[]",
+                "default": "[]",
+                "description": "One number a day, oldest first."
+              },
+              {
+                "name": "label",
+                "field": "label",
+                "type": "string",
+                "default": "''",
+                "description": "What the bars count, for assistive tech."
+              }
+            ],
+            "properties": [
+              {
+                "name": "values",
+                "type": "number[]",
+                "default": "[]",
+                "description": "One number a day, oldest first.",
+                "attribute": "values"
+              },
+              {
+                "name": "label",
+                "type": "string",
+                "default": "''",
+                "description": "What the bars count, for assistive tech.",
+                "attribute": "label"
+              }
+            ],
+            "events": [],
+            "slots": [],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Bars",
+          "label": "A month",
+          "center": true,
+          "half": false,
+          "path": "elements/examples/run-bars/Bars.html",
+          "content": "<init-run-bars label=\"36 runs in 24 days\" values=\"[0, 2, 0, 0, 4, 0, 3, 3, 0, 0, 2, 0, 5, 5, 0, 1, 0, 4, 0, 0, 3, 0, 2, 2]\"></init-run-bars>\n"
+        }
+      ]
+    }
+  }
+}

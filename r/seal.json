@@ -1,0 +1,219 @@
+{
+  "name": "seal",
+  "title": "Seal",
+  "type": "registry:ui",
+  "group": "visuals",
+  "surface": "website",
+  "description": "A round line drawing with a name in the middle.",
+  "use_for": "A report or a standard the company holds.",
+  "never": [
+    "A standard the company does not hold",
+    "As decoration without a name"
+  ],
+  "source": "init.inc: the three seals in the security panel.",
+  "body": "",
+  "requires": [
+    "thread-art"
+  ],
+  "dependencies": [],
+  "files": [
+    {
+      "path": "react/components/visuals/Seal.tsx",
+      "content": "import { sealPaths, type SealKind } from '@/lib/threads'\nimport { cn } from '@/react/lib/cn'\n\nexport interface SealProps {\n  /** swirl, net or rays. */\n  kind?: SealKind\n  /** The name in the middle. */\n  title: string\n  /** A word or two under it. */\n  note?: string\n  /** Turn slowly. */\n  turning?: boolean\n  className?: string\n}\n\nexport function Seal({ kind = 'swirl', title, note, turning = true, className }: SealProps) {\n  const s = sealPaths(kind)\n  return (\n    <>\n      <style href=\"ds-seal\" precedence=\"ds\">{css}</style>\n      <div data-ds=\"seal\" className={cn('relative flex size-36 shrink-0 flex-col items-center justify-center text-center text-fg-accent', className)}>\n        <svg aria-hidden=\"true\" viewBox=\"-1000 -1000 2000 2000\" className=\"absolute inset-0 size-full\">\n          <g className={turning ? 'ds-seal-turn' : undefined} fill={s.fill ? 'currentColor' : 'none'} stroke={s.fill ? 'none' : 'currentColor'} strokeWidth={s.width}>\n            {s.turns.map((a) => <path key={a} d={s.d} transform={`rotate(${a})`} />)}\n          </g>\n        </svg>\n        <strong className=\"relative type-label\">{title}</strong>\n        {note && <span className=\"relative type-small\">{note}</span>}\n      </div>\n    </>\n  )\n}\n\nexport default Seal\n\nconst css = `\n@media (prefers-reduced-motion: no-preference) { .ds-seal-turn { animation: ds-seal-turn 90s linear infinite; } }\n@keyframes ds-seal-turn { to { transform: rotate(360deg); } }\n`\n"
+    },
+    {
+      "path": "react/lib/cn.ts",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "Kinds",
+      "label": "The three drawings",
+      "center": true,
+      "half": false,
+      "path": "react/examples/seal/Kinds.tsx",
+      "content": "import { Seal } from '@/react/components/visuals/Seal'\n\nexport default function Kinds() {\n  return (\n    <div className=\"flex flex-wrap gap-6\">\n      <Seal kind=\"swirl\" title=\"SOC 2\" note=\"Type 1\" />\n      <Seal kind=\"net\" title=\"GDPR\" note=\"Assessed\" />\n      <Seal kind=\"rays\" title=\"HIPAA\" note=\"Assessed\" />\n    </div>\n  )\n}\n",
+      "requires": [
+        "thread-art"
+      ],
+      "packages": []
+    }
+  ],
+  "flavors": {
+    "react": {
+      "files": [
+        {
+          "path": "react/components/visuals/Seal.tsx",
+          "content": "import { sealPaths, type SealKind } from '@/lib/threads'\nimport { cn } from '@/react/lib/cn'\n\nexport interface SealProps {\n  /** swirl, net or rays. */\n  kind?: SealKind\n  /** The name in the middle. */\n  title: string\n  /** A word or two under it. */\n  note?: string\n  /** Turn slowly. */\n  turning?: boolean\n  className?: string\n}\n\nexport function Seal({ kind = 'swirl', title, note, turning = true, className }: SealProps) {\n  const s = sealPaths(kind)\n  return (\n    <>\n      <style href=\"ds-seal\" precedence=\"ds\">{css}</style>\n      <div data-ds=\"seal\" className={cn('relative flex size-36 shrink-0 flex-col items-center justify-center text-center text-fg-accent', className)}>\n        <svg aria-hidden=\"true\" viewBox=\"-1000 -1000 2000 2000\" className=\"absolute inset-0 size-full\">\n          <g className={turning ? 'ds-seal-turn' : undefined} fill={s.fill ? 'currentColor' : 'none'} stroke={s.fill ? 'none' : 'currentColor'} strokeWidth={s.width}>\n            {s.turns.map((a) => <path key={a} d={s.d} transform={`rotate(${a})`} />)}\n          </g>\n        </svg>\n        <strong className=\"relative type-label\">{title}</strong>\n        {note && <span className=\"relative type-small\">{note}</span>}\n      </div>\n    </>\n  )\n}\n\nexport default Seal\n\nconst css = `\n@media (prefers-reduced-motion: no-preference) { .ds-seal-turn { animation: ds-seal-turn 90s linear infinite; } }\n@keyframes ds-seal-turn { to { transform: rotate(360deg); } }\n`\n"
+        },
+        {
+          "path": "react/lib/cn.ts",
+          "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+        }
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "thread-art"
+      ],
+      "api": {
+        "components": [
+          {
+            "name": "Seal",
+            "file": "react/components/visuals/Seal.tsx",
+            "props": [
+              {
+                "name": "kind",
+                "type": "SealKind",
+                "required": false,
+                "default": "'swirl'",
+                "description": "swirl, net or rays."
+              },
+              {
+                "name": "title",
+                "type": "string",
+                "required": true,
+                "description": "The name in the middle."
+              },
+              {
+                "name": "note",
+                "type": "string",
+                "required": false,
+                "description": "A word or two under it."
+              },
+              {
+                "name": "turning",
+                "type": "boolean",
+                "required": false,
+                "default": "true",
+                "description": "Turn slowly."
+              },
+              {
+                "name": "className",
+                "type": "string",
+                "required": false
+              }
+            ]
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Kinds",
+          "label": "The three drawings",
+          "center": true,
+          "half": false,
+          "path": "react/examples/seal/Kinds.tsx",
+          "content": "import { Seal } from '@/react/components/visuals/Seal'\n\nexport default function Kinds() {\n  return (\n    <div className=\"flex flex-wrap gap-6\">\n      <Seal kind=\"swirl\" title=\"SOC 2\" note=\"Type 1\" />\n      <Seal kind=\"net\" title=\"GDPR\" note=\"Assessed\" />\n      <Seal kind=\"rays\" title=\"HIPAA\" note=\"Assessed\" />\n    </div>\n  )\n}\n",
+          "registryDependencies": [
+            "thread-art"
+          ],
+          "dependencies": []
+        }
+      ]
+    },
+    "elements": {
+      "files": [
+        {
+          "path": "elements/components/visuals/seal.ts",
+          "content": "import { html, nothing, svg } from 'lit'\nimport { DsElement, define, HostLayoutController } from '@/elements/lib/element'\nimport { sealPaths, type SealKind } from '@/lib/threads'\nimport styles from 'virtual:tw'\n\n/**\n * @summary A round guilloche seal with a name in the middle.\n */\nexport class Seal extends DsElement {\n\tstatic styles = [DsElement.styles, styles]\n\tprotected readonly layout = new HostLayoutController(this, () => this.renderRoot.querySelector<HTMLElement>('[data-ds=\"seal\"]'))\n\tstatic properties = { kind: {}, heading: {}, note: {}, turning: { converter: { fromAttribute: (v: string | null) => v !== 'false' } } }\n\t/** swirl, net or rays. */\n\tkind: SealKind = 'swirl'\n\t/** The name in the middle (React's `title`). */\n\theading = ''\n\t/** A word or two under it. */\n\tnote?: string\n\t/** Turn slowly. */\n\tturning = true\n\n\trender() {\n\t\tconst s = sealPaths(this.kind)\n\t\treturn html`<div data-ds=\"seal\" class=\"relative flex size-36 shrink-0 flex-col items-center justify-center text-center text-fg-accent\">\n\t\t\t<svg aria-hidden=\"true\" viewBox=\"-1000 -1000 2000 2000\" class=\"absolute inset-0 size-full\"><g class=${this.turning ? 'ds-seal-turn' : ''} fill=${s.fill ? 'currentColor' : 'none'} stroke=${s.fill ? 'none' : 'currentColor'} stroke-width=${s.width}>${s.turns.map((a) => svg`<path d=${s.d} transform=${`rotate(${a})`}></path>`)}</g></svg>\n\t\t\t<strong class=\"relative type-label\">${this.heading}</strong>\n\t\t\t${this.note ? html`<span class=\"relative type-small\">${this.note}</span>` : nothing}\n\t\t</div>`\n\t}\n}\n\ndefine('seal', Seal)\n"
+        },
+        {
+          "path": "elements/components/visuals/seal.css",
+          "content": "@media (prefers-reduced-motion: no-preference) { .ds-seal-turn { animation: ds-seal-turn 90s linear infinite; } }\n@keyframes ds-seal-turn { to { transform: rotate(360deg); } }\n"
+        }
+      ],
+      "modules": [
+        "elements/shared.js",
+        "elements/seal.js"
+      ],
+      "tag": "init-seal",
+      "tags": [
+        "init-seal"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "api": {
+        "elements": [
+          {
+            "tag": "init-seal",
+            "name": "Seal",
+            "module": "elements/seal.js",
+            "description": "A round guilloche seal with a name in the middle.",
+            "attributes": [
+              {
+                "name": "kind",
+                "field": "kind",
+                "type": "SealKind",
+                "default": "'swirl'",
+                "description": "swirl, net or rays."
+              },
+              {
+                "name": "heading",
+                "field": "heading",
+                "type": "string",
+                "default": "''",
+                "description": "The name in the middle (React's `title`)."
+              },
+              {
+                "name": "note",
+                "field": "note",
+                "type": "string | undefined",
+                "description": "A word or two under it."
+              },
+              {
+                "name": "turning",
+                "field": "turning",
+                "type": "boolean",
+                "default": "true",
+                "description": "Turn slowly."
+              }
+            ],
+            "properties": [
+              {
+                "name": "kind",
+                "type": "SealKind",
+                "default": "'swirl'",
+                "description": "swirl, net or rays.",
+                "attribute": "kind"
+              },
+              {
+                "name": "heading",
+                "type": "string",
+                "default": "''",
+                "description": "The name in the middle (React's `title`).",
+                "attribute": "heading"
+              },
+              {
+                "name": "note",
+                "type": "string | undefined",
+                "description": "A word or two under it.",
+                "attribute": "note"
+              },
+              {
+                "name": "turning",
+                "type": "boolean",
+                "default": "true",
+                "description": "Turn slowly.",
+                "attribute": "turning"
+              }
+            ],
+            "events": [],
+            "slots": [],
+            "methods": []
+          }
+        ]
+      },
+      "examples": [
+        {
+          "name": "Kinds",
+          "label": "The three drawings",
+          "center": true,
+          "half": false,
+          "path": "elements/examples/seal/Kinds.html",
+          "content": "<div class=\"flex flex-wrap gap-6\">\n  <init-seal kind=\"swirl\" heading=\"SOC 2\" note=\"Type 1\"></init-seal>\n  <init-seal kind=\"net\" heading=\"GDPR\" note=\"Assessed\"></init-seal>\n  <init-seal kind=\"rays\" heading=\"HIPAA\" note=\"Assessed\"></init-seal>\n</div>\n"
+        }
+      ]
+    }
+  }
+}

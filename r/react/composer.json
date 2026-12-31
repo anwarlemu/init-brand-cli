@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "composer",
+  "type": "registry:ui",
+  "title": "Composer",
+  "description": "The field for writing to Init.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://init-ds.vercel.app/r/react/button.json",
+    "https://init-ds.vercel.app/r/react/kbd.json"
+  ],
+  "files": [
+    {
+      "path": "components/product/Composer.tsx",
+      "type": "registry:ui",
+      "content": "'use client'\nimport { useRef, type KeyboardEvent, type ReactNode } from 'react'\nimport { useControllable } from '@/hooks/useControllable'\nimport { Button } from '@/components/ui/Button'\nimport { Kbd } from '@/components/ui/Kbd'\nimport { cn } from '@/lib/cn'\n\nexport interface ComposerProps {\n  /** The field's name and its placeholder. */\n  label?: string\n  /** The button's words. */\n  action?: string\n  value?: string\n  defaultValue?: string\n  onValueChange?: (value: string) => void\n  /** Called with the message on the button or Enter. Shift and Enter makes a new line. */\n  onSend?: (message: string) => void\n  /** A reply is being written: nothing can be sent. */\n  busy?: boolean\n  /** Buttons under the field, on the left. */\n  children?: ReactNode\n  className?: string\n}\n\nexport function Composer({ label = 'Message Init', action = 'Ask Init', value, defaultValue = '', onValueChange, onSend, busy = false, children, className }: ComposerProps) {\n  const [text, setText] = useControllable(value, defaultValue, onValueChange)\n  const field = useRef<HTMLTextAreaElement | null>(null)\n  const empty = !text.trim()\n  function send() {\n    if (empty || busy) return\n    onSend?.(text.trim())\n    setText('')\n    field.current?.focus()\n  }\n  function onKeyDown(event: KeyboardEvent) {\n    if (event.key !== 'Enter' || event.shiftKey || event.nativeEvent.isComposing) return\n    event.preventDefault()\n    send()\n  }\n  return (\n    <div data-ds=\"composer\" className={cn('flex w-full flex-col gap-2', className)}>\n      <textarea ref={field} rows={3} aria-label={label} placeholder={label} value={text} onChange={(e) => setText(e.target.value)} onKeyDown={onKeyDown} className=\"block w-full resize-none notch-container border rim-edge-card bg-surface-raised p-3.5 type-body-lg shadow-ds-rest transition-[box-shadow] duration-160 ease-out text-fg outline-none placeholder:text-fg-muted focus-visible:rim-edge-focus focus-visible:rim-thick focus-visible:shadow-ds-field-focus max-md:text-input\" />\n      <div className=\"flex items-center justify-between gap-2\">\n        <div className=\"flex min-w-0 items-center gap-1\">{children}</div>\n        <Button size=\"sm\" disabled={empty || busy} onClick={send}>{action} <Kbd>↵</Kbd></Button>\n      </div>\n    </div>\n  )\n}\n\nexport default Composer\n"
+    },
+    {
+      "path": "hooks/useControllable.ts",
+      "type": "registry:hook",
+      "content": "'use client'\nimport { useCallback, useRef, useState } from 'react'\n\nexport function useControllable<T>(value: T | undefined, defaultValue: T, onChange?: (value: T) => void) {\n\tconst [inner, setInner] = useState<T>(defaultValue)\n\tconst controlled = value !== undefined\n\tconst current = controlled ? value : inner\n\tconst ref = useRef(onChange)\n\tref.current = onChange\n\tconst set = useCallback((next: T) => {\n\t\tif (!controlled) setInner(next)\n\t\tref.current?.(next)\n\t}, [controlled])\n\treturn [current, set] as const\n}\n"
+    },
+    {
+      "path": "lib/cn.ts",
+      "type": "registry:lib",
+      "content": "export type ClassValue = string | false | null | undefined | 0 | ClassValue[]\n\nexport function cn(...values: ClassValue[]): string {\n\tconst out: string[] = []\n\tfor (const v of values) {\n\t\tif (!v) continue\n\t\tif (Array.isArray(v)) {\n\t\t\tconst s = cn(...v)\n\t\t\tif (s) out.push(s)\n\t\t}\n\t\telse out.push(v)\n\t}\n\treturn out.join(' ')\n}\n"
+    }
+  ]
+}
